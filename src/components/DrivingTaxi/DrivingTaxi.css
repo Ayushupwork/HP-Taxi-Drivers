@@ -1,0 +1,45 @@
+.driving-taxi-track {
+  pointer-events: none;
+  overflow: hidden;
+  width: 100%;
+}
+
+.taxi-mover {
+  display: inline-block;
+}
+
+.taxi-slow {
+  animation: driveAcross 16s linear infinite;
+}
+
+.taxi-medium {
+  animation: driveAcross 11s linear infinite;
+}
+
+.taxi-reverse {
+  animation: driveAcross 14s linear infinite reverse;
+}
+
+.taxi-bounce {
+  animation: bounceCar 0.8s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+}
+
+@keyframes driveAcross {
+  0% {
+    transform: translateX(-15vw);
+  }
+  100% {
+    transform: translateX(110vw);
+  }
+}
+
+@keyframes bounceCar {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-0.5deg);
+  }
+}

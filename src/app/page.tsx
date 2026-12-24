@@ -1,0 +1,939 @@
+"use client";
+
+import { useState, useRef, useEffect, useMemo } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  Search,
+  MapPin,
+  PhoneCall,
+  MessageCircle,
+  Mail,
+  ShieldCheck,
+  Car,
+  Users,
+  Award,
+  ArrowRight,
+  Quote,
+  Sparkles,
+  CheckCircle2,
+  Navigation,
+  Mountain,
+} from "lucide-react";
+import Navbar from "@/components/Navbar/Navbar";
+import Footer from "@/components/Footer/Footer";
+import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
+import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
+import {
+  TOP_DRIVERS,
+  buildLocationSuggestions,
+  filterSearchSuggestions,
+} from "@/data/drivers";
+import { useLanguage } from "@/context/LanguageContext";
+import "./Home.css";
+
+function SideProfileTaxiSvg({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg
+      width="86"
+      height="38"
+      viewBox="0 0 116 50"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={flip ? "side-taxi-svg is-flipped" : "side-taxi-svg"}
+      aria-hidden="true"
+    >
+      {/* Headlight Beam */}
+      <path
+        d="M105 29L116 24V38L105 34V29Z"
+        fill="url(#sideTaxiBeam)"
+        opacity="0.85"
+      />
+      {/* Roof Taxi Sign */}
+      <rect x="45" y="4" width="20" height="7" rx="2.5" fill="#0F172A" />
+      <rect x="48.5" y="6.2" width="3.5" height="2.6" rx="0.6" fill="#FACC15" />
+      <rect x="53.5" y="6.2" width="3.5" height="2.6" rx="0.6" fill="#FFFFFF" />
+      <rect x="58.5" y="6.2" width="3.5" height="2.6" rx="0.6" fill="#FACC15" />
+
+      {/* Main Car Silhouette */}
+      <path
+        d="M10 34L17 21C20 15 26 11 36 11H69C79 11 86 15 92 22L103 26C107 27.5 109 30 109 34V39C109 40.5 107.8 41.5 106 41.5H11C9.2 41.5 8 40.2 8 38.5V36C8 34.8 8.8 34.2 10 34Z"
+        fill="#FACC15"
+        stroke="#0F172A"
+        strokeWidth="2"
+      />
+
+      {/* Side Windows */}
+      <path d="M25 22L31 15H52V23H23.5L25 22Z" fill="#0F172A" />
+      <path
+        d="M56 15H70C76 15 81 17.5 85.5 22L86.5 23H56V15Z"
+        fill="#0F172A"
+      />
+
+      {/* Checkered Taxi Door Stripe */}
+      <rect x="34" y="28" width="5" height="3.5" fill="#0F172A" />
+      <rect x="39" y="31.5" width="5" height="3.5" fill="#0F172A" />
+      <rect x="44" y="28" width="5" height="3.5" fill="#0F172A" />
+      <rect x="49" y="31.5" width="5" height="3.5" fill="#0F172A" />
+      <rect x="54" y="28" width="5" height="3.5" fill="#0F172A" />
+      <rect x="59" y="31.5" width="5" height="3.5" fill="#0F172A" />
+
+      {/* Headlight & Taillight */}
+      <rect x="103" y="29" width="5" height="4" rx="1.5" fill="#FFFFFF" />
+      <rect x="8.5" y="28.5" width="3.5" height="5" rx="1.2" fill="#EF4444" />
+
+      {/* Wheels */}
+      <circle cx="28" cy="41" r="8" fill="#0F172A" />
+      <circle cx="28" cy="41" r="3.6" fill="#F8FAFC" />
+      <circle cx="86" cy="41" r="8" fill="#0F172A" />
+      <circle cx="86" cy="41" r="3.6" fill="#F8FAFC" />
+
+      <defs>
+        <linearGradient
+          id="sideTaxiBeam"
+          x1="105"
+          y1="31"
+          x2="116"
+          y2="31"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#FEF08A" />
+          <stop offset="1" stopColor="#FEF08A" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+export default function HomePage() {
+  const router = useRouter();
+  const { lang, t } = useLanguage();
+  const [query, setQuery] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const searchBoxRef = useRef<HTMLDivElement | null>(null);
+
+  // Refs for Hero 3D mountain parallax
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const farPeaksRef = useRef<SVGSVGElement | null>(null);
+  const midPeaksRef = useRef<SVGSVGElement | null>(null);
+  const nearHillsRef = useRef<SVGSVGElement | null>(null);
+
+  // Scroll-triggered IntersectionObserver for vertical "How It Works" rows
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [visibleRows, setVisibleRows] = useState<boolean[]>([false, false, false]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchBoxRef.current &&
+        !searchBoxRef.current.contains(event.target as Node)
+      ) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Smooth scroll-linked parallax for Dhauladhar peaks
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateHeroParallax = () => {
+      const scrollY = window.scrollY || 0;
+
+      if (heroSectionRef.current) {
+        const clampedHeroScroll = Math.min(scrollY, 620);
+        if (farPeaksRef.current) {
+          farPeaksRef.current.style.transform = `translate3d(0, ${(
+            clampedHeroScroll * 0.16
+          ).toFixed(1)}px, 0)`;
+        }
+        if (midPeaksRef.current) {
+          midPeaksRef.current.style.transform = `translate3d(0, ${(
+            clampedHeroScroll * 0.09
+          ).toFixed(1)}px, 0)`;
+        }
+        if (nearHillsRef.current) {
+          nearHillsRef.current.style.transform = `translate3d(0, ${(
+            clampedHeroScroll * 0.03
+          ).toFixed(1)}px, 0)`;
+        }
+      }
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateHeroParallax);
+    };
+
+    updateHeroParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    rowRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setVisibleRows((prev) => {
+                if (prev[idx]) return prev;
+                const next = [...prev];
+                next[idx] = true;
+                return next;
+              });
+            }
+          });
+        },
+        {
+          threshold: 0.2,
+          rootMargin: "0px 0px -50px 0px",
+        }
+      );
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, []);
+
+  const locationSuggestions = useMemo(
+    () => buildLocationSuggestions(TOP_DRIVERS),
+    []
+  );
+  const filteredSuggestions = useMemo(
+    () => filterSearchSuggestions(query, locationSuggestions, TOP_DRIVERS),
+    [query, locationSuggestions]
+  );
+
+  const handleSearch = (targetQuery?: string, targetDistrict?: string) => {
+    const finalQuery = (targetQuery ?? query).trim();
+    const params = new URLSearchParams();
+    if (finalQuery) params.set("q", finalQuery);
+    if (targetDistrict) params.set("district", targetDistrict);
+    const qs = params.toString();
+    router.push(qs ? `/drivers?${qs}` : "/drivers");
+  };
+
+  const aboutIcons = [MapPin, PhoneCall, ShieldCheck];
+  const trustStatIcons = [MapPin, PhoneCall, ShieldCheck, Sparkles];
+  const whatsappPrefillEncoded = encodeURIComponent(t.topDrivers.whatsappPrefill);
+
+  return (
+    <div className="page-wrapper">
+      <Navbar />
+      <ScrollTaxi />
+
+      {/* ===================================================
+          1. HERO BANNER — DHAULADHAR MOUNTAINS & DRIVING TAXI
+         =================================================== */}
+      <section id="hero" className="hero-section" ref={heroSectionRef}>
+        {/* Warm Himalayan Sun Halo */}
+        <div className="hero-sun-orb" aria-hidden="true" />
+
+        <div className="container hero-inner">
+          <div className="hero-pill-badge">
+            <span className="hero-live-dot" />
+            <span>{t.hero.badge}</span>
+          </div>
+
+          <h1 className="hero-heading">
+            <span className="hero-heading-main">{t.hero.titleLine1}</span>
+            <span className="hero-heading-accent">{t.hero.titleHighlight}</span>
+          </h1>
+
+          <p className="hero-lead">{t.hero.subtitle}</p>
+
+          {/* Elevated Command Search Bar */}
+          <div className="hero-search-wrap" ref={searchBoxRef}>
+            <form
+              className="hero-search-bar"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setShowSuggestions(false);
+                handleSearch();
+              }}
+            >
+              <div className="hero-search-icon-box">
+                <Search size={18} />
+              </div>
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setShowSuggestions(true);
+                }}
+                onFocus={() => setShowSuggestions(true)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    setShowSuggestions(false);
+                  }
+                }}
+                placeholder={t.hero.searchPlaceholder}
+                className="hero-search-input"
+              />
+              <button type="submit" className="hero-search-submit">
+                <span>{t.hero.searchBtn}</span>
+                <ArrowRight size={16} />
+              </button>
+            </form>
+
+            {showSuggestions &&
+              query.trim().length > 0 &&
+              filteredSuggestions.length > 0 && (
+                <div className="hero-suggestions">
+                  {filteredSuggestions.slice(0, 7).map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setQuery(item.fillQuery[lang]);
+                        setShowSuggestions(false);
+                        handleSearch(item.fillQuery[lang], item.district);
+                      }}
+                      className="hero-suggestion-btn"
+                    >
+                      {item.kind === "vehicle" ? (
+                        <Car size={16} />
+                      ) : item.kind === "driver" ? (
+                        <Users size={16} />
+                      ) : (
+                        <MapPin size={16} />
+                      )}
+                      <span>{item.label[lang]}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+          </div>
+
+          {/* Quick Popular District Chips */}
+          <div className="hero-quick-row">
+            <span className="hero-quick-label">{t.hero.popularLabel}</span>
+            <div className="hero-quick-chips">
+              {t.hero.popularCities.map((city) => (
+                <button
+                  key={city.query}
+                  type="button"
+                  onClick={() => handleSearch(city.query)}
+                  className="hero-chip"
+                >
+                  <MapPin size={13} />
+                  <span>{city.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 3D PARALLAX DHAULADHAR SNOW-CAPPED MOUNTAINS & WINDING ROAD STAGE */}
+        <div className="hero-dhauladhar-stage" aria-hidden="true">
+          {/* Layer 1: Distant Misty Golden-Slate Ridges */}
+          <svg
+            ref={farPeaksRef}
+            className="dhauladhar-layer dhauladhar-far"
+            viewBox="0 0 1440 260"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,210 L130,115 L255,175 L410,68 L565,165 L735,54 L910,162 L1085,62 L1260,158 L1385,95 L1440,135 L1440,260 L0,260 Z"
+              fill="rgba(15, 23, 42, 0.14)"
+            />
+          </svg>
+
+          {/* Layer 2: Main Snow-Capped Dhauladhar Peaks (3D Sunlit + Shaded Facets + Crisp White Snow Caps) */}
+          <svg
+            ref={midPeaksRef}
+            className="dhauladhar-layer dhauladhar-mid"
+            viewBox="0 0 1440 280"
+            preserveAspectRatio="none"
+          >
+            {/* Base Mountain Mass */}
+            <path
+              d="M0,235 L155,112 L290,196 L475,52 L665,192 L855,38 L1055,188 L1235,66 L1440,210 L1440,280 L0,280 Z"
+              fill="#1E293B"
+            />
+            {/* Shaded Right-Side 3D Mountain Slopes */}
+            <path
+              d="M155,112 L290,196 L195,280 L155,280 Z"
+              fill="#0F172A"
+            />
+            <path
+              d="M475,52 L665,192 L525,280 L475,280 Z"
+              fill="#0F172A"
+            />
+            <path
+              d="M855,38 L1055,188 L905,280 L855,280 Z"
+              fill="#0F172A"
+            />
+            <path
+              d="M1235,66 L1440,210 L1275,280 L1235,280 Z"
+              fill="#0F172A"
+            />
+
+            {/* Crisp White Snow Caps — Peak 1 */}
+            <path
+              d="M155,112 L114,145 L134,142 L148,154 L155,143 L169,156 L181,144 L198,148 Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M155,112 L155,143 L169,156 L181,144 L198,148 Z"
+              fill="#E2E8F0"
+            />
+
+            {/* Crisp White Snow Caps — Peak 2 (High Dhauladhar Crest) */}
+            <path
+              d="M475,52 L412,101 L438,96 L456,114 L475,98 L496,118 L516,101 L542,106 Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M475,52 L475,98 L496,118 L516,101 L542,106 Z"
+              fill="#CBD5E1"
+            />
+
+            {/* Crisp White Snow Caps — Peak 3 (Main Dhauladhar Summit) */}
+            <path
+              d="M855,38 L782,94 L812,88 L834,110 L855,90 L880,114 L904,94 L934,100 Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M855,38 L855,90 L880,114 L904,94 L934,100 Z"
+              fill="#CBD5E1"
+            />
+
+            {/* Crisp White Snow Caps — Peak 4 */}
+            <path
+              d="M1235,66 L1176,110 L1202,105 L1219,122 L1235,107 L1255,124 L1273,109 L1298,114 Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M1235,66 L1235,107 L1255,124 L1273,109 L1298,114 Z"
+              fill="#CBD5E1"
+            />
+          </svg>
+
+          {/* Layer 3: Pine-Forested Pahadi Foothills */}
+          <svg
+            ref={nearHillsRef}
+            className="dhauladhar-layer dhauladhar-near"
+            viewBox="0 0 1440 160"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,112 C210,64 380,128 620,86 C860,44 1110,124 1440,74 L1440,160 L0,160 Z"
+              fill="#0F172A"
+            />
+          </svg>
+
+          {/* Winding Mountain Highway Base + Driving Yellow Taxi */}
+          <div className="hero-mountain-highway">
+            <div className="hero-highway-shoulder-top" />
+            <div className="hero-highway-lane-dashes" />
+            <div className="hero-driving-taxi-track">
+              <div className="hero-driving-taxi-mover">
+                <div className="hero-driving-taxi-suspension">
+                  <SideProfileTaxiSvg />
+                </div>
+              </div>
+            </div>
+            <div className="hero-highway-shoulder-bottom" />
+          </div>
+        </div>
+
+        {/* Metrics Dock Below the Mountain Road */}
+        <div className="container hero-dock-wrap">
+          <div className="hero-metrics-dock">
+            {t.hero.stats.map((stat) => (
+              <div key={stat.value} className="hero-metric-item">
+                <span className="hero-metric-val">{stat.value}</span>
+                <span className="hero-metric-lbl">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================
+          2. WHO WE ARE SECTION (2-COLUMN INTRO + PILLARS + BOTTOM ROAD TAXI)
+         =================================================== */}
+      <section id="about" className="about-section">
+        <div className="container">
+          {/* Top 2-Column Split: Narrative Left + Trust Highlights Grid Right */}
+          <div className="about-split-top">
+            <div className="about-intro-left">
+              <span className="eyebrow-tag">
+                <Mountain size={14} />
+                <span>{t.about.eyebrow}</span>
+              </span>
+              <h2 className="section-h2">{t.about.title}</h2>
+              <p className="about-lead-headline">{t.about.leadTitle}</p>
+              <p className="about-lead-body">{t.about.desc}</p>
+              <div className="about-devbhoomi-note">
+                <ShieldCheck size={17} />
+                <span>{t.about.subNote}</span>
+              </div>
+            </div>
+
+            <div className="about-stats-right">
+              {t.about.trustStats.map((item, idx) => {
+                const StatIcon = trustStatIcons[idx] || ShieldCheck;
+                return (
+                  <div key={item.value} className="about-trust-tile">
+                    <div className="about-trust-icon">
+                      <StatIcon size={20} />
+                    </div>
+                    <strong className="about-trust-val">{item.value}</strong>
+                    <span className="about-trust-lbl">{item.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom 3 Core Pillars */}
+          <div className="about-cards-grid">
+            {t.about.cards.map((card, idx) => {
+              const IconComp = aboutIcons[idx] || ShieldCheck;
+              return (
+                <article key={card.title} className="about-card">
+                  <div className="about-card-accent" />
+                  <div className="about-card-top">
+                    <div className="about-icon-navy">
+                      <IconComp size={24} />
+                    </div>
+                    <div className="about-card-meta">
+                      <span className="about-badge-pill">{card.badge}</span>
+                      <span className="about-num-watermark">{card.num}</span>
+                    </div>
+                  </div>
+                  <h3 className="about-card-title">{card.title}</h3>
+                  <p className="about-card-desc">{card.desc}</p>
+                  <div className="about-card-footer">
+                    <CheckCircle2 size={16} />
+                    <span>{card.highlight}</span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <SectionRoadTaxi />
+      </section>
+
+      {/* ===================================================
+          3. TOP TAXI DRIVERS SECTION (REDESIGNED UNIFORM DIRECTORY CARDS)
+         =================================================== */}
+      <section id="top-drivers" className="drivers-section">
+        <div className="container">
+          <div className="drivers-header-row">
+            <div className="drivers-header-copy">
+              <span className="drivers-verified-eyebrow">
+                <ShieldCheck size={14} />
+                <span>{t.topDrivers.eyebrow}</span>
+              </span>
+              <h2 className="section-h2">{t.topDrivers.title}</h2>
+              <p className="drivers-section-subtitle">{t.topDrivers.desc}</p>
+            </div>
+            <Link href="/drivers" className="drivers-view-all-btn">
+              <span>{t.topDrivers.viewAll}</span>
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+
+          <div className="drivers-cards-grid">
+            {TOP_DRIVERS.map((driver) => (
+              <article key={driver.id} className="driver-booking-card">
+                {/* Card Header: Clean Photo Frame + Verified & Live Availability Only (No Stars) */}
+                <div className="driver-photo-frame-wrap">
+                  <div className="driver-photo-aspect">
+                    <img src={driver.photo} alt={driver.name[lang]} />
+                    <div className="driver-photo-scrim" />
+
+                    {driver.verified && (
+                      <span className="driver-floating-verified">
+                        <ShieldCheck size={13} />
+                        <span>{t.topDrivers.verifiedBadge}</span>
+                      </span>
+                    )}
+
+                    <span className="driver-floating-avail">
+                      <span className="avail-live-pulse" />
+                      <span>{driver.availabilityText[lang]}</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Body: Name + Exact Location + 3 Single-Line Spec Rows */}
+                <div className="driver-booking-body">
+                  <div className="driver-name-block">
+                    <h3 className="driver-booking-name">{driver.name[lang]}</h3>
+                    <p className="driver-booking-city">
+                      <MapPin size={14} />
+                      <span>
+                        {driver.location[lang]}, {driver.district[lang]}
+                      </span>
+                    </p>
+                  </div>
+
+                  {/* 3 Sleek Full-Width Single-Line Horizontal Rows */}
+                  <div className="driver-specs-list">
+                    <div className="driver-spec-line">
+                      <span className="driver-spec-key">
+                        <Car size={15} />
+                        <span>{t.topDrivers.vehicleLabel}</span>
+                      </span>
+                      <strong
+                        className="driver-spec-value"
+                        title={driver.vehicle[lang]}
+                      >
+                        {driver.vehicle[lang]}
+                      </strong>
+                    </div>
+
+                    <div className="driver-spec-line">
+                      <span className="driver-spec-key">
+                        <Users size={15} />
+                        <span>{t.topDrivers.seatsLabel}</span>
+                      </span>
+                      <strong className="driver-spec-value">
+                        {driver.seats} {t.topDrivers.seaterSuffix}
+                      </strong>
+                    </div>
+
+                    <div className="driver-spec-line">
+                      <span className="driver-spec-key">
+                        <Award size={15} />
+                        <span>{t.topDrivers.expLabel}</span>
+                      </span>
+                      <strong className="driver-spec-value">
+                        {driver.experienceYears} {t.topDrivers.yearsFullSuffix}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {/* Card Footer: 3 High-Craft Action Buttons */}
+                  <div className="driver-booking-footer">
+                    <div className="driver-primary-actions">
+                      <a href={`tel:${driver.phone}`} className="btn-driver-call">
+                        <PhoneCall size={15} className="btn-call-phone-icon" />
+                        <span>{t.topDrivers.callBtn}</span>
+                      </a>
+                      <a
+                        href={`https://wa.me/91${driver.phone}?text=${whatsappPrefillEncoded}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-driver-whatsapp"
+                      >
+                        <MessageCircle size={15} />
+                        <span>{t.topDrivers.whatsappBtn}</span>
+                      </a>
+                    </div>
+                    <Link
+                      href={`/drivers/${driver.id}`}
+                      className="btn-driver-details"
+                    >
+                      <span>{t.topDrivers.viewDetailsBtn}</span>
+                      <ArrowRight size={15} className="btn-details-arrow" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Prominent Centered Bottom "View All Drivers ->" CTA */}
+          <div className="drivers-bottom-cta-wrap">
+            <Link href="/drivers" className="drivers-view-all-btn drivers-view-all-bottom">
+              <span>{t.topDrivers.viewAll}</span>
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+
+        <SectionRoadTaxi reverse onYellow />
+      </section>
+
+      {/* ===================================================
+          4. MESSAGE FROM THE FOUNDER (2-COLUMN EXECUTIVE SPLIT — INTACT)
+         =================================================== */}
+      <section id="founder" className="founder-section">
+        <div className="container">
+          <div className="founder-showcase">
+            {/* Left Side: Message & Signature */}
+            <div className="founder-message-side">
+              <div className="founder-top-meta">
+                <span className="founder-pill">{t.founder.badge}</span>
+                <Quote size={40} className="founder-quote-mark" />
+              </div>
+
+              <h2 className="founder-heading">{t.founder.title}</h2>
+
+              <p className="founder-paragraph">{t.founder.para1}</p>
+              <p className="founder-paragraph">{t.founder.para2}</p>
+
+              <div className="founder-sig-block">
+                <span className="founder-sig-bar" />
+                <div className="founder-sig-details">
+                  <p className="founder-sig-name">{t.founder.signatureLine}</p>
+                  <a
+                    href={`mailto:${t.founder.email}`}
+                    className="founder-sig-email"
+                  >
+                    <Mail size={14} />
+                    <span>{t.founder.email}</span>
+                  </a>
+                  <p className="founder-sig-place">{t.founder.location}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Side: Framed Founder Portrait */}
+            <div className="founder-portrait-side">
+              <div className="founder-portrait-wrapper">
+                <div className="founder-portrait-glow" />
+                <div className="founder-portrait-box">
+                  <img
+                    src="/images/founder.webp"
+                    alt={t.founder.photoAlt}
+                  />
+                  <div className="founder-portrait-plate">
+                    <strong>{t.founder.photoCaptionName}</strong>
+                    <span>{t.founder.photoCaptionRole}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <SectionRoadTaxi />
+      </section>
+
+      {/* ===================================================
+          5. HOW IT WORKS (VERTICAL ONE-BY-ONE STORYTELLING ROWS — INTACT)
+         =================================================== */}
+      <section id="how-it-works" className="how-section">
+        <div className="container">
+          <div className="section-head-center">
+            <span className="eyebrow-tag">
+              <Navigation size={14} />
+              <span>{t.howItWorks.eyebrow}</span>
+            </span>
+            <h2 className="section-h2">{t.howItWorks.title}</h2>
+            <p className="section-sub">{t.howItWorks.desc}</p>
+          </div>
+
+          <div className="how-rows-stack">
+            {t.howItWorks.steps.map((step, idx) => {
+              const isFlipped = idx === 1;
+              const isVisible = visibleRows[idx];
+
+              return (
+                <div key={step.num} className="how-row-block">
+                  <div
+                    ref={(el) => {
+                      rowRefs.current[idx] = el;
+                    }}
+                    className={`how-story-row ${isFlipped ? "is-flipped" : ""} ${
+                      isVisible ? "is-revealed" : ""
+                    }`}
+                  >
+                    {/* VISUAL SIDE */}
+                    <div className="how-visual-col">
+                      <div className="how-visual-card">
+                        <div className="how-visual-window-dots">
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+
+                        {idx === 0 && (
+                          <div className="how-scene-search">
+                            <p className="scene-label">{t.howItWorks.visual1Label}</p>
+                            <div className="scene-search-input-mock">
+                              <Search size={18} className="scene-search-icon" />
+                              <span className="scene-typed-city">
+                                {t.howItWorks.visual1Input}
+                              </span>
+                              <span className="scene-caret" />
+                            </div>
+                            <div className="scene-district-radar">
+                              <div className="scene-radar-pin active">
+                                <MapPin size={15} />
+                                <span>{t.howItWorks.visual1Tag1}</span>
+                              </div>
+                              <div className="scene-radar-pin">
+                                <MapPin size={15} />
+                                <span>{t.howItWorks.visual1Tag2}</span>
+                              </div>
+                              <div className="scene-radar-pin">
+                                <MapPin size={15} />
+                                <span>{t.howItWorks.visual1Tag3}</span>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {idx === 1 && (
+                          <div className="how-scene-choose">
+                            <p className="scene-label">{t.howItWorks.visual2Header}</p>
+
+                            <div className="scene-driver-option selected">
+                              <div className="scene-driver-avatar">
+                                <Car size={18} />
+                              </div>
+                              <div className="scene-driver-text">
+                                <strong>{t.howItWorks.visual2Driver2}</strong>
+                                <span>{t.howItWorks.visual2Car2}</span>
+                              </div>
+                              <div className="scene-driver-right">
+                                <span className="scene-star-pill">★ 4.8</span>
+                                <span className="scene-match-tag">
+                                  {t.howItWorks.visual2Selected}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="scene-driver-option secondary">
+                              <div className="scene-driver-avatar muted">
+                                <Car size={17} />
+                              </div>
+                              <div className="scene-driver-text">
+                                <strong>{t.howItWorks.visual2Driver1}</strong>
+                                <span>{t.howItWorks.visual2Car1}</span>
+                              </div>
+                              <div className="scene-driver-right">
+                                <span className="scene-star-pill">★ 4.9</span>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {idx === 2 && (
+                          <div className="how-scene-travel">
+                            <div className="scene-call-banner">
+                              <div className="scene-call-icon-ring">
+                                <PhoneCall size={17} />
+                              </div>
+                              <div>
+                                <strong>{t.howItWorks.visual3Status}</strong>
+                                <span>{t.howItWorks.visual3ZeroFee}</span>
+                              </div>
+                            </div>
+
+                            <div className="scene-highway-box">
+                              <div className="scene-highway-endpoints">
+                                <span>
+                                  <MapPin size={13} /> {t.howItWorks.visual3From}
+                                </span>
+                                <span>
+                                  <MapPin size={13} /> {t.howItWorks.visual3To}
+                                </span>
+                              </div>
+                              <div className="scene-highway-road">
+                                <div className="scene-highway-stripes" />
+                                <div className="scene-highway-taxi">
+                                  <Car size={18} />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* TEXT STORYTELLING SIDE */}
+                    <div className="how-content-col">
+                      <div className="how-step-badge-row">
+                        <span className="how-step-pill">
+                          {t.howItWorks.stepPrefix} {step.num}
+                        </span>
+                        <span className="how-step-ghost-num">{step.num}</span>
+                      </div>
+
+                      <h3 className="how-step-title">{step.title}</h3>
+                      <p className="how-step-desc">{step.desc}</p>
+
+                      <ul className="how-step-points">
+                        {step.points.map((pt) => (
+                          <li key={pt}>
+                            <CheckCircle2 size={18} />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {idx === 2 && (
+                        <div className="how-final-cta-wrap">
+                          <Link href="/drivers" className="navy-pill-cta">
+                            <span>{t.howItWorks.ctaBtn}</span>
+                            <ArrowRight size={17} />
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {idx < 2 && (
+                    <div
+                      className={`how-dotted-connector ${
+                        isVisible ? "is-drawn" : ""
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <svg
+                        viewBox="0 0 600 90"
+                        fill="none"
+                        className="how-connector-svg"
+                      >
+                        {idx === 0 ? (
+                          <path
+                            d="M 150 6 C 150 52, 450 38, 450 84"
+                            stroke="#0f172a"
+                            strokeWidth="2.5"
+                            strokeDasharray="8 8"
+                            strokeLinecap="round"
+                          />
+                        ) : (
+                          <path
+                            d="M 450 6 C 450 52, 150 38, 150 84"
+                            stroke="#0f172a"
+                            strokeWidth="2.5"
+                            strokeDasharray="8 8"
+                            strokeLinecap="round"
+                          />
+                        )}
+                      </svg>
+                      <span className="how-connector-node">
+                        <Car size={15} />
+                      </span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <SectionRoadTaxi reverse onYellow />
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

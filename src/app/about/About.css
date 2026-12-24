@@ -1,0 +1,604 @@
+.about-page-main {
+  flex: 1;
+  background-color: #ffffff;
+}
+
+/* =========================================================
+   SHARED EYEBROWS & HEADINGS
+   ========================================================= */
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #fef9c3;
+  border: 1px solid #eab308;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.about-eyebrow-dark {
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #facc15;
+}
+
+.about-section-heading {
+  font-size: clamp(1.9rem, 3.3vw, 2.55rem);
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+/* =========================================================
+   1. MISSION & WHY THIS PLATFORM WAS BUILT (2-COLUMN INTRO)
+   ========================================================= */
+.about-mission-section {
+  background-color: #ffffff;
+  padding: 88px 0 0;
+}
+
+.about-mission-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-body-text {
+  font-size: 1.02rem;
+  color: #334155;
+  line-height: 1.72;
+  margin-bottom: 16px;
+}
+
+.about-highlight-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #fefce8;
+  border: 1.5px solid #fde047;
+  color: #713f12;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 13px 16px;
+  border-radius: 14px;
+  margin: 22px 0 26px;
+}
+
+.about-highlight-banner svg {
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+.about-mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #0f172a;
+  color: #facc15;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 13px 22px;
+  border-radius: 999px;
+  box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.about-btn-navy:hover {
+  background-color: #1e293b;
+  transform: translateY(-2px);
+}
+
+.about-btn-yellow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #facc15;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #ca8a04;
+  box-shadow: 0 8px 18px -6px rgba(202, 138, 4, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.about-btn-yellow:hover {
+  background-color: #eab308;
+  transform: translateY(-2px);
+}
+
+/* Right Column Pillars Stack */
+.about-pillars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-pillar-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #facc15;
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.09),
+    0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: transform 0.28s ease, box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.about-pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+}
+
+.about-pillar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: #0f172a;
+  color: #facc15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.22);
+}
+
+.about-pillar-body h3 {
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.about-pillar-body p {
+  font-size: 0.94rem;
+  color: #475569;
+  line-height: 1.62;
+}
+
+/* =========================================================
+   2. MEET THE FOUNDER SECTION (COMPACT & SINGLE UNIFIED CARD)
+   ========================================================= */
+.about-founder-section {
+  background: linear-gradient(180deg, #fefce8 0%, #fef9c3 52%, #fde68a 100%);
+  padding: 40px 0 0;
+}
+
+/* Matches .navbar-inner (max-width: 1240px; padding: 0 24px) pixel-for-pixel */
+.about-founder-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.about-founder-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 20px;
+}
+
+.about-founder-header .about-eyebrow {
+  margin-bottom: 8px;
+}
+
+.about-founder-header .about-section-heading {
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  margin-bottom: 0;
+}
+
+/* Compact 2-Column Grid — Right card stays at 745px; Left photo absorbs extra width */
+.founder-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(330px, 1fr) minmax(0, 745px);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.founder-profile-left {
+  display: flex;
+}
+
+.founder-photo-card {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.15),
+    0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.founder-photo-showcase {
+  position: relative;
+  flex: 1;
+  display: flex;
+  padding-right: 8px;
+  padding-bottom: 8px;
+}
+
+.founder-photo-accent-frame {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 0;
+  bottom: 0;
+  border-radius: 18px;
+  background-color: #facc15;
+  border: 2px solid #eab308;
+  z-index: 1;
+}
+
+.founder-photo-container {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  min-height: 340px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2.5px solid #0f172a;
+  background-color: #0f172a;
+  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.25);
+}
+
+.founder-photo-container img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.founder-exp-floating-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background-color: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #facc15;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* Right Column: ONE Unified Compact White Card */
+.founder-content-card {
+  background-color: #ffffff;
+  border-radius: 22px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  min-width: 0;
+  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.15),
+    0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.founder-unified-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.founder-full-name {
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.founder-full-role {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #a16207;
+  margin: 0;
+}
+
+.founder-full-bio {
+  font-size: 0.94rem;
+  color: #334155;
+  line-height: 1.58;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Compact Current Role Bar */
+.founder-current-role-card {
+  position: relative;
+  background: linear-gradient(135deg, #fffef7 0%, #fef9c3 100%);
+  border: 1.5px solid #facc15;
+  border-left: 5px solid #0f172a;
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.founder-current-role-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.founder-role-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #854d0e;
+}
+
+.founder-role-eyebrow svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.founder-present-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.founder-present-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 0 2.5px rgba(34, 197, 94, 0.28);
+}
+
+.founder-current-role-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.32;
+  margin: 2px 0 0;
+}
+
+.founder-role-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(202, 138, 4, 0.28);
+  margin: 4px 0 2px;
+}
+
+.founder-current-role-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.91rem;
+  font-weight: 700;
+  color: #854d0e;
+}
+
+.founder-current-role-company svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+/* Compact Portfolio & Address Rows */
+.founder-contact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.founder-stack-card {
+  width: 100%;
+  background-color: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.founder-stack-card.is-address-card {
+  background-color: #fffef7;
+  border-color: #fde68a;
+}
+
+.founder-stack-card.is-link:hover {
+  transform: translateY(-2px);
+  background-color: #fffef7;
+  border-color: #facc15;
+  box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.14);
+}
+
+.founder-stack-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: #0f172a;
+  color: #facc15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.founder-stack-card.is-link:hover .founder-stack-icon {
+  background-color: #facc15;
+  color: #0f172a;
+  transform: scale(1.04);
+}
+
+.founder-stack-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.founder-stack-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #92400e;
+  line-height: 1.3;
+}
+
+.founder-stack-value {
+  font-size: 0.97rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.38;
+}
+
+.founder-stack-value.is-nowrap {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.founder-stack-value.is-address {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.founder-stack-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background-color: #fef9c3;
+  border: 1px solid #fde047;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
+}
+
+.founder-stack-card.is-link:hover .founder-stack-arrow {
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #facc15;
+  transform: translate(2px, -2px);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 900px) {
+  .about-mission-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .founder-profile-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .founder-photo-card {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .founder-photo-container {
+    min-height: 0;
+  }
+
+  .founder-photo-container img {
+    position: static;
+    height: auto;
+    aspect-ratio: 4 / 4.6;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-mission-section {
+    padding-top: 60px;
+  }
+
+  .about-founder-section {
+    padding: 32px 0 0;
+  }
+
+  .founder-content-card {
+    padding: 20px 16px;
+    gap: 12px;
+  }
+
+  .founder-current-role-card {
+    padding: 12px 14px;
+  }
+
+  .founder-stack-card {
+    padding: 10px 12px;
+  }
+
+  .about-mission-actions {
+    flex-direction: column;
+  }
+
+  .about-btn-navy,
+  .about-btn-yellow {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-founder-container {
+    padding: 0 14px;
+  }
+}

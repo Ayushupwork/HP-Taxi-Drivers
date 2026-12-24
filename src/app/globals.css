@@ -1,0 +1,116 @@
+:root {
+  --font-hindi: var(--font-hind);
+  --cta-yellow: #facc15;
+  --cta-yellow-hover: #eab308;
+  --cta-yellow-deep: #ca8a04;
+  --bg-yellow-vibrant: #facc15;
+  --bg-yellow-warm: #fbbf24;
+  --bg-yellow-rich: #fde047;
+  --bg-yellow-tint: #fef9c3;
+  --bg-slate-soft: #f8fafc;
+  --bg-white: #ffffff;
+  --navy-deep: #0f172a;
+  --navy-elevated: #1e293b;
+  --border-yellow-strong: #eab308;
+  --border-warm: #fde047;
+  --border-subtle: #e2e8f0;
+  --accent-yellow: #facc15;
+  --accent-yellow-hover: #eab308;
+  --accent-amber-dark: #a16207;
+  --accent-amber-deep: #713f12;
+  --whatsapp-green: #16a34a;
+  --whatsapp-green-hover: #15803d;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --shadow-soft: 0 12px 28px -10px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 18px 40px -14px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 26px 52px -14px rgba(15, 23, 42, 0.18), 0 10px 20px -8px rgba(15, 23, 42, 0.08);
+  --shadow-3d-hover: 0 26px 52px -14px rgba(15, 23, 42, 0.18), 0 10px 20px -8px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-outfit), var(--font-hind), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-white);
+  color: var(--text-secondary);
+  overflow-x: hidden;
+  line-height: 1.65;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+html[data-lang="hi"] body {
+  font-family: var(--font-hind), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-outfit), var(--font-hind), sans-serif;
+  color: var(--text-primary);
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+
+html[data-lang="hi"] h1,
+html[data-lang="hi"] h2,
+html[data-lang="hi"] h3,
+html[data-lang="hi"] h4 {
+  font-family: var(--font-hind), var(--font-outfit), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 44px;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .container {
+    padding: 0 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+}

@@ -1,0 +1,115 @@
+.scroll-highway {
+  position: fixed;
+  top: 128px;
+  bottom: 32px;
+  width: 32px;
+  z-index: 36;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scroll-highway-left {
+  left: 10px;
+}
+
+.scroll-highway-right {
+  right: 10px;
+}
+
+.scroll-highway-road {
+  position: relative;
+  width: 10px;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.scroll-highway-dashes {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.7) 48%,
+    transparent 48%
+  );
+  background-size: 2px 12px;
+  pointer-events: none;
+}
+
+.scroll-highway-fill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 0%;
+  background: linear-gradient(180deg, #0f172a 0%, #eab308 55%, #facc15 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+  pointer-events: none;
+}
+
+.scroll-highway-right .scroll-highway-fill {
+  top: auto;
+  bottom: 0;
+  background: linear-gradient(0deg, #0f172a 0%, #eab308 55%, #facc15 100%);
+}
+
+.scroll-highway-pip {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #0f172a;
+  transition: background-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scroll-highway-pip.is-active {
+  background-color: #facc15;
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+}
+
+.scroll-highway-cab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.28));
+}
+
+.scroll-highway-cab-rotator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease-out;
+}
+
+.scroll-highway-right .scroll-highway-cab-rotator {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 960px) {
+  .scroll-highway {
+    display: none;
+  }
+}

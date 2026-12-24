@@ -1,0 +1,237 @@
+.pahadi-page-banner {
+  position: relative;
+  background: linear-gradient(180deg, #fde047 0%, #facc15 50%, #f59e0b 100%);
+  padding: 46px 0 0;
+  overflow: hidden;
+  border-bottom: 2px solid #0f172a;
+}
+
+.pahadi-banner-center .pahadi-banner-content {
+  text-align: center;
+}
+
+.pahadi-banner-left .pahadi-banner-content {
+  text-align: left;
+}
+
+.pahadi-sun-halo {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(254, 249, 195, 0.22) 46%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.pahadi-banner-content {
+  position: relative;
+  z-index: 6;
+}
+
+.pahadi-banner-heading-group {
+  max-width: 740px;
+}
+
+.pahadi-banner-center .pahadi-banner-heading-group {
+  margin: 0 auto;
+}
+
+.pahadi-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(15, 23, 42, 0.16);
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.16);
+  margin-bottom: 14px;
+}
+
+.pahadi-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+}
+
+.pahadi-banner-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.18;
+  margin-bottom: 10px;
+}
+
+.pahadi-banner-subtitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0f172a;
+  opacity: 0.9;
+  line-height: 1.62;
+  max-width: 650px;
+}
+
+.pahadi-banner-center .pahadi-banner-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Snow-Capped Dhauladhar Mountains & Mountain Highway Stage */
+.pahadi-mountain-stage {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  margin-top: 18px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+}
+
+.pahadi-mtn-layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.pahadi-mtn-far {
+  bottom: 36px;
+  height: 120px;
+  z-index: 1;
+}
+
+.pahadi-mtn-mid {
+  bottom: 34px;
+  height: 118px;
+  z-index: 2;
+  filter: drop-shadow(0 -5px 14px rgba(15, 23, 42, 0.12));
+}
+
+.pahadi-mtn-near {
+  bottom: 32px;
+  height: 64px;
+  z-index: 3;
+}
+
+/* Mountain Road Along Bottom Edge */
+.pahadi-banner-highway {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  z-index: 4;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.pahadi-highway-edge-top {
+  position: absolute;
+  top: 3.5px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.pahadi-highway-edge-bottom {
+  position: absolute;
+  bottom: 3.5px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: rgba(250, 204, 21, 0.42);
+}
+
+.pahadi-highway-dashes {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform: translateY(-50%);
+  background-image: linear-gradient(to right, #facc15 52%, transparent 52%);
+  background-size: 28px 2px;
+  opacity: 0.78;
+}
+
+.pahadi-taxi-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pahadi-taxi-mover {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  animation: pahadiBannerDrive 12.5s linear infinite;
+  will-change: transform;
+}
+
+.pahadi-taxi-bounce {
+  animation: pahadiTaxiBounce 0.9s ease-in-out infinite;
+}
+
+.pahadi-taxi-svg {
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.35));
+}
+
+@keyframes pahadiBannerDrive {
+  0% {
+    transform: translate3d(-110px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 110px), 0, 0);
+  }
+}
+
+@keyframes pahadiTaxiBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.6px);
+  }
+}
+
+@media (max-width: 680px) {
+  .pahadi-page-banner {
+    padding-top: 34px;
+  }
+
+  .pahadi-mountain-stage {
+    height: 120px;
+    margin-top: 14px;
+  }
+
+  .pahadi-mtn-far {
+    height: 92px;
+  }
+
+  .pahadi-mtn-mid {
+    height: 90px;
+  }
+
+  .pahadi-mtn-near {
+    height: 50px;
+  }
+}

@@ -1,0 +1,23 @@
+<svg width="480" height="360" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stopColor="#FEF9C3"/>
+      <stop offset="1" stopColor="#FACC15"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg2)"/>
+  <path d="M0 300L140 185L250 265L365 175L480 270V360H0V300Z" fill="#CA8A04" opacity="0.25"/>
+  <circle cx="240" cy="175" r="128" fill="#FFFFFF" opacity="0.6"/>
+  <path d="M116 360C124 292 174 260 240 260C306 260 356 292 364 360H116Z" fill="#1E293B"/>
+  <path d="M210 260L240 308L270 260H210Z" fill="#FEF08A"/>
+  <rect x="220" y="226" width="40" height="44" rx="16" fill="#D4956A"/>
+  <ellipse cx="240" cy="172" rx="55" ry="63" fill="#E1A379"/>
+  <circle cx="184" cy="176" r="11" fill="#D4956A"/>
+  <circle cx="296" cy="176" r="11" fill="#D4956A"/>
+  <path d="M185 158C183 114 209 96 240 96C274 96 297 116 295 158C284 138 265 130 240 130C215 130 196 138 185 158Z" fill="#0F172A"/>
+  <circle cx="220" cy="172" r="5" fill="#0F172A"/>
+  <circle cx="260" cy="172" r="5" fill="#0F172A"/>
+  <path d="M210 160C215 157 224 157 229 160" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M251 160C256 157 265 157 270 160" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M222 199C230 208 250 208 258 199" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

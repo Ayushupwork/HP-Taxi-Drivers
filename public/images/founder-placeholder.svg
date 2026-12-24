@@ -1,0 +1,42 @@
+<svg width="520" height="580" viewBox="0 0 520 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="founderBg" x1="0" y1="0" x2="520" y2="580" gradientUnits="userSpaceOnUse">
+      <stop stopColor="#FEF9C3"/>
+      <stop offset="0.55" stopColor="#FDE047"/>
+      <stop offset="1" stopColor="#FACC15"/>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="580" rx="28" fill="url(#founderBg)"/>
+  <!-- Scenic Himachal Peaks Backdrop -->
+  <path d="M0 440L130 310L235 395L375 265L520 405V580H0V440Z" fill="#EAB308" opacity="0.35"/>
+  <path d="M0 490L175 360L305 450L435 340L520 430V580H0V490Z" fill="#CA8A04" opacity="0.22"/>
+  <circle cx="260" cy="255" r="175" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- Blazer & Crisp Shirt -->
+  <path d="M88 580C98 456 164 404 260 404C356 404 422 456 432 580H88Z" fill="#0F172A"/>
+  <path d="M214 404L260 502L306 404H214Z" fill="#FFFFFF"/>
+  <path d="M250 426H270L265 524H255L250 426Z" fill="#FACC15"/>
+  <!-- Lapels -->
+  <path d="M188 414L214 404L244 488L204 470L188 414Z" fill="#1E293B"/>
+  <path d="M332 414L306 404L276 488L316 470L332 414Z" fill="#1E293B"/>
+
+  <!-- Neck & Face -->
+  <rect x="234" y="346" width="52" height="68" rx="22" fill="#D99B72"/>
+  <ellipse cx="260" cy="258" rx="76" ry="88" fill="#E8AC84"/>
+  <circle cx="182" cy="264" r="14" fill="#D99B72"/>
+  <circle cx="338" cy="264" r="14" fill="#D99B72"/>
+
+  <!-- Modern Styled Hair -->
+  <path d="M183 236C181 170 218 144 264 144C312 144 340 174 337 236C322 204 294 192 256 193C220 194 197 208 183 236Z" fill="#0F172A"/>
+  <path d="M205 162C225 144 282 140 312 164" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Facial Features -->
+  <circle cx="231" cy="258" r="6.5" fill="#0F172A"/>
+  <circle cx="289" cy="258" r="6.5" fill="#0F172A"/>
+  <circle cx="233" cy="256" r="2" fill="#FFFFFF"/>
+  <circle cx="291" cy="256" r="2" fill="#FFFFFF"/>
+  <path d="M217 241C224 236 237 236 244 241" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M276 241C283 236 296 236 303 241" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M260 262V284" stroke="#C98860" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M236 302C246 313 274 313 284 302" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

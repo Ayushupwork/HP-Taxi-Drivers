@@ -1,0 +1,33 @@
+<svg width="480" height="360" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="480" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stopColor="#FEF08A"/>
+      <stop offset="1" stopColor="#FACC15"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg1)"/>
+  <path d="M0 290L110 195L205 265L320 165L480 280V360H0V290Z" fill="#EAB308" opacity="0.35"/>
+  <circle cx="240" cy="175" r="128" fill="#FFFFFF" opacity="0.55"/>
+  <!-- Shoulders / Jacket -->
+  <path d="M118 360C124 292 172 262 240 262C308 262 356 292 362 360H118Z" fill="#0F172A"/>
+  <path d="M206 262L240 316L274 262H206Z" fill="#FFFFFF"/>
+  <path d="M233 276H247L244 330H236L233 276Z" fill="#EAB308"/>
+  <!-- Neck & Face -->
+  <rect x="220" y="226" width="40" height="44" rx="16" fill="#D99B72"/>
+  <ellipse cx="240" cy="174" rx="56" ry="64" fill="#E6A981"/>
+  <!-- Ears -->
+  <circle cx="183" cy="178" r="11" fill="#D99B72"/>
+  <circle cx="297" cy="178" r="11" fill="#D99B72"/>
+  <!-- Hair & Himachali Cap Accent -->
+  <path d="M184 155C184 116 208 98 240 98C272 98 296 116 296 155V164H184V155Z" fill="#1E293B"/>
+  <path d="M185 136C195 106 285 106 295 136L297 148H183L185 136Z" fill="#0F172A"/>
+  <rect x="183" y="140" width="114" height="10" rx="4" fill="#166534"/>
+  <rect x="183" y="147" width="114" height="4" fill="#FACC15"/>
+  <!-- Eyes, Brows & Warm Smile -->
+  <circle cx="219" cy="174" r="5" fill="#0F172A"/>
+  <circle cx="261" cy="174" r="5" fill="#0F172A"/>
+  <path d="M209 162C214 159 224 159 229 162" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M251 162C256 159 266 159 271 162" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M222 198C228 205 252 205 258 198" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M214 193C224 188 235 190 240 193C245 190 256 188 266 193" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+</svg>
