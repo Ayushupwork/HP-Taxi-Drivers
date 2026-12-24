@@ -33,6 +33,7 @@ import {
   HIMACHAL_DISTRICTS,
   type HimachalDistrictKey,
 } from "@/data/drivers";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Register.css";
 
@@ -71,6 +72,12 @@ export interface DriverRegistrationPayload {
   whatsapp: string;
   acceptedDeclaration: true;
   manualPlateVerificationRequested: boolean;
+  uploadedUrls?: {
+    profile: string;
+    front: string;
+    back: string;
+    interior: string;
+  };
   photos: {
     front: ValidatedTaxiPhoto;
     back: ValidatedTaxiPhoto;
@@ -409,10 +416,13 @@ export default function RegisterDriverPage() {
     backPhoto: null,
   });
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedPayload, setSubmittedPayload] =
     useState<DriverRegistrationPayload | null>(null);
 
   const cardTopRef = useRef<HTMLDivElement | null>(null);
+  const submitErrorRef = useRef<HTMLDivElement | null>(null);
   const profileInputRef = useRef<HTMLInputElement | null>(null);
   const fileInputRefs = useRef<Record<PhotoSlotKey, HTMLInputElement | null>>({
     frontPhoto: null,
@@ -829,8 +839,11 @@ export default function RegisterDriverPage() {
     return nextErrors;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setSubmitError(null);
+
     if (!form.acceptedDeclaration) {
       setErrors((prev) => ({
         ...prev,
@@ -865,34 +878,177 @@ export default function RegisterDriverPage() {
       return;
     }
 
-    const payload: DriverRegistrationPayload = {
-      fullName: form.fullName.trim(),
-      profilePhoto,
-      taxiNumber: form.taxiNumber.trim().toUpperCase(),
-      isCommercialPermit: form.commercialPermit === "yes",
-      vehicleName: form.vehicleName.trim(),
-      capacity: form.capacity,
-      experienceYears: Number(form.experienceYears),
-      unionName: form.unionName.trim(),
-      location: form.location.trim().replace(/,+$/, ""),
-      district: form.district,
-      phone: form.phone,
-      whatsapp: form.sameAsPhone ? form.phone : form.whatsapp,
-      acceptedDeclaration: true,
-      manualPlateVerificationRequested: Boolean(
-        plateChecks.frontPhoto?.manualOverride ||
-          plateChecks.backPhoto?.manualOverride
-      ),
-      photos: {
-        front: photos.frontPhoto,
-        back: photos.backPhoto,
-        interior: photos.interiorPhoto,
-      },
+    if (!isSupabaseConfigured) {
+      setSubmitError(r.errors.supabaseNotConfigured);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    const formattedTaxiNumber = form.taxiNumber.trim().toUpperCase();
+    const safePlateSlug =
+      formattedTaxiNumber.replace(/[^A-Z0-9]/g, "") || "HPTAXI";
+    const timestamp = Date.now();
+
+    const getFileExtension = (file: File): string => {
+      const fromName = file.name.split(".").pop()?.toLowerCase();
+      if (fromName === "jpg" || fromName === "jpeg") return "jpg";
+      if (fromName === "png") return "png";
+      if (fromName === "webp") return "webp";
+      if (file.type === "image/png") return "png";
+      if (file.type === "image/webp") return "webp";
+      return "jpg";
     };
 
-    setErrors({});
-    setSubmittedPayload(payload);
-    cardTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const uploadPhotoToBucket = async (
+      photo: ValidatedTaxiPhoto,
+      kind: "profile" | "front" | "back" | "interior"
+    ): Promise<string> => {
+      const ext = getFileExtension(photo.file);
+      const filePath = `${safePlateSlug}-${kind}-${timestamp}.${ext}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("driver-photos")
+        .upload(filePath, photo.file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: photo.file.type,
+        });
+
+      if (uploadError) {
+        throw new Error(`UPLOAD_ERROR:${uploadError.message}`);
+      }
+
+      const { data: publicUrlData } = supabase.storage
+        .from("driver-photos")
+        .getPublicUrl(filePath);
+
+      return publicUrlData.publicUrl;
+    };
+
+    try {
+      // 1. Upload all 4 verification photos in parallel to `driver-photos` bucket
+      const [
+        profilePhotoUrl,
+        frontPhotoUrl,
+        backPhotoUrl,
+        interiorPhotoUrl,
+      ] = await Promise.all([
+        uploadPhotoToBucket(profilePhoto, "profile"),
+        uploadPhotoToBucket(photos.frontPhoto, "front"),
+        uploadPhotoToBucket(photos.backPhoto, "back"),
+        uploadPhotoToBucket(photos.interiorPhoto, "interior"),
+      ]);
+
+      const finalWhatsapp = (
+        form.sameAsPhone ? form.phone : form.whatsapp
+      ).trim();
+
+      // 2. Insert new pending driver row into Supabase `drivers` table
+      const { error: insertError } = await supabase.from("drivers").insert([
+        {
+          full_name: form.fullName.trim(),
+          taxi_number: formattedTaxiNumber,
+          vehicle_name: form.vehicleName.trim(),
+          capacity: form.capacity,
+          experience_years: Number(form.experienceYears),
+          union_name: form.unionName.trim() || null,
+          location: form.location.trim().replace(/,+$/, ""),
+          district: form.district,
+          phone: form.phone,
+          whatsapp: finalWhatsapp || form.phone,
+          profile_photo_url: profilePhotoUrl,
+          front_photo_url: frontPhotoUrl,
+          back_photo_url: backPhotoUrl,
+          interior_photo_url: interiorPhotoUrl,
+          declaration_accepted: true,
+          status: "pending_verification",
+          is_verified: false,
+        },
+      ]);
+
+      if (insertError) {
+        const isDuplicatePlate =
+          insertError.code === "23505" ||
+          /duplicate|unique|taxi_number/i.test(insertError.message);
+
+        if (isDuplicatePlate) {
+          setErrors((prev) => ({
+            ...prev,
+            taxiNumber: r.errors.duplicateTaxiNumber,
+          }));
+          setSubmitError(r.errors.duplicateTaxiNumber);
+          const plateEl = document.querySelector(
+            '[data-field="taxiNumber"]'
+          ) as HTMLElement | null;
+          plateEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          setSubmitError(`${r.errors.submitFailed} (${insertError.message})`);
+          setTimeout(() => {
+            submitErrorRef.current?.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }, 50);
+        }
+        setIsSubmitting(false);
+        return;
+      }
+
+      const payload: DriverRegistrationPayload = {
+        fullName: form.fullName.trim(),
+        profilePhoto,
+        taxiNumber: formattedTaxiNumber,
+        isCommercialPermit: form.commercialPermit === "yes",
+        vehicleName: form.vehicleName.trim(),
+        capacity: form.capacity,
+        experienceYears: Number(form.experienceYears),
+        unionName: form.unionName.trim(),
+        location: form.location.trim().replace(/,+$/, ""),
+        district: form.district,
+        phone: form.phone,
+        whatsapp: finalWhatsapp,
+        acceptedDeclaration: true,
+        manualPlateVerificationRequested: Boolean(
+          plateChecks.frontPhoto?.manualOverride ||
+            plateChecks.backPhoto?.manualOverride
+        ),
+        uploadedUrls: {
+          profile: profilePhotoUrl,
+          front: frontPhotoUrl,
+          back: backPhotoUrl,
+          interior: interiorPhotoUrl,
+        },
+        photos: {
+          front: photos.frontPhoto,
+          back: photos.backPhoto,
+          interior: photos.interiorPhoto,
+        },
+      };
+
+      setErrors({});
+      setSubmitError(null);
+      setIsSubmitting(false);
+      setSubmittedPayload(payload);
+      cardTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "";
+      if (msg.startsWith("UPLOAD_ERROR:")) {
+        const detail = msg.replace("UPLOAD_ERROR:", "").trim();
+        setSubmitError(
+          detail ? `${r.errors.uploadFailed} (${detail})` : r.errors.uploadFailed
+        );
+      } else {
+        setSubmitError(r.errors.submitFailed);
+      }
+      setIsSubmitting(false);
+      setTimeout(() => {
+        submitErrorRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 50);
+    }
   };
 
   const handleRegisterAnother = () => {
@@ -910,6 +1066,8 @@ export default function RegisterDriverPage() {
     });
     setForm(INITIAL_FORM);
     setErrors({});
+    setSubmitError(null);
+    setIsSubmitting(false);
     setSubmittedPayload(null);
     cardTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -1965,21 +2123,54 @@ export default function RegisterDriverPage() {
                     )}
                   </div>
 
-                  {/* Submit Action (Blocked until Mandatory Declaration is Ticked) */}
+                  {/* Server / Storage Submission Error Banner */}
+                  {submitError && (
+                    <div
+                      ref={submitErrorRef}
+                      className="register-submit-error-banner"
+                      role="alert"
+                    >
+                      <AlertTriangle size={19} />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
+                  {/* Uploading Progress Banner */}
+                  {isSubmitting && (
+                    <div
+                      className="register-uploading-banner"
+                      role="status"
+                      aria-live="polite"
+                    >
+                      <Loader2 size={19} className="register-spin-icon" />
+                      <span>{r.submittingStatusNote}</span>
+                    </div>
+                  )}
+
+                  {/* Submit Action (Blocked until Mandatory Declaration is Ticked or While Uploading) */}
                   <div className="register-submit-row">
-                    {!form.acceptedDeclaration && (
+                    {!form.acceptedDeclaration && !isSubmitting && (
                       <p className="register-submit-locked-hint">
                         {r.declarationRequiredHint}
                       </p>
                     )}
                     <button
                       type="submit"
-                      disabled={!form.acceptedDeclaration}
-                      aria-disabled={!form.acceptedDeclaration}
+                      disabled={!form.acceptedDeclaration || isSubmitting}
+                      aria-disabled={!form.acceptedDeclaration || isSubmitting}
                       className="register-submit-btn"
                     >
-                      <UserPlus size={19} />
-                      <span>{r.submitBtn}</span>
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={19} className="register-spin-icon" />
+                          <span>{r.submittingBtn}</span>
+                        </>
+                      ) : (
+                        <>
+                          <UserPlus size={19} />
+                          <span>{r.submitBtn}</span>
+                        </>
+                      )}
                     </button>
                   </div>
                 </form>

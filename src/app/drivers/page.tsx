@@ -29,8 +29,10 @@ import {
   buildLocationSuggestions,
   filterSearchSuggestions,
   filterDrivers,
+  type Driver,
   type SearchSuggestionItem,
 } from "@/data/drivers";
+import { fetchVerifiedDrivers } from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Drivers.css";
 
@@ -85,8 +87,19 @@ function DriversListContent() {
     }
   }, [searchParams]);
 
-  // Swap TOP_DRIVERS with live Supabase drivers array when database is connected
-  const drivers = TOP_DRIVERS;
+  const [drivers, setDrivers] = useState<Driver[]>(TOP_DRIVERS);
+
+  useEffect(() => {
+    let active = true;
+    fetchVerifiedDrivers().then((liveDrivers) => {
+      if (active) {
+        setDrivers(liveDrivers);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const locationSuggestions = useMemo(
     () => buildLocationSuggestions(drivers),
@@ -446,7 +459,9 @@ function DriversListContent() {
                           <span>{t.topDrivers.callBtn}</span>
                         </a>
                         <a
-                          href={`https://wa.me/91${driver.phone}?text=${whatsappPrefillEncoded}`}
+                          href={`https://wa.me/91${
+                            driver.whatsapp || driver.phone
+                          }?text=${whatsappPrefillEncoded}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="drivers-btn-whatsapp"

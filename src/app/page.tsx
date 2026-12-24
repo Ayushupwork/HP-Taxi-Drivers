@@ -28,7 +28,9 @@ import {
   TOP_DRIVERS,
   buildLocationSuggestions,
   filterSearchSuggestions,
+  type Driver,
 } from "@/data/drivers";
+import { fetchVerifiedDrivers } from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Home.css";
 
@@ -108,9 +110,22 @@ function SideProfileTaxiSvg({ flip = false }: { flip?: boolean }) {
 export default function HomePage() {
   const router = useRouter();
   const { lang, t } = useLanguage();
+  const [drivers, setDrivers] = useState<Driver[]>(TOP_DRIVERS);
   const [query, setQuery] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchVerifiedDrivers().then((liveDrivers) => {
+      if (active) {
+        setDrivers(liveDrivers);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Refs for Hero 3D mountain parallax
   const heroSectionRef = useRef<HTMLElement | null>(null);
@@ -211,12 +226,12 @@ export default function HomePage() {
   }, []);
 
   const locationSuggestions = useMemo(
-    () => buildLocationSuggestions(TOP_DRIVERS),
-    []
+    () => buildLocationSuggestions(drivers),
+    [drivers]
   );
   const filteredSuggestions = useMemo(
-    () => filterSearchSuggestions(query, locationSuggestions, TOP_DRIVERS),
-    [query, locationSuggestions]
+    () => filterSearchSuggestions(query, locationSuggestions, drivers),
+    [query, locationSuggestions, drivers]
   );
 
   const handleSearch = (targetQuery?: string, targetDistrict?: string) => {
@@ -556,7 +571,7 @@ export default function HomePage() {
           </div>
 
           <div className="drivers-cards-grid">
-            {TOP_DRIVERS.map((driver) => (
+            {drivers.slice(0, 6).map((driver) => (
               <article key={driver.id} className="driver-booking-card">
                 {/* Card Header: Clean Photo Frame + Verified & Live Availability Only (No Stars) */}
                 <div className="driver-photo-frame-wrap">
@@ -634,7 +649,9 @@ export default function HomePage() {
                         <span>{t.topDrivers.callBtn}</span>
                       </a>
                       <a
-                        href={`https://wa.me/91${driver.phone}?text=${whatsappPrefillEncoded}`}
+                        href={`https://wa.me/91${
+                          driver.whatsapp || driver.phone
+                        }?text=${whatsappPrefillEncoded}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-driver-whatsapp"

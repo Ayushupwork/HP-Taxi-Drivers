@@ -521,6 +521,9 @@ const translations = {
         "Tick the mandatory legal declaration checkbox above to unlock submission.",
 
       submitBtn: "Submit Driver Account (FREE)",
+      submittingBtn: "Uploading Photos & Submitting...",
+      submittingStatusNote:
+        "Uploading your 4 verification photos and saving your driver profile — please keep this page open...",
 
       errors: {
         fullName: "Please enter your full name.",
@@ -530,6 +533,8 @@ const translations = {
         profilePhotoTooSmall:
           "Profile photo is too small or blurry (minimum 200×200px required).",
         taxiNumber: "Please enter a valid taxi / vehicle registration number.",
+        duplicateTaxiNumber:
+          "This taxi number is already registered on HP Taxi Drivers. Please verify your vehicle number or contact us to update an existing profile.",
         commercialPermit:
           "Please select Yes or No for commercial permit registration.",
         vehicleName: "Please enter your vehicle name / model.",
@@ -554,12 +559,18 @@ const translations = {
           "Yellow commercial plate verification did not pass. Please upload a clear yellow-plate photo or tick manual verification.",
         declaration:
           "You must accept the mandatory yellow-plate commercial taxi legal declaration before submitting.",
+        supabaseNotConfigured:
+          "Database connection is not configured yet. Please check your Supabase environment variables in .env.local.",
+        uploadFailed:
+          "Could not upload your taxi photos right now. Please check your internet connection or storage bucket permissions and try again.",
+        submitFailed:
+          "Could not submit your driver profile right now. Please try again in a moment.",
       },
 
-      successBadge: "Pending Verification",
-      successTitle: "Account Request Submitted!",
+      successBadge: "Under Review • Pending Verification",
+      successTitle: "Driver Profile Submitted for Review!",
       successDesc:
-        "Thank you for registering on HP Taxi Drivers (hptaxidriver.com). Your profile and 3 taxi photos have been queued for verification against your taxi number.",
+        "Thank you for registering on HP Taxi Drivers (hptaxidriver.com). Your profile and photos are now under review and will automatically go live on the public directory once verified.",
       summaryHeading: "Submitted Driver Summary",
       summaryName: "Driver Name",
       summaryTaxiNo: "Taxi Number",
@@ -1095,6 +1106,9 @@ const translations = {
         "अकाउंट सबमिट करने के लिए ऊपर दिए गए अनिवार्य कानूनी घोषणा बॉक्स पर टिक करें।",
 
       submitBtn: "ड्राइवर अकाउंट सबमिट करें (फ्री)",
+      submittingBtn: "फ़ोटो अपलोड और सबमिट हो रहा है...",
+      submittingStatusNote:
+        "आपकी चारों सत्यापन फ़ोटो अपलोड हो रही हैं और ड्राइवर प्रोफ़ाइल सेव की जा रही है — कृपया पेज खुला रखें...",
 
       errors: {
         fullName: "कृपया अपना पूरा नाम दर्ज करें।",
@@ -1104,6 +1118,8 @@ const translations = {
         profilePhotoTooSmall:
           "प्रोफ़ाइल फ़ोटो बहुत छोटी या धुंधली है (न्यूनतम 200×200px आवश्यक)।",
         taxiNumber: "कृपया सही टैक्सी / गाड़ी रजिस्ट्रेशन नंबर दर्ज करें।",
+        duplicateTaxiNumber:
+          "यह टैक्सी नंबर पहले से ही एचपी टैक्सी ड्राइवर्स पर रजिस्टर्ड है। कृपया अपना गाड़ी नंबर जाँचें या मौजूदा प्रोफ़ाइल अपडेट करने हेतु हमसे संपर्क करें।",
         commercialPermit:
           "कृपया कमर्शियल परमिट के लिए 'हाँ' या 'नहीं' चुनें।",
         vehicleName: "कृपया अपनी गाड़ी का नाम / मॉडल दर्ज करें।",
@@ -1128,12 +1144,18 @@ const translations = {
           "पीली कमर्शियल नंबर प्लेट सत्यापित नहीं हुई। कृपया साफ़ पीली प्लेट वाली फ़ोटो अपलोड करें या मैनुअल सत्यापन चुनें।",
         declaration:
           "सबमिट करने से पहले अनिवार्य पीली-प्लेट कमर्शियल टैक्सी कानूनी घोषणा को स्वीकार करना आवश्यक है।",
+        supabaseNotConfigured:
+          "डेटाबेस कनेक्शन अभी कॉन्फ़िगर नहीं है। कृपया अपनी Supabase सेटिंग्स जाँचें।",
+        uploadFailed:
+          "अभी आपकी टैक्सी फ़ोटो अपलोड नहीं हो सकीं। कृपया इंटरनेट कनेक्शन जाँचें और पुनः प्रयास करें।",
+        submitFailed:
+          "अभी आपकी ड्राइवर प्रोफ़ाइल सबमिट नहीं हो सकी। कृपया कुछ देर बाद पुनः प्रयास करें।",
       },
 
-      successBadge: "सत्यापन प्रक्रियाधीन",
-      successTitle: "ड्राइवर अकाउंट अनुरोध सबमिट हो गया!",
+      successBadge: "समीक्षाधीन • सत्यापन प्रक्रियाधीन",
+      successTitle: "ड्राइवर प्रोफ़ाइल समीक्षा हेतु सबमिट हो गई!",
       successDesc:
-        "एचपी टैक्सी ड्राइवर्स (hptaxidriver.com) पर रजिस्टर करने के लिए धन्यवाद। आपकी प्रोफ़ाइल और टैक्सी की तीनों फ़ोटो सत्यापन के लिए प्राप्त हो गई हैं।",
+        "एचपी टैक्सी ड्राइवर्स (hptaxidriver.com) पर रजिस्टर करने के लिए धन्यवाद। आपकी प्रोफ़ाइल और फ़ोटो अभी समीक्षा में हैं और सत्यापन पूरा होते ही वेबसाइट पर लाइव हो जाएंगी।",
       summaryHeading: "सबमिट किया गया ड्राइवर विवरण",
       summaryName: "ड्राइवर का नाम",
       summaryTaxiNo: "टैक्सी नंबर",

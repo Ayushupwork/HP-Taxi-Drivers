@@ -43,7 +43,7 @@ export interface DriverDistrict {
 }
 
 export interface Driver {
-  id: number;
+  id: number | string;
   name: BilingualText;
   photo: string;
   /** Free-form village, town, or tehsil text */
@@ -54,6 +54,13 @@ export interface Driver {
   vehicleNumber: string;
   seats: number;
   phone: string;
+  whatsapp?: string;
+  unionName?: string;
+  taxiPhotos?: {
+    front?: string;
+    back?: string;
+    interior?: string;
+  };
   experienceYears: number;
   rating: number;
   trips: string;

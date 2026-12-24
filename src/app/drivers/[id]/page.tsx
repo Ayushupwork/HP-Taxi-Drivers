@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -20,7 +21,8 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import PageBanner from "@/components/PageBanner/PageBanner";
-import { TOP_DRIVERS } from "@/data/drivers";
+import { TOP_DRIVERS, type Driver } from "@/data/drivers";
+import { fetchVerifiedDriverById } from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./DriverDetail.css";
 
@@ -28,8 +30,45 @@ export default function DriverDetailPage() {
   const params = useParams<{ id: string }>();
   const { lang, t } = useLanguage();
 
-  const driverId = Number(params?.id);
-  const driver = TOP_DRIVERS.find((d) => d.id === driverId);
+  const rawId = String(params?.id || "");
+  const initialFallback =
+    TOP_DRIVERS.find((d) => String(d.id) === rawId) || null;
+
+  const [driver, setDriver] = useState<Driver | null>(initialFallback);
+  const [loading, setLoading] = useState<boolean>(!initialFallback);
+
+  useEffect(() => {
+    if (!rawId) {
+      setLoading(false);
+      return;
+    }
+    let active = true;
+    setLoading(!initialFallback);
+    fetchVerifiedDriverById(rawId).then((resolved) => {
+      if (active) {
+        setDriver(resolved);
+        setLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [rawId, initialFallback]);
+
+  if (loading) {
+    return (
+      <div className="page-wrapper">
+        <Navbar />
+        <ScrollTaxi />
+        <main className="driver-detail-main">
+          <div className="container" style={{ padding: "80px 24px" }}>
+            {t.driversPage.loading}
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   if (!driver) {
     return (
@@ -58,9 +97,9 @@ export default function DriverDetailPage() {
     );
   }
 
-  const whatsappUrl = `https://wa.me/91${driver.phone}?text=${encodeURIComponent(
-    t.topDrivers.whatsappPrefill
-  )}`;
+  const whatsappUrl = `https://wa.me/91${
+    driver.whatsapp || driver.phone
+  }?text=${encodeURIComponent(t.topDrivers.whatsappPrefill)}`;
 
   return (
     <div className="page-wrapper">
