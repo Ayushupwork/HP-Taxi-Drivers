@@ -55,3 +55,20 @@
     margin-top: 56px;
   }
 }
+
+@media (max-width: 500px) {
+  .section-road-strip {
+    margin-top: 26px;
+  }
+
+  .section-road-asphalt {
+    height: 26px;
+    border-top-width: 1.5px;
+    border-bottom-width: 1.5px;
+  }
+
+  .section-road-taxi-svg {
+    width: 54px;
+    height: 24px;
+  }
+}

@@ -114,3 +114,226 @@ textarea {
     padding: 0 18px;
   }
 }
+
+@media (max-width: 500px) {
+  body {
+    font-size: 13px;
+    line-height: 1.54;
+  }
+
+  html[data-lang="hi"] body {
+    line-height: 1.6;
+  }
+
+  html[data-lang="hi"] h1,
+  html[data-lang="hi"] h2,
+  html[data-lang="hi"] h3,
+  html[data-lang="hi"] h4 {
+    line-height: 1.36;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+}
+
+/* =========================================================
+   DEVANAGARI (HINDI) OPTICAL CENTERING FOR BUTTONS, PILLS,
+   BADGES, ICON+TEXT ROWS & CENTERED HEADINGS / CARDS
+   ========================================================= */
+html[data-lang="hi"] .hero-pill-badge,
+html[data-lang="hi"] .hero-heading-accent,
+html[data-lang="hi"] .hero-search-submit,
+html[data-lang="hi"] .hero-chip,
+html[data-lang="hi"] .eyebrow-tag,
+html[data-lang="hi"] .drivers-verified-eyebrow,
+html[data-lang="hi"] .navy-pill-cta,
+html[data-lang="hi"] .drivers-view-all-btn,
+html[data-lang="hi"] .about-badge-pill,
+html[data-lang="hi"] .driver-floating-verified,
+html[data-lang="hi"] .driver-floating-avail,
+html[data-lang="hi"] .btn-driver-call,
+html[data-lang="hi"] .btn-driver-whatsapp,
+html[data-lang="hi"] .btn-driver-details,
+html[data-lang="hi"] .founder-pill,
+html[data-lang="hi"] .scene-radar-pin,
+html[data-lang="hi"] .scene-match-tag,
+html[data-lang="hi"] .how-step-pill,
+html[data-lang="hi"] .pahadi-banner-badge,
+html[data-lang="hi"] .navbar-cta,
+html[data-lang="hi"] .navbar-free-badge,
+html[data-lang="hi"] .footer-trust-pill,
+html[data-lang="hi"] .drivers-eyebrow,
+html[data-lang="hi"] .drivers-register-toggle,
+html[data-lang="hi"] .drivers-active-district-tag,
+html[data-lang="hi"] .drivers-clear-filters-btn,
+html[data-lang="hi"] .drivers-submit-btn,
+html[data-lang="hi"] .drivers-reset-btn,
+html[data-lang="hi"] .drivers-floating-verified,
+html[data-lang="hi"] .drivers-floating-avail,
+html[data-lang="hi"] .drivers-btn-call,
+html[data-lang="hi"] .drivers-btn-whatsapp,
+html[data-lang="hi"] .drivers-btn-details,
+html[data-lang="hi"] .driver-back-link,
+html[data-lang="hi"] .driver-profile-avail-badge,
+html[data-lang="hi"] .driver-detail-verified,
+html[data-lang="hi"] .driver-detail-rating,
+html[data-lang="hi"] .driver-spec-chip,
+html[data-lang="hi"] .detail-btn-call,
+html[data-lang="hi"] .detail-btn-whatsapp,
+html[data-lang="hi"] .driver-back-cta,
+html[data-lang="hi"] .about-eyebrow,
+html[data-lang="hi"] .about-btn-navy,
+html[data-lang="hi"] .about-btn-yellow,
+html[data-lang="hi"] .founder-exp-floating-pill,
+html[data-lang="hi"] .founder-present-badge,
+html[data-lang="hi"] .contact-submit-btn,
+html[data-lang="hi"] .contact-reset-btn,
+html[data-lang="hi"] .register-avatar-format-pill,
+html[data-lang="hi"] .register-avatar-upload-btn,
+html[data-lang="hi"] .register-avatar-ready-pill,
+html[data-lang="hi"] .register-radio-pill,
+html[data-lang="hi"] .register-preview-val,
+html[data-lang="hi"] .register-same-checkbox,
+html[data-lang="hi"] .register-photo-specs-pill,
+html[data-lang="hi"] .register-preview-res-badge,
+html[data-lang="hi"] .register-manual-queued-pill,
+html[data-lang="hi"] .register-photo-action-btn,
+html[data-lang="hi"] .register-submit-btn,
+html[data-lang="hi"] .register-pending-pill,
+html[data-lang="hi"] .register-plate-chip,
+html[data-lang="hi"] .register-permit-tag,
+html[data-lang="hi"] .register-btn-primary,
+html[data-lang="hi"] .register-btn-secondary {
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+/* Subtle Devanagari optical baseline trim so Hind glyphs (matras + shirorekha)
+   sit dead-center alongside icons and between top/bottom pill borders */
+html[data-lang="hi"] .hero-pill-badge > span:not(.hero-live-dot),
+html[data-lang="hi"] .hero-search-submit > span,
+html[data-lang="hi"] .hero-chip > span,
+html[data-lang="hi"] .eyebrow-tag > span,
+html[data-lang="hi"] .drivers-verified-eyebrow > span,
+html[data-lang="hi"] .navy-pill-cta > span,
+html[data-lang="hi"] .drivers-view-all-btn > span,
+html[data-lang="hi"] .driver-floating-verified > span,
+html[data-lang="hi"] .driver-floating-avail > span:not(.avail-live-pulse),
+html[data-lang="hi"] .btn-driver-call > span,
+html[data-lang="hi"] .btn-driver-whatsapp > span,
+html[data-lang="hi"] .btn-driver-details > span,
+html[data-lang="hi"] .scene-radar-pin > span,
+html[data-lang="hi"] .pahadi-banner-badge > span:not(.pahadi-badge-dot),
+html[data-lang="hi"] .navbar-cta > span:not(.navbar-free-badge),
+html[data-lang="hi"] .drivers-register-toggle > span,
+html[data-lang="hi"] .drivers-clear-filters-btn > span,
+html[data-lang="hi"] .drivers-submit-btn > span,
+html[data-lang="hi"] .drivers-reset-btn > span,
+html[data-lang="hi"] .drivers-floating-verified > span,
+html[data-lang="hi"] .drivers-floating-avail > span:not(.drivers-avail-pulse),
+html[data-lang="hi"] .drivers-btn-call > span,
+html[data-lang="hi"] .drivers-btn-whatsapp > span,
+html[data-lang="hi"] .drivers-btn-details > span,
+html[data-lang="hi"] .driver-back-link > span,
+html[data-lang="hi"] .driver-detail-verified > span,
+html[data-lang="hi"] .driver-detail-rating > span,
+html[data-lang="hi"] .detail-btn-call > span,
+html[data-lang="hi"] .detail-btn-whatsapp > span,
+html[data-lang="hi"] .driver-back-cta > span,
+html[data-lang="hi"] .about-eyebrow > span,
+html[data-lang="hi"] .about-btn-navy > span,
+html[data-lang="hi"] .about-btn-yellow > span,
+html[data-lang="hi"] .founder-present-badge > span:not(.founder-present-dot),
+html[data-lang="hi"] .contact-submit-btn > span,
+html[data-lang="hi"] .contact-reset-btn > span,
+html[data-lang="hi"] .register-avatar-upload-btn > span,
+html[data-lang="hi"] .register-avatar-ready-pill > span,
+html[data-lang="hi"] .register-photo-specs-pill > span,
+html[data-lang="hi"] .register-photo-action-btn > span,
+html[data-lang="hi"] .register-submit-btn > span,
+html[data-lang="hi"] .register-pending-pill > span,
+html[data-lang="hi"] .register-btn-primary > span,
+html[data-lang="hi"] .register-btn-secondary > span {
+  display: inline-block;
+  line-height: 1.12;
+  transform: translateY(0.045em);
+}
+
+/* Direct-text Hindi badges (e.g., सभी 12 ज़िले, शून्य कमीशन, संस्थापक का संदेश):
+   +1px optical top balance offsets Hind's deeper bottom descent box */
+html[data-lang="hi"] .about-badge-pill,
+html[data-lang="hi"] .founder-pill,
+html[data-lang="hi"] .how-step-pill,
+html[data-lang="hi"] .scene-match-tag,
+html[data-lang="hi"] .drivers-eyebrow,
+html[data-lang="hi"] .drivers-active-district-tag,
+html[data-lang="hi"] .navbar-free-badge,
+html[data-lang="hi"] .founder-exp-floating-pill,
+html[data-lang="hi"] .register-avatar-format-pill,
+html[data-lang="hi"] .register-permit-tag {
+  line-height: 1;
+  padding-top: 5.5px;
+  padding-bottom: 4.5px;
+}
+
+/* Centered Hindi Headings, Centered Sections & Trust Highlight Cards */
+html[data-lang="hi"] .hero-inner,
+html[data-lang="hi"] .hero-heading,
+html[data-lang="hi"] .section-head-center,
+html[data-lang="hi"] .pahadi-banner-center .pahadi-banner-content,
+html[data-lang="hi"] .pahadi-banner-center .pahadi-banner-heading-group,
+html[data-lang="hi"] .about-founder-header,
+html[data-lang="hi"] .coming-soon-card,
+html[data-lang="hi"] .drivers-empty-state,
+html[data-lang="hi"] .contact-success-state,
+html[data-lang="hi"] .register-success-top,
+html[data-lang="hi"] .driver-not-found-card {
+  text-align: center;
+}
+
+html[data-lang="hi"] .about-trust-tile {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 500px) {
+  html[data-lang="hi"] .about-badge-pill,
+  html[data-lang="hi"] .founder-pill,
+  html[data-lang="hi"] .how-step-pill,
+  html[data-lang="hi"] .drivers-eyebrow,
+  html[data-lang="hi"] .drivers-active-district-tag,
+  html[data-lang="hi"] .founder-exp-floating-pill,
+  html[data-lang="hi"] .register-avatar-format-pill,
+  html[data-lang="hi"] .register-permit-tag {
+    padding-top: 5px;
+    padding-bottom: 4px;
+  }
+
+  html[data-lang="hi"] .navbar-free-badge,
+  html[data-lang="hi"] .scene-match-tag {
+    padding-top: 4px;
+    padding-bottom: 3px;
+  }
+
+  html[data-lang="hi"] .about-intro-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  html[data-lang="hi"] .drivers-header-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  html[data-lang="hi"] .drivers-header-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

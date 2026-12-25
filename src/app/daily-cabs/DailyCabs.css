@@ -62,3 +62,37 @@
     padding: 36px 24px;
   }
 }
+
+@media (max-width: 500px) {
+  .daily-cabs-coming-soon {
+    padding: 28px 0 34px;
+  }
+
+  .coming-soon-card {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .coming-soon-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .coming-soon-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .coming-soon-heading {
+    font-size: 19px;
+    line-height: 1.28;
+    margin-bottom: 9px;
+  }
+
+  .coming-soon-note {
+    font-size: 12.5px;
+    line-height: 1.54;
+  }
+}

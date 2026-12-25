@@ -66,12 +66,15 @@
 .footer-trust-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 7px;
   background-color: rgba(250, 204, 21, 0.14);
   border: 1px solid rgba(250, 204, 21, 0.45);
   color: #facc15;
   font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1;
   padding: 6px 15px;
   border-radius: 999px;
 }
@@ -195,5 +198,110 @@
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer {
+    padding: 24px 0 16px;
+  }
+
+  .footer-top-accent {
+    height: 3px;
+  }
+
+  .footer-grid {
+    gap: 18px;
+  }
+
+  .footer-logo {
+    gap: 9px;
+    margin-bottom: 9px;
+  }
+
+  .footer-logo-frame {
+    width: 36px;
+    height: 32px;
+    border-radius: 9px;
+    border-width: 1.5px;
+    padding: 3px;
+  }
+
+  .footer-title {
+    font-size: 15px;
+  }
+
+  .footer-text {
+    font-size: 11.5px;
+    line-height: 1.52;
+    margin-bottom: 11px;
+  }
+
+  .footer-trust-pill {
+    font-size: 11px;
+    padding: 4.5px 11px;
+    line-height: 1;
+    gap: 5px;
+  }
+
+  .footer-trust-pill svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .footer-heading {
+    font-size: 11.5px;
+    margin-bottom: 9px;
+    letter-spacing: 0.03em;
+  }
+
+  .footer-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+  }
+
+  .footer-list a {
+    font-size: 11.5px;
+    gap: 3px;
+    line-height: 1.42;
+  }
+
+  .footer-list a svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .footer-contact-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .footer-contact-item {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+
+  .footer-icon-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+
+  .footer-icon-badge svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .footer-bottom {
+    margin-top: 18px;
+    padding-top: 12px;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.48;
   }
 }

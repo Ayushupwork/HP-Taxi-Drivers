@@ -18,7 +18,10 @@
 }
 
 .drivers-eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   background-color: rgba(255, 255, 255, 0.96);
   border: 1.5px solid rgba(15, 23, 42, 0.16);
   color: #0f172a;
@@ -26,7 +29,8 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 5px 14px;
+  line-height: 1;
+  padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 12px;
 }
@@ -49,11 +53,14 @@
 .drivers-register-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: #0f172a;
   color: #facc15;
   font-weight: 800;
   font-size: 0.9rem;
+  line-height: 1.1;
   padding: 13px 22px;
   border-radius: 999px;
   border: 2px solid #0f172a;
@@ -276,12 +283,15 @@
 .drivers-active-district-tag {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   background-color: #fef9c3;
   border: 1px solid #facc15;
   color: #854d0e;
   font-size: 0.76rem;
   font-weight: 800;
-  padding: 2px 10px;
+  line-height: 1;
+  padding: 4px 10px;
   border-radius: 999px;
   margin-left: 4px;
 }
@@ -289,13 +299,16 @@
 .drivers-clear-filters-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
   background-color: #fef9c3;
   border: 1px solid #facc15;
   color: #854d0e;
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 5px 13px;
+  line-height: 1;
+  padding: 6px 13px;
   border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -380,11 +393,14 @@
 .drivers-submit-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: #facc15;
   color: #0f172a;
   font-weight: 800;
   font-size: 0.95rem;
+  line-height: 1.1;
   padding: 13px 26px;
   border-radius: 12px;
   border: 1.5px solid #ca8a04;
@@ -453,11 +469,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: #0f172a;
   color: #facc15;
   font-weight: 700;
   font-size: 0.92rem;
+  line-height: 1.1;
   border: none;
   padding: 12px 24px;
   border-radius: 999px;
@@ -545,11 +563,14 @@
   left: 10px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 5px;
   background-color: rgba(255, 255, 255, 0.96);
   color: #15803d;
   font-size: 0.73rem;
   font-weight: 800;
+  line-height: 1;
   padding: 5px 11px;
   border-radius: 999px;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
@@ -561,6 +582,8 @@
   left: 10px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
   background-color: rgba(15, 23, 42, 0.88);
   backdrop-filter: blur(6px);
@@ -568,7 +591,8 @@
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 4px 11px;
+  line-height: 1;
+  padding: 5px 11px;
   border-radius: 999px;
 }
 
@@ -692,11 +716,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 7px;
   background-color: #0f172a;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.88rem;
+  line-height: 1.1;
   padding: 11px 14px;
   border-radius: 12px;
   border: 1.5px solid #0f172a;
@@ -721,11 +747,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 7px;
   background-color: #16a34a;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.88rem;
+  line-height: 1.1;
   padding: 11px 14px;
   border-radius: 12px;
   border: 1.5px solid #15803d;
@@ -744,12 +772,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 7px;
   width: 100%;
   background-color: #fef9c3;
   color: #854d0e;
   font-weight: 700;
   font-size: 0.88rem;
+  line-height: 1.1;
   padding: 10px 14px;
   border-radius: 12px;
   border: 1.5px solid #facc15;
@@ -797,5 +827,352 @@
   .drivers-form-field-wide,
   .drivers-form-actions {
     grid-column: span 1;
+  }
+}
+
+/* =========================================================
+   MOBILE-FIRST ULTRA-COMPACT OVERHAUL (<= 500px)
+   ========================================================= */
+@media (max-width: 500px) {
+  .drivers-hero-header {
+    gap: 12px;
+  }
+
+  .drivers-eyebrow {
+    font-size: 10.5px;
+    padding: 4.5px 11px;
+    line-height: 1;
+    margin-bottom: 9px;
+  }
+
+  .drivers-title {
+    font-size: 21px;
+    line-height: 1.26;
+    margin-bottom: 7px;
+  }
+
+  .drivers-subtitle {
+    font-size: 12px;
+    line-height: 1.52;
+  }
+
+  .drivers-register-toggle {
+    font-size: 11.5px;
+    padding: 9px 15px;
+    gap: 6px;
+  }
+
+  .drivers-register-toggle svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .drivers-body-container {
+    padding-top: 18px;
+    padding-bottom: 28px;
+  }
+
+  /* Compact Two-Filter Bar */
+  .drivers-filter-bar {
+    padding: 12px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+
+  .drivers-filter-controls {
+    gap: 10px;
+  }
+
+  .drivers-search-control,
+  .drivers-district-control {
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .drivers-search-control {
+    padding: 0 11px;
+    gap: 8px;
+  }
+
+  .drivers-search-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .drivers-search-control input {
+    font-size: 12.5px;
+  }
+
+  .drivers-input-clear {
+    width: 22px;
+    height: 22px;
+  }
+
+  .drivers-suggestions-dropdown {
+    top: calc(100% + 6px);
+    border-radius: 12px;
+  }
+
+  .drivers-suggestion-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .drivers-district-pin {
+    left: 11px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .drivers-district-control select {
+    padding: 0 30px 0 33px;
+    font-size: 12.5px;
+  }
+
+  .drivers-district-chevron {
+    right: 11px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .drivers-filter-meta {
+    margin-top: 10px;
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .drivers-result-count {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .drivers-active-district-tag {
+    font-size: 10.5px;
+    padding: 4px 9px;
+    line-height: 1;
+  }
+
+  .drivers-clear-filters-btn {
+    font-size: 11px;
+    padding: 5px 11px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  /* Compact Inline Registration Card (2-Column Grid for Short Inputs) */
+  .drivers-register-card {
+    padding: 16px 14px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+  }
+
+  .drivers-register-header {
+    margin-bottom: 14px;
+  }
+
+  .drivers-register-header h2 {
+    font-size: 16px;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .drivers-register-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .drivers-register-form {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .drivers-form-field {
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .drivers-form-field-wide,
+  .drivers-form-actions {
+    grid-column: 1 / -1;
+  }
+
+  .drivers-form-field label {
+    font-size: 11.5px;
+  }
+
+  .drivers-form-field input,
+  .drivers-form-field select {
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    width: 100%;
+  }
+
+  .drivers-submit-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 9px;
+  }
+
+  /* Empty State */
+  .drivers-empty-state {
+    margin-top: 16px;
+    padding: 26px 18px;
+    border-radius: 16px;
+  }
+
+  .drivers-empty-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .drivers-empty-title {
+    font-size: 17px;
+    margin-bottom: 7px;
+  }
+
+  .drivers-empty-desc {
+    font-size: 12.5px;
+    line-height: 1.52;
+    margin-bottom: 16px;
+  }
+
+  .drivers-reset-btn {
+    font-size: 12px;
+    padding: 9px 18px;
+  }
+
+  /* Uniform Driver Cards */
+  .drivers-grid {
+    gap: 14px;
+  }
+
+  .drivers-booking-card {
+    border-radius: 15px;
+  }
+
+  .drivers-photo-frame-wrap {
+    padding: 9px 9px 0;
+  }
+
+  .drivers-photo-aspect {
+    aspect-ratio: 16 / 8.8;
+    border-radius: 11px;
+  }
+
+  .drivers-floating-verified {
+    top: 8px;
+    left: 8px;
+    font-size: 10.5px;
+    padding: 4px 9px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  .drivers-floating-verified svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .drivers-floating-avail {
+    bottom: 8px;
+    left: 8px;
+    font-size: 10.5px;
+    padding: 4px 9px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  .drivers-avail-pulse {
+    width: 6px;
+    height: 6px;
+  }
+
+  .drivers-booking-body {
+    padding: 12px 12px 13px;
+  }
+
+  .drivers-name-block {
+    margin-bottom: 11px;
+  }
+
+  .drivers-card-name {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .drivers-card-loc {
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .drivers-card-loc svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .drivers-specs-list {
+    padding: 2px 10px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .drivers-spec-line {
+    height: 30px;
+    gap: 8px;
+  }
+
+  .drivers-spec-key {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .drivers-spec-key svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .drivers-spec-value {
+    font-size: 11.5px;
+  }
+
+  .drivers-card-actions {
+    gap: 8px;
+  }
+
+  .drivers-primary-btns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .drivers-btn-call,
+  .drivers-btn-whatsapp {
+    font-size: 11.5px;
+    padding: 8.5px 8px;
+    border-radius: 9px;
+    gap: 5px;
+  }
+
+  .drivers-btn-call svg,
+  .drivers-btn-whatsapp svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .drivers-btn-details {
+    font-size: 11.5px;
+    padding: 7.5px 10px;
+    border-radius: 9px;
+    gap: 5px;
+  }
+
+  .drivers-btn-details svg {
+    width: 13px;
+    height: 13px;
   }
 }

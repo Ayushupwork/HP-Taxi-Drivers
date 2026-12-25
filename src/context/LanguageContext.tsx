@@ -116,6 +116,7 @@ const translations = {
       location: "Himachal Pradesh, India",
       photoCaptionName: "Ayush Thakur",
       photoCaptionRole: "Founder • hptaxidriver.com",
+      mobileCaption: "Ayush Thakur — Founder, HP Taxi Drivers",
       photoAlt: "Ayush Thakur - Founder of HP Taxi Drivers",
     },
     howItWorks: {
@@ -700,6 +701,7 @@ const translations = {
       location: "हिमाचल प्रदेश, भारत",
       photoCaptionName: "आयुष ठाकुर",
       photoCaptionRole: "संस्थापक • hptaxidriver.com",
+      mobileCaption: "आयुष ठाकुर — संस्थापक, एचपी टैक्सी ड्राइवर्स",
       photoAlt: "आयुष ठाकुर - संस्थापक, एचपी टैक्सी ड्राइवर्स",
     },
     howItWorks: {

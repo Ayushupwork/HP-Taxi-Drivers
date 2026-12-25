@@ -735,6 +735,8 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+
+            <p className="founder-mobile-caption">{t.founder.mobileCaption}</p>
           </div>
         </div>
 

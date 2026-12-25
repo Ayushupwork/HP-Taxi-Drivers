@@ -57,3 +57,24 @@
     font-size: 0.77rem;
   }
 }
+
+@media (max-width: 500px) {
+  .top-announcement-bar {
+    min-height: 26px;
+    padding: 3px 10px;
+  }
+
+  .top-announcement-inner {
+    gap: 5px;
+  }
+
+  .top-announcement-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .top-announcement-text {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+}

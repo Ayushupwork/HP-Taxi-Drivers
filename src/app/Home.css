@@ -47,11 +47,14 @@
 .hero-pill-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: rgba(255, 255, 255, 0.96);
   color: #0f172a;
   font-size: 0.8rem;
   font-weight: 700;
+  line-height: 1.1;
   padding: 6px 16px;
   border-radius: 999px;
   box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.16);
@@ -84,12 +87,16 @@
 }
 
 .hero-heading-accent {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   font-size: clamp(1.25rem, 2.35vw, 1.9rem);
   font-weight: 800;
+  line-height: 1.15;
   background-color: #0f172a;
   color: #facc15;
-  padding: 6px 20px 8px;
+  padding: 7px 20px;
   border-radius: 14px;
   box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.35);
 }
@@ -158,11 +165,14 @@
 .hero-search-submit {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: #0f172a;
   color: #facc15;
   font-weight: 700;
   font-size: 0.9rem;
+  line-height: 1.1;
   border: none;
   padding: 12px 22px;
   border-radius: 12px;
@@ -245,13 +255,16 @@
 .hero-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 5px;
   background-color: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(15, 23, 42, 0.2);
   color: #0f172a;
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 5px 13px;
+  line-height: 1;
+  padding: 6px 13px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -457,6 +470,8 @@
 .eyebrow-tag {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 7px;
   background-color: #fef9c3;
   border: 1px solid #eab308;
@@ -465,6 +480,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  line-height: 1.1;
   padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 14px;
@@ -498,11 +514,14 @@
 .navy-pill-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 9px;
   background-color: #0f172a;
   color: #facc15;
   font-weight: 700;
   font-size: 0.94rem;
+  line-height: 1.1;
   padding: 13px 24px;
   border-radius: 999px;
   box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.35);
@@ -672,12 +691,17 @@
 }
 
 .about-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   background-color: #fef9c3;
   border: 1px solid #fde047;
   color: #854d0e;
   font-size: 0.75rem;
   font-weight: 700;
-  padding: 4px 11px;
+  line-height: 1;
+  padding: 5px 11px;
   border-radius: 999px;
 }
 
@@ -743,6 +767,8 @@
 .drivers-verified-eyebrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 7px;
   background-color: #0f172a;
   color: #facc15;
@@ -750,6 +776,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  line-height: 1.1;
   padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 14px;
@@ -767,11 +794,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 9px;
   background-color: #0f172a;
   color: #facc15;
   font-weight: 700;
   font-size: 0.94rem;
+  line-height: 1.1;
   padding: 13px 24px;
   border-radius: 999px;
   box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.32);
@@ -866,11 +895,14 @@
   left: 10px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 5px;
   background-color: rgba(255, 255, 255, 0.96);
   color: #15803d;
   font-size: 0.73rem;
   font-weight: 800;
+  line-height: 1;
   padding: 5px 11px;
   border-radius: 999px;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
@@ -882,6 +914,8 @@
   left: 10px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
   background-color: rgba(15, 23, 42, 0.88);
   backdrop-filter: blur(6px);
@@ -889,7 +923,8 @@
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 4px 11px;
+  line-height: 1;
+  padding: 5px 11px;
   border-radius: 999px;
 }
 
@@ -1009,11 +1044,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 7px;
   background-color: #0f172a;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.88rem;
+  line-height: 1.1;
   padding: 11px 14px;
   border-radius: 12px;
   border: 1.5px solid #0f172a;
@@ -1038,11 +1075,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 7px;
   background-color: #16a34a;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.88rem;
+  line-height: 1.1;
   padding: 11px 14px;
   border-radius: 12px;
   border: 1.5px solid #15803d;
@@ -1061,12 +1100,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 7px;
   width: 100%;
   background-color: #fef9c3;
   color: #854d0e;
   font-weight: 700;
   font-size: 0.88rem;
+  line-height: 1.1;
   padding: 10px 14px;
   border-radius: 12px;
   border: 1.5px solid #facc15;
@@ -1136,13 +1177,17 @@
 }
 
 .founder-pill {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   background-color: #facc15;
   color: #0f172a;
   font-size: 0.76rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  line-height: 1;
   padding: 6px 15px;
   border-radius: 999px;
 }
@@ -1273,6 +1318,10 @@
   font-size: 0.8rem;
   font-weight: 600;
   color: #64748b;
+}
+
+.founder-mobile-caption {
+  display: none;
 }
 
 /* =========================================================
@@ -1416,12 +1465,15 @@
 .scene-radar-pin {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
   background-color: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #e2e8f0;
   font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1;
   padding: 7px 12px;
   border-radius: 999px;
 }
@@ -1527,11 +1579,16 @@
 }
 
 .scene-match-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   background-color: #dcfce7;
   color: #15803d;
   font-size: 0.68rem;
   font-weight: 800;
-  padding: 2px 8px;
+  line-height: 1;
+  padding: 3px 8px;
   border-radius: 999px;
 }
 
@@ -1664,12 +1721,17 @@
 }
 
 .how-step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   background-color: #facc15;
   color: #0f172a;
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  padding: 5px 14px;
+  line-height: 1;
+  padding: 6px 14px;
   border-radius: 999px;
 }
 
@@ -1816,7 +1878,7 @@
   }
 
   .hero-heading-accent {
-    padding: 5px 14px 7px;
+    padding: 6px 14px;
   }
 
   .hero-search-bar {
@@ -1897,5 +1959,834 @@
     100% {
       transform: translateX(0);
     }
+  }
+}
+
+/* =========================================================
+   MOBILE-FIRST ULTRA-COMPACT OVERHAUL (<= 500px)
+   ========================================================= */
+@media (max-width: 500px) {
+  /* 1. HERO SECTION */
+  .hero-section {
+    padding-top: 20px;
+  }
+
+  .hero-sun-orb {
+    top: 14px;
+    width: 230px;
+    height: 230px;
+  }
+
+  .hero-pill-badge {
+    font-size: 11px;
+    padding: 5px 11px;
+    gap: 6px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .hero-live-dot {
+    width: 6px;
+    height: 6px;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+  }
+
+  .hero-heading {
+    margin-bottom: 12px;
+    gap: 7px;
+  }
+
+  .hero-heading-main {
+    font-size: 23px;
+    line-height: 1.24;
+  }
+
+  .hero-heading-accent {
+    font-size: 14.5px;
+    padding: 6px 13px;
+    line-height: 1.15;
+    border-radius: 9px;
+  }
+
+  .hero-lead {
+    font-size: 12.5px;
+    line-height: 1.54;
+    margin-bottom: 16px;
+  }
+
+  .hero-search-wrap {
+    margin-bottom: 14px;
+  }
+
+  .hero-search-bar {
+    flex-direction: row;
+    padding: 4px;
+    gap: 5px;
+    border-radius: 12px;
+    border-width: 1.5px;
+  }
+
+  .hero-search-input {
+    text-align: left;
+    padding: 7px 9px;
+    font-size: 12.5px;
+    min-width: 0;
+  }
+
+  .hero-search-submit {
+    width: auto;
+    padding: 8.5px 12px;
+    font-size: 11.5px;
+    gap: 5px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+
+  .hero-search-submit svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .hero-suggestions {
+    margin-top: 6px;
+    border-radius: 12px;
+  }
+
+  .hero-suggestion-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .hero-quick-row {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .hero-quick-label {
+    font-size: 11px;
+    margin-right: 2px;
+  }
+
+  .hero-quick-chips {
+    gap: 6px;
+  }
+
+  .hero-chip {
+    font-size: 11px;
+    padding: 5px 10px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  .hero-chip svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .hero-dhauladhar-stage {
+    height: 98px;
+    margin-top: 6px;
+  }
+
+  .dhauladhar-far {
+    bottom: 25px;
+    height: 74px;
+  }
+
+  .dhauladhar-mid {
+    bottom: 24px;
+    height: 72px;
+  }
+
+  .dhauladhar-near {
+    bottom: 23px;
+    height: 40px;
+  }
+
+  .hero-mountain-highway {
+    height: 28px;
+  }
+
+  .hero-driving-taxi-mover {
+    bottom: 2px;
+  }
+
+  .side-taxi-svg {
+    width: 56px;
+    height: 25px;
+  }
+
+  .hero-dock-wrap {
+    padding-top: 12px;
+    padding-bottom: 13px;
+  }
+
+  .hero-metrics-dock {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .hero-metric-item {
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .hero-metric-item + .hero-metric-item {
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 0;
+    padding-left: 8px;
+  }
+
+  .hero-metric-val {
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+
+  .hero-metric-lbl {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+
+  /* SHARED SECTION HEADERS & PILLS (+5px breathing room above & below headings) */
+  .section-head-center {
+    margin: 0 auto 20px;
+  }
+
+  .section-head-split,
+  .drivers-header-row {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow-tag,
+  .drivers-verified-eyebrow {
+    font-size: 10.5px;
+    padding: 5px 11px;
+    line-height: 1.1;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .eyebrow-tag svg,
+  .drivers-verified-eyebrow svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .section-h2 {
+    font-size: 19px;
+    line-height: 1.28;
+    margin-bottom: 10px;
+  }
+
+  .section-sub,
+  .drivers-section-subtitle {
+    font-size: 12.5px;
+    line-height: 1.54;
+  }
+
+  .navy-pill-cta,
+  .drivers-view-all-btn {
+    font-size: 12px;
+    padding: 9px 15px;
+    gap: 6px;
+  }
+
+  .navy-pill-cta svg,
+  .drivers-view-all-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* 2. WHO WE ARE SECTION + 2x2 TRUST STATS + 2-COL PILLAR CARDS */
+  .about-section {
+    padding: 26px 0 0;
+  }
+
+  .about-split-top {
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .about-lead-headline {
+    font-size: 13.5px;
+    line-height: 1.46;
+    margin-bottom: 10px;
+  }
+
+  .about-lead-body {
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .about-devbhoomi-note {
+    font-size: 11px;
+    padding: 8px 11px;
+    gap: 7px;
+    border-radius: 10px;
+    line-height: 1.45;
+  }
+
+  .about-devbhoomi-note svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Forced 2x2 Highlight/Stat Boxes Grid */
+  .about-stats-right {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .about-trust-tile {
+    padding: 12px 11px;
+    border-radius: 13px;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .about-trust-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    margin-bottom: 3px;
+  }
+
+  .about-trust-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .about-trust-val {
+    font-size: 13px;
+    line-height: 1.28;
+  }
+
+  .about-trust-lbl {
+    font-size: 11px;
+    line-height: 1.38;
+  }
+
+  /* 2-Column Pillar Cards Grid (3rd spans full width cleanly) */
+  .about-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .about-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .about-card {
+    padding: 14px 12px 12px;
+    border-radius: 14px;
+    min-width: 0;
+  }
+
+  .about-card-accent {
+    height: 3px;
+  }
+
+  .about-card-top {
+    margin-bottom: 10px;
+  }
+
+  .about-icon-navy {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .about-icon-navy svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .about-badge-pill {
+    font-size: 10px;
+    padding: 4px 9px;
+    line-height: 1;
+  }
+
+  .about-num-watermark {
+    display: none;
+  }
+
+  .about-card-title {
+    font-size: 13.5px;
+    line-height: 1.32;
+    margin-bottom: 6px;
+  }
+
+  .about-card-desc {
+    font-size: 11.5px;
+    line-height: 1.5;
+    margin-bottom: 11px;
+  }
+
+  .about-card-footer {
+    padding-top: 9px;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .about-card-footer svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* 3. TOP TAXI DRIVERS SECTION & DRIVER CARDS */
+  .drivers-section {
+    padding: 26px 0 0;
+  }
+
+  .drivers-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .driver-booking-card {
+    border-radius: 15px;
+  }
+
+  .driver-photo-frame-wrap {
+    padding: 9px 9px 0;
+  }
+
+  .driver-photo-aspect {
+    aspect-ratio: 16 / 8.8;
+    border-radius: 11px;
+  }
+
+  .driver-floating-verified {
+    top: 8px;
+    left: 8px;
+    font-size: 10.5px;
+    padding: 4px 9px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  .driver-floating-verified svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .driver-floating-avail {
+    bottom: 8px;
+    left: 8px;
+    font-size: 10.5px;
+    padding: 4px 9px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  .avail-live-pulse {
+    width: 6px;
+    height: 6px;
+  }
+
+  .driver-booking-body {
+    padding: 12px 12px 13px;
+  }
+
+  .driver-name-block {
+    margin-bottom: 11px;
+  }
+
+  .driver-booking-name {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .driver-booking-city {
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .driver-booking-city svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .driver-specs-list {
+    padding: 2px 10px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .driver-spec-line {
+    height: 30px;
+    gap: 8px;
+  }
+
+  .driver-spec-key {
+    font-size: 11.5px;
+    gap: 5px;
+  }
+
+  .driver-spec-key svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .driver-spec-value {
+    font-size: 11.5px;
+  }
+
+  .driver-booking-footer {
+    gap: 8px;
+  }
+
+  .driver-primary-actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .btn-driver-call,
+  .btn-driver-whatsapp {
+    font-size: 11.5px;
+    padding: 8.5px 8px;
+    border-radius: 9px;
+    gap: 5px;
+  }
+
+  .btn-driver-call svg,
+  .btn-driver-whatsapp svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .btn-driver-details {
+    font-size: 11.5px;
+    padding: 7.5px 10px;
+    border-radius: 9px;
+    gap: 5px;
+  }
+
+  .btn-driver-details svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .drivers-bottom-cta-wrap {
+    margin-top: 20px;
+  }
+
+  .drivers-view-all-bottom {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  /* 4. FOUNDER'S MESSAGE SECTION — QUOTE -> FULL-WIDTH IMAGE -> CLEAN CAPTION */
+  .founder-section {
+    padding: 26px 0 0;
+  }
+
+  .founder-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 14px;
+    border-radius: 18px;
+    gap: 14px;
+  }
+
+  .founder-message-side {
+    order: 1;
+  }
+
+  .founder-top-meta {
+    margin-bottom: 10px;
+  }
+
+  .founder-pill {
+    font-size: 10.5px;
+    padding: 5px 11px;
+    line-height: 1;
+  }
+
+  .founder-quote-mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .founder-heading {
+    font-size: 18.5px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .founder-paragraph {
+    font-size: 12.5px;
+    line-height: 1.56;
+    margin-bottom: 12px;
+  }
+
+  .founder-message-side .founder-paragraph:last-of-type {
+    margin-bottom: 0;
+  }
+
+  /* Hide duplicate founder details block above image on mobile */
+  .founder-sig-block {
+    display: none;
+  }
+
+  .founder-portrait-side {
+    order: 2;
+    width: 100%;
+    display: block;
+  }
+
+  .founder-portrait-wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .founder-portrait-glow {
+    display: none;
+  }
+
+  .founder-portrait-box {
+    border: none;
+    border-radius: 14px;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .founder-portrait-box img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+  }
+
+  /* Remove redundant inner photo caption box */
+  .founder-portrait-plate {
+    display: none;
+  }
+
+  /* Clean single-line caption right below the full-width photo */
+  .founder-mobile-caption {
+    display: block;
+    order: 3;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #facc15;
+    line-height: 1.48;
+    margin: 0;
+  }
+
+  /* 5. HOW IT WORKS SECTION */
+  .how-section {
+    padding: 26px 0 0;
+  }
+
+  .how-story-row {
+    padding: 16px 14px;
+    border-radius: 16px;
+    gap: 16px;
+  }
+
+  .how-visual-card {
+    padding: 13px;
+    border-radius: 13px;
+    min-height: 150px;
+  }
+
+  .how-visual-window-dots {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .how-visual-window-dots span {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scene-label {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+
+  .scene-search-input-mock {
+    padding: 9px 11px;
+    border-radius: 9px;
+    gap: 7px;
+    margin-bottom: 11px;
+  }
+
+  .scene-typed-city {
+    font-size: 12px;
+  }
+
+  .scene-district-radar {
+    gap: 6px;
+  }
+
+  .scene-radar-pin {
+    font-size: 10.5px;
+    padding: 4.5px 9px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  .scene-radar-pin svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .how-scene-choose {
+    gap: 8px;
+  }
+
+  .scene-driver-option {
+    padding: 9px 10px;
+    border-radius: 10px;
+    gap: 8px;
+  }
+
+  .scene-driver-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .scene-driver-avatar svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .scene-driver-text strong {
+    font-size: 11.5px;
+  }
+
+  .scene-driver-text span {
+    font-size: 10.5px;
+    margin-top: 2px;
+  }
+
+  .scene-star-pill {
+    font-size: 10.5px;
+  }
+
+  .scene-match-tag {
+    font-size: 9.5px;
+    padding: 3px 7px;
+    line-height: 1;
+  }
+
+  .how-scene-travel {
+    gap: 12px;
+  }
+
+  .scene-call-banner {
+    padding: 9px 11px;
+    border-radius: 11px;
+    gap: 9px;
+  }
+
+  .scene-call-icon-ring {
+    width: 28px;
+    height: 28px;
+  }
+
+  .scene-call-icon-ring svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .scene-call-banner strong {
+    font-size: 11.5px;
+  }
+
+  .scene-call-banner span {
+    font-size: 10.5px;
+  }
+
+  .scene-highway-endpoints {
+    font-size: 10.5px;
+  }
+
+  .scene-highway-road {
+    height: 28px;
+  }
+
+  .scene-highway-taxi {
+    width: 30px;
+    height: 20px;
+  }
+
+  .scene-highway-taxi svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .how-step-badge-row {
+    margin-bottom: 10px;
+  }
+
+  .how-step-pill {
+    font-size: 10.5px;
+    padding: 4.5px 10px;
+    line-height: 1;
+  }
+
+  .how-step-ghost-num {
+    font-size: 1.55rem;
+  }
+
+  .how-step-title {
+    font-size: 15px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .how-step-desc {
+    font-size: 12.5px;
+    line-height: 1.54;
+    margin-bottom: 12px;
+  }
+
+  .how-step-points {
+    gap: 8px;
+  }
+
+  .how-step-points li {
+    font-size: 11.5px;
+    line-height: 1.45;
+    gap: 7px;
+  }
+
+  .how-step-points li svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .how-final-cta-wrap {
+    margin-top: 14px;
+  }
+
+  .how-dotted-connector {
+    height: 32px;
+  }
+
+  .how-connector-node {
+    width: 25px;
+    height: 25px;
+  }
+
+  .how-connector-node svg {
+    width: 12px;
+    height: 12px;
   }
 }

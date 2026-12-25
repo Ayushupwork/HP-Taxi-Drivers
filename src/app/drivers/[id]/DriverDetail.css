@@ -6,11 +6,14 @@
 .driver-back-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: var(--bg-white);
   color: var(--text-primary);
   font-weight: 700;
   font-size: 0.88rem;
+  line-height: 1.1;
   padding: 9px 18px;
   border-radius: 999px;
   border: 1.5px solid #ca8a04;
@@ -57,11 +60,14 @@
   left: 12px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
   background-color: rgba(15, 23, 42, 0.9);
   color: #ffffff;
   font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1;
   padding: 5px 12px;
   border-radius: 999px;
 }
@@ -84,12 +90,15 @@
 .driver-detail-verified {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
   background-color: #ecfdf5;
   border: 1px solid #86efac;
   color: #15803d;
   font-size: 0.8rem;
   font-weight: 800;
+  line-height: 1;
   padding: 5px 12px;
   border-radius: 999px;
 }
@@ -97,12 +106,15 @@
 .driver-detail-rating {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 6px;
   background-color: var(--bg-yellow-tint);
   border: 1px solid var(--cta-yellow);
   color: var(--text-primary);
   font-size: 0.8rem;
   font-weight: 800;
+  line-height: 1;
   padding: 5px 12px;
   border-radius: 999px;
 }
@@ -138,12 +150,15 @@
 .driver-spec-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 7px;
   background-color: #f8fafc;
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.88rem;
   font-weight: 600;
+  line-height: 1.15;
   padding: 8px 14px;
   border-radius: 12px;
 }
@@ -163,11 +178,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: var(--cta-yellow);
   color: var(--text-primary);
   font-weight: 800;
   font-size: 0.95rem;
+  line-height: 1.1;
   padding: 13px 22px;
   border-radius: 14px;
   border: 1.5px solid #ca8a04;
@@ -184,11 +201,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: var(--whatsapp-green);
   color: #ffffff;
   font-weight: 800;
   font-size: 0.95rem;
+  line-height: 1.1;
   padding: 13px 22px;
   border-radius: 14px;
   border: 1.5px solid #15803d;
@@ -384,10 +403,13 @@
 .driver-back-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: var(--cta-yellow);
   color: var(--text-primary);
   font-weight: 800;
+  line-height: 1.1;
   padding: 12px 22px;
   border-radius: 999px;
   border: 1.5px solid #ca8a04;
@@ -421,5 +443,262 @@
 
   .driver-hero-actions a {
     width: 100%;
+  }
+}
+
+/* =========================================================
+   MOBILE-FIRST ULTRA-COMPACT OVERHAUL (<= 500px)
+   ========================================================= */
+@media (max-width: 500px) {
+  .driver-back-link {
+    font-size: 11.5px;
+    padding: 6px 13px;
+    gap: 5px;
+    margin-bottom: 13px;
+  }
+
+  .driver-back-link svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .driver-profile-hero-card {
+    padding: 14px;
+    border-radius: 16px;
+    border-width: 1.5px;
+    gap: 14px;
+  }
+
+  .driver-profile-photo-wrap {
+    max-width: 100%;
+    aspect-ratio: 16 / 9.2;
+    border-radius: 11px;
+  }
+
+  .driver-profile-avail-badge {
+    bottom: 8px;
+    left: 8px;
+    font-size: 10.5px;
+    padding: 4px 9px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  .avail-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .driver-profile-badges {
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+
+  .driver-detail-verified,
+  .driver-detail-rating {
+    font-size: 10.5px;
+    padding: 4px 9px;
+    line-height: 1;
+    gap: 4px;
+  }
+
+  .driver-detail-verified svg,
+  .driver-detail-rating svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .driver-profile-name {
+    font-size: 19px;
+    line-height: 1.28;
+    margin-bottom: 5px;
+  }
+
+  .driver-profile-location {
+    font-size: 12px;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .driver-profile-location svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .driver-quick-specs {
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .driver-spec-chip {
+    font-size: 11.5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    gap: 5px;
+  }
+
+  .driver-spec-chip svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* 2-Column Side-by-Side Call & WhatsApp Buttons */
+  .driver-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .detail-btn-call,
+  .detail-btn-whatsapp {
+    font-size: 11.5px;
+    padding: 9px 8px;
+    border-radius: 10px;
+    gap: 5px;
+    min-width: 0;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .detail-btn-call svg,
+  .detail-btn-whatsapp svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Body Panels */
+  .driver-detail-body {
+    padding: 20px 0 28px;
+  }
+
+  .driver-detail-grid,
+  .driver-detail-left,
+  .driver-detail-right {
+    gap: 15px;
+  }
+
+  .detail-panel-card {
+    padding: 16px 14px;
+    border-radius: 15px;
+  }
+
+  .detail-panel-card h2 {
+    font-size: 16px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .detail-bio-text {
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin-bottom: 15px;
+  }
+
+  /* Forced 2-Column Driver Stats & Popular Routes Grids */
+  .detail-stats-table {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .detail-stat-box {
+    padding: 9px 10px;
+    border-radius: 10px;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .detail-stat-label {
+    font-size: 10.5px;
+  }
+
+  .detail-stat-val {
+    font-size: 12px;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .detail-routes-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+
+  .detail-route-item {
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    gap: 6px;
+    min-width: 0;
+    line-height: 1.35;
+  }
+
+  .detail-route-item svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .detail-features-list {
+    gap: 9px;
+  }
+
+  .detail-features-list li {
+    font-size: 12px;
+    line-height: 1.45;
+    gap: 8px;
+  }
+
+  .detail-features-list li svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .detail-booking-card {
+    padding: 16px 14px;
+    border-radius: 15px;
+    border-width: 1.5px;
+    gap: 10px;
+  }
+
+  .detail-booking-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .detail-booking-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .detail-booking-card h3 {
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+
+  .detail-booking-card p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .driver-not-found-card {
+    margin: 28px auto;
+    padding: 22px 16px;
+    border-radius: 16px;
+  }
+
+  .driver-not-found-card h1 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .driver-not-found-card p {
+    font-size: 12.5px;
+    line-height: 1.52;
+    margin-bottom: 16px;
+  }
+
+  .driver-back-cta {
+    font-size: 12px;
+    padding: 9px 18px;
   }
 }

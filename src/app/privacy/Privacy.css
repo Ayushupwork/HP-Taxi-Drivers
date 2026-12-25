@@ -51,3 +51,36 @@
     padding: 26px 20px;
   }
 }
+
+@media (max-width: 500px) {
+  .privacy-body-wrap {
+    padding: 20px 14px 28px;
+  }
+
+  .privacy-card {
+    padding: 18px 14px;
+    border-radius: 15px;
+  }
+
+  .privacy-intro {
+    font-size: 12.5px;
+    line-height: 1.54;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .privacy-sections {
+    gap: 15px;
+  }
+
+  .privacy-section-item h2 {
+    font-size: 14px;
+    line-height: 1.32;
+    margin-bottom: 5px;
+  }
+
+  .privacy-section-item p {
+    font-size: 12px;
+    line-height: 1.54;
+  }
+}

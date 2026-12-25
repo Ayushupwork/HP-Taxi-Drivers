@@ -47,6 +47,8 @@
 .pahadi-banner-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
   background-color: rgba(255, 255, 255, 0.96);
   color: #0f172a;
@@ -54,6 +56,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  line-height: 1.1;
   padding: 6px 15px;
   border-radius: 999px;
   border: 1.5px solid rgba(15, 23, 42, 0.16);
@@ -233,5 +236,74 @@
 
   .pahadi-mtn-near {
     height: 50px;
+  }
+}
+
+@media (max-width: 500px) {
+  .pahadi-page-banner {
+    padding-top: 20px;
+  }
+
+  .pahadi-sun-halo {
+    width: 220px;
+    height: 220px;
+    top: 10px;
+  }
+
+  .pahadi-banner-badge {
+    font-size: 10.5px;
+    padding: 5px 11px;
+    gap: 5px;
+    line-height: 1.1;
+    margin-bottom: 11px;
+  }
+
+  .pahadi-badge-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .pahadi-banner-title {
+    font-size: 21px;
+    line-height: 1.26;
+    margin-bottom: 8px;
+  }
+
+  .pahadi-banner-subtitle {
+    font-size: 12px;
+    line-height: 1.52;
+  }
+
+  .pahadi-mountain-stage {
+    height: 78px;
+    margin-top: 12px;
+  }
+
+  .pahadi-mtn-far {
+    bottom: 24px;
+    height: 54px;
+  }
+
+  .pahadi-mtn-mid {
+    bottom: 23px;
+    height: 52px;
+  }
+
+  .pahadi-mtn-near {
+    bottom: 22px;
+    height: 30px;
+  }
+
+  .pahadi-banner-highway {
+    height: 26px;
+  }
+
+  .pahadi-taxi-mover {
+    bottom: 2px;
+  }
+
+  .pahadi-taxi-svg {
+    width: 54px;
+    height: 24px;
   }
 }
