@@ -63,6 +63,7 @@ import {
   type SupabaseDailyCabRow,
 } from "@/lib/supabase";
 import LocationAutocomplete from "@/components/LocationAutocomplete/LocationAutocomplete";
+import DigitalDriverCard from "@/components/DigitalDriverCard";
 import { compressImage } from "@/lib/compressImage";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Dashboard.css";
@@ -1793,6 +1794,25 @@ export default function DriverDashboardPage() {
                       </div>
                     </div>
                   )}
+
+                  {/* Digital Driver Visiting Card + Scannable QR Code */}
+                  <section className="dash-card">
+                    <div className="dash-section-head">
+                      <div>
+                        <h2>
+                          {isHi
+                            ? "मेरा डिजिटल ड्राइवर कार्ड और QR"
+                            : "My Digital Driver Card & QR"}
+                        </h2>
+                        <p>
+                          {isHi
+                            ? "अपना आधिकारिक hptaxidriver.com विज़िटिंग कार्ड सीधे WhatsApp पर शेयर करें या प्रोफ़ाइल लिंक कॉपी करें।"
+                            : "Share your official hptaxidriver.com digital visiting card on WhatsApp or copy your direct profile link."}
+                        </p>
+                      </div>
+                    </div>
+                    <DigitalDriverCard driver={activeDriver} />
+                  </section>
 
                   {/* Main Profile Card */}
                   <section className="dash-card">

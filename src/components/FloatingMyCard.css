@@ -1,0 +1,302 @@
+@keyframes fmcBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fmcModalScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   FLOATING BOTTOM-RIGHT "MY CARD" TRIGGER (DESKTOP > 768px)
+   ========================================================= */
+.fmc-trigger-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(145deg, #0b1120 0%, #1e293b 100%);
+  border: 1.5px solid rgba(250, 204, 21, 0.78);
+  border-radius: 999px;
+  padding: 6px 8px 6px 7px;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 14px 32px -8px rgba(2, 6, 23, 0.62),
+    0 0 0 3px rgba(250, 204, 21, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.fmc-trigger-btn:hover {
+  transform: translateY(-2.5px);
+  border-color: #facc15;
+  box-shadow: 0 18px 36px -8px rgba(2, 6, 23, 0.72),
+    0 0 0 4px rgba(250, 204, 21, 0.26);
+}
+
+.fmc-desktop-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #facc15;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.75rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fmc-desktop-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.fmc-desktop-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  max-width: 144px;
+  text-align: left;
+}
+
+.fmc-desktop-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.fmc-desktop-plate {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background-color: #fde047;
+  color: #0f172a;
+  padding: 1.5px 5.5px;
+  border-radius: 4px;
+  line-height: 1.1;
+}
+
+.fmc-my-card-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #facc15;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 900;
+  line-height: 1.1;
+  padding: 8.5px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   CENTERED, CRISP MODAL POPUP (NEVER STRETCHED FULL-SCREEN)
+   ========================================================= */
+.fmc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 170;
+  background-color: rgba(2, 6, 23, 0.76);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  animation: fmcBackdropIn 0.2s ease-out;
+}
+
+.fmc-modal-dialog {
+  width: 100%;
+  max-width: 604px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background-color: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-top: 4px solid #facc15;
+  border-radius: 24px;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  box-shadow: 0 30px 64px -14px rgba(0, 0, 0, 0.65);
+  animation: fmcModalScaleIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fmc-modal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fmc-modal-titles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fmc-modal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #fef9c3;
+  border: 1px solid #eab308;
+  color: #0f172a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.fmc-modal-titles h2 {
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.fmc-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.fmc-modal-close:hover {
+  background-color: #fef9c3;
+  border-color: #eab308;
+}
+
+.fmc-vehicle-switcher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.fmc-vehicle-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4.5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+}
+
+.fmc-vehicle-chip.is-active {
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #facc15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fmc-backdrop,
+  .fmc-modal-dialog {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   MOBILE (<= 768px & <= 500px) — COMPACT PILL & CENTERED MODAL
+   ========================================================= */
+@media (max-width: 768px) {
+  .fmc-desktop-avatar,
+  .fmc-desktop-meta {
+    display: none;
+  }
+
+  .fmc-trigger-btn {
+    right: 14px;
+    bottom: 16px;
+    padding: 3px;
+    background: #0f172a;
+    border: 2px solid #0f172a;
+    box-shadow: 0 12px 26px -6px rgba(2, 6, 23, 0.58);
+  }
+
+  .fmc-my-card-pill {
+    padding: 9px 15px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .fmc-trigger-btn {
+    right: 12px;
+    bottom: 14px;
+  }
+
+  .fmc-my-card-pill {
+    font-size: 12.5px;
+    padding: 8.5px 14px;
+    gap: 5px;
+  }
+
+  .fmc-backdrop {
+    padding: 12px;
+  }
+
+  .fmc-modal-dialog {
+    padding: 13px 12px 14px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .fmc-modal-titles h2 {
+    font-size: 15.5px;
+  }
+
+  .fmc-modal-close {
+    width: 31px;
+    height: 31px;
+    border-radius: 8px;
+  }
+}

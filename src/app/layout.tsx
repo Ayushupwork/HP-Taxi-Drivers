@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit, Hind } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
+import FloatingMyCard from "@/components/FloatingMyCard";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -36,9 +37,13 @@ export default function RootLayout({
       lang="en"
       data-lang="en"
       className={`${outfit.variable} ${hind.variable}`}
+      suppressHydrationWarning
     >
-      <body>
-        <LanguageProvider>{children}</LanguageProvider>
+      <body suppressHydrationWarning>
+        <LanguageProvider>
+          {children}
+          <FloatingMyCard />
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -1,0 +1,700 @@
+@keyframes ddcSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ddcQrCalloutFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ddcQrCalloutFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ddc-spin {
+  animation: ddcSpin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+
+/* Outer Shell — Tight Visiting-Card Proportion (~576px Max Width) */
+.ddc-shell {
+  position: relative;
+  width: 100%;
+  max-width: 576px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.ddc-shell.is-in-modal {
+  max-width: 100%;
+}
+
+/* =========================================================
+   FIRST-TIME AUTO-HIDING ANIMATED QR ARROW CALLOUT
+   ========================================================= */
+.ddc-qr-callout-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 10px;
+  margin-bottom: -4px;
+  animation: ddcQrCalloutFadeIn 0.25s ease-out;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  cursor: pointer;
+}
+
+.ddc-qr-callout-row.is-fading {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+.ddc-qr-callout-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #0f172a;
+  border: 1.5px solid #facc15;
+  color: #fde047;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.3;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.35);
+  animation: ddcQrCalloutFloat 1.6s ease-in-out infinite;
+}
+
+.ddc-qr-callout-pill::after {
+  content: "";
+  position: absolute;
+  right: 28px;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background-color: #0f172a;
+  border-right: 1.5px solid #facc15;
+  border-bottom: 1.5px solid #facc15;
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ddc-qr-callout-row,
+  .ddc-qr-callout-pill {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   REAL CLEAN WHITE VISITING CARD SURFACE (NO DARK CARD)
+   ========================================================= */
+.ddc-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #fffef8 60%, #fffbeb 100%);
+  border: 1.5px solid #eab308;
+  border-radius: 18px;
+  padding-left: 6px;
+  color: #0f172a;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 38px -16px rgba(15, 23, 42, 0.16),
+    0 4px 12px -4px rgba(202, 138, 4, 0.14);
+}
+
+/* Left Vertical Yellow Accent Edge */
+.ddc-left-accent-stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: linear-gradient(180deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Subtle Diagonal Repeating Watermark (`hptaxidriver.com`) */
+.ddc-watermark-layer {
+  position: absolute;
+  inset: -45%;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  transform: rotate(-20deg);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.045;
+}
+
+.ddc-watermark-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+}
+
+.ddc-watermark-row:nth-child(even) {
+  transform: translateX(46px);
+}
+
+/* 1. Top Subtle Golden Branding Bar */
+.ddc-brand-topbar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 7px;
+  padding: 8.5px 16px;
+  background: linear-gradient(90deg, #fef9c3 0%, #fefce8 50%, #fef3c7 100%);
+  border-bottom: 1px solid #fde047;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  color: #713f12;
+  line-height: 1.25;
+}
+
+.ddc-brand-topbar strong {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.ddc-brand-shield {
+  color: #15803d;
+  flex-shrink: 0;
+}
+
+/* 2. Tight Two-Column Visiting Card Body */
+.ddc-body-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 166px;
+  gap: 16px;
+  align-items: center;
+  padding: 17px 17px 15px 15px;
+}
+
+.ddc-left-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 12px;
+}
+
+.ddc-identity-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.ddc-avatar-frame {
+  width: 82px;
+  height: 92px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid #eab308;
+  background-color: #fef9c3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.25);
+}
+
+.ddc-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ddc-avatar-initials {
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 0.04em;
+}
+
+.ddc-identity-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3.5px;
+}
+
+.ddc-driver-name {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.22;
+  margin: 0;
+  text-align: left;
+  word-break: break-word;
+}
+
+.ddc-driver-meta-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 5px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ddc-driver-meta-line svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.ddc-driver-meta-line.is-phone {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.ddc-plate-row {
+  margin-top: 3px;
+}
+
+.ddc-yellow-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #eab308 100%);
+  border: 1.8px solid #0f172a;
+  color: #0f172a;
+  padding: 3.5px 10px 3.5px 6px;
+  border-radius: 7px;
+  line-height: 1;
+  box-shadow: 0 3px 8px -3px rgba(202, 138, 4, 0.35);
+}
+
+.ddc-plate-ind {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.55rem;
+  font-weight: 900;
+  padding: 2px 4px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+}
+
+.ddc-yellow-plate strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+}
+
+/* Vehicle Showcase Row */
+.ddc-vehicle-strip {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background-color: #ffffff;
+  border: 1.5px solid #fde68a;
+  border-radius: 13px;
+  padding: 8px 11px;
+  box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.1);
+}
+
+.ddc-car-thumb {
+  width: 74px;
+  height: 53px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1.5px solid #eab308;
+  background-color: #fef9c3;
+  flex-shrink: 0;
+}
+
+.ddc-car-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ddc-vehicle-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+}
+
+.ddc-vehicle-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #a16207;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ddc-vehicle-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.28;
+  text-align: left;
+  word-break: break-word;
+}
+
+.ddc-profile-link {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  text-decoration: none;
+  margin-top: 1px;
+}
+
+.ddc-profile-link:hover {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+/* Right Side: Clean White QR Code Box */
+.ddc-qr-box {
+  background-color: #ffffff;
+  border: 1.5px solid #eab308;
+  border-radius: 15px;
+  padding: 9px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.18);
+}
+
+.ddc-qr-domain-top {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.ddc-qr-white-frame {
+  width: 132px;
+  height: 132px;
+  background-color: #ffffff;
+  border: 1.5px solid #fde047;
+  border-radius: 11px;
+  padding: 4px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ddc-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+}
+
+.ddc-qr-verified-bottom {
+  font-size: 0.63rem;
+  font-weight: 800;
+  color: #854d0e;
+  line-height: 1.2;
+}
+
+/* 3. Bottom Slim Footer Strip */
+.ddc-card-footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 16px;
+  background-color: #fef9c3;
+  border-top: 1px solid #fde047;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.3;
+}
+
+.ddc-card-footer strong {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+/* =========================================================
+   2 SIDE-BY-SIDE ACTION BUTTONS (SHARE WHATSAPP + COPY LINK)
+   ========================================================= */
+.ddc-actions-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.ddc-action-btn {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  font-size: 0.87rem;
+  font-weight: 800;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease,
+    border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ddc-action-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.ddc-action-btn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.ddc-action-btn.is-whatsapp {
+  background-color: #16a34a;
+  border: 1.5px solid #15803d;
+  color: #ffffff;
+  box-shadow: 0 10px 20px -10px rgba(22, 163, 74, 0.55);
+}
+
+.ddc-action-btn.is-whatsapp:hover:not(:disabled) {
+  background-color: #15803d;
+}
+
+.ddc-action-btn.is-copy {
+  background-color: #ffffff;
+  border: 1.8px solid #0f172a;
+  color: #0f172a;
+  box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.18);
+}
+
+.ddc-action-btn.is-copy:hover:not(:disabled) {
+  background-color: #fef9c3;
+  border-color: #ca8a04;
+}
+
+.ddc-action-btn.is-copy.is-copied {
+  background-color: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+
+.ddc-share-fallback-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background-color: #fffef5;
+  border: 1px solid #fde047;
+  border-radius: 11px;
+  padding: 8px 11px;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #713f12;
+  line-height: 1.45;
+}
+
+.ddc-share-fallback-note svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* =========================================================
+   MOBILE STACKING (<= 560px / <= 500px) — ZERO OVERFLOW
+   ========================================================= */
+@media (max-width: 560px) {
+  .ddc-qr-callout-row {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .ddc-qr-callout-pill::after {
+    right: 50%;
+    transform: translateX(50%) rotate(45deg);
+  }
+
+  .ddc-body-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 14px 13px 13px 12px;
+  }
+
+  .ddc-qr-box {
+    padding: 11px 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .ddc-shell {
+    gap: 10px;
+  }
+
+  .ddc-qr-callout-pill {
+    font-size: 11px;
+    padding: 5px 10px;
+    text-align: center;
+  }
+
+  .ddc-card {
+    border-radius: 16px;
+  }
+
+  .ddc-brand-topbar {
+    font-size: 10.5px;
+    padding: 7.5px 10px;
+    gap: 5px;
+  }
+
+  .ddc-avatar-frame {
+    width: 72px;
+    height: 80px;
+    border-radius: 13px;
+  }
+
+  .ddc-avatar-initials {
+    font-size: 18px;
+  }
+
+  .ddc-driver-name {
+    font-size: 16.5px;
+  }
+
+  .ddc-driver-meta-line {
+    font-size: 11.8px;
+  }
+
+  .ddc-yellow-plate {
+    padding: 3px 8px 3px 5px;
+    border-radius: 6px;
+  }
+
+  .ddc-yellow-plate strong {
+    font-size: 12px;
+  }
+
+  .ddc-vehicle-strip {
+    padding: 8px 9px;
+    border-radius: 11px;
+    gap: 9px;
+  }
+
+  .ddc-car-thumb {
+    width: 66px;
+    height: 48px;
+    border-radius: 8px;
+  }
+
+  .ddc-vehicle-eyebrow {
+    font-size: 9.8px;
+  }
+
+  .ddc-vehicle-name {
+    font-size: 12.5px;
+  }
+
+  .ddc-profile-link {
+    font-size: 11px;
+  }
+
+  .ddc-qr-white-frame {
+    width: 126px;
+    height: 126px;
+    border-radius: 10px;
+  }
+
+  .ddc-qr-domain-top {
+    font-size: 11px;
+  }
+
+  .ddc-qr-verified-bottom {
+    font-size: 10.2px;
+  }
+
+  .ddc-card-footer {
+    font-size: 10.5px;
+    padding: 7.5px 10px;
+  }
+
+  .ddc-actions-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ddc-action-btn {
+    min-height: 41px;
+    font-size: 11.8px;
+    padding: 9px 8px;
+    border-radius: 10px;
+    gap: 5px;
+  }
+
+  .ddc-share-fallback-note {
+    font-size: 11.2px;
+    padding: 7px 9px;
+  }
+}
