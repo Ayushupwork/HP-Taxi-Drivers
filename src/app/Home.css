@@ -102,13 +102,76 @@
 }
 
 .hero-lead {
-  max-width: 710px;
-  margin: 0 auto 30px;
-  font-size: 1.09rem;
+  max-width: 720px;
+  margin: 0 auto 24px;
+  font-size: 1.08rem;
   font-weight: 500;
   color: #0f172a;
-  opacity: 0.92;
+  opacity: 0.94;
   line-height: 1.65;
+}
+
+/* Hero CTA Buttons Row (Matches Warm Yellow Hero Theme) */
+.hero-cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 auto 24px;
+}
+
+.hero-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 48px;
+  background-color: #0f172a;
+  color: #facc15;
+  border: 2px solid #0f172a;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.15;
+  padding: 12px 24px;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hero-cta-primary:hover {
+  background-color: #1e293b;
+  border-color: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -8px rgba(15, 23, 42, 0.42);
+}
+
+.hero-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 48px;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.15;
+  padding: 12px 22px;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(15, 23, 42, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.hero-cta-secondary:hover {
+  background-color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* Command Search Bar */
@@ -1144,6 +1207,106 @@
 }
 
 /* =========================================================
+   3B. WHY JOIN HP TAXI DRIVERS SECTION (3 WHITE CARDS)
+   ========================================================= */
+.why-join-section {
+  background-color: #f8fafc;
+  padding: 88px 0 64px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.why-join-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.why-join-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 28px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.1);
+  transition: transform 0.24s ease, border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.why-join-card:hover {
+  transform: translateY(-4px);
+  border-color: #eab308;
+  box-shadow: 0 22px 40px -14px rgba(15, 23, 42, 0.16);
+}
+
+.why-join-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4.5px;
+  background: linear-gradient(90deg, #0f172a 0%, #eab308 55%, #facc15 100%);
+}
+
+.why-join-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.why-join-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background-color: #0f172a;
+  color: #facc15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.26);
+}
+
+.why-join-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fef9c3;
+  border: 1px solid #fde047;
+  color: #854d0e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.why-join-card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.why-join-card-num {
+  color: #ca8a04;
+}
+
+.why-join-card-desc {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* =========================================================
    4. FOUNDER'S MESSAGE (2-COLUMN EXECUTIVE SHOWCASE — INTACT)
    ========================================================= */
 .founder-section {
@@ -1568,16 +1731,6 @@
   gap: 4px;
 }
 
-.scene-star-pill {
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: #ca8a04;
-}
-
-.scene-driver-option.secondary .scene-star-pill {
-  color: #facc15;
-}
-
 .scene-match-tag {
   display: inline-flex;
   align-items: center;
@@ -1825,8 +1978,13 @@
   }
 
   .about-cards-grid,
-  .drivers-cards-grid {
+  .drivers-cards-grid,
+  .why-join-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .why-join-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .founder-showcase {
@@ -1930,7 +2088,8 @@
 
   .about-stats-right,
   .about-cards-grid,
-  .drivers-cards-grid {
+  .drivers-cards-grid,
+  .why-join-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1939,6 +2098,10 @@
   .founder-section,
   .how-section {
     padding: 64px 0 0;
+  }
+
+  .why-join-section {
+    padding: 56px 0 44px;
   }
 
   .founder-showcase {
@@ -2011,7 +2174,30 @@
   .hero-lead {
     font-size: 12.5px;
     line-height: 1.54;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+  }
+
+  .hero-cta-actions {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .hero-cta-primary,
+  .hero-cta-secondary {
+    min-height: 40px;
+    font-size: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border-width: 1.5px;
+    gap: 5px;
+  }
+
+  .hero-cta-secondary svg {
+    width: 13px;
+    height: 13px;
   }
 
   .hero-search-wrap {
@@ -2482,6 +2668,56 @@
     font-size: 12px;
   }
 
+  /* 3B. WHY JOIN HP TAXI DRIVERS SECTION (<= 500px) */
+  .why-join-section {
+    padding: 28px 0 24px;
+  }
+
+  .why-join-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .why-join-card {
+    padding: 16px 14px;
+    border-radius: 15px;
+  }
+
+  .why-join-card-accent {
+    height: 3.5px;
+  }
+
+  .why-join-card-head {
+    margin-bottom: 12px;
+  }
+
+  .why-join-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .why-join-icon-box svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .why-join-tag {
+    font-size: 10.5px;
+    padding: 4px 9px;
+  }
+
+  .why-join-card-title {
+    font-size: 14.5px;
+    line-height: 1.32;
+    margin-bottom: 6px;
+  }
+
+  .why-join-card-desc {
+    font-size: 12.5px;
+    line-height: 1.52;
+  }
+
   /* 4. FOUNDER'S MESSAGE SECTION — QUOTE -> FULL-WIDTH IMAGE -> CLEAN CAPTION */
   .founder-section {
     padding: 26px 0 0;
@@ -2673,10 +2909,6 @@
   .scene-driver-text span {
     font-size: 10.5px;
     margin-top: 2px;
-  }
-
-  .scene-star-pill {
-    font-size: 10.5px;
   }
 
   .scene-match-tag {

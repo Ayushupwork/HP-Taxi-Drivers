@@ -19,6 +19,9 @@ import {
   CheckCircle2,
   Navigation,
   Mountain,
+  Wallet,
+  Globe,
+  Zap,
 } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -114,6 +117,8 @@ export default function HomePage() {
   const [query, setQuery] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const driversSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -135,7 +140,11 @@ export default function HomePage() {
 
   // Scroll-triggered IntersectionObserver for vertical "How It Works" rows
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [visibleRows, setVisibleRows] = useState<boolean[]>([false, false, false]);
+  const [visibleRows, setVisibleRows] = useState<boolean[]>([
+    false,
+    false,
+    false,
+  ]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -245,7 +254,25 @@ export default function HomePage() {
 
   const aboutIcons = [MapPin, PhoneCall, ShieldCheck];
   const trustStatIcons = [MapPin, PhoneCall, ShieldCheck, Sparkles];
-  const whatsappPrefillEncoded = encodeURIComponent(t.topDrivers.whatsappPrefill);
+  const whyJoinIcons = [Wallet, Globe, Zap];
+  const whatsappPrefillEncoded = encodeURIComponent(
+    t.topDrivers.whatsappPrefill
+  );
+
+  const handleHeroFindTaxiClick = () => {
+    if (driversSectionRef.current) {
+      driversSectionRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    } else if (searchBoxRef.current) {
+      searchBoxRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      searchInputRef.current?.focus();
+    }
+  };
 
   return (
     <div className="page-wrapper">
@@ -253,7 +280,7 @@ export default function HomePage() {
       <ScrollTaxi />
 
       {/* ===================================================
-          1. HERO BANNER — DHAULADHAR MOUNTAINS & DRIVING TAXI
+          1. HERO BANNER — WARM YELLOW THEME & DHAULADHAR HIGHWAY
          =================================================== */}
       <section id="hero" className="hero-section" ref={heroSectionRef}>
         {/* Warm Himalayan Sun Halo */}
@@ -272,6 +299,21 @@ export default function HomePage() {
 
           <p className="hero-lead">{t.hero.subtitle}</p>
 
+          {/* Hero Primary & Secondary CTA Buttons */}
+          <div className="hero-cta-actions">
+            <Link href="/signup" className="hero-cta-primary">
+              <span>{t.hero.primaryCta}</span>
+            </Link>
+            <button
+              type="button"
+              onClick={handleHeroFindTaxiClick}
+              className="hero-cta-secondary"
+            >
+              <Search size={16} />
+              <span>{t.hero.secondaryCta}</span>
+            </button>
+          </div>
+
           {/* Elevated Command Search Bar */}
           <div className="hero-search-wrap" ref={searchBoxRef}>
             <form
@@ -286,6 +328,7 @@ export default function HomePage() {
                 <Search size={18} />
               </div>
               <input
+                ref={searchInputRef}
                 type="text"
                 value={query}
                 onChange={(e) => {
@@ -370,37 +413,22 @@ export default function HomePage() {
             />
           </svg>
 
-          {/* Layer 2: Main Snow-Capped Dhauladhar Peaks (3D Sunlit + Shaded Facets + Crisp White Snow Caps) */}
+          {/* Layer 2: Main Snow-Capped Dhauladhar Peaks */}
           <svg
             ref={midPeaksRef}
             className="dhauladhar-layer dhauladhar-mid"
             viewBox="0 0 1440 280"
             preserveAspectRatio="none"
           >
-            {/* Base Mountain Mass */}
             <path
               d="M0,235 L155,112 L290,196 L475,52 L665,192 L855,38 L1055,188 L1235,66 L1440,210 L1440,280 L0,280 Z"
               fill="#1E293B"
             />
-            {/* Shaded Right-Side 3D Mountain Slopes */}
-            <path
-              d="M155,112 L290,196 L195,280 L155,280 Z"
-              fill="#0F172A"
-            />
-            <path
-              d="M475,52 L665,192 L525,280 L475,280 Z"
-              fill="#0F172A"
-            />
-            <path
-              d="M855,38 L1055,188 L905,280 L855,280 Z"
-              fill="#0F172A"
-            />
-            <path
-              d="M1235,66 L1440,210 L1275,280 L1235,280 Z"
-              fill="#0F172A"
-            />
+            <path d="M155,112 L290,196 L195,280 L155,280 Z" fill="#0F172A" />
+            <path d="M475,52 L665,192 L525,280 L475,280 Z" fill="#0F172A" />
+            <path d="M855,38 L1055,188 L905,280 L855,280 Z" fill="#0F172A" />
+            <path d="M1235,66 L1440,210 L1275,280 L1235,280 Z" fill="#0F172A" />
 
-            {/* Crisp White Snow Caps — Peak 1 */}
             <path
               d="M155,112 L114,145 L134,142 L148,154 L155,143 L169,156 L181,144 L198,148 Z"
               fill="#FFFFFF"
@@ -410,7 +438,6 @@ export default function HomePage() {
               fill="#E2E8F0"
             />
 
-            {/* Crisp White Snow Caps — Peak 2 (High Dhauladhar Crest) */}
             <path
               d="M475,52 L412,101 L438,96 L456,114 L475,98 L496,118 L516,101 L542,106 Z"
               fill="#FFFFFF"
@@ -420,7 +447,6 @@ export default function HomePage() {
               fill="#CBD5E1"
             />
 
-            {/* Crisp White Snow Caps — Peak 3 (Main Dhauladhar Summit) */}
             <path
               d="M855,38 L782,94 L812,88 L834,110 L855,90 L880,114 L904,94 L934,100 Z"
               fill="#FFFFFF"
@@ -430,7 +456,6 @@ export default function HomePage() {
               fill="#CBD5E1"
             />
 
-            {/* Crisp White Snow Caps — Peak 4 */}
             <path
               d="M1235,66 L1176,110 L1202,105 L1219,122 L1235,107 L1255,124 L1273,109 L1298,114 Z"
               fill="#FFFFFF"
@@ -487,7 +512,6 @@ export default function HomePage() {
          =================================================== */}
       <section id="about" className="about-section">
         <div className="container">
-          {/* Top 2-Column Split: Narrative Left + Trust Highlights Grid Right */}
           <div className="about-split-top">
             <div className="about-intro-left">
               <span className="eyebrow-tag">
@@ -551,9 +575,13 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
-          3. TOP TAXI DRIVERS SECTION (REDESIGNED UNIFORM DIRECTORY CARDS)
+          3. TOP TAXI DRIVERS SECTION (UNIFORM DIRECTORY CARDS)
          =================================================== */}
-      <section id="top-drivers" className="drivers-section">
+      <section
+        id="top-drivers"
+        className="drivers-section"
+        ref={driversSectionRef}
+      >
         <div className="container">
           <div className="drivers-header-row">
             <div className="drivers-header-copy">
@@ -573,7 +601,6 @@ export default function HomePage() {
           <div className="drivers-cards-grid">
             {drivers.slice(0, 6).map((driver) => (
               <article key={driver.id} className="driver-booking-card">
-                {/* Card Header: Clean Photo Frame + Verified & Live Availability Only (No Stars) */}
                 <div className="driver-photo-frame-wrap">
                   <div className="driver-photo-aspect">
                     <img src={driver.photo} alt={driver.name[lang]} />
@@ -593,7 +620,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Card Body: Name + Exact Location + 3 Single-Line Spec Rows */}
                 <div className="driver-booking-body">
                   <div className="driver-name-block">
                     <h3 className="driver-booking-name">{driver.name[lang]}</h3>
@@ -605,7 +631,6 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  {/* 3 Sleek Full-Width Single-Line Horizontal Rows */}
                   <div className="driver-specs-list">
                     <div className="driver-spec-line">
                       <span className="driver-spec-key">
@@ -641,10 +666,12 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  {/* Card Footer: 3 High-Craft Action Buttons */}
                   <div className="driver-booking-footer">
                     <div className="driver-primary-actions">
-                      <a href={`tel:${driver.phone}`} className="btn-driver-call">
+                      <a
+                        href={`tel:${driver.phone}`}
+                        className="btn-driver-call"
+                      >
                         <PhoneCall size={15} className="btn-call-phone-icon" />
                         <span>{t.topDrivers.callBtn}</span>
                       </a>
@@ -673,9 +700,11 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Prominent Centered Bottom "View All Drivers ->" CTA */}
           <div className="drivers-bottom-cta-wrap">
-            <Link href="/drivers" className="drivers-view-all-btn drivers-view-all-bottom">
+            <Link
+              href="/drivers"
+              className="drivers-view-all-btn drivers-view-all-bottom"
+            >
               <span>{t.topDrivers.viewAll}</span>
               <ArrowRight size={18} />
             </Link>
@@ -686,12 +715,50 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
-          4. MESSAGE FROM THE FOUNDER (2-COLUMN EXECUTIVE SPLIT — INTACT)
+          3B. WHY JOIN HP TAXI DRIVERS ("HP Taxi Drivers पर ही क्यों जुड़ें?")
+         =================================================== */}
+      <section id="why-join" className="why-join-section">
+        <div className="container">
+          <div className="section-head-center">
+            <span className="eyebrow-tag">
+              <Sparkles size={14} />
+              <span>{t.whyJoin.badge}</span>
+            </span>
+            <h2 className="section-h2">{t.whyJoin.title}</h2>
+            <p className="section-sub">{t.whyJoin.subtitle}</p>
+          </div>
+
+          <div className="why-join-grid">
+            {t.whyJoin.cards.map((card, idx) => {
+              const IconComp = whyJoinIcons[idx] || ShieldCheck;
+              return (
+                <article key={card.num} className="why-join-card">
+                  <div className="why-join-card-accent" />
+                  <div className="why-join-card-head">
+                    <div className="why-join-icon-box">
+                      <IconComp size={23} />
+                    </div>
+                    <span className="why-join-tag">{card.tag}</span>
+                  </div>
+
+                  <h3 className="why-join-card-title">
+                    <span className="why-join-card-num">{card.num}</span>{" "}
+                    <span>{card.title}</span>
+                  </h3>
+                  <p className="why-join-card-desc">{card.desc}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================
+          4. MESSAGE FROM THE FOUNDER (2-COLUMN EXECUTIVE SPLIT)
          =================================================== */}
       <section id="founder" className="founder-section">
         <div className="container">
           <div className="founder-showcase">
-            {/* Left Side: Message & Signature */}
             <div className="founder-message-side">
               <div className="founder-top-meta">
                 <span className="founder-pill">{t.founder.badge}</span>
@@ -719,15 +786,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Side: Framed Founder Portrait */}
             <div className="founder-portrait-side">
               <div className="founder-portrait-wrapper">
                 <div className="founder-portrait-glow" />
                 <div className="founder-portrait-box">
-                  <img
-                    src="/images/founder.webp"
-                    alt={t.founder.photoAlt}
-                  />
+                  <img src="/images/founder.webp" alt={t.founder.photoAlt} />
                   <div className="founder-portrait-plate">
                     <strong>{t.founder.photoCaptionName}</strong>
                     <span>{t.founder.photoCaptionRole}</span>
@@ -744,7 +807,7 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
-          5. HOW IT WORKS (VERTICAL ONE-BY-ONE STORYTELLING ROWS — INTACT)
+          5. HOW IT WORKS (VERTICAL ONE-BY-ONE STORYTELLING ROWS)
          =================================================== */}
       <section id="how-it-works" className="how-section">
         <div className="container">
@@ -768,9 +831,9 @@ export default function HomePage() {
                     ref={(el) => {
                       rowRefs.current[idx] = el;
                     }}
-                    className={`how-story-row ${isFlipped ? "is-flipped" : ""} ${
-                      isVisible ? "is-revealed" : ""
-                    }`}
+                    className={`how-story-row ${
+                      isFlipped ? "is-flipped" : ""
+                    } ${isVisible ? "is-revealed" : ""}`}
                   >
                     {/* VISUAL SIDE */}
                     <div className="how-visual-col">
@@ -783,7 +846,9 @@ export default function HomePage() {
 
                         {idx === 0 && (
                           <div className="how-scene-search">
-                            <p className="scene-label">{t.howItWorks.visual1Label}</p>
+                            <p className="scene-label">
+                              {t.howItWorks.visual1Label}
+                            </p>
                             <div className="scene-search-input-mock">
                               <Search size={18} className="scene-search-icon" />
                               <span className="scene-typed-city">
@@ -810,7 +875,9 @@ export default function HomePage() {
 
                         {idx === 1 && (
                           <div className="how-scene-choose">
-                            <p className="scene-label">{t.howItWorks.visual2Header}</p>
+                            <p className="scene-label">
+                              {t.howItWorks.visual2Header}
+                            </p>
 
                             <div className="scene-driver-option selected">
                               <div className="scene-driver-avatar">
@@ -821,7 +888,6 @@ export default function HomePage() {
                                 <span>{t.howItWorks.visual2Car2}</span>
                               </div>
                               <div className="scene-driver-right">
-                                <span className="scene-star-pill">★ 4.8</span>
                                 <span className="scene-match-tag">
                                   {t.howItWorks.visual2Selected}
                                 </span>
@@ -837,7 +903,9 @@ export default function HomePage() {
                                 <span>{t.howItWorks.visual2Car1}</span>
                               </div>
                               <div className="scene-driver-right">
-                                <span className="scene-star-pill">★ 4.9</span>
+                                <span className="scene-match-tag">
+                                  {t.topDrivers.verifiedBadge}
+                                </span>
                               </div>
                             </div>
                           </div>
@@ -858,7 +926,8 @@ export default function HomePage() {
                             <div className="scene-highway-box">
                               <div className="scene-highway-endpoints">
                                 <span>
-                                  <MapPin size={13} /> {t.howItWorks.visual3From}
+                                  <MapPin size={13} />{" "}
+                                  {t.howItWorks.visual3From}
                                 </span>
                                 <span>
                                   <MapPin size={13} /> {t.howItWorks.visual3To}

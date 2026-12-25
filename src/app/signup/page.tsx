@@ -163,7 +163,7 @@ function SignupFormContent() {
             <span>{isHi ? "100% फ्री ड्राइवर अकाउंट" : "100% Free Driver Account"}</span>
           </span>
           <h1 className="driver-auth-title">
-            {isHi ? "नया ड्राइवर अकाउंट बनाएं" : "Create Driver Account"}
+            {isHi ? "नया ड्राइवर अकाउंट बनाएं" : "Create Free Driver Account"}
           </h1>
           <p className="driver-auth-subtitle">
             {isHi
@@ -308,7 +308,9 @@ function SignupFormContent() {
                 <>
                   <UserPlus size={16} />
                   <span>
-                    {isHi ? "फ्री ड्राइवर अकाउंट बनाएं" : "Create Driver Account"}
+                    {isHi
+                      ? "फ्री ड्राइवर अकाउंट बनाएं"
+                      : "Create Free Driver Account"}
                   </span>
                   <ArrowRight size={15} />
                 </>

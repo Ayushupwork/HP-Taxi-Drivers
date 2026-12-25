@@ -24,11 +24,13 @@ const translations = {
       toggleMenuAria: "Toggle navigation menu",
     },
     hero: {
-      badge: "Himachal Pradesh's #1 Direct Taxi Directory",
-      titleLine1: "Trusted Local Taxi Drivers",
-      titleHighlight: "Across All 12 Districts of Himachal",
+      badge: "Himachal's Own Direct Taxi Directory",
+      titleLine1: "No Commission.",
+      titleHighlight: "Direct Rides, Direct Earnings!",
       subtitle:
-        "From mountain villages to busy towns — Sarkaghat, Mandi, Kangra, Kullu, Manali, or Shimla. Find verified hill-experienced drivers near you and call or WhatsApp them directly with 0% commission.",
+        "A 100% free platform built exclusively for Himachal Pradesh taxi drivers. List your yellow-plate taxi here — tourists and local riders call or WhatsApp you directly.",
+      primaryCta: "+ Add Your Taxi (Free)",
+      secondaryCta: "Find a Taxi",
       searchPlaceholder: "Enter town, village, or district (e.g., Sarkaghat, Manali...)",
       searchBtn: "Find Drivers",
       popularLabel: "Quick districts:",
@@ -75,7 +77,7 @@ const translations = {
         },
         {
           num: "03",
-          badge: "EN & हिंदी Ready",
+          badge: "English & Hindi",
           title: "Easy for Everyone",
           desc: "Fast, lightweight, and effortless on any smartphone. Switch between English and Hindi in one tap and connect via direct Phone Call or WhatsApp in seconds.",
           highlight: "No Login Required for Riders",
@@ -101,6 +103,32 @@ const translations = {
       viewDetailsBtn: "View Details",
       whatsappPrefill:
         "Hello, I found your taxi contact on hptaxidriver.com and would like to inquire about a ride.",
+    },
+    whyJoin: {
+      badge: "A Platform Built for Drivers",
+      title: "Why Join HP Taxi Drivers?",
+      subtitle:
+        "No agents, no booking commission — keep 100% of your hard-earned fare.",
+      cards: [
+        {
+          num: "01.",
+          tag: "0% Commission",
+          title: "Zero Commission Cut",
+          desc: "No 20–30% cut like big apps. Riders call your number directly.",
+        },
+        {
+          num: "02.",
+          tag: "Direct Bookings",
+          title: "Tourist & Local Rides",
+          desc: "Tourists from Delhi, Chandigarh, and Punjab can book your cab directly.",
+        },
+        {
+          num: "03.",
+          tag: "Quick & Free",
+          title: "Ready in 2 Minutes",
+          desc: "Just add your name, photo, vehicle details, and yellow plate number — done!",
+        },
+      ],
     },
     founder: {
       badge: "Message from the Founder",
@@ -153,10 +181,10 @@ const translations = {
         {
           num: "02",
           title: "Choose Your Driver",
-          desc: "Review real vehicle details before you call — check whether you need a 4-seater sedan or a 7-seater Innova/Ertiga for family luggage, along with driver rating, hill experience, and live availability.",
+          desc: "Review real vehicle details before you call — check whether you need a 4-seater sedan or a 7-seater Innova/Ertiga for family luggage, along with yellow commercial plate details, hill experience, and live availability.",
           points: [
-            "Clear vehicle model, seating capacity & route specialties",
-            "Verified badge, ratings & years of mountain driving",
+            "Clear vehicle model, seating capacity & commercial yellow plate",
+            "Verified badge, real car photos & years of mountain driving",
           ],
         },
         {
@@ -232,18 +260,44 @@ const translations = {
         "We couldn't find the driver profile you were looking for. Browse all verified Himachal drivers below.",
       browseAllBtn: "Browse All Drivers",
       verifiedOperator: "Verified HP Taxi Operator",
+      yellowPlateBadgeTag: "Commercial Yellow Plate",
+      locationPillLabel: "Location:",
+      galleryEyebrow: "Verified Taxi Inspection",
+      galleryHeading: "Vehicle Photos",
+      gallerySubtitle:
+        "Inspect the real commercial taxi, yellow number plate, and cabin interior before you call.",
+      photoFrontLabel: "Front View",
+      photoBackLabel: "Back View",
+      photoInteriorLabel: "Interior View",
+      tapToZoomLabel: "Click to Zoom",
+      closeModalLabel: "Close photo preview",
       aboutHeading: "About the Driver",
+      verifiedStatusLabel: "Commercial Status",
+      verifiedStatusValue: "Verified Yellow-Plate Taxi",
+      primaryBaseLabel: "Operating Base",
+      unionLabel: "Taxi Union",
       vehicleInfoHeading: "Vehicle & Comfort Details",
-      routesHeading: "Popular Routes Covered",
-      directContactHeading: "Book Directly — Zero Commission",
-      directContactDesc:
-        "Call or message directly on WhatsApp to check availability, pickup timing, and fare.",
       vehicleModelLabel: "Vehicle Model",
-      vehicleNoLabel: "Registration Area",
+      vehicleNoLabel: "Yellow Plate No.",
       seatingLabel: "Seating Capacity",
       experienceLabel: "Hill Driving Experience",
       languagesLabel: "Languages Spoken",
-      completedTripsLabel: "Completed Trips",
+      comfortPointPlatePrefix: "Verified Yellow-Plate Commercial Taxi",
+      comfortPointCabinSuffix: "Capacity & Clean Spacious Cabin",
+      comfortPointHillPrefix: "Experienced Himachal Hill Driver",
+      comfortPointTrips:
+        "Ideal for Local, Family, Hospital, Airport & Outstation Trips",
+      directContactBadge: "0% Commission • Direct Owner Contact",
+      directContactHeading: "Direct Booking — 0% Commission",
+      directContactDesc:
+        "No middlemen and no hidden app charges. 100% of your fare goes directly to the driver — call or WhatsApp now to confirm availability and fare.",
+      safetyHeading: "Quick Safety & Trust Tips",
+      safetyTip1:
+        "Confirm your pickup point, travel timing, and total fare directly with the driver on call.",
+      safetyTip2Prefix: "Verify the yellow commercial number plate",
+      safetyTip2Suffix: "when your taxi arrives.",
+      safetyTip3:
+        "Always speak directly with the registered driver — zero agents or middlemen.",
       callNowBtn: "Call Driver",
       whatsappNowBtn: "Chat on WhatsApp",
     },
@@ -290,13 +344,36 @@ const translations = {
       ],
     },
     dailyCabsPage: {
-      badge: "Regular Intercity Routes",
+      badge: "Empty Return & Scheduled Intercity Cabs",
       title: "Himachal Daily Cabs",
       subtitle:
-        "Regular daily intercity cab services connecting Himachal towns like Sarkaghat, Mandi, and Hamirpur directly with Chandigarh, Shimla, and Delhi.",
-      comingSoonTitle: "Coming Soon",
-      comingSoonNote:
-        "Regular daily cab routes across Himachal Pradesh will be live soon.",
+        "Find scheduled daily cabs and empty-return taxis across Himachal Pradesh, Chandigarh, and Delhi. Contact drivers directly with 0% commission.",
+      fromLabel: "From Location",
+      fromPlaceholder: "e.g., Sarkaghat, Mandi, Manali",
+      toLabel: "To Location",
+      toPlaceholder: "e.g., Chandigarh, Shimla, Delhi",
+      dateLabel: "Travel Date (Optional)",
+      searchBtn: "Search Cabs",
+      clearBtn: "Clear",
+      showingPrefix: "Showing",
+      showingSuffix: "available daily cabs",
+      seatsEmptySuffix: "Seats Empty",
+      seatEmptySingular: "Seat Empty",
+      bookedLabel: "Booked",
+      totalLabel: "Total",
+      driverLabel: "Driver",
+      directNegotiationNote:
+        "Call or WhatsApp directly to confirm seat & fare.",
+      callDriverBtn: "Call Driver",
+      whatsappBtn: "WhatsApp",
+      driverProfileBtn: "Driver Profile",
+      loadingMsg: "Loading upcoming Daily Cabs...",
+      emptyTitle: "No Open Daily Cabs Found",
+      emptyDesc:
+        "No scheduled cabs match your route or date right now. Try clearing filters or browse our full directory of verified Himachal taxi drivers.",
+      browseAllDriversBtn: "Browse All Taxi Drivers",
+      driverPromptText: "Are you a taxi driver with an upcoming trip or empty return?",
+      driverListCabBtn: "List Your Daily Cab (Free)",
     },
     aboutPage: {
       bannerBadge: "Devbhoomi's Direct Taxi Network",
@@ -378,6 +455,9 @@ const translations = {
       messageLabel: "Message",
       messagePlaceholder: "Write your query or message here...",
       submitBtn: "Submit Message",
+      submittingBtn: "Sending Message...",
+      submitErrorMsg:
+        "Could not send your message right now. Please check your connection or call us directly.",
       errors: {
         firstName: "Please enter your first name.",
         lastName: "Please enter your last name.",
@@ -388,7 +468,7 @@ const translations = {
       },
       thankYouTitle: "Thank You! Message Received",
       thankYouDesc:
-        "Thank you for reaching out to HP Taxi Drivers. Your message has been received and we will respond to you soon.",
+        "Thank you! Your message has been received. We will contact you shortly.",
       sendAnotherBtn: "Send Another Message",
     },
     registerPage: {
@@ -600,11 +680,13 @@ const translations = {
       toggleMenuAria: "नेविगेशन मेनू खोलें या बंद करें",
     },
     hero: {
-      badge: "हिमाचल प्रदेश की #1 सीधी टैक्सी डायरेक्टरी",
-      titleLine1: "हिमाचल के सभी 12 ज़िलों में खोजें",
-      titleHighlight: "विश्वसनीय लोकल टैक्सी ड्राइवर",
+      badge: "हिमाचल की अपनी डायरेक्ट टैक्सी डायरेक्टरी",
+      titleLine1: "अब कोई कमीशन नहीं।",
+      titleHighlight: "सीधी सवारी, सीधा पैसा!",
       subtitle:
-        "गाँव हो या शहर — सरकाघाट, मंडी, कांगड़ा, कुल्लू, मनाली या शिमला। बिना किसी एजेंट या कमीशन के अपने नज़दीकी अनुभवी टैक्सी ड्राइवर का नंबर खोजें और सीधे कॉल या व्हाट्सएप करें।",
+        "सिर्फ़ हिमाचल के टैक्सी ड्राइवर भाइयों के लिए बनाया गया 100% फ्री प्लेटफ़ॉर्म। अपनी पीली नंबर प्लेट गाड़ी यहाँ जोड़ें — टूरिस्ट और लोकल सवारी सीधे आपको कॉल या WhatsApp करेगी।",
+      primaryCta: "+ अपनी टैक्सी जोड़ें (Free)",
+      secondaryCta: "टैक्सी खोजें",
       searchPlaceholder: "गाँव, शहर या ज़िले का नाम लिखें (जैसे: सरकाघाट, मनाली...)",
       searchBtn: "ड्राइवर खोजें",
       popularLabel: "प्रमुख क्षेत्र:",
@@ -617,7 +699,7 @@ const translations = {
       ],
       stats: [
         { value: "सभी 12 ज़िले", label: "पूरे हिमाचल में नेटवर्क" },
-        { value: "0% कमीशन", label: "सीधे ड्राइवर से किराया तय करें" },
+        { value: "0% कमीशन", label: "पूरा किराया सीधे ड्राइवर को" },
         { value: "24/7 सुविधा", label: "तुरंत कॉल एवं व्हाट्सएप" },
       ],
     },
@@ -625,7 +707,7 @@ const translations = {
       eyebrow: "हिमाचल प्रदेश के लिए समर्पित",
       title: "हम कौन हैं",
       leadTitle: "हिमाचल के हर गाँव और शहर को सीधे भरोसेमंद लोकल टैक्सी ड्राइवरों से जोड़ने वाला प्लेटफ़ॉर्म",
-      desc: "एचपी टैक्सी ड्राइवर्स (hptaxidriver.com) हिमाचल के आम नागरिकों, परिवारों, अस्पताल जाने वाले मरीजों और पर्यटकों को सभी 12 ज़िलों के सत्यापित लोकल टैक्सी मालिकों से सीधे जोड़ता है — बिना किसी बिचौलिए या अतिरिक्त शुल्क के।",
+      desc: "एचपी टैक्सी ड्राइवर्स हिमाचल के आम नागरिकों, परिवारों, अस्पताल जाने वाले मरीजों और पर्यटकों को सभी 12 ज़िलों के सत्यापित लोकल टैक्सी मालिकों से सीधे जोड़ता है — बिना किसी बिचौलिए या अतिरिक्त शुल्क के।",
       subNote: "देवभूमि हिमाचल के यात्रियों और मेहनती टैक्सी ड्राइवर भाइयों के लिए निर्मित।",
       trustStats: [
         { value: "12 ज़िले", label: "पूरे हिमाचल में कवरेज" },
@@ -651,9 +733,9 @@ const translations = {
         },
         {
           num: "03",
-          badge: "EN और हिंदी सुविधा",
+          badge: "हिंदी व अंग्रेज़ी सुविधा",
           title: "सबके लिए आसान",
-          desc: "हर स्मार्टफोन पर तेज़ और बेहद सरल। एक क्लिक में हिंदी या अंग्रेज़ी भाषा बदलें और बिना किसी लॉगिन के तुरंत कॉल या व्हाट्सएप करें।",
+          desc: "हर मोबाइल फ़ोन पर तेज़ और बेहद सरल। एक क्लिक में हिंदी या अंग्रेज़ी भाषा बदलें और बिना किसी लॉगिन के तुरंत कॉल या व्हाट्सएप करें।",
           highlight: "यात्रियों के लिए लॉगिन ज़रूरी नहीं",
         },
       ],
@@ -678,20 +760,46 @@ const translations = {
       whatsappPrefill:
         "नमस्ते, मुझे आपका टैक्सी नंबर hptaxidriver.com से मिला है। मुझे यात्रा के लिए टैक्सी की जानकारी चाहिए।",
     },
+    whyJoin: {
+      badge: "ड्राइवर भाइयों का अपना प्लेटफ़ॉर्म",
+      title: "HP Taxi Drivers पर ही क्यों जुड़ें?",
+      subtitle:
+        "न कोई एजेंट, न कोई बुकिंग कमीशन — आपकी मेहनत की पूरी कमाई सीधी आपके पास।",
+      cards: [
+        {
+          num: "01.",
+          tag: "0% कट • 100% कमाई",
+          title: "जेब पर कोई कट नहीं",
+          desc: "बड़ी ऐप्स की तरह 20–30% कमीशन नहीं। सवारी का फ़ोन सीधा आपके नंबर पर।",
+        },
+        {
+          num: "02.",
+          tag: "सीधी बुकिंग",
+          title: "टूरिस्ट और लोकल दोनों सवारी",
+          desc: "दिल्ली, चंडीगढ़ और पंजाब से आने वाले टूरिस्ट सीधे यहाँ से गाड़ी बुक कर सकते हैं।",
+        },
+        {
+          num: "03.",
+          tag: "आसान व मुफ़्त",
+          title: "2 मिनट में प्रोफ़ाइल तैयार",
+          desc: "बस नाम, फ़ोटो, गाड़ी की डिटेल और पीली प्लेट नंबर डालें — बस हो गया काम!",
+        },
+      ],
+    },
     founder: {
       badge: "संस्थापक का संदेश",
       title: "मैंने एचपी टैक्सी ड्राइवर्स क्यों बनाया",
       para1:
         "“हिमाचल में रहते हुए मैंने करीब से देखा है कि हमारे गाँवों और छोटे कस्बों में ज़रूरत पड़ने पर समय पर भरोसेमंद टैक्सी ढूँढना कितना कठिन होता है। चाहे किसी मरीज को तुरंत अस्पताल ले जाना हो, सुबह जल्दी स्टेशन पहुँचना हो या परिवार के साथ सुरक्षित यात्रा करनी हो — लोगों के पास केवल एक-दो नंबर होते हैं और वे व्यस्त हों तो परेशानी बढ़ जाती है।”",
       para2:
-        "“मैंने hptaxidriver.com इसलिए बनाया ताकि हिमाचल का कोई भी व्यक्ति कुछ ही सेकंड में अपने नज़दीकी सत्यापित टैक्सी ड्राइवर का नंबर निकाल सके — और हमारे मेहनती ड्राइवर भाई बिल्कुल फ्री में अपनी गाड़ी रजिस्टर करके बिना किसी एजेंट या कमीशन के सीधे ग्राहकों से जुड़ सकें।”",
+        "“मैंने यह प्लेटफ़ॉर्म इसलिए बनाया ताकि हिमाचल का कोई भी व्यक्ति कुछ ही सेकंड में अपने नज़दीकी सत्यापित टैक्सी ड्राइवर का नंबर निकाल सके — और हमारे मेहनती ड्राइवर भाई बिल्कुल मुफ़्त में अपनी गाड़ी रजिस्टर करके बिना किसी एजेंट या कमीशन के सीधे ग्राहकों से जुड़ सकें।”",
       name: "आयुष ठाकुर",
-      role: "संस्थापक, एचपी टैक्सी ड्राइवर्स (hptaxidriver.com)",
-      signatureLine: "आयुष ठाकुर — संस्थापक, एचपी टैक्सी ड्राइवर्स (hptaxidriver.com)",
+      role: "संस्थापक, एचपी टैक्सी ड्राइवर्स",
+      signatureLine: "आयुष ठाकुर — संस्थापक, एचपी टैक्सी ड्राइवर्स",
       email: "founder@hptaxidriver.com",
       location: "हिमाचल प्रदेश, भारत",
       photoCaptionName: "आयुष ठाकुर",
-      photoCaptionRole: "संस्थापक • hptaxidriver.com",
+      photoCaptionRole: "संस्थापक • एचपी टैक्सी ड्राइवर्स",
       mobileCaption: "आयुष ठाकुर — संस्थापक, एचपी टैक्सी ड्राइवर्स",
       photoAlt: "आयुष ठाकुर - संस्थापक, एचपी टैक्सी ड्राइवर्स",
     },
@@ -729,10 +837,10 @@ const translations = {
         {
           num: "02",
           title: "अपना ड्राइवर चुनें",
-          desc: "कॉल करने से पहले गाड़ी और ड्राइवर की पूरी जानकारी जांचें — परिवार व सामान के अनुसार 4-सीटर सेडान या 7-सीटर इनोवा/अर्टिगा, ड्राइवर की रेटिंग, पहाड़ी अनुभव और लाइव उपलब्धता देखें।",
+          desc: "कॉल करने से पहले गाड़ी और ड्राइवर की पूरी जानकारी जांचें — परिवार व सामान के अनुसार 4-सीटर सेडान या 7-सीटर इनोवा/अर्टिगा, पीली कमर्शियल नंबर प्लेट, पहाड़ी अनुभव और लाइव उपलब्धता देखें।",
           points: [
-            "गाड़ी का मॉडल, सीट क्षमता और प्रमुख रूट की स्पष्ट जानकारी",
-            "सत्यापित बैज, स्टार रेटिंग और पहाड़ी ड्राइविंग अनुभव",
+            "गाड़ी का मॉडल, सीट क्षमता और पीली नंबर प्लेट की स्पष्ट जानकारी",
+            "सत्यापित बैज, गाड़ी की असली तस्वीरें और पहाड़ी ड्राइविंग अनुभव",
           ],
         },
         {
@@ -808,20 +916,46 @@ const translations = {
         "आप जिस ड्राइवर प्रोफ़ाइल को खोज रहे हैं वह उपलब्ध नहीं है। नीचे सभी सत्यापित ड्राइवर देखें।",
       browseAllBtn: "सभी ड्राइवर देखें",
       verifiedOperator: "सत्यापित एचपी टैक्सी चालक",
+      yellowPlateBadgeTag: "पीली कमर्शियल प्लेट",
+      locationPillLabel: "स्थान:",
+      galleryEyebrow: "सत्यापित टैक्सी निरीक्षण",
+      galleryHeading: "गाड़ी की तस्वीरें",
+      gallerySubtitle:
+        "कॉल करने से पहले असली कमर्शियल टैक्सी, पीली नंबर प्लेट और अंदर के केबिन की साफ़ तस्वीरें देखें।",
+      photoFrontLabel: "आगे से",
+      photoBackLabel: "पीछे से",
+      photoInteriorLabel: "अंदर से",
+      tapToZoomLabel: "बड़ा करके देखें",
+      closeModalLabel: "फ़ोटो बंद करें",
       aboutHeading: "ड्राइवर का परिचय",
+      verifiedStatusLabel: "कमर्शियल स्थिति",
+      verifiedStatusValue: "सत्यापित पीली नंबर प्लेट टैक्सी",
+      primaryBaseLabel: "प्रमुख स्थान",
+      unionLabel: "टैक्सी यूनियन",
       vehicleInfoHeading: "गाड़ी एवं सुविधा विवरण",
-      routesHeading: "प्रमुख यात्रा रूट",
-      directContactHeading: "सीधे बुक करें — 0% कमीशन",
-      directContactDesc:
-        "उपलब्धता, पिकअप समय और किराया तय करने के लिए सीधे कॉल या व्हाट्सएप करें।",
       vehicleModelLabel: "गाड़ी का मॉडल",
-      vehicleNoLabel: "पंजीकरण नंबर",
+      vehicleNoLabel: "पीली प्लेट नंबर",
       seatingLabel: "बैठने की क्षमता",
       experienceLabel: "पहाड़ी ड्राइविंग अनुभव",
       languagesLabel: "बोली जाने वाली भाषाएं",
-      completedTripsLabel: "कुल सफल यात्राएं",
-      callNowBtn: "कॉल करें",
-      whatsappNowBtn: "व्हाट्सएप चैट",
+      comfortPointPlatePrefix: "सत्यापित पीली नंबर प्लेट कमर्शियल टैक्सी",
+      comfortPointCabinSuffix: "क्षमता एवं साफ़ आरामदायक केबिन",
+      comfortPointHillPrefix: "अनुभवी हिमाचल पहाड़ी ड्राइवर",
+      comfortPointTrips:
+        "लोकल, पारिवारिक, अस्पताल, एयरपोर्ट एवं बाहरी यात्राओं के लिए उत्तम",
+      directContactBadge: "0% कमीशन • सीधा ड्राइवर संपर्क",
+      directContactHeading: "सीधी बुकिंग — 0% कमीशन",
+      directContactDesc:
+        "कोई बिचौलिया नहीं और कोई छुपा ऐप शुल्क नहीं। आपका 100% किराया सीधे ड्राइवर को जाता है — उपलब्धता और किराया तय करने के लिए अभी कॉल या व्हाट्सएप करें।",
+      safetyHeading: "सुरक्षित यात्रा के लिए सुझाव",
+      safetyTip1:
+        "कॉल पर ड्राइवर से पिकअप स्थान, यात्रा का समय और कुल किराया पहले ही स्पष्ट तय कर लें।",
+      safetyTip2Prefix: "गाड़ी आने पर पीली कमर्शियल नंबर प्लेट",
+      safetyTip2Suffix: "अवश्य जांच लें।",
+      safetyTip3:
+        "हमेशा पंजीकृत ड्राइवर से सीधे बात करें — किसी एजेंट या बिचौलिए की आवश्यकता नहीं है।",
+      callNowBtn: "ड्राइवर को कॉल करें",
+      whatsappNowBtn: "व्हाट्सएप पर बात करें",
     },
     privacyPage: {
       badge: "गोपनीयता एवं विश्वास",
@@ -866,13 +1000,36 @@ const translations = {
       ],
     },
     dailyCabsPage: {
-      badge: "नियमित इंटरसिटी रूट",
+      badge: "खाली वापसी एवं शेड्यूल्ड इंटरसिटी कैब",
       title: "हिमाचल डेली कैब सेवा",
       subtitle:
-        "सरकाघाट, मंडी और हमीरपुर जैसे हिमाचल के शहरों से चंडीगढ़, शिमला और दिल्ली के लिए नियमित दैनिक कैब रूट।",
-      comingSoonTitle: "जल्द आ रहा है",
-      comingSoonNote:
-        "हिमाचल प्रदेश के नियमित डेली कैब रूट जल्द ही लाइव किए जाएंगे।",
+        "हिमाचल प्रदेश, चंडीगढ़ और दिल्ली के बीच चलने वाली दैनिक शेड्यूल्ड कैब और खाली वापसी टैक्सियाँ खोजें। बिना किसी कमीशन के सीधे ड्राइवर से बात करें।",
+      fromLabel: "कहाँ से (From)",
+      fromPlaceholder: "जैसे: सरकाघाट, मंडी, मनाली",
+      toLabel: "कहाँ तक (To)",
+      toPlaceholder: "जैसे: चंडीगढ़, शिमला, दिल्ली",
+      dateLabel: "यात्रा की तारीख (वैकल्पिक)",
+      searchBtn: "कैब खोजें",
+      clearBtn: "रीसेट करें",
+      showingPrefix: "कुल",
+      showingSuffix: "उपलब्ध डेली कैब",
+      seatsEmptySuffix: "सीटें खाली",
+      seatEmptySingular: "सीट खाली",
+      bookedLabel: "बुक",
+      totalLabel: "कुल",
+      driverLabel: "ड्राइवर",
+      directNegotiationNote:
+        "सीट और किराया तय करने के लिए सीधे कॉल या व्हाट्सएप करें।",
+      callDriverBtn: "ड्राइवर को कॉल करें",
+      whatsappBtn: "व्हाट्सएप",
+      driverProfileBtn: "ड्राइवर प्रोफ़ाइल",
+      loadingMsg: "आगामी डेली कैब लोड हो रही हैं...",
+      emptyTitle: "कोई खुली डेली कैब नहीं मिली",
+      emptyDesc:
+        "इस रूट या तारीख पर अभी कोई शेड्यूल्ड कैब उपलब्ध नहीं है। फ़िल्टर हटाकर देखें या सभी सत्यापित हिमाचल टैक्सी ड्राइवरों से संपर्क करें।",
+      browseAllDriversBtn: "सभी टैक्सी ड्राइवर देखें",
+      driverPromptText: "क्या आप टैक्सी ड्राइवर हैं और आपकी गाड़ी किसी रूट पर जा रही है?",
+      driverListCabBtn: "अपनी डेली कैब जोड़ें (फ्री)",
     },
     aboutPage: {
       bannerBadge: "देवभूमि का सीधा टैक्सी नेटवर्क",
@@ -954,6 +1111,9 @@ const translations = {
       messageLabel: "संदेश",
       messagePlaceholder: "अपना सवाल या संदेश यहाँ लिखें...",
       submitBtn: "संदेश भेजें",
+      submittingBtn: "संदेश भेजा जा रहा है...",
+      submitErrorMsg:
+        "अभी आपका संदेश भेजा नहीं जा सका। कृपया इंटरनेट कनेक्शन जाँचें या हमें सीधे कॉल करें।",
       errors: {
         firstName: "कृपया अपना पहला नाम दर्ज करें।",
         lastName: "कृपया अपना उपनाम दर्ज करें।",
@@ -964,7 +1124,7 @@ const translations = {
       },
       thankYouTitle: "धन्यवाद! आपका संदेश प्राप्त हो गया है",
       thankYouDesc:
-        "एचपी टैक्सी ड्राइवर्स से संपर्क करने के लिए धन्यवाद। आपका संदेश हमें मिल गया है और हम जल्द ही आपसे जुड़ेंगे।",
+        "धन्यवाद! आपका संदेश प्राप्त हो गया है। हम जल्द ही आपसे संपर्क करेंगे।",
       sendAnotherBtn: "नया संदेश भेजें",
     },
     registerPage: {

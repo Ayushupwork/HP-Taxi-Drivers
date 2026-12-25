@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import {
+  AlertTriangle,
   ArrowUpRight,
   CheckCircle2,
+  Loader2,
   Mail,
   MapPin,
   PhoneCall,
@@ -15,6 +17,7 @@ import Footer from "@/components/Footer/Footer";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import PageBanner from "@/components/PageBanner/PageBanner";
 import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Contact.css";
 
@@ -53,6 +56,8 @@ export default function ContactPage() {
 
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedName, setSubmittedName] = useState<string | null>(null);
 
   const handleChange = (
@@ -60,6 +65,9 @@ export default function ContactPage() {
     nextValue: string
   ) => {
     setValues((prev) => ({ ...prev, [field]: nextValue }));
+    if (submitError) {
+      setSubmitError(null);
+    }
     if (errors[field]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -94,20 +102,59 @@ export default function ContactPage() {
     return nextErrors;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setSubmitError(null);
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
-    setErrors({});
-    setSubmittedName(values.firstName.trim());
+
+    if (!isSupabaseConfigured) {
+      setSubmitError(c.submitErrorMsg);
+      return;
+    }
+
+    setIsSubmitting(true);
+    const senderFirstName = values.firstName.trim();
+
+    try {
+      const { error } = await supabase.from("contact_messages").insert([
+        {
+          first_name: senderFirstName,
+          last_name: values.lastName.trim(),
+          phone: values.phone.trim(),
+          whatsapp: values.whatsapp.trim() || null,
+          email: values.email.trim() || null,
+          message: values.message.trim(),
+        },
+      ]);
+
+      if (error) {
+        setSubmitError(`${c.submitErrorMsg} (${error.message})`);
+        setIsSubmitting(false);
+        return;
+      }
+
+      setValues(INITIAL_VALUES);
+      setErrors({});
+      setSubmitError(null);
+      setIsSubmitting(false);
+      setSubmittedName(senderFirstName);
+    } catch {
+      setSubmitError(c.submitErrorMsg);
+      setIsSubmitting(false);
+    }
   };
 
   const handleSendAnother = () => {
     setValues(INITIAL_VALUES);
     setErrors({});
+    setSubmitError(null);
+    setIsSubmitting(false);
     setSubmittedName(null);
   };
 
@@ -373,11 +420,34 @@ export default function ContactPage() {
                         )}
                       </div>
 
+                      {submitError && (
+                        <div
+                          className="contact-submit-error contact-field-full"
+                          role="alert"
+                        >
+                          <AlertTriangle size={17} />
+                          <span>{submitError}</span>
+                        </div>
+                      )}
+
                       {/* 7. Submit Button */}
                       <div className="contact-form-actions">
-                        <button type="submit" className="contact-submit-btn">
-                          <Send size={16} />
-                          <span>{c.submitBtn}</span>
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="contact-submit-btn"
+                        >
+                          {isSubmitting ? (
+                            <>
+                              <Loader2 size={16} className="contact-spin" />
+                              <span>{c.submittingBtn}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Send size={16} />
+                              <span>{c.submitBtn}</span>
+                            </>
+                          )}
                         </button>
                       </div>
                     </form>

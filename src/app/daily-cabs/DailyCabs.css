@@ -1,98 +1,884 @@
+@keyframes dcSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dc-spin {
+  animation: dcSpin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+
 .daily-cabs-main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
+  background-color: #f8fafc;
 }
 
-.daily-cabs-coming-soon {
+.daily-cabs-body {
   flex: 1;
+  padding: 40px 0 0;
+}
+
+/* =========================================================
+   TOP SEARCH & FILTER BAR
+   ========================================================= */
+.dc-filter-card {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-top: 4px solid #facc15;
+  border-radius: 20px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.1);
+}
+
+.dc-filter-form {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.95fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.dc-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dc-filter-field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dc-filter-field label svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.dc-filter-field input {
+  width: 100%;
+  height: 46px;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 0 13px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.dc-filter-field input::placeholder {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.dc-filter-field input:focus {
+  background-color: #ffffff;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.32);
+}
+
+.dc-filter-actions {
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+.dc-search-btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding: 84px 0 96px;
-  background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
-}
-
-.coming-soon-card {
-  max-width: 540px;
-  margin: 0 auto;
   text-align: center;
-  background-color: #ffffff;
-  border: 1.5px solid #fde047;
-  border-radius: 26px;
-  padding: 48px 36px;
-  box-shadow: 0 18px 42px -14px rgba(15, 23, 42, 0.1),
-    0 4px 12px rgba(15, 23, 42, 0.04);
+  gap: 7px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 11px;
+  background-color: #0f172a;
+  border: 2px solid #0f172a;
+  color: #facc15;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
 }
 
-.coming-soon-icon {
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 18px;
-  border-radius: 18px;
+.dc-search-btn:hover {
+  background-color: #facc15;
+  border-color: #ca8a04;
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+.dc-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 46px;
+  padding: 0 15px;
+  border-radius: 11px;
+  background-color: #fef9c3;
+  border: 1.5px solid #eab308;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dc-clear-btn:hover {
+  background-color: #fde047;
+}
+
+/* =========================================================
+   TOOLBAR & EMPTY / LOADING STATES
+   ========================================================= */
+.dc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dc-count-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0;
+}
+
+.dc-count-text strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.dc-driver-list-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background-color: #fef9c3;
+  border: 1.5px solid #eab308;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.dc-driver-list-pill:hover {
+  background-color: #facc15;
+  transform: translateY(-1px);
+}
+
+.dc-state-card {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 46px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.08);
+}
+
+.dc-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
   background-color: #0f172a;
   color: #facc15;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.28);
 }
 
-.coming-soon-heading {
-  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+.dc-state-card h2 {
+  font-size: 1.35rem;
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 10px;
+  margin: 0;
 }
 
-.coming-soon-note {
-  font-size: 1.02rem;
-  font-weight: 500;
+.dc-state-card p {
+  max-width: 520px;
+  font-size: 0.95rem;
   color: #475569;
-  line-height: 1.65;
+  line-height: 1.6;
+  margin: 0;
 }
 
-@media (max-width: 640px) {
-  .daily-cabs-coming-soon {
-    padding: 60px 0 72px;
+.dc-state-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.dc-btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 12px 22px;
+  border-radius: 999px;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.dc-btn-navy:hover {
+  background-color: #1e293b;
+  transform: translateY(-2px);
+}
+
+.dc-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background-color: #fef9c3;
+  border: 1.5px solid #eab308;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 11px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.dc-driver-cta-inline {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dc-driver-cta-inline a {
+  color: #0f172a;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #eab308;
+  text-underline-offset: 3px;
+}
+
+/* =========================================================
+   DAILY CAB LISTING CARDS GRID
+   ========================================================= */
+.dc-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 36px;
+}
+
+.dc-cab-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px -16px rgba(15, 23, 42, 0.12);
+  transition: transform 0.24s ease, border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.dc-cab-card:hover {
+  transform: translateY(-5px);
+  border-color: #eab308;
+  box-shadow: 0 22px 42px -16px rgba(15, 23, 42, 0.18);
+}
+
+.dc-cab-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0f172a 0%, #eab308 55%, #facc15 100%);
+}
+
+.dc-cab-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dc-route-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  background-color: #fffef5;
+  border: 1.5px solid #fde047;
+  padding: 7px 12px;
+  border-radius: 12px;
+}
+
+.dc-route-city {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.dc-route-arrow {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.dc-seats-empty-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: #dcfce7;
+  border: 1px solid #86efac;
+  color: #15803d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dc-datetime-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-size: 0.85rem;
+}
+
+.dc-datetime-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dc-datetime-item svg {
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+.dc-datetime-dot {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.dc-vehicle-info-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dc-plate-vehicle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dc-yellow-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+  border: 1.5px solid #0f172a;
+  color: #0f172a;
+  padding: 3px 9px 3px 6px;
+  border-radius: 7px;
+  line-height: 1;
+}
+
+.dc-plate-ind {
+  font-size: 0.56rem;
+  font-weight: 800;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.dc-yellow-plate strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.dc-vehicle-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dc-vehicle-model svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.dc-driver-seats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.81rem;
+}
+
+.dc-driver-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dc-driver-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #facc15;
+  background-color: #0f172a;
+  color: #facc15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.dc-driver-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dc-driver-initials {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: #facc15;
+}
+
+.dc-driver-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #475569;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.dc-driver-name strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.dc-seats-breakdown {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #64748b;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.dc-direct-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: #854d0e;
+  background-color: #fefce8;
+  border: 1px solid #fde047;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.dc-direct-note svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.dc-card-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dc-action-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1.5px solid #0f172a;
+  font-size: 0.87rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 11px 12px;
+  border-radius: 11px;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.dc-action-call svg {
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+.dc-action-call:hover {
+  background-color: #1e293b;
+  transform: translateY(-2px);
+}
+
+.dc-action-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  background-color: #16a34a;
+  color: #ffffff;
+  border: 1.5px solid #15803d;
+  font-size: 0.87rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 11px 12px;
+  border-radius: 11px;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.dc-action-whatsapp:hover {
+  background-color: #15803d;
+  transform: translateY(-2px);
+}
+
+.dc-action-profile {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  background-color: #fffef5;
+  color: #0f172a;
+  border: 1.5px solid #eab308;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 10px 14px;
+  border-radius: 11px;
+  transition: transform 0.18s ease, background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.dc-action-profile svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.dc-action-profile .dc-profile-arrow {
+  color: #0f172a;
+  transition: transform 0.18s ease;
+}
+
+.dc-action-profile:hover {
+  background-color: #facc15;
+  border-color: #ca8a04;
+  transform: translateY(-2px);
+}
+
+.dc-action-profile:hover svg {
+  color: #0f172a;
+}
+
+.dc-action-profile:hover .dc-profile-arrow {
+  transform: translateX(2px);
+}
+
+.dc-bottom-driver-strip {
+  background-color: #fffef5;
+  border: 1.5px solid #fde047;
+  border-radius: 18px;
+  padding: 18px 24px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.dc-bottom-driver-strip p {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1024px) {
+  .dc-filter-form {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .coming-soon-card {
-    padding: 36px 24px;
+  .dc-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .daily-cabs-body {
+    padding-top: 24px;
+  }
+
+  .dc-filter-form,
+  .dc-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dc-filter-actions {
+    width: 100%;
+  }
+
+  .dc-search-btn {
+    flex: 1;
   }
 }
 
 @media (max-width: 500px) {
-  .daily-cabs-coming-soon {
-    padding: 28px 0 34px;
+  .daily-cabs-body {
+    padding-top: 16px;
   }
 
-  .coming-soon-card {
-    padding: 24px 16px;
+  .dc-filter-card {
+    padding: 14px 12px;
+    border-radius: 15px;
+    margin-bottom: 16px;
+  }
+
+  .dc-filter-form {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .dc-filter-field:nth-child(3),
+  .dc-filter-actions {
+    grid-column: 1 / -1;
+  }
+
+  .dc-filter-field label {
+    font-size: 11.5px;
+  }
+
+  .dc-filter-field input {
+    height: 40px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    padding: 0 10px;
+  }
+
+  .dc-search-btn,
+  .dc-clear-btn {
+    height: 40px;
+    font-size: 12.5px;
+    border-radius: 9px;
+    padding: 0 14px;
+  }
+
+  .dc-toolbar {
+    margin-bottom: 14px;
+    gap: 8px;
+  }
+
+  .dc-count-text {
+    font-size: 12px;
+  }
+
+  .dc-driver-list-pill {
+    font-size: 11.5px;
+    padding: 5.5px 11px;
+  }
+
+  .dc-cards-grid {
+    gap: 13px;
+    margin-bottom: 22px;
+  }
+
+  .dc-cab-card {
+    padding: 14px 13px;
+    border-radius: 15px;
+    gap: 11px;
+  }
+
+  .dc-route-badge {
+    padding: 5.5px 10px;
+    border-radius: 10px;
+    gap: 5px;
+  }
+
+  .dc-route-city {
+    font-size: 14px;
+  }
+
+  .dc-seats-empty-pill {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+
+  .dc-datetime-bar {
+    padding: 7.5px 10px;
+    font-size: 12px;
+    border-radius: 9px;
+  }
+
+  .dc-vehicle-info-box {
+    padding: 10px;
+    border-radius: 10px;
+    gap: 8px;
+  }
+
+  .dc-yellow-plate strong {
+    font-size: 11.5px;
+  }
+
+  .dc-vehicle-model {
+    font-size: 12px;
+  }
+
+  .dc-driver-seats-row {
+    font-size: 11.5px;
+  }
+
+  .dc-driver-identity {
+    gap: 6px;
+  }
+
+  .dc-driver-avatar {
+    width: 27px;
+    height: 27px;
+    border-width: 1.5px;
+  }
+
+  .dc-driver-initials {
+    font-size: 10px;
+  }
+
+  .dc-seats-breakdown {
+    font-size: 10.5px;
+  }
+
+  .dc-direct-note {
+    font-size: 11.5px;
+    padding: 7px 9px;
+  }
+
+  .dc-card-actions {
+    gap: 8px;
+  }
+
+  .dc-action-call,
+  .dc-action-whatsapp,
+  .dc-action-profile {
+    font-size: 12px;
+    padding: 9.5px 8px;
+    border-radius: 9px;
+  }
+
+  .dc-state-card {
+    padding: 28px 16px;
     border-radius: 16px;
   }
 
-  .coming-soon-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    margin-bottom: 12px;
+  .dc-state-card h2 {
+    font-size: 17px;
   }
 
-  .coming-soon-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .coming-soon-heading {
-    font-size: 19px;
-    line-height: 1.28;
-    margin-bottom: 9px;
-  }
-
-  .coming-soon-note {
+  .dc-state-card p {
     font-size: 12.5px;
-    line-height: 1.54;
+  }
+
+  .dc-bottom-driver-strip {
+    padding: 14px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+
+  .dc-bottom-driver-strip p {
+    font-size: 12.5px;
+  }
+
+  .dc-bottom-driver-strip .dc-btn-navy {
+    width: 100%;
+    font-size: 12.5px;
+    padding: 10px 16px;
   }
 }

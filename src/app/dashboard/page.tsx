@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Award,
   Calendar,
+  CalendarClock,
   Camera,
   Car,
   CheckCircle2,
@@ -29,16 +30,22 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Minus,
+  Navigation,
   PhoneCall,
+  Plus,
   PlusCircle,
   RefreshCw,
+  RotateCcw,
   Save,
   ShieldAlert,
   ShieldCheck,
+  Trash2,
   User,
   UserPlus,
   Users,
   X,
+  XCircle,
   ZoomIn,
 } from "lucide-react";
 import {
@@ -48,12 +55,26 @@ import {
 import {
   supabase,
   isSupabaseConfigured,
+  fetchUniqueDailyCabLocations,
+  getLocalTodayIso,
+  formatCabDate,
+  formatCabTime,
   type SupabaseDriverRow,
+  type SupabaseDailyCabRow,
 } from "@/lib/supabase";
+import LocationAutocomplete from "@/components/LocationAutocomplete/LocationAutocomplete";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Dashboard.css";
 
-type DashboardTab = "profile" | "edit" | "security";
+type DashboardTab = "profile" | "daily_cabs" | "edit" | "security";
+
+const CAB_SEAT_CHOICES = [4, 5, 6, 7, 8, 12];
+
+function extractDefaultSeats(capacityRaw?: string | null): number {
+  const m = (capacityRaw || "").match(/(\d+)/);
+  const parsed = m ? Number(m[1]) : 4;
+  return CAB_SEAT_CHOICES.includes(parsed) ? parsed : 4;
+}
 type PhotoFieldKey =
   | "profile_photo_url"
   | "front_photo_url"
@@ -168,6 +189,30 @@ export default function DriverDashboardPage() {
   // Lightbox modal state
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
+  // Daily Cabs ("Move to Cab" & Live Seat Management) state
+  const [myDailyCabs, setMyDailyCabs] = useState<SupabaseDailyCabRow[]>([]);
+  const [sharedCabLocations, setSharedCabLocations] = useState<string[]>([]);
+  const [loadingDailyCabs, setLoadingDailyCabs] = useState(false);
+  const [cabModalOpen, setCabModalOpen] = useState(false);
+  const [submittingCab, setSubmittingCab] = useState(false);
+  const [updatingCabId, setUpdatingCabId] = useState<string | number | null>(
+    null
+  );
+  const [confirmDeleteCab, setConfirmDeleteCab] =
+    useState<SupabaseDailyCabRow | null>(null);
+  const [cabBanner, setCabBanner] = useState<{
+    kind: "success" | "error";
+    text: string;
+  } | null>(null);
+  const [cabForm, setCabForm] = useState({
+    fromLocation: "",
+    toLocation: "",
+    travelDate: getLocalTodayIso(),
+    travelTime: "10:00",
+    totalSeats: 4,
+    bookedSeats: 0,
+  });
+
   const objectUrlsRef = useRef<Set<string>>(new Set());
   const photoInputRefs = useRef<Record<PhotoFieldKey, HTMLInputElement | null>>({
     profile_photo_url: null,
@@ -176,12 +221,17 @@ export default function DriverDashboardPage() {
     interior_photo_url: null,
   });
 
-  // Read initial ?tab= query parameter (e.g. from /forgot-password redirect)
+  // Read initial ?tab= query parameter (e.g. from /forgot-password or /daily-cabs redirect)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const tabParam = params.get("tab");
-    if (tabParam === "edit" || tabParam === "security" || tabParam === "profile") {
+    if (
+      tabParam === "edit" ||
+      tabParam === "security" ||
+      tabParam === "profile" ||
+      tabParam === "daily_cabs"
+    ) {
       setActiveTab(tabParam);
     }
   }, []);
@@ -324,39 +374,331 @@ export default function DriverDashboardPage() {
     }
   }, []);
 
+  const fetchMyDailyCabs = useCallback(async (currentSession: Session) => {
+    setLoadingDailyCabs(true);
+    try {
+      const userId = currentSession.user.id;
+      let { data, error } = await supabase
+        .from("daily_cabs")
+        .select("*")
+        .eq("user_id", userId)
+        .order("travel_date", { ascending: true })
+        .order("travel_time", { ascending: true });
+
+      if (error && /travel_date|travel_time/i.test(error.message)) {
+        const retry = await supabase
+          .from("daily_cabs")
+          .select("*")
+          .eq("user_id", userId);
+        data = retry.data;
+        error = retry.error;
+      }
+
+      if (!error && data) {
+        setMyDailyCabs(data as SupabaseDailyCabRow[]);
+      }
+    } catch {
+      // Keep UI usable even if daily_cabs table hasn't been created yet
+    } finally {
+      setLoadingDailyCabs(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (session) {
       void fetchDriverRows(session);
+      void fetchMyDailyCabs(session);
+      void fetchUniqueDailyCabLocations().then(setSharedCabLocations);
     }
-  }, [session, fetchDriverRows]);
+  }, [session, fetchDriverRows, fetchMyDailyCabs]);
 
-  // Lightbox keyboard handler
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
-      if (e.key === "ArrowRight") {
-        setLightbox((prev) =>
-          prev
-            ? { ...prev, index: (prev.index + 1) % prev.photos.length }
-            : null
-        );
+  const dynamicAutocompleteLocations = useMemo(() => {
+    const merged = [...sharedCabLocations];
+    for (const row of myDailyCabs) {
+      if (row.from_location) merged.push(row.from_location);
+      if (row.to_location) merged.push(row.to_location);
+    }
+    return merged;
+  }, [sharedCabLocations, myDailyCabs]);
+
+  const openMoveToCabModal = () => {
+    if (!activeDriver) return;
+    const defaultSeats = extractDefaultSeats(activeDriver.capacity);
+    setCabBanner(null);
+    setCabForm({
+      fromLocation: "",
+      toLocation: "",
+      travelDate: getLocalTodayIso(),
+      travelTime: "10:00",
+      totalSeats: defaultSeats,
+      bookedSeats: 0,
+    });
+    setCabModalOpen(true);
+  };
+
+  const handleCreateDailyCab = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!activeDriver || !session || submittingCab) return;
+    setCabBanner(null);
+
+    const cleanFrom = cabForm.fromLocation.trim();
+    const cleanTo = cabForm.toLocation.trim();
+    const todayIso = getLocalTodayIso();
+
+    if (!cleanFrom || !cleanTo) {
+      setCabBanner({
+        kind: "error",
+        text: isHi
+          ? "कृपया 'कहाँ से' और 'कहाँ तक' दोनों स्थान भरें।"
+          : "Please enter both From Location and To Location.",
+      });
+      return;
+    }
+
+    if (cleanFrom.toLowerCase() === cleanTo.toLowerCase()) {
+      setCabBanner({
+        kind: "error",
+        text: isHi
+          ? "'कहाँ से' और 'कहाँ तक' स्थान अलग-अलग होने चाहिए।"
+          : "From Location and To Location must be different.",
+      });
+      return;
+    }
+
+    if (!cabForm.travelDate || cabForm.travelDate < todayIso) {
+      setCabBanner({
+        kind: "error",
+        text: isHi
+          ? "कृपया आज या आने वाली यात्रा की तारीख चुनें।"
+          : "Please choose today or an upcoming travel date.",
+      });
+      return;
+    }
+
+    if (!cabForm.travelTime.trim()) {
+      setCabBanner({
+        kind: "error",
+        text: isHi
+          ? "कृपया प्रस्थान का समय चुनें।"
+          : "Please select a departure time.",
+      });
+      return;
+    }
+
+    const totalSeats = Math.max(1, Number(cabForm.totalSeats) || 4);
+    const bookedSeats = Math.max(
+      0,
+      Math.min(totalSeats, Number(cabForm.bookedSeats) || 0)
+    );
+    const nextStatus = bookedSeats >= totalSeats ? "all_booked" : "open";
+    const cleanPhone = sanitizeTenDigits(activeDriver.phone);
+    const cleanWhatsapp =
+      sanitizeTenDigits(activeDriver.whatsapp) || cleanPhone;
+
+    setSubmittingCab(true);
+    try {
+      const { data, error } = await supabase
+        .from("daily_cabs")
+        .insert([
+          {
+            driver_id: activeDriver.id,
+            user_id: session.user.id,
+            driver_name: (activeDriver.full_name || "HP Taxi Driver").trim(),
+            taxi_number: (activeDriver.taxi_number || "")
+              .trim()
+              .toUpperCase(),
+            vehicle_name: (
+              activeDriver.vehicle_name || "Commercial Taxi"
+            ).trim(),
+            phone: cleanPhone,
+            whatsapp: cleanWhatsapp || null,
+            from_location: cleanFrom,
+            to_location: cleanTo,
+            travel_date: cabForm.travelDate,
+            travel_time: cabForm.travelTime.trim(),
+            total_seats: totalSeats,
+            booked_seats: bookedSeats,
+            status: nextStatus,
+          },
+        ])
+        .select();
+
+      if (error) {
+        setCabBanner({
+          kind: "error",
+          text: error.message,
+        });
+        setSubmittingCab(false);
+        return;
       }
-      if (e.key === "ArrowLeft") {
-        setLightbox((prev) =>
-          prev
-            ? {
-                ...prev,
-                index:
-                  (prev.index - 1 + prev.photos.length) % prev.photos.length,
-              }
-            : null
+
+      if (data && data.length > 0) {
+        const created = data[0] as SupabaseDailyCabRow;
+        setMyDailyCabs((prev) =>
+          [created, ...prev].sort((a, b) =>
+            `${a.travel_date} ${a.travel_time}`.localeCompare(
+              `${b.travel_date} ${b.travel_time}`
+            )
+          )
         );
+      } else {
+        await fetchMyDailyCabs(session);
+      }
+
+      setCabModalOpen(false);
+      setCabBanner({
+        kind: "success",
+        text: isHi
+          ? `आपकी डेली कैब (${cleanFrom} → ${cleanTo}) सफलतापूर्वक लाइव हो गई है!`
+          : `Your Daily Cab (${cleanFrom} → ${cleanTo}) is now LIVE on /daily-cabs!`,
+      });
+    } catch (err) {
+      setCabBanner({
+        kind: "error",
+        text:
+          err instanceof Error ? err.message : "Could not list your daily cab.",
+      });
+    } finally {
+      setSubmittingCab(false);
+    }
+  };
+
+  const handleUpdateCabSeatsOrStatus = async (
+    cab: SupabaseDailyCabRow,
+    nextBookedRaw: number,
+    explicitStatus?: "open" | "all_booked" | "cancelled"
+  ) => {
+    if (updatingCabId !== null) return;
+    const total = Math.max(1, Number(cab.total_seats) || 4);
+    const clampedBooked = Math.max(0, Math.min(total, nextBookedRaw));
+    const computedStatus =
+      explicitStatus || (clampedBooked >= total ? "all_booked" : "open");
+
+    setUpdatingCabId(cab.id);
+    setCabBanner(null);
+
+    try {
+      const { data, error } = await supabase
+        .from("daily_cabs")
+        .update({
+          booked_seats: clampedBooked,
+          status: computedStatus,
+        })
+        .eq("id", cab.id)
+        .select();
+
+      if (error) {
+        setCabBanner({ kind: "error", text: error.message });
+        setUpdatingCabId(null);
+        return;
+      }
+
+      const updatedRow =
+        data && data.length > 0
+          ? (data[0] as SupabaseDailyCabRow)
+          : { ...cab, booked_seats: clampedBooked, status: computedStatus };
+
+      setMyDailyCabs((prev) =>
+        prev.map((row) =>
+          String(row.id) === String(cab.id) ? updatedRow : row
+        )
+      );
+
+      if (computedStatus === "all_booked") {
+        setCabBanner({
+          kind: "success",
+          text: isHi
+            ? `${cab.from_location} → ${cab.to_location}: सभी सीटें बुक (पब्लिक पेज से बंद कर दिया गया)।`
+            : `${cab.from_location} → ${cab.to_location} marked All Booked and hidden from public /daily-cabs.`,
+        });
+      }
+    } catch (err) {
+      setCabBanner({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Failed to update seats.",
+      });
+    } finally {
+      setUpdatingCabId(null);
+    }
+  };
+
+  const handleDeleteDailyCab = async () => {
+    if (!confirmDeleteCab || updatingCabId !== null) return;
+    const target = confirmDeleteCab;
+    setUpdatingCabId(target.id);
+    setCabBanner(null);
+
+    try {
+      const { error } = await supabase
+        .from("daily_cabs")
+        .delete()
+        .eq("id", target.id);
+
+      if (error) {
+        setCabBanner({ kind: "error", text: error.message });
+        setUpdatingCabId(null);
+        setConfirmDeleteCab(null);
+        return;
+      }
+
+      setMyDailyCabs((prev) =>
+        prev.filter((row) => String(row.id) !== String(target.id))
+      );
+      setConfirmDeleteCab(null);
+      setCabBanner({
+        kind: "success",
+        text: isHi
+          ? `${target.from_location} → ${target.to_location} डेली कैब लिस्टिंग हटा दी गई।`
+          : `Removed Daily Cab listing (${target.from_location} → ${target.to_location}).`,
+      });
+    } catch (err) {
+      setCabBanner({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Failed to delete cab.",
+      });
+      setConfirmDeleteCab(null);
+    } finally {
+      setUpdatingCabId(null);
+    }
+  };
+
+  // Lightbox & modals keyboard handler
+  useEffect(() => {
+    if (!lightbox && !cabModalOpen && !confirmDeleteCab) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (lightbox) {
+        if (e.key === "Escape") setLightbox(null);
+        if (e.key === "ArrowRight") {
+          setLightbox((prev) =>
+            prev
+              ? { ...prev, index: (prev.index + 1) % prev.photos.length }
+              : null
+          );
+        }
+        if (e.key === "ArrowLeft") {
+          setLightbox((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  index:
+                    (prev.index - 1 + prev.photos.length) % prev.photos.length,
+                }
+              : null
+          );
+        }
+        return;
+      }
+      if (e.key === "Escape") {
+        if (confirmDeleteCab && updatingCabId === null) {
+          setConfirmDeleteCab(null);
+        } else if (cabModalOpen && !submittingCab) {
+          setCabModalOpen(false);
+        }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox]);
+  }, [lightbox, cabModalOpen, submittingCab, confirmDeleteCab, updatingCabId]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -702,6 +1044,310 @@ export default function DriverDashboardPage() {
 
   const isVerified = Boolean(activeDriver?.is_verified);
   const isRejected = !isVerified && activeDriver?.status === "rejected";
+  const openDailyCabsCount = myDailyCabs.filter(
+    (c) => c.status === "open"
+  ).length;
+
+  const renderDailyCabsManagerSection = () => {
+    if (!activeDriver) return null;
+
+    return (
+      <section className="dash-card dash-daily-cabs-card">
+        <div className="dash-daily-cabs-top">
+          <div className="dash-daily-cabs-intro">
+            <span className="dash-daily-eyebrow">
+              <CalendarClock size={13} />
+              <span>
+                {isHi
+                  ? "खाली वापसी / शेड्यूल्ड डेली कैब • 0% कमीशन"
+                  : "Empty Return & Scheduled Trips • 0% Commission"}
+              </span>
+            </span>
+            <h2>
+              {isHi
+                ? "मेरी लिस्टेड डेली कैब (My Listed Daily Cabs)"
+                : "My Listed Daily Cabs"}
+            </h2>
+            <p>
+              {isHi
+                ? "क्या आपकी गाड़ी किसी रूट पर जा रही है या खाली वापस आ रही है? 'Move to Cab' दबाकर रूट व खाली सीटें डालें — सवारियाँ सीधे आपको कॉल या WhatsApp करेंगी।"
+                : "Heading out or returning empty? Click 'Move to Cab' to publish your route and available seats on /daily-cabs. Passengers call or WhatsApp you directly to confirm seat & fare."}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={openMoveToCabModal}
+            className="dash-move-to-cab-btn"
+          >
+            <Navigation size={16} />
+            <span>{isHi ? "Move to Cab (कैब लिस्ट करें)" : "Move to Cab"}</span>
+            <Plus size={16} />
+          </button>
+        </div>
+
+        {cabBanner && !cabModalOpen && (
+          <div
+            className={`dash-alert ${
+              cabBanner.kind === "success" ? "is-success" : "is-error"
+            }`}
+            role="status"
+          >
+            {cabBanner.kind === "success" ? (
+              <CheckCircle2 size={17} />
+            ) : (
+              <AlertTriangle size={17} />
+            )}
+            <span>{cabBanner.text}</span>
+          </div>
+        )}
+
+        {loadingDailyCabs && myDailyCabs.length === 0 ? (
+          <div className="dash-cabs-empty">
+            <Loader2 size={22} className="dash-spin" />
+            <span>
+              {isHi
+                ? "आपकी डेली कैब लोड हो रही हैं..."
+                : "Loading your listed daily cabs..."}
+            </span>
+          </div>
+        ) : myDailyCabs.length === 0 ? (
+          <div className="dash-cabs-empty">
+            <Car size={24} />
+            <strong>
+              {isHi
+                ? "अभी कोई डेली कैब लिस्ट नहीं है"
+                : "No Daily Cabs Listed Yet"}
+            </strong>
+            <span>
+              {isHi
+                ? "अपनी अगली ट्रिप या खाली वापसी की सीटें भरने के लिए ऊपर 'Move to Cab' बटन दबाएँ।"
+                : "Tap 'Move to Cab' above to list an upcoming route or empty-return cab."}
+            </span>
+          </div>
+        ) : (
+          <div className="dash-cabs-list">
+            {myDailyCabs.map((cab) => {
+              const total = Math.max(1, Number(cab.total_seats) || 4);
+              const booked = Math.max(
+                0,
+                Math.min(total, Number(cab.booked_seats) || 0)
+              );
+              const available = Math.max(0, total - booked);
+              const isOpen = cab.status === "open" && available > 0;
+              const isAllBooked =
+                cab.status === "all_booked" ||
+                (cab.status === "open" && available === 0);
+              const isRowBusy =
+                updatingCabId !== null &&
+                String(updatingCabId) === String(cab.id);
+
+              return (
+                <article
+                  key={String(cab.id)}
+                  className={`dash-cab-item ${
+                    isOpen ? "is-open" : "is-closed"
+                  }`}
+                >
+                  <div className="dash-cab-item-head">
+                    <div className="dash-cab-route-group">
+                      <div className="dash-cab-route-pill">
+                        <strong>{cab.from_location}</strong>
+                        <ArrowRight size={15} />
+                        <strong>{cab.to_location}</strong>
+                      </div>
+
+                      <div className="dash-cab-meta-line">
+                        <span>
+                          <Calendar size={13} />
+                          {formatCabDate(cab.travel_date)} •{" "}
+                          {formatCabTime(cab.travel_time)}
+                        </span>
+                        <span className="dash-yellow-plate is-sm">
+                          <span className="dash-plate-ind">IND</span>
+                          <strong>
+                            {(cab.taxi_number || "—").toUpperCase()}
+                          </strong>
+                        </span>
+                        <span>{cab.vehicle_name}</span>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`dash-status-pill ${
+                        isOpen
+                          ? "is-verified"
+                          : isAllBooked
+                          ? "is-pending"
+                          : "is-rejected"
+                      }`}
+                    >
+                      {isOpen ? (
+                        <>
+                          <CheckCircle2 size={12} />
+                          <span>
+                            {isHi ? "लाइव • बुकिंग चालू" : "Open • Live"}
+                          </span>
+                        </>
+                      ) : isAllBooked ? (
+                        <>
+                          <Lock size={12} />
+                          <span>
+                            {isHi
+                              ? "फुल बुक (पब्लिक पेज से बंद)"
+                              : "All Booked (Closed)"}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <XCircle size={12} />
+                          <span>{isHi ? "रद्द" : "Cancelled"}</span>
+                        </>
+                      )}
+                    </span>
+                  </div>
+
+                  {/* Live Seat Summary Strip */}
+                  <div className="dash-cab-seats-bar">
+                    <div className="dash-cab-seats-summary">
+                      <Users size={15} />
+                      <span>
+                        {isHi ? "कुल:" : "Total:"} <strong>{total}</strong> •{" "}
+                        {isHi ? "बुक:" : "Booked:"} <strong>{booked}</strong> •{" "}
+                        {isHi ? "खाली:" : "Available:"}{" "}
+                        <strong
+                          className={
+                            available > 0 ? "is-avail-green" : "is-avail-zero"
+                          }
+                        >
+                          {available}
+                        </strong>
+                      </span>
+                    </div>
+
+                    <div className="dash-cab-seat-controls">
+                      <button
+                        type="button"
+                        disabled={isRowBusy || booked <= 0}
+                        onClick={() =>
+                          void handleUpdateCabSeatsOrStatus(cab, booked - 1)
+                        }
+                        className="dash-seat-step-btn"
+                      >
+                        <Minus size={13} />
+                        <span>{isHi ? "-1 सीट" : "-1 Seat"}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={isRowBusy || booked >= total}
+                        onClick={() =>
+                          void handleUpdateCabSeatsOrStatus(cab, booked + 1)
+                        }
+                        className="dash-seat-step-btn is-plus"
+                      >
+                        <Plus size={13} />
+                        <span>{isHi ? "+1 सीट बुक" : "+1 Seat Booked"}</span>
+                      </button>
+
+                      <div className="dash-seat-select-wrap">
+                        <select
+                          aria-label="Select booked seats count"
+                          disabled={isRowBusy}
+                          value={booked}
+                          onChange={(e) =>
+                            void handleUpdateCabSeatsOrStatus(
+                              cab,
+                              Number(e.target.value)
+                            )
+                          }
+                        >
+                          {Array.from({ length: total + 1 }, (_, n) => (
+                            <option key={n} value={n}>
+                              {n} {isHi ? "बुक" : "Booked"}
+                              {n === total
+                                ? isHi
+                                  ? " (फुल)"
+                                  : " (Full)"
+                                : ""}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown size={13} />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Trip Lifecycle Actions: All Booked / Re-open / Delete */}
+                  <div className="dash-cab-item-actions">
+                    {isOpen ? (
+                      <button
+                        type="button"
+                        disabled={isRowBusy}
+                        onClick={() =>
+                          void handleUpdateCabSeatsOrStatus(
+                            cab,
+                            total,
+                            "all_booked"
+                          )
+                        }
+                        className="dash-cab-close-booking-btn"
+                      >
+                        {isRowBusy ? (
+                          <Loader2 size={14} className="dash-spin" />
+                        ) : (
+                          <CheckCircle2 size={14} />
+                        )}
+                        <span>
+                          {isHi
+                            ? "All Booked (बुकिंग बंद करें)"
+                            : "All Booked (Close Booking)"}
+                        </span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={isRowBusy}
+                        onClick={() =>
+                          void handleUpdateCabSeatsOrStatus(
+                            cab,
+                            booked >= total ? 0 : booked,
+                            "open"
+                          )
+                        }
+                        className="dash-cab-reopen-btn"
+                      >
+                        {isRowBusy ? (
+                          <Loader2 size={14} className="dash-spin" />
+                        ) : (
+                          <RotateCcw size={14} />
+                        )}
+                        <span>
+                          {isHi ? "दोबारा चालू करें (Re-open)" : "Re-open Listing"}
+                        </span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      disabled={isRowBusy}
+                      onClick={() => setConfirmDeleteCab(cab)}
+                      className="dash-cab-delete-btn"
+                    >
+                      <Trash2 size={14} />
+                      <span>
+                        {isHi ? "रद्द / हटाएँ" : "Cancel / Delete"}
+                      </span>
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    );
+  };
 
   const photoDefinitions: {
     key: PhotoFieldKey;
@@ -843,6 +1489,34 @@ export default function DriverDashboardPage() {
           <button
             type="button"
             onClick={() => {
+              setActiveTab("daily_cabs");
+              setSidebarOpen(false);
+            }}
+            className={`dash-nav-item ${
+              activeTab === "daily_cabs" ? "is-active" : ""
+            }`}
+          >
+            <span className="dash-nav-icon">
+              <CalendarClock size={17} />
+            </span>
+            <span className="dash-nav-copy">
+              <strong>{isHi ? "डेली कैब (Move to Cab)" : "Daily Cabs"}</strong>
+              <small>
+                {isHi ? "रूट व खाली सीटें मैनेज करें" : "Move to Cab & seats"}
+              </small>
+            </span>
+            <span
+              className={`dash-nav-pill ${
+                openDailyCabsCount > 0 ? "is-verified" : "is-setup"
+              }`}
+            >
+              {openDailyCabsCount}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
               setActiveTab("edit");
               setSidebarOpen(false);
             }}
@@ -932,6 +1606,10 @@ export default function DriverDashboardPage() {
                   ? isHi
                     ? "मेरी टैक्सी प्रोफ़ाइल"
                     : "My Taxi Profile"
+                  : activeTab === "daily_cabs"
+                  ? isHi
+                    ? "डेली कैब और खाली सीटें"
+                    : "Daily Cabs & Seat Manager"
                   : activeTab === "edit"
                   ? isHi
                     ? "प्रोफ़ाइल व फ़ोटो अपडेट करें"
@@ -960,14 +1638,19 @@ export default function DriverDashboardPage() {
 
             <button
               type="button"
-              onClick={() => void fetchDriverRows(session)}
-              disabled={loadingProfile}
+              onClick={() => {
+                void fetchDriverRows(session);
+                void fetchMyDailyCabs(session);
+              }}
+              disabled={loadingProfile || loadingDailyCabs}
               className="dash-header-btn"
-              title="Refresh profile"
+              title="Refresh profile & daily cabs"
             >
               <RefreshCw
                 size={15}
-                className={loadingProfile ? "dash-spin" : ""}
+                className={
+                  loadingProfile || loadingDailyCabs ? "dash-spin" : ""
+                }
               />
               <span>{isHi ? "रीफ़्रेश" : "Refresh"}</span>
             </button>
@@ -1324,6 +2007,17 @@ export default function DriverDashboardPage() {
                     <div className="dash-card-footer">
                       <button
                         type="button"
+                        onClick={openMoveToCabModal}
+                        className="dash-move-to-cab-btn"
+                      >
+                        <Navigation size={15} />
+                        <span>
+                          {isHi ? "Move to Cab (डेली कैब जोड़ें)" : "Move to Cab"}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
                         onClick={() => setActiveTab("edit")}
                         className="dash-btn-primary"
                       >
@@ -1343,7 +2037,41 @@ export default function DriverDashboardPage() {
                       </Link>
                     </div>
                   </section>
+
+                  {/* My Listed Daily Cabs & Seat Manager right below profile */}
+                  {renderDailyCabsManagerSection()}
                 </div>
+              )}
+            </>
+          )}
+
+          {/* =================================================
+              TAB 1B: DEDICATED DAILY CABS VIEW
+             ================================================= */}
+          {activeTab === "daily_cabs" && (
+            <>
+              {!activeDriver ? (
+                <div className="dash-onboarding-card">
+                  <div className="dash-onboarding-icon">
+                    <CalendarClock size={28} />
+                  </div>
+                  <h2>
+                    {isHi
+                      ? "डेली कैब लिस्ट करने से पहले अपनी टैक्सी प्रोफ़ाइल बनाएं"
+                      : "Register Your Taxi Profile First"}
+                  </h2>
+                  <p>
+                    {isHi
+                      ? "पहले अपनी पीली प्लेट टैक्सी प्रोफ़ाइल पूरी करें, फिर आप एक क्लिक में अपनी खाली वापसी या शेड्यूल्ड डेली कैब लिस्ट कर सकेंगे।"
+                      : "Complete your yellow-plate taxi profile first, then you can publish upcoming trips and empty-return seats anytime."}
+                  </p>
+                  <Link href="/register" className="dash-primary-cta">
+                    <UserPlus size={17} />
+                    <span>Create Taxi Driver Account</span>
+                  </Link>
+                </div>
+              ) : (
+                renderDailyCabsManagerSection()
               )}
             </>
           )}
@@ -1916,6 +2644,320 @@ export default function DriverDashboardPage() {
           )}
         </main>
       </div>
+
+      {/* "Move to Cab" Modal Form */}
+      {cabModalOpen && activeDriver && (
+        <div
+          className="dash-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="move-to-cab-modal-title"
+          onClick={() => {
+            if (!submittingCab) setCabModalOpen(false);
+          }}
+        >
+          <div
+            className="dash-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="dash-modal-head">
+              <div>
+                <span className="dash-daily-eyebrow">
+                  <Navigation size={12} />
+                  <span>
+                    {(activeDriver.taxi_number || "").toUpperCase()} •{" "}
+                    {activeDriver.vehicle_name}
+                  </span>
+                </span>
+                <h2 id="move-to-cab-modal-title">
+                  {isHi
+                    ? "डेली कैब लिस्ट करें (Move to Cab)"
+                    : "Move to Cab — List Scheduled / Empty Return Trip"}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                disabled={submittingCab}
+                onClick={() => setCabModalOpen(false)}
+                className="dash-modal-close"
+                aria-label="Close modal"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {cabBanner && (
+              <div
+                className={`dash-alert ${
+                  cabBanner.kind === "success" ? "is-success" : "is-error"
+                }`}
+                role="alert"
+              >
+                <AlertTriangle size={16} />
+                <span>{cabBanner.text}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleCreateDailyCab} className="dash-cab-form">
+              {/* From Location */}
+              <div className="dash-field">
+                <label htmlFor="cab-from">
+                  <MapPin size={14} />
+                  <span>
+                    {isHi ? "कहाँ से (From Location) *" : "From Location *"}
+                  </span>
+                </label>
+                <LocationAutocomplete
+                  id="cab-from"
+                  required
+                  value={cabForm.fromLocation}
+                  onChange={(nextVal) =>
+                    setCabForm((p) => ({ ...p, fromLocation: nextVal }))
+                  }
+                  dynamicLocations={dynamicAutocompleteLocations}
+                  placeholder={
+                    isHi
+                      ? "गाँव या शहर लिखें (जैसे: Sarkaghat, Jahu, Mandi)"
+                      : "Type any town or village (e.g., Sarkaghat, Jahu, Mandi)"
+                  }
+                />
+              </div>
+
+              {/* To Location */}
+              <div className="dash-field">
+                <label htmlFor="cab-to">
+                  <Navigation size={14} />
+                  <span>
+                    {isHi ? "कहाँ तक (To Location) *" : "To Location *"}
+                  </span>
+                </label>
+                <LocationAutocomplete
+                  id="cab-to"
+                  required
+                  value={cabForm.toLocation}
+                  onChange={(nextVal) =>
+                    setCabForm((p) => ({ ...p, toLocation: nextVal }))
+                  }
+                  dynamicLocations={dynamicAutocompleteLocations}
+                  placeholder={
+                    isHi
+                      ? "गंतव्य लिखें (जैसे: Chandigarh, Shimla, Delhi)"
+                      : "Type destination (e.g., Chandigarh, Shimla, Delhi)"
+                  }
+                />
+              </div>
+
+              {/* Date & Departure Time */}
+              <div className="dash-form-grid">
+                <div className="dash-field">
+                  <label htmlFor="cab-date">
+                    <Calendar size={14} />
+                    <span>
+                      {isHi ? "यात्रा की तारीख *" : "Travel Date *"}
+                    </span>
+                  </label>
+                  <input
+                    id="cab-date"
+                    type="date"
+                    required
+                    min={getLocalTodayIso()}
+                    value={cabForm.travelDate}
+                    onChange={(e) =>
+                      setCabForm((p) => ({ ...p, travelDate: e.target.value }))
+                    }
+                  />
+                </div>
+
+                <div className="dash-field">
+                  <label htmlFor="cab-time">
+                    <Clock size={14} />
+                    <span>
+                      {isHi ? "प्रस्थान समय *" : "Departure Time *"} (
+                      {formatCabTime(cabForm.travelTime)})
+                    </span>
+                  </label>
+                  <input
+                    id="cab-time"
+                    type="time"
+                    required
+                    value={cabForm.travelTime}
+                    onChange={(e) =>
+                      setCabForm((p) => ({ ...p, travelTime: e.target.value }))
+                    }
+                  />
+                </div>
+
+                {/* Total Seats & Booked Seats */}
+                <div className="dash-field">
+                  <label htmlFor="cab-total-seats">
+                    <Users size={14} />
+                    <span>
+                      {isHi ? "कुल सीटें (Total Seats) *" : "Total Seats *"}
+                    </span>
+                  </label>
+                  <div className="dash-select-box">
+                    <select
+                      id="cab-total-seats"
+                      value={cabForm.totalSeats}
+                      onChange={(e) => {
+                        const nextTotal = Number(e.target.value);
+                        setCabForm((p) => ({
+                          ...p,
+                          totalSeats: nextTotal,
+                          bookedSeats: Math.min(p.bookedSeats, nextTotal - 1),
+                        }));
+                      }}
+                    >
+                      {CAB_SEAT_CHOICES.map((num) => (
+                        <option key={num} value={num}>
+                          {num} {isHi ? "सीटें" : "Seats"}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={15} />
+                  </div>
+                </div>
+
+                <div className="dash-field">
+                  <label htmlFor="cab-booked-seats">
+                    <CheckCircle2 size={14} />
+                    <span>
+                      {isHi
+                        ? "पहले से बुक सीटें (Booked Seats)"
+                        : "Booked Seats"}
+                    </span>
+                  </label>
+                  <div className="dash-select-box">
+                    <select
+                      id="cab-booked-seats"
+                      value={cabForm.bookedSeats}
+                      onChange={(e) =>
+                        setCabForm((p) => ({
+                          ...p,
+                          bookedSeats: Number(e.target.value),
+                        }))
+                      }
+                    >
+                      {Array.from(
+                        { length: cabForm.totalSeats },
+                        (_, idx) => idx
+                      ).map((num) => (
+                        <option key={num} value={num}>
+                          {num} {isHi ? "बुक" : "Booked"} (
+                          {cabForm.totalSeats - num}{" "}
+                          {isHi ? "खाली" : "Empty"})
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={15} />
+                  </div>
+                </div>
+              </div>
+
+              <p className="dash-cab-no-fare-note">
+                {isHi
+                  ? "कोई किराया फ़ील्ड नहीं — यात्री सीट और किराया तय करने के लिए सीधे आपको कॉल या WhatsApp करेंगे।"
+                  : "No fare is shown online — passengers call or WhatsApp you directly to confirm seat & fare."}
+              </p>
+
+              <div className="dash-modal-actions">
+                <button
+                  type="button"
+                  disabled={submittingCab}
+                  onClick={() => setCabModalOpen(false)}
+                  className="dash-modal-cancel-btn"
+                >
+                  {isHi ? "रद्द करें" : "Cancel"}
+                </button>
+                <button
+                  type="submit"
+                  disabled={submittingCab}
+                  className="dash-move-to-cab-btn"
+                >
+                  {submittingCab ? (
+                    <>
+                      <Loader2 size={16} className="dash-spin" />
+                      <span>
+                        {isHi ? "लिस्ट हो रहा है..." : "Listing Cab..."}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 size={16} />
+                      <span>
+                        {isHi ? "मेरी कैब लिस्ट करें" : "List My Cab"}
+                      </span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Daily Cab Confirmation Modal */}
+      {confirmDeleteCab && (
+        <div
+          className="dash-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => {
+            if (updatingCabId === null) setConfirmDeleteCab(null);
+          }}
+        >
+          <div
+            className="dash-modal-card is-compact"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="dash-modal-head">
+              <h2>
+                {isHi
+                  ? "डेली कैब लिस्टिंग हटाएँ?"
+                  : "Cancel / Delete Daily Cab?"}
+              </h2>
+              <button
+                type="button"
+                disabled={updatingCabId !== null}
+                onClick={() => setConfirmDeleteCab(null)}
+                className="dash-modal-close"
+                aria-label="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <p className="dash-confirm-copy">
+              {isHi
+                ? `क्या आप वाकई ${confirmDeleteCab.from_location} → ${confirmDeleteCab.to_location} (${formatCabDate(confirmDeleteCab.travel_date)}) लिस्टिंग हटाना चाहते हैं?`
+                : `Remove your ${confirmDeleteCab.from_location} → ${confirmDeleteCab.to_location} (${formatCabDate(confirmDeleteCab.travel_date)}) cab listing from /daily-cabs?`}
+            </p>
+            <div className="dash-modal-actions">
+              <button
+                type="button"
+                disabled={updatingCabId !== null}
+                onClick={() => setConfirmDeleteCab(null)}
+                className="dash-modal-cancel-btn"
+              >
+                {isHi ? "वापस जाएँ" : "Keep Listing"}
+              </button>
+              <button
+                type="button"
+                disabled={updatingCabId !== null}
+                onClick={() => void handleDeleteDailyCab()}
+                className="dash-btn-danger"
+              >
+                {updatingCabId !== null ? (
+                  <Loader2 size={15} className="dash-spin" />
+                ) : (
+                  <Trash2 size={15} />
+                )}
+                <span>{isHi ? "हाँ, हटाएँ" : "Yes, Delete"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Full-Screen Photo Lightbox */}
       {lightbox && (

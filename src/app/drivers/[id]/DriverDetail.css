@@ -1,6 +1,17 @@
+@keyframes yellowPlateShimmer {
+  0%,
+  18% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  46%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
 .driver-detail-main {
   flex: 1;
-  background-color: var(--bg-white);
+  background-color: #f8fafc;
 }
 
 .driver-back-link {
@@ -11,65 +22,79 @@
   gap: 8px;
   background-color: var(--bg-white);
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.88rem;
   line-height: 1.1;
   padding: 9px 18px;
   border-radius: 999px;
   border: 1.5px solid #ca8a04;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .driver-back-link:hover {
   transform: translateX(-3px);
+  background-color: #fffef5;
 }
 
+/* =========================================================
+   HERO PROFILE CARD (BIGGER PHOTO + HIGHLIGHTED YELLOW PLATE)
+   ========================================================= */
 .driver-profile-hero-card {
-  background-color: var(--bg-white);
+  background-color: #ffffff;
   border-radius: 26px;
-  border: 2px solid var(--text-primary);
+  border: 2px solid #0f172a;
   padding: 32px;
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 274px 1fr;
   gap: 36px;
   align-items: center;
-  box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 22px 48px -16px rgba(15, 23, 42, 0.24);
 }
 
 .driver-profile-photo-wrap {
   position: relative;
-  border-radius: 20px;
+  width: 274px;
+  height: 314px;
+  border-radius: 22px;
   overflow: hidden;
-  border: 2px solid var(--cta-yellow);
-  background-color: var(--bg-yellow-tint);
-  aspect-ratio: 4 / 3;
+  border: 3px solid #0f172a;
+  outline: 4px solid #fef08a;
+  background-color: #fefce8;
+  box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.3);
+  flex-shrink: 0;
 }
 
 .driver-profile-photo-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
 }
 
 .driver-profile-avail-badge {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
+  bottom: 11px;
+  left: 11px;
+  right: 11px;
+  width: fit-content;
+  max-width: calc(100% - 22px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 6px;
-  background-color: rgba(15, 23, 42, 0.9);
+  gap: 7px;
+  background-color: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(250, 204, 21, 0.55);
   color: #ffffff;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
-  padding: 5px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
+  backdrop-filter: blur(4px);
 }
 
 .avail-dot {
@@ -77,14 +102,22 @@
   height: 8px;
   border-radius: 50%;
   background-color: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.32);
+  flex-shrink: 0;
+}
+
+.driver-profile-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .driver-profile-badges {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .driver-detail-verified {
@@ -94,57 +127,139 @@
   text-align: center;
   gap: 6px;
   background-color: #ecfdf5;
-  border: 1px solid #86efac;
+  border: 1.5px solid #86efac;
   color: #15803d;
-  font-size: 0.8rem;
+  font-size: 0.81rem;
   font-weight: 800;
   line-height: 1;
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-
-.driver-detail-rating {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 6px;
-  background-color: var(--bg-yellow-tint);
-  border: 1px solid var(--cta-yellow);
-  color: var(--text-primary);
-  font-size: 0.8rem;
-  font-weight: 800;
-  line-height: 1;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
 }
 
 .driver-profile-name {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 800;
-  color: var(--text-primary);
-  margin-bottom: 6px;
+  font-size: clamp(1.85rem, 3.1vw, 2.5rem);
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.18;
+  margin-bottom: 14px;
 }
 
-.driver-profile-location {
-  display: inline-flex;
+/* Highlighted Commercial Yellow License Plate Badge */
+.driver-plate-highlight-row {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 18px;
 }
 
-.driver-profile-location svg {
-  color: #ca8a04;
+.driver-yellow-plate-badge {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 52%, #eab308 100%);
+  border: 2.5px solid #0f172a;
+  border-radius: 11px;
+  padding: 8px 16px 8px 12px;
+  box-shadow: 0 8px 18px -6px rgba(202, 138, 4, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
+.driver-yellow-plate-badge::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 46%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: yellowPlateShimmer 4.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .driver-yellow-plate-badge::after {
+    animation: none;
+    display: none;
+  }
+}
+
+.driver-plate-rivet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #334155;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+.driver-plate-ind {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.driver-plate-chakra {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid #93c5fd;
+}
+
+.driver-plate-number {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.16rem;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.driver-plate-caption-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+  background-color: #fffef5;
+  border: 1px solid #fde047;
+  color: #854d0e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+
+.driver-plate-caption-pill svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+/* Info Pills Row (Location, Vehicle, Experience, Languages) */
 .driver-quick-specs {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .driver-spec-chip {
@@ -154,13 +269,28 @@
   text-align: center;
   gap: 7px;
   background-color: #f8fafc;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-size: 0.88rem;
+  border: 1.5px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.9rem;
   font-weight: 600;
-  line-height: 1.15;
-  padding: 8px 14px;
+  line-height: 1.2;
+  padding: 9px 14px;
   border-radius: 12px;
+}
+
+.driver-spec-chip.is-location {
+  background-color: #fffef5;
+  border-color: #fde047;
+}
+
+.driver-spec-chip-lbl {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.driver-spec-chip strong {
+  color: #0f172a;
+  font-weight: 800;
 }
 
 .driver-spec-chip svg {
@@ -168,10 +298,11 @@
   flex-shrink: 0;
 }
 
+/* Bigger, Bolder Hero Call & WhatsApp Action Buttons */
 .driver-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
 }
 
 .detail-btn-call {
@@ -179,22 +310,25 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 8px;
-  background-color: var(--cta-yellow);
-  color: var(--text-primary);
-  font-weight: 800;
-  font-size: 0.95rem;
-  line-height: 1.1;
-  padding: 13px 22px;
+  gap: 9px;
+  min-height: 52px;
+  background-color: #facc15;
+  color: #0f172a;
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1.15;
+  padding: 14px 26px;
   border-radius: 14px;
-  border: 1.5px solid #ca8a04;
-  box-shadow: 0 6px 16px -4px rgba(202, 138, 4, 0.45);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  border: 2px solid #0f172a;
+  box-shadow: 0 10px 22px -8px rgba(202, 138, 4, 0.55);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .detail-btn-call:hover {
-  background-color: var(--cta-yellow-hover);
+  background-color: #fde047;
   transform: translateY(-2px);
+  box-shadow: 0 14px 26px -8px rgba(202, 138, 4, 0.65);
 }
 
 .detail-btn-whatsapp {
@@ -202,182 +336,662 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 8px;
-  background-color: var(--whatsapp-green);
+  gap: 9px;
+  min-height: 52px;
+  background-color: #16a34a;
   color: #ffffff;
-  font-weight: 800;
-  font-size: 0.95rem;
-  line-height: 1.1;
-  padding: 13px 22px;
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1.15;
+  padding: 14px 26px;
   border-radius: 14px;
-  border: 1.5px solid #15803d;
-  box-shadow: 0 6px 16px -4px rgba(22, 163, 74, 0.4);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  border: 2px solid #15803d;
+  box-shadow: 0 10px 22px -8px rgba(22, 163, 74, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .detail-btn-whatsapp:hover {
-  background-color: var(--whatsapp-green-hover);
+  background-color: #15803d;
   transform: translateY(-2px);
+  box-shadow: 0 14px 26px -8px rgba(22, 163, 74, 0.58);
 }
 
 .detail-btn-full {
   width: 100%;
 }
 
-/* Body Details Section */
+/* =========================================================
+   BODY CONTENT & NEW VEHICLE PHOTO GALLERY
+   ========================================================= */
 .driver-detail-body {
-  padding: 56px 0 80px;
-  background-color: #ffffff;
+  padding: 46px 0 72px;
 }
 
+.driver-gallery-section {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-top: 4px solid #facc15;
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 30px;
+  box-shadow: 0 16px 36px -18px rgba(15, 23, 42, 0.12);
+}
+
+.driver-gallery-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.driver-gallery-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #fef9c3;
+  border: 1px solid #eab308;
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.driver-gallery-header h2 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.driver-gallery-header p {
+  font-size: 0.94rem;
+  color: #475569;
+  margin: 0;
+}
+
+.driver-yellow-plate-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+  border: 1.5px solid #0f172a;
+  border-radius: 8px;
+  padding: 5px 11px 5px 8px;
+  line-height: 1;
+}
+
+.driver-plate-ind-mini {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.driver-yellow-plate-mini strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+}
+
+.driver-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.driver-gallery-grid.count-1 {
+  grid-template-columns: minmax(0, 540px);
+}
+
+.driver-gallery-grid.count-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.driver-gallery-card {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  background-color: #f8fafc;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  cursor: zoom-in;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.driver-gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: #eab308;
+  box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.2);
+}
+
+.driver-gallery-img-box {
+  position: relative;
+  width: 100%;
+  height: 324px;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.driver-gallery-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.driver-gallery-card:hover .driver-gallery-img-box img {
+  transform: scale(1.06);
+}
+
+.driver-gallery-zoom-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #facc15;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(3px);
+}
+
+.driver-gallery-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.driver-gallery-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.driver-gallery-label svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.driver-gallery-label strong {
+  font-weight: 800;
+}
+
+.driver-gallery-plate-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.73rem;
+  font-weight: 800;
+  background-color: #fef9c3;
+  border: 1px solid #eab308;
+  color: #0f172a;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   UPGRADED INFO CARDS GRID (NO POPULAR ROUTES)
+   ========================================================= */
 .driver-detail-grid {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 28px;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 26px;
+  align-items: start;
 }
 
 .driver-detail-left,
 .driver-detail-right {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 24px;
 }
 
 .detail-panel-card {
-  background-color: var(--bg-white);
+  background-color: #ffffff;
   border: 1.5px solid #e2e8f0;
   border-radius: 22px;
   padding: 28px;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.09);
+}
+
+.detail-panel-head {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .detail-panel-card h2 {
   font-size: 1.3rem;
-  font-weight: 800;
-  margin-bottom: 14px;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
 }
 
 .detail-bio-text {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #334155;
+  margin-bottom: 22px;
 }
 
 .detail-stats-table {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 13px;
 }
 
 .detail-stat-box {
-  background-color: var(--bg-yellow-tint);
-  border: 1px solid var(--border-warm);
+  background-color: #fffef5;
+  border: 1px solid #fde68a;
   border-radius: 14px;
-  padding: 13px 16px;
+  padding: 13px 15px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
+}
+
+.detail-stat-box.is-plate-highlight {
+  background-color: #fefce8;
+  border-color: #eab308;
+}
+
+.detail-stat-box.is-span-full {
+  grid-column: 1 / -1;
 }
 
 .detail-stat-label {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 700;
-  color: var(--text-muted);
+  color: #64748b;
 }
 
 .detail-stat-val {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 800;
-  color: var(--text-primary);
+  color: #0f172a;
 }
 
-.detail-routes-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.detail-route-item {
-  display: flex;
+.detail-stat-val.is-verified {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background-color: #f8fafc;
-  border: 1px solid var(--border-subtle);
-  padding: 12px 14px;
-  border-radius: 14px;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  gap: 6px;
+  color: #15803d;
 }
 
-.detail-route-item svg {
-  color: #ca8a04;
-  flex-shrink: 0;
+.detail-inline-plate {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+  border: 1.5px solid #0f172a;
+  border-radius: 7px;
+  padding: 3px 9px 3px 6px;
+  line-height: 1;
 }
 
+.detail-inline-plate-ind {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.54rem;
+  font-weight: 800;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.detail-inline-plate strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+}
+
+/* Vehicle & Comfort Checklist */
 .detail-features-list {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 13px;
 }
 
 .detail-features-list li {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.95rem;
+  align-items: flex-start;
+  gap: 11px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 0.94rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: #334155;
+  line-height: 1.45;
 }
 
-.detail-features-list li svg {
-  color: #16a34a;
+.detail-features-list li strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.detail-feature-check {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background-color: #dcfce7;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
+/* Direct Booking — 0% Commission Card */
 .detail-booking-card {
-  background-color: var(--cta-yellow);
-  border: 2px solid var(--text-primary);
+  background: linear-gradient(155deg, #fde047 0%, #facc15 60%, #eab308 100%);
+  border: 2px solid #0f172a;
   border-radius: 24px;
-  padding: 28px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  box-shadow: var(--shadow-card);
+  gap: 13px;
+  box-shadow: 0 18px 36px -16px rgba(15, 23, 42, 0.22);
+}
+
+.detail-booking-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .detail-booking-icon {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 14px;
-  background-color: var(--bg-white);
-  color: var(--text-primary);
+  background-color: #0f172a;
+  color: #facc15;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-booking-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid #0f172a;
+  color: #0f172a;
+  font-size: 0.73rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
 }
 
 .detail-booking-card h3 {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--text-primary);
+  font-size: 1.26rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
 }
 
 .detail-booking-card p {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  line-height: 1.55;
+  color: #1e293b;
+  margin: 0;
+}
+
+.detail-booking-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
 }
 
 .detail-booking-card .detail-btn-call {
-  background-color: var(--text-primary);
-  color: var(--cta-yellow);
-  border-color: var(--text-primary);
+  background-color: #0f172a;
+  color: #facc15;
+  border-color: #0f172a;
+  box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.45);
 }
 
 .detail-booking-card .detail-btn-call:hover {
   background-color: #1e293b;
+}
+
+/* Quick Safety & Trust Tips Card */
+.detail-safety-card {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-left: 4px solid #0f172a;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.08);
+}
+
+.detail-safety-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.detail-safety-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background-color: #fef9c3;
+  border: 1px solid #eab308;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-safety-head h3 {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
+}
+
+.detail-safety-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-safety-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.detail-safety-num {
+  min-width: 28px;
+  height: 26px;
+  border-radius: 8px;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.74rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.detail-safety-list p {
+  margin: 0;
+  font-size: 0.89rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.detail-safety-list p strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+/* =========================================================
+   FULL-SCREEN PHOTO LIGHTBOX MODAL
+   ========================================================= */
+.driver-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background-color: rgba(2, 6, 23, 0.92);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.driver-lightbox-dialog {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.driver-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.driver-lightbox-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.driver-lightbox-title strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.driver-lightbox-title span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.driver-lightbox-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.driver-lightbox-close:hover {
+  background-color: #facc15;
+  color: #0f172a;
+}
+
+.driver-lightbox-stage {
+  position: relative;
+  background-color: #0f172a;
+  border: 1.5px solid rgba(250, 204, 21, 0.4);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  max-height: 78vh;
+}
+
+.driver-lightbox-stage img {
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.driver-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #facc15;
+  background-color: rgba(15, 23, 42, 0.88);
+  color: #facc15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.driver-lightbox-nav:hover {
+  background-color: #facc15;
+  color: #0f172a;
+}
+
+.driver-lightbox-nav.is-prev {
+  left: 14px;
+}
+
+.driver-lightbox-nav.is-next {
+  right: 14px;
 }
 
 /* Not Found Card */
@@ -415,15 +1029,27 @@
   border: 1.5px solid #ca8a04;
 }
 
-@media (max-width: 920px) {
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 960px) {
   .driver-profile-hero-card {
-    grid-template-columns: 1fr;
-    padding: 24px;
-    gap: 24px;
+    grid-template-columns: 240px 1fr;
+    padding: 26px;
+    gap: 26px;
   }
 
   .driver-profile-photo-wrap {
-    max-width: 360px;
+    width: 240px;
+    height: 276px;
+  }
+
+  .driver-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .driver-gallery-img-box {
+    height: 290px;
   }
 
   .driver-detail-grid {
@@ -431,9 +1057,23 @@
   }
 }
 
-@media (max-width: 600px) {
-  .detail-stats-table,
-  .detail-routes-list {
+@media (max-width: 720px) {
+  .driver-profile-hero-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 20px;
+  }
+
+  .driver-profile-photo-wrap {
+    width: 100%;
+    max-width: 254px;
+    height: 288px;
+    margin: 0 auto;
+  }
+
+  .driver-gallery-grid,
+  .driver-gallery-grid.count-2,
+  .driver-gallery-grid.count-1 {
     grid-template-columns: 1fr;
   }
 
@@ -447,7 +1087,7 @@
 }
 
 /* =========================================================
-   MOBILE-FIRST ULTRA-COMPACT OVERHAUL (<= 500px)
+   MOBILE-FIRST COMPACT & READABLE LAYOUT (<= 500px)
    ========================================================= */
 @media (max-width: 500px) {
   .driver-back-link {
@@ -463,148 +1103,226 @@
   }
 
   .driver-profile-hero-card {
-    padding: 14px;
-    border-radius: 16px;
+    padding: 16px 14px;
+    border-radius: 18px;
     border-width: 1.5px;
-    gap: 14px;
+    gap: 15px;
   }
 
   .driver-profile-photo-wrap {
-    max-width: 100%;
-    aspect-ratio: 16 / 9.2;
-    border-radius: 11px;
+    width: 100%;
+    max-width: 224px;
+    height: 252px;
+    border-radius: 16px;
+    border-width: 2.5px;
+    outline-width: 3px;
+    margin: 0 auto;
   }
 
   .driver-profile-avail-badge {
-    bottom: 8px;
-    left: 8px;
-    font-size: 10.5px;
-    padding: 4px 9px;
-    line-height: 1;
-    gap: 4px;
+    bottom: 9px;
+    left: 9px;
+    font-size: 11px;
+    padding: 4.5px 10px;
+    gap: 5px;
   }
 
   .avail-dot {
-    width: 6px;
-    height: 6px;
+    width: 6.5px;
+    height: 6.5px;
   }
 
   .driver-profile-badges {
     gap: 6px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
 
-  .driver-detail-verified,
-  .driver-detail-rating {
-    font-size: 10.5px;
-    padding: 4px 9px;
-    line-height: 1;
-    gap: 4px;
+  .driver-detail-verified {
+    font-size: 11px;
+    padding: 4.5px 10px;
+    gap: 5px;
   }
 
-  .driver-detail-verified svg,
-  .driver-detail-rating svg {
-    width: 12px;
-    height: 12px;
+  .driver-detail-verified svg {
+    width: 13px;
+    height: 13px;
   }
 
   .driver-profile-name {
-    font-size: 19px;
-    line-height: 1.28;
-    margin-bottom: 5px;
+    font-size: 21px;
+    line-height: 1.24;
+    margin-bottom: 10px;
   }
 
-  .driver-profile-location {
-    font-size: 12px;
-    gap: 5px;
-    margin-bottom: 12px;
+  .driver-plate-highlight-row {
+    gap: 8px;
+    margin-bottom: 13px;
   }
 
-  .driver-profile-location svg {
-    width: 13px;
-    height: 13px;
+  .driver-yellow-plate-badge {
+    padding: 6px 12px 6px 9px;
+    border-width: 2px;
+    border-radius: 9px;
+    gap: 7px;
+  }
+
+  .driver-plate-number {
+    font-size: 14.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .driver-plate-caption-pill {
+    font-size: 10.5px;
+    padding: 4.5px 9px;
   }
 
   .driver-quick-specs {
     gap: 7px;
-    margin-bottom: 14px;
+    margin-bottom: 15px;
   }
 
   .driver-spec-chip {
-    font-size: 11.5px;
-    padding: 6px 10px;
-    border-radius: 8px;
+    font-size: 11.8px;
+    padding: 6.5px 10px;
+    border-radius: 9px;
     gap: 5px;
   }
 
   .driver-spec-chip svg {
-    width: 13px;
-    height: 13px;
+    width: 13.5px;
+    height: 13.5px;
   }
 
-  /* 2-Column Side-by-Side Call & WhatsApp Buttons */
   .driver-hero-actions {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 9px;
   }
 
   .detail-btn-call,
   .detail-btn-whatsapp {
-    font-size: 11.5px;
-    padding: 9px 8px;
-    border-radius: 10px;
-    gap: 5px;
-    min-width: 0;
-    text-align: center;
-    line-height: 1.3;
+    width: 100%;
+    min-height: 44px;
+    font-size: 13.2px;
+    padding: 11px 14px;
+    border-radius: 11px;
+    gap: 7px;
   }
 
   .detail-btn-call svg,
   .detail-btn-whatsapp svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
   }
 
-  /* Body Panels */
+  /* Body & Vehicle Photo Gallery */
   .driver-detail-body {
-    padding: 20px 0 28px;
+    padding: 20px 0 32px;
   }
 
+  .driver-gallery-section {
+    padding: 16px 13px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+  }
+
+  .driver-gallery-header {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .driver-gallery-eyebrow {
+    font-size: 10.5px;
+    padding: 4px 9px;
+    margin-bottom: 6px;
+  }
+
+  .driver-gallery-header h2 {
+    font-size: 17px;
+  }
+
+  .driver-gallery-header p {
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .driver-yellow-plate-mini {
+    padding: 4px 9px 4px 6px;
+  }
+
+  .driver-yellow-plate-mini strong {
+    font-size: 11.5px;
+  }
+
+  .driver-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .driver-gallery-card {
+    border-radius: 14px;
+  }
+
+  .driver-gallery-img-box {
+    height: 242px;
+  }
+
+  .driver-gallery-zoom-pill {
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+
+  .driver-gallery-caption {
+    padding: 9.5px 11px;
+  }
+
+  .driver-gallery-label {
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
+  .driver-gallery-plate-tag {
+    font-size: 10.5px;
+    padding: 2.5px 7px;
+  }
+
+  /* Info Cards */
   .driver-detail-grid,
   .driver-detail-left,
   .driver-detail-right {
-    gap: 15px;
+    gap: 16px;
   }
 
   .detail-panel-card {
     padding: 16px 14px;
-    border-radius: 15px;
+    border-radius: 16px;
+  }
+
+  .detail-panel-head {
+    margin-bottom: 11px;
+    padding-bottom: 9px;
   }
 
   .detail-panel-card h2 {
     font-size: 16px;
-    line-height: 1.3;
-    margin-bottom: 10px;
   }
 
   .detail-bio-text {
     font-size: 12.5px;
-    line-height: 1.55;
+    line-height: 1.56;
     margin-bottom: 15px;
   }
 
-  /* Forced 2-Column Driver Stats & Popular Routes Grids */
   .detail-stats-table {
     grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
+    gap: 8px;
   }
 
   .detail-stat-box {
-    padding: 9px 10px;
+    padding: 9.5px 10px;
     border-radius: 10px;
-    gap: 3px;
+    gap: 4px;
     min-width: 0;
   }
 
@@ -618,23 +1336,8 @@
     word-break: break-word;
   }
 
-  .detail-routes-list {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-  }
-
-  .detail-route-item {
-    padding: 9px 10px;
-    border-radius: 10px;
-    font-size: 11.5px;
-    gap: 6px;
-    min-width: 0;
-    line-height: 1.35;
-  }
-
-  .detail-route-item svg {
-    width: 14px;
-    height: 14px;
+  .detail-inline-plate strong {
+    font-size: 11px;
   }
 
   .detail-features-list {
@@ -642,42 +1345,120 @@
   }
 
   .detail-features-list li {
-    font-size: 12px;
-    line-height: 1.45;
-    gap: 8px;
+    padding: 10px 11px;
+    border-radius: 11px;
+    font-size: 12.2px;
+    gap: 9px;
   }
 
-  .detail-features-list li svg {
+  .detail-feature-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+
+  .detail-feature-check svg {
     width: 14px;
     height: 14px;
   }
 
   .detail-booking-card {
     padding: 16px 14px;
-    border-radius: 15px;
+    border-radius: 16px;
     border-width: 1.5px;
     gap: 10px;
   }
 
   .detail-booking-icon {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
   }
 
   .detail-booking-icon svg {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .detail-booking-eyebrow {
+    font-size: 10.5px;
+    padding: 4px 9px;
   }
 
   .detail-booking-card h3 {
-    font-size: 14.5px;
-    line-height: 1.3;
+    font-size: 15.5px;
   }
 
   .detail-booking-card p {
-    font-size: 12px;
+    font-size: 12.2px;
     line-height: 1.5;
+  }
+
+  .detail-safety-card {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .detail-safety-head {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .detail-safety-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .detail-safety-head h3 {
+    font-size: 15px;
+  }
+
+  .detail-safety-list {
+    gap: 10px;
+  }
+
+  .detail-safety-num {
+    min-width: 24px;
+    height: 22px;
+    font-size: 10.5px;
+    border-radius: 6px;
+  }
+
+  .detail-safety-list p {
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  /* Lightbox Mobile */
+  .driver-lightbox-backdrop {
+    padding: 12px;
+  }
+
+  .driver-lightbox-title strong {
+    font-size: 14px;
+  }
+
+  .driver-lightbox-title span {
+    font-size: 11px;
+  }
+
+  .driver-lightbox-close {
+    width: 34px;
+    height: 34px;
+  }
+
+  .driver-lightbox-nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .driver-lightbox-nav.is-prev {
+    left: 8px;
+  }
+
+  .driver-lightbox-nav.is-next {
+    right: 8px;
   }
 
   .driver-not-found-card {

@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import DriverCtaBanner from "@/components/DriverCtaBanner";
 import "./Footer.css";
 
 export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer id="contact" className="footer">
+    <>
+      <DriverCtaBanner />
+      <footer id="contact" className="footer">
       <div className="footer-top-accent" />
       <div className="container">
         <div className="footer-grid">
@@ -112,5 +115,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

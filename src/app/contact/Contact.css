@@ -246,6 +246,40 @@
   color: #dc2626;
 }
 
+@keyframes contactSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-spin {
+  animation: contactSpin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+
+.contact-submit-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background-color: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: #991b1b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.48;
+}
+
+.contact-submit-error svg {
+  color: #dc2626;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
 .contact-form-actions {
   grid-column: 1 / -1;
   margin-top: 4px;
@@ -271,12 +305,17 @@
     border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.contact-submit-btn:hover {
+.contact-submit-btn:hover:not(:disabled) {
   background-color: #facc15;
   color: #0f172a;
   border-color: #ca8a04;
   transform: translateY(-2px);
   box-shadow: 0 14px 26px -8px rgba(202, 138, 4, 0.35);
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
 }
 
 /* =========================================================

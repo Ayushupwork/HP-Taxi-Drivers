@@ -1,15 +1,342 @@
 "use client";
 
-import { CalendarClock, Sparkles } from "lucide-react";
+import { useState, useEffect, useMemo, useCallback } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Calendar,
+  CalendarClock,
+  Car,
+  Clock,
+  Info,
+  Loader2,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  PhoneCall,
+  RotateCcw,
+  Search,
+  User,
+  UserCheck,
+  Users,
+  X,
+} from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import PageBanner from "@/components/PageBanner/PageBanner";
+import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
+import LocationAutocomplete from "@/components/LocationAutocomplete/LocationAutocomplete";
+import { TOP_DRIVERS } from "@/data/drivers";
+import {
+  supabase,
+  isSupabaseConfigured,
+  fetchUniqueDailyCabLocations,
+  getLocalTodayIso,
+  formatCabDate,
+  formatCabTime,
+  type SupabaseDailyCabRow,
+} from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./DailyCabs.css";
 
+interface DriverCardMeta {
+  driverId: string;
+  avatarUrl: string | null;
+}
+
+interface PartialDriverLookupRow {
+  id: string | number;
+  user_id?: string | null;
+  taxi_number?: string | null;
+  profile_photo_url?: string | null;
+  profile_photo?: string | null;
+}
+
+function normalizeTenDigitPhone(raw?: string | null): string {
+  if (!raw) return "";
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return digits.slice(2);
+  }
+  if (digits.length > 10) {
+    return digits.slice(-10);
+  }
+  return digits;
+}
+
+function normalizePlateKey(raw?: string | null): string {
+  return (raw || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+}
+
+function getDriverInitials(name?: string | null): string {
+  const cleaned = (name || "").trim();
+  if (!cleaned) return "";
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) {
+    return Array.from(parts[0])[0]?.toUpperCase() || "";
+  }
+  const first = Array.from(parts[0])[0] || "";
+  const last = Array.from(parts[parts.length - 1])[0] || "";
+  return `${first}${last}`.toUpperCase();
+}
+
 export default function DailyCabsPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const d = t.dailyCabsPage;
+  const isHi = lang === "hi";
+
+  const [cabs, setCabs] = useState<SupabaseDailyCabRow[]>([]);
+  const [driverMetaMap, setDriverMetaMap] = useState<
+    Record<string, DriverCardMeta>
+  >({});
+  const [failedAvatars, setFailedAvatars] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [allCabLocations, setAllCabLocations] = useState<string[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  // Live filter input state + applied search state
+  const [fromInput, setFromInput] = useState<string>("");
+  const [toInput, setToInput] = useState<string>("");
+  const [dateInput, setDateInput] = useState<string>("");
+
+  const [appliedFilters, setAppliedFilters] = useState({
+    from: "",
+    to: "",
+    date: "",
+  });
+
+  const hydrateDriverPhotosAndProfiles = useCallback(
+    async (cabRows: SupabaseDailyCabRow[]) => {
+      if (cabRows.length === 0) {
+        setDriverMetaMap({});
+        return;
+      }
+
+      const byDriverId = new Map<string, PartialDriverLookupRow>();
+      const byUserId = new Map<string, PartialDriverLookupRow>();
+      const byPlate = new Map<string, PartialDriverLookupRow>();
+
+      if (isSupabaseConfigured) {
+        try {
+          const explicitIds = Array.from(
+            new Set(
+              cabRows
+                .map((c) =>
+                  c.driver_id !== null && c.driver_id !== undefined
+                    ? String(c.driver_id).trim()
+                    : ""
+                )
+                .filter(Boolean)
+            )
+          );
+
+          let driverRows: PartialDriverLookupRow[] = [];
+
+          if (explicitIds.length > 0) {
+            const { data } = await supabase
+              .from("drivers")
+              .select("*")
+              .in("id", explicitIds);
+            if (data) {
+              driverRows = data as PartialDriverLookupRow[];
+            }
+          }
+
+          // Fallback lookup by user_id if any cab row lacks a direct driver_id match
+          const unmatchedUserIds = Array.from(
+            new Set(
+              cabRows
+                .filter(
+                  (c) =>
+                    (!c.driver_id ||
+                      !driverRows.some(
+                        (dr) => String(dr.id) === String(c.driver_id)
+                      )) &&
+                    Boolean(c.user_id)
+                )
+                .map((c) => String(c.user_id))
+            )
+          );
+
+          if (unmatchedUserIds.length > 0) {
+            const { data: byUserData } = await supabase
+              .from("drivers")
+              .select("*")
+              .in("user_id", unmatchedUserIds);
+            if (byUserData) {
+              driverRows = [
+                ...driverRows,
+                ...(byUserData as PartialDriverLookupRow[]),
+              ];
+            }
+          }
+
+          for (const row of driverRows) {
+            const idStr = String(row.id);
+            byDriverId.set(idStr, row);
+            if (row.user_id) {
+              byUserId.set(String(row.user_id), row);
+            }
+            const plateKey = normalizePlateKey(row.taxi_number);
+            if (plateKey) {
+              byPlate.set(plateKey, row);
+            }
+          }
+        } catch {
+          // Non-fatal: cab cards gracefully fall back to cab.driver_id and initials/icon avatar
+        }
+      }
+
+      const nextMap: Record<string, DriverCardMeta> = {};
+
+      for (const cab of cabRows) {
+        const cabKey = String(cab.id);
+        const rawDriverId =
+          cab.driver_id !== null && cab.driver_id !== undefined
+            ? String(cab.driver_id).trim()
+            : "";
+        const plateKey = normalizePlateKey(cab.taxi_number);
+
+        const matchedRow =
+          (rawDriverId ? byDriverId.get(rawDriverId) : undefined) ||
+          (cab.user_id ? byUserId.get(String(cab.user_id)) : undefined) ||
+          (plateKey ? byPlate.get(plateKey) : undefined);
+
+        const staticFallback = rawDriverId
+          ? TOP_DRIVERS.find((td) => String(td.id) === rawDriverId)
+          : undefined;
+
+        const resolvedId = matchedRow
+          ? String(matchedRow.id)
+          : rawDriverId || (staticFallback ? String(staticFallback.id) : "");
+
+        const avatarUrl =
+          (
+            matchedRow?.profile_photo_url ||
+            matchedRow?.profile_photo ||
+            staticFallback?.photo ||
+            ""
+          ).trim() || null;
+
+        nextMap[cabKey] = {
+          driverId: resolvedId,
+          avatarUrl,
+        };
+      }
+
+      setDriverMetaMap(nextMap);
+    },
+    []
+  );
+
+  const loadOpenDailyCabs = useCallback(async () => {
+    if (!isSupabaseConfigured) {
+      setCabs([]);
+      setDriverMetaMap({});
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const todayIso = getLocalTodayIso();
+      let { data, error } = await supabase
+        .from("daily_cabs")
+        .select("*")
+        .eq("status", "open")
+        .gte("travel_date", todayIso)
+        .order("travel_date", { ascending: true })
+        .order("travel_time", { ascending: true });
+
+      if (error && /travel_date|travel_time/i.test(error.message)) {
+        const retry = await supabase
+          .from("daily_cabs")
+          .select("*")
+          .eq("status", "open");
+        data = retry.data;
+        error = retry.error;
+      }
+
+      if (error || !data) {
+        setCabs([]);
+        setDriverMetaMap({});
+        setLoading(false);
+        return;
+      }
+
+      // Strictly keep only open upcoming cabs with at least 1 available seat
+      const openUpcoming = (data as SupabaseDailyCabRow[]).filter((row) => {
+        const total = Math.max(1, Number(row.total_seats) || 4);
+        const booked = Math.max(0, Number(row.booked_seats) || 0);
+        const dateOk = !row.travel_date || row.travel_date >= todayIso;
+        return row.status === "open" && total - booked > 0 && dateOk;
+      });
+
+      setCabs(openUpcoming);
+      await hydrateDriverPhotosAndProfiles(openUpcoming);
+    } catch {
+      setCabs([]);
+      setDriverMetaMap({});
+    } finally {
+      setLoading(false);
+    }
+  }, [hydrateDriverPhotosAndProfiles]);
+
+  useEffect(() => {
+    void loadOpenDailyCabs();
+    void fetchUniqueDailyCabLocations().then(setAllCabLocations);
+  }, [loadOpenDailyCabs]);
+
+  const dynamicAutocompleteLocations = useMemo(() => {
+    const merged = [...allCabLocations];
+    for (const cab of cabs) {
+      if (cab.from_location) merged.push(cab.from_location);
+      if (cab.to_location) merged.push(cab.to_location);
+    }
+    return merged;
+  }, [allCabLocations, cabs]);
+
+  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setAppliedFilters({
+      from: fromInput.trim(),
+      to: toInput.trim(),
+      date: dateInput.trim(),
+    });
+  };
+
+  const handleClearFilters = () => {
+    setFromInput("");
+    setToInput("");
+    setDateInput("");
+    setAppliedFilters({ from: "", to: "", date: "" });
+  };
+
+  // Real-time + Search button filtering (case-insensitive partial match on From / To + optional Date)
+  const activeFrom = (fromInput.trim() || appliedFilters.from).toLowerCase();
+  const activeTo = (toInput.trim() || appliedFilters.to).toLowerCase();
+  const activeDate = dateInput.trim() || appliedFilters.date;
+  const hasAnyFilter = Boolean(activeFrom || activeTo || activeDate);
+
+  const filteredCabs = useMemo(() => {
+    return cabs.filter((cab) => {
+      const cabFrom = (cab.from_location || "").toLowerCase();
+      const cabTo = (cab.to_location || "").toLowerCase();
+
+      if (activeFrom && !cabFrom.includes(activeFrom)) {
+        return false;
+      }
+      if (activeTo && !cabTo.includes(activeTo)) {
+        return false;
+      }
+      if (activeDate && cab.travel_date !== activeDate) {
+        return false;
+      }
+      return true;
+    });
+  }, [cabs, activeFrom, activeTo, activeDate]);
 
   return (
     <div className="page-wrapper">
@@ -18,27 +345,340 @@ export default function DailyCabsPage() {
 
       <main className="daily-cabs-main">
         <PageBanner
-          badge={t.dailyCabsPage.badge}
+          badge={d.badge}
           badgeIcon={<CalendarClock size={14} />}
-          title={t.dailyCabsPage.title}
-          subtitle={t.dailyCabsPage.subtitle}
+          title={d.title}
+          subtitle={d.subtitle}
         />
 
-        {/* Single Centered Coming Soon Section */}
-        <section className="daily-cabs-coming-soon">
+        <section className="daily-cabs-body">
           <div className="container">
-            <div className="coming-soon-card">
-              <div className="coming-soon-icon">
-                <Sparkles size={26} />
-              </div>
-              <h2 className="coming-soon-heading">
-                {t.dailyCabsPage.comingSoonTitle}
-              </h2>
-              <p className="coming-soon-note">
-                {t.dailyCabsPage.comingSoonNote}
-              </p>
+            {/* Top Search & Filter Card */}
+            <div className="dc-filter-card">
+              <form onSubmit={handleSearchSubmit} className="dc-filter-form">
+                <div className="dc-filter-field">
+                  <label htmlFor="dc-from">
+                    <MapPin size={14} />
+                    <span>{d.fromLabel}</span>
+                  </label>
+                  <LocationAutocomplete
+                    id="dc-from"
+                    value={fromInput}
+                    onChange={setFromInput}
+                    dynamicLocations={dynamicAutocompleteLocations}
+                    placeholder={d.fromPlaceholder}
+                  />
+                </div>
+
+                <div className="dc-filter-field">
+                  <label htmlFor="dc-to">
+                    <Navigation size={14} />
+                    <span>{d.toLabel}</span>
+                  </label>
+                  <LocationAutocomplete
+                    id="dc-to"
+                    value={toInput}
+                    onChange={setToInput}
+                    dynamicLocations={dynamicAutocompleteLocations}
+                    placeholder={d.toPlaceholder}
+                  />
+                </div>
+
+                <div className="dc-filter-field">
+                  <label htmlFor="dc-date">
+                    <Calendar size={14} />
+                    <span>{d.dateLabel}</span>
+                  </label>
+                  <input
+                    id="dc-date"
+                    type="date"
+                    min={getLocalTodayIso()}
+                    value={dateInput}
+                    onChange={(e) => setDateInput(e.target.value)}
+                  />
+                </div>
+
+                <div className="dc-filter-actions">
+                  <button type="submit" className="dc-search-btn">
+                    <Search size={16} />
+                    <span>{d.searchBtn}</span>
+                  </button>
+
+                  {hasAnyFilter && (
+                    <button
+                      type="button"
+                      onClick={handleClearFilters}
+                      className="dc-clear-btn"
+                    >
+                      <X size={15} />
+                      <span>{d.clearBtn}</span>
+                    </button>
+                  )}
+                </div>
+              </form>
             </div>
+
+            {/* Count & Driver Self-Listing Prompt Toolbar */}
+            <div className="dc-toolbar">
+              <p className="dc-count-text">
+                {d.showingPrefix} <strong>{filteredCabs.length}</strong>{" "}
+                {d.showingSuffix}
+              </p>
+
+              <Link
+                href="/dashboard?tab=daily_cabs"
+                className="dc-driver-list-pill"
+              >
+                <Car size={14} />
+                <span>{d.driverListCabBtn}</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            {/* Loading / Empty / Live Cabs Grid */}
+            {loading ? (
+              <div className="dc-state-card">
+                <Loader2 size={28} className="dc-spin" />
+                <h2>{d.loadingMsg}</h2>
+              </div>
+            ) : filteredCabs.length === 0 ? (
+              <div className="dc-state-card">
+                <div className="dc-state-icon">
+                  <CalendarClock size={26} />
+                </div>
+                <h2>{d.emptyTitle}</h2>
+                <p>{d.emptyDesc}</p>
+
+                <div className="dc-state-actions">
+                  {hasAnyFilter && (
+                    <button
+                      type="button"
+                      onClick={handleClearFilters}
+                      className="dc-btn-outline"
+                    >
+                      <RotateCcw size={15} />
+                      <span>{d.clearBtn}</span>
+                    </button>
+                  )}
+                  <Link href="/drivers" className="dc-btn-navy">
+                    <span>{d.browseAllDriversBtn}</span>
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
+
+                <div className="dc-driver-cta-inline">
+                  <span>{d.driverPromptText}</span>
+                  <Link href="/dashboard?tab=daily_cabs">
+                    {d.driverListCabBtn} →
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div className="dc-cards-grid">
+                {filteredCabs.map((cab) => {
+                  const cabKey = String(cab.id);
+                  const total = Math.max(1, Number(cab.total_seats) || 4);
+                  const booked = Math.max(
+                    0,
+                    Math.min(total, Number(cab.booked_seats) || 0)
+                  );
+                  const emptySeats = Math.max(0, total - booked);
+                  const cleanPhone = normalizeTenDigitPhone(cab.phone);
+                  const cleanWhatsapp =
+                    normalizeTenDigitPhone(cab.whatsapp) || cleanPhone;
+                  const formattedDate = formatCabDate(cab.travel_date);
+                  const formattedTime = formatCabTime(cab.travel_time);
+                  const plateUpper = (cab.taxi_number || "HP TAXI")
+                    .trim()
+                    .toUpperCase();
+
+                  const driverDisplayName = (
+                    cab.driver_name || "HP Taxi Driver"
+                  ).trim();
+                  const driverMeta = driverMetaMap[cabKey];
+                  const resolvedDriverId =
+                    driverMeta?.driverId ||
+                    (cab.driver_id !== null && cab.driver_id !== undefined
+                      ? String(cab.driver_id).trim()
+                      : "");
+                  const profileHref = resolvedDriverId
+                    ? `/drivers/${encodeURIComponent(resolvedDriverId)}`
+                    : "/drivers";
+                  const avatarUrl = driverMeta?.avatarUrl || null;
+                  const avatarFailed = Boolean(failedAvatars[cabKey]);
+                  const initials = getDriverInitials(driverDisplayName);
+
+                  const waText = `Hi, I saw your Daily Cab from ${cab.from_location} to ${cab.to_location} on ${formattedDate} at ${formattedTime} on HP Taxi Drivers. Are seats available?`;
+                  const waHref = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
+                    waText
+                  )}`;
+
+                  return (
+                    <article key={cabKey} className="dc-cab-card">
+                      <div className="dc-cab-card-accent" />
+
+                      {/* Top Route & Seat Availability Header */}
+                      <div className="dc-cab-top">
+                        <div className="dc-route-badge">
+                          <span className="dc-route-city">
+                            {cab.from_location}
+                          </span>
+                          <ArrowRight size={16} className="dc-route-arrow" />
+                          <span className="dc-route-city">
+                            {cab.to_location}
+                          </span>
+                        </div>
+
+                        <span className="dc-seats-empty-pill">
+                          <Users size={13} />
+                          <span>
+                            {emptySeats}{" "}
+                            {emptySeats === 1
+                              ? d.seatEmptySingular
+                              : d.seatsEmptySuffix}
+                          </span>
+                        </span>
+                      </div>
+
+                      {/* Date & Departure Time Row */}
+                      <div className="dc-datetime-bar">
+                        <span className="dc-datetime-item">
+                          <Calendar size={14} />
+                          <strong>{formattedDate}</strong>
+                        </span>
+                        <span className="dc-datetime-dot">•</span>
+                        <span className="dc-datetime-item">
+                          <Clock size={14} />
+                          <strong>{formattedTime}</strong>
+                        </span>
+                      </div>
+
+                      {/* Yellow Plate, Vehicle & Driver Info */}
+                      <div className="dc-vehicle-info-box">
+                        <div className="dc-plate-vehicle-row">
+                          <span
+                            className="dc-yellow-plate"
+                            title="Commercial Yellow Number Plate"
+                          >
+                            <span className="dc-plate-ind">IND</span>
+                            <strong>{plateUpper}</strong>
+                          </span>
+                          <strong className="dc-vehicle-model">
+                            <Car size={14} />
+                            <span>{cab.vehicle_name || "Commercial Taxi"}</span>
+                          </strong>
+                        </div>
+
+                        <div className="dc-driver-seats-row">
+                          <div className="dc-driver-identity">
+                            <span
+                              className="dc-driver-avatar"
+                              aria-hidden="true"
+                            >
+                              {avatarUrl && !avatarFailed ? (
+                                <img
+                                  src={avatarUrl}
+                                  alt={driverDisplayName}
+                                  onError={() =>
+                                    setFailedAvatars((prev) => ({
+                                      ...prev,
+                                      [cabKey]: true,
+                                    }))
+                                  }
+                                />
+                              ) : initials ? (
+                                <span className="dc-driver-initials">
+                                  {initials}
+                                </span>
+                              ) : (
+                                <User size={14} />
+                              )}
+                            </span>
+
+                            <span className="dc-driver-name">
+                              <span>
+                                {d.driverLabel}:{" "}
+                                <strong>{driverDisplayName}</strong>
+                              </span>
+                            </span>
+                          </div>
+
+                          <span className="dc-seats-breakdown">
+                            {booked} {d.bookedLabel} / {total} {d.totalLabel}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Direct Negotiation Note (No Price Online) */}
+                      <p className="dc-direct-note">
+                        <Info size={14} />
+                        <span>{d.directNegotiationNote}</span>
+                      </p>
+
+                      {/* Direct Call, WhatsApp & Driver Profile Action Buttons */}
+                      <div className="dc-card-actions">
+                        {cleanPhone ? (
+                          <a
+                            href={`tel:+91${cleanPhone}`}
+                            className="dc-action-call"
+                          >
+                            <PhoneCall size={15} />
+                            <span>{d.callDriverBtn}</span>
+                          </a>
+                        ) : (
+                          <span />
+                        )}
+
+                        {cleanWhatsapp ? (
+                          <a
+                            href={waHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="dc-action-whatsapp"
+                          >
+                            <MessageCircle size={15} />
+                            <span>{d.whatsappBtn}</span>
+                          </a>
+                        ) : (
+                          <span />
+                        )}
+
+                        <Link
+                          href={profileHref}
+                          className="dc-action-profile"
+                        >
+                          <UserCheck size={15} />
+                          <span>{d.driverProfileBtn}</span>
+                          <ArrowRight size={14} className="dc-profile-arrow" />
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Bottom Driver Invitation Banner */}
+            {filteredCabs.length > 0 && (
+              <div className="dc-bottom-driver-strip">
+                <p>
+                  {isHi
+                    ? "क्या आप टैक्सी ड्राइवर हैं और खाली वापसी या शेड्यूल्ड रूट पर जा रहे हैं?"
+                    : d.driverPromptText}
+                </p>
+                <Link
+                  href="/dashboard?tab=daily_cabs"
+                  className="dc-btn-navy"
+                >
+                  <Car size={16} />
+                  <span>{d.driverListCabBtn}</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            )}
           </div>
+
+          <SectionRoadTaxi />
         </section>
       </main>
 

@@ -1,0 +1,41 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import "./DriverCtaBanner.css";
+
+export default function DriverCtaBanner() {
+  return (
+    <section
+      className="driver-cta-banner-section"
+      aria-label="Driver Registration Call to Action"
+    >
+      <div className="container">
+        <div className="driver-cta-banner-box">
+          <div className="driver-cta-banner-copy">
+            <span className="driver-cta-banner-pill">
+              <span aria-hidden="true">🚕</span>
+              <span>100% Free Driver Registration • 0% Commission</span>
+            </span>
+
+            <h2 className="driver-cta-banner-title" lang="hi">
+              पहाड़ों की शान, हिमाचल के टैक्सी ड्राइवर भाई!
+            </h2>
+
+            <p className="driver-cta-banner-subtext" lang="hi">
+              अभी जुड़ें — शुरुआती ड्राइवर भाइयों के लिए रजिस्ट्रेशन बिल्कुल मुफ़्त
+              है।
+            </p>
+          </div>
+
+          <div className="driver-cta-banner-action">
+            <Link href="/signup" className="driver-cta-banner-btn" lang="hi">
+              <span>अभी रजिस्टर करें</span>
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

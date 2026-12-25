@@ -108,15 +108,17 @@ export default function Navbar() {
               <Link
                 href="/dashboard"
                 className="navbar-cta navbar-user-greeting navbar-cta-desktop"
-                title="Open Driver Dashboard"
+                title={lang === "hi" ? "ड्राइवर डैशबोर्ड खोलें" : "Open Driver Dashboard"}
               >
                 <span className="navbar-user-avatar-dot">
                   <User size={13} />
                 </span>
-                <span>Hi, {firstName}</span>
+                <span>
+                  {lang === "hi" ? `नमस्ते, ${firstName}` : `Hi, ${firstName}`}
+                </span>
               </Link>
             ) : (
-              <Link href="/login" className="navbar-cta navbar-cta-desktop">
+              <Link href="/signup" className="navbar-cta navbar-cta-desktop">
                 <UserPlus size={16} className="navbar-cta-icon" />
                 <span>{t.nav.cta}</span>
                 <span className="navbar-free-badge">{t.nav.freeBadge}</span>
@@ -162,20 +164,13 @@ export default function Navbar() {
                   <User size={13} />
                 </span>
                 <span>
-                  Hi, {firstName} •{" "}
-                  {lang === "hi" ? "ड्राइवर डैशबोर्ड" : "Driver Dashboard"}
+                  {lang === "hi"
+                    ? `नमस्ते, ${firstName} • ड्राइवर डैशबोर्ड`
+                    : `Hi, ${firstName} • Driver Dashboard`}
                 </span>
               </Link>
             ) : (
               <div className="navbar-mobile-auth-btns">
-                <Link
-                  href="/login"
-                  onClick={() => setOpen(false)}
-                  className="navbar-login-mobile"
-                >
-                  <LogIn size={15} />
-                  <span>{lang === "hi" ? "ड्राइवर लॉगिन" : "Driver Sign In"}</span>
-                </Link>
                 <Link
                   href="/signup"
                   onClick={() => setOpen(false)}
@@ -184,6 +179,14 @@ export default function Navbar() {
                   <UserPlus size={16} className="navbar-cta-icon" />
                   <span>{t.nav.cta}</span>
                   <span className="navbar-free-badge">{t.nav.freeBadge}</span>
+                </Link>
+                <Link
+                  href="/login"
+                  onClick={() => setOpen(false)}
+                  className="navbar-login-mobile"
+                >
+                  <LogIn size={15} />
+                  <span>{lang === "hi" ? "ड्राइवर लॉगिन" : "Driver Sign In"}</span>
                 </Link>
               </div>
             )}

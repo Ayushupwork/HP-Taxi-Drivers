@@ -1320,6 +1320,491 @@
 }
 
 /* =========================================================
+   DAILY CABS ("MOVE TO CAB" & LIVE SEAT MANAGER)
+   ========================================================= */
+.dash-daily-cabs-card {
+  border-top: 4px solid #facc15;
+}
+
+.dash-daily-cabs-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dash-daily-cabs-intro {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dash-daily-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  background-color: #fef9c3;
+  border: 1px solid #fde047;
+  color: #854d0e;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.dash-daily-cabs-intro h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dash-daily-cabs-intro p {
+  font-size: 0.87rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.dash-move-to-cab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 44px;
+  background-color: #facc15;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.28);
+  transition: transform 0.18s ease, background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.dash-move-to-cab-btn:hover:not(:disabled) {
+  background-color: #fde047;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -8px rgba(15, 23, 42, 0.34);
+}
+
+.dash-move-to-cab-btn:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.dash-cabs-empty {
+  background-color: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 28px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+}
+
+.dash-cabs-empty svg {
+  color: #ca8a04;
+}
+
+.dash-cabs-empty strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dash-cabs-empty span {
+  font-size: 0.85rem;
+  max-width: 460px;
+}
+
+.dash-cabs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dash-cab-item {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-left: 5px solid #16a34a;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.12);
+}
+
+.dash-cab-item.is-closed {
+  border-left-color: #94a3b8;
+  background-color: #fcfcfd;
+}
+
+.dash-cab-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dash-cab-route-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dash-cab-route-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dash-cab-route-pill svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.dash-cab-meta-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.dash-cab-meta-line > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dash-cab-meta-line svg {
+  color: #ca8a04;
+}
+
+.dash-yellow-plate.is-sm {
+  padding: 2px 7px 2px 5px;
+  border-width: 1.5px;
+}
+
+.dash-yellow-plate.is-sm strong {
+  font-size: 0.78rem;
+}
+
+.dash-cab-seats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+
+.dash-cab-seats-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.dash-cab-seats-summary svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.dash-cab-seats-summary strong {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dash-cab-seats-summary strong.is-avail-green {
+  color: #15803d;
+}
+
+.dash-cab-seats-summary strong.is-avail-zero {
+  color: #b91c1c;
+}
+
+.dash-cab-seat-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dash-seat-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dash-seat-step-btn:hover:not(:disabled) {
+  background-color: #fef9c3;
+  border-color: #eab308;
+}
+
+.dash-seat-step-btn.is-plus {
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #facc15;
+}
+
+.dash-seat-step-btn.is-plus:hover:not(:disabled) {
+  background-color: #1e293b;
+}
+
+.dash-seat-step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dash-seat-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dash-seat-select-wrap select {
+  height: 34px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 0 28px 0 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.dash-seat-select-wrap svg {
+  position: absolute;
+  right: 8px;
+  color: #475569;
+  pointer-events: none;
+}
+
+.dash-cab-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dash-cab-close-booking-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #fef9c3;
+  border: 1.5px solid #eab308;
+  color: #0f172a;
+  font-size: 0.81rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 9px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dash-cab-close-booking-btn:hover:not(:disabled) {
+  background-color: #facc15;
+}
+
+.dash-cab-reopen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #dcfce7;
+  border: 1.5px solid #86efac;
+  color: #166534;
+  font-size: 0.81rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 9px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.dash-cab-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #fff1f2;
+  border: 1.5px solid #fecdd3;
+  color: #be123c;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 8px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.dash-cab-delete-btn:hover:not(:disabled) {
+  background-color: #dc2626;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+/* "Move to Cab" Modal */
+.dash-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 125;
+  background-color: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.dash-modal-card {
+  width: 100%;
+  max-width: 600px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1.5px solid #fde047;
+  border-top: 5px solid #facc15;
+  border-radius: 20px;
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 26px 56px -14px rgba(0, 0, 0, 0.45);
+}
+
+.dash-modal-card.is-compact {
+  max-width: 440px;
+  border-color: #fecaca;
+  border-top-color: #dc2626;
+}
+
+.dash-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dash-modal-head h2 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 5px;
+}
+
+.dash-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dash-cab-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dash-cab-no-fare-note {
+  background-color: #fffef5;
+  border: 1px solid #fde047;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #713f12;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.dash-confirm-copy {
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.dash-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.dash-modal-cancel-btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 11px;
+  background-color: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* =========================================================
    RESPONSIVE & COMPACT MOBILE (<= 1024px, <= 768px, <= 500px)
    ========================================================= */
 @media (max-width: 1024px) {
@@ -1544,10 +2029,94 @@
 
   .dash-btn-primary,
   .dash-btn-secondary,
-  .dash-btn-danger {
+  .dash-btn-danger,
+  .dash-move-to-cab-btn {
     width: 100%;
     font-size: 12.5px;
     padding: 10px 14px;
     border-radius: 10px;
+  }
+
+  .dash-daily-cabs-intro h2 {
+    font-size: 16px;
+  }
+
+  .dash-daily-cabs-intro p {
+    font-size: 12px;
+  }
+
+  .dash-cab-item {
+    padding: 12px;
+    border-radius: 13px;
+    gap: 10px;
+  }
+
+  .dash-cab-route-pill {
+    font-size: 14.5px;
+  }
+
+  .dash-cab-meta-line {
+    font-size: 11.5px;
+    gap: 7px;
+  }
+
+  .dash-cab-seats-bar {
+    padding: 9px 10px;
+    gap: 9px;
+  }
+
+  .dash-cab-seats-summary {
+    font-size: 12px;
+  }
+
+  .dash-cab-seat-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .dash-seat-select-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .dash-seat-select-wrap select {
+    width: 100%;
+  }
+
+  .dash-cab-item-actions {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 8px;
+  }
+
+  .dash-cab-close-booking-btn,
+  .dash-cab-reopen-btn,
+  .dash-cab-delete-btn {
+    width: 100%;
+    font-size: 11.5px;
+    padding: 8.5px 8px;
+  }
+
+  .dash-modal-card {
+    padding: 16px 14px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+
+  .dash-modal-head h2 {
+    font-size: 16px;
+  }
+
+  .dash-modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+  }
+
+  .dash-modal-cancel-btn {
+    width: 100%;
+    min-height: 40px;
+    font-size: 12px;
   }
 }

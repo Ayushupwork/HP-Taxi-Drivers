@@ -10,14 +10,15 @@
 }
 
 .navbar-inner {
-  max-width: 1240px;
+  max-width: 1440px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 28px;
   height: 84px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 24px;
 }
 
 .navbar-logo {
@@ -75,7 +76,7 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--text-secondary);
@@ -112,7 +113,8 @@
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 /* Language Toggle EN | हिंदी */

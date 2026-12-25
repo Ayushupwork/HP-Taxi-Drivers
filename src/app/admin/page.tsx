@@ -6,9 +6,10 @@ import type { Session } from "@supabase/supabase-js";
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   Award,
-  Calendar,
   CalendarCheck2,
+  CalendarClock,
   Car,
   CheckCircle2,
   ChevronLeft,
@@ -18,6 +19,7 @@ import {
   Eye,
   EyeOff,
   Images,
+  Inbox,
   LayoutList,
   Loader2,
   Lock,
@@ -28,10 +30,12 @@ import {
   MessageCircle,
   PhoneCall,
   RefreshCw,
+  RotateCcw,
   Search,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Trash2,
   Users,
   X,
   XCircle,
@@ -40,7 +44,11 @@ import {
 import {
   supabase,
   isSupabaseConfigured,
+  getLocalTodayIso,
+  formatCabDate,
+  formatCabTime,
   type SupabaseDriverRow,
+  type SupabaseDailyCabRow,
 } from "@/lib/supabase";
 import { triggerNotificationEmail } from "@/lib/emailClient";
 import "./Admin.css";
@@ -50,10 +58,63 @@ type AdminNavSection =
   | "pending"
   | "total"
   | "verified"
-  | "rejected";
+  | "rejected"
+  | "daily_cabs"
+  | "contact";
+
+type DailyCabKpiFilter = "all" | "today" | "open" | "all_booked";
+
+function buildDailyCabAdminWhatsAppUrl(cab: SupabaseDailyCabRow): string {
+  const cleanPhone =
+    normalizeTenDigitPhone(cab.whatsapp) || normalizeTenDigitPhone(cab.phone);
+  const name = (cab.driver_name || "Driver").trim();
+  const route = `${cab.from_location || "—"} → ${cab.to_location || "—"}`;
+  const dateStr = formatCabDate(cab.travel_date);
+  const timeStr = formatCabTime(cab.travel_time);
+  const msg =
+    `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Drivers — hptaxidriver.com) से आपकी Daily Cab (${route}, ${dateStr} • ${timeStr}) के संबंध में संपर्क कर रहा हूँ।\n\n` +
+    `Hello ${name}, reaching out from HP Taxi Drivers (hptaxidriver.com) regarding your Daily Cab listing (${route} on ${dateStr} at ${timeStr}).`;
+  return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msg)}`;
+}
+
+type ContactInquiryStatus = "new" | "read" | "resolved";
+
+interface AdminContactMessageRow {
+  id: string | number;
+  first_name: string;
+  last_name: string;
+  phone: string;
+  whatsapp?: string | null;
+  email?: string | null;
+  message: string;
+  status?: string | null;
+  created_at?: string | null;
+}
+
+function resolveContactStatus(
+  row: AdminContactMessageRow
+): ContactInquiryStatus {
+  const raw = (row.status || "").trim().toLowerCase();
+  if (raw === "resolved") return "resolved";
+  if (raw === "read") return "read";
+  return "new";
+}
+
+function buildContactWhatsAppUrl(row: AdminContactMessageRow): string {
+  const cleanPhone =
+    normalizeTenDigitPhone(row.whatsapp) || normalizeTenDigitPhone(row.phone);
+  const fullName =
+    `${row.first_name || ""} ${row.last_name || ""}`.trim() || "there";
+  const replyText =
+    `नमस्ते ${fullName} जी, मैं आयुष ठाकुर (HP Taxi Drivers — hptaxidriver.com) से आपके वेबसाइट संदेश के संबंध में संपर्क कर रहा हूँ।\n\n` +
+    `Hello ${fullName}, reaching out from HP Taxi Drivers (hptaxidriver.com) regarding your Contact Us message.`;
+  return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(replyText)}`;
+}
 
 type AdminDriverRow = SupabaseDriverRow & {
   email?: string | null;
+  plate_number?: string | null;
+  vehicle_model?: string | null;
 };
 
 const SUPER_ADMIN_EMAIL = "ayushupwork09@gmail.com";
@@ -207,6 +268,46 @@ export default function SuperAdminPage() {
     text: string;
   } | null>(null);
   const [updatingId, setUpdatingId] = useState<string | number | null>(null);
+  const [confirmDeleteDriver, setConfirmDeleteDriver] =
+    useState<AdminDriverRow | null>(null);
+  const [deletingId, setDeletingId] = useState<string | number | null>(null);
+
+  // Contact Us messages state
+  const [contactMessages, setContactMessages] = useState<
+    AdminContactMessageRow[]
+  >([]);
+  const [loadingContacts, setLoadingContacts] = useState<boolean>(false);
+  const [contactFetchError, setContactFetchError] = useState<string | null>(
+    null
+  );
+  const [updatingContactId, setUpdatingContactId] = useState<
+    string | number | null
+  >(null);
+  const [confirmDeleteContact, setConfirmDeleteContact] =
+    useState<AdminContactMessageRow | null>(null);
+  const [deletingContactId, setDeletingContactId] = useState<
+    string | number | null
+  >(null);
+  const [expandedContactIds, setExpandedContactIds] = useState<
+    Record<string, boolean>
+  >({});
+
+  // Daily Cabs management state
+  const [dailyCabs, setDailyCabs] = useState<SupabaseDailyCabRow[]>([]);
+  const [loadingDailyCabs, setLoadingDailyCabs] = useState<boolean>(false);
+  const [dailyCabsFetchError, setDailyCabsFetchError] = useState<string | null>(
+    null
+  );
+  const [dailyCabKpiFilter, setDailyCabKpiFilter] =
+    useState<DailyCabKpiFilter>("all");
+  const [updatingDailyCabId, setUpdatingDailyCabId] = useState<
+    string | number | null
+  >(null);
+  const [confirmDeleteDailyCab, setConfirmDeleteDailyCab] =
+    useState<SupabaseDailyCabRow | null>(null);
+  const [deletingDailyCabId, setDeletingDailyCabId] = useState<
+    string | number | null
+  >(null);
 
   // Sidebar navigation, mobile drawer, search, detail drawer & lightbox
   const [activeNav, setActiveNav] = useState<AdminNavSection>("pending");
@@ -300,17 +401,142 @@ export default function SuperAdminPage() {
     }
   }, []);
 
+  const loadContactMessages = useCallback(async () => {
+    if (!isSupabaseConfigured) return;
+    setLoadingContacts(true);
+    setContactFetchError(null);
+
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData.session?.access_token || "";
+
+      if (accessToken) {
+        const res = await fetch("/api/admin/contact-messages", {
+          method: "GET",
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        const payload = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          messages?: AdminContactMessageRow[];
+          error?: string;
+        };
+
+        if (res.ok && payload.ok && Array.isArray(payload.messages)) {
+          setContactMessages(payload.messages);
+          setLoadingContacts(false);
+          return;
+        }
+      }
+
+      // Direct Supabase fallback
+      let { data, error } = await supabase
+        .from("contact_messages")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error && /created_at/i.test(error.message)) {
+        const retry = await supabase.from("contact_messages").select("*");
+        data = retry.data;
+        error = retry.error;
+      }
+
+      if (error) {
+        setContactFetchError(error.message);
+        setLoadingContacts(false);
+        return;
+      }
+
+      setContactMessages((data as AdminContactMessageRow[]) || []);
+    } catch (err) {
+      setContactFetchError(
+        err instanceof Error
+          ? err.message
+          : "Failed to load contact form submissions."
+      );
+    } finally {
+      setLoadingContacts(false);
+    }
+  }, []);
+
+  const loadDailyCabs = useCallback(async () => {
+    if (!isSupabaseConfigured) return;
+    setLoadingDailyCabs(true);
+    setDailyCabsFetchError(null);
+
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData.session?.access_token || "";
+
+      if (accessToken) {
+        const res = await fetch("/api/admin/daily-cabs", {
+          method: "GET",
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        const payload = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          cabs?: SupabaseDailyCabRow[];
+          error?: string;
+        };
+
+        if (res.ok && payload.ok && Array.isArray(payload.cabs)) {
+          setDailyCabs(payload.cabs);
+          setLoadingDailyCabs(false);
+          return;
+        }
+      }
+
+      let { data, error } = await supabase
+        .from("daily_cabs")
+        .select("*")
+        .order("travel_date", { ascending: false })
+        .order("travel_time", { ascending: true });
+
+      if (error && /travel_date|travel_time/i.test(error.message)) {
+        const retry = await supabase.from("daily_cabs").select("*");
+        data = retry.data;
+        error = retry.error;
+      }
+
+      if (error) {
+        setDailyCabsFetchError(error.message);
+        setLoadingDailyCabs(false);
+        return;
+      }
+
+      setDailyCabs((data as SupabaseDailyCabRow[]) || []);
+    } catch (err) {
+      setDailyCabsFetchError(
+        err instanceof Error ? err.message : "Failed to load daily cabs."
+      );
+    } finally {
+      setLoadingDailyCabs(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (session) {
       void loadAllDrivers();
+      void loadContactMessages();
+      void loadDailyCabs();
     } else {
       setDrivers([]);
+      setContactMessages([]);
+      setDailyCabs([]);
     }
-  }, [session, loadAllDrivers]);
+  }, [session, loadAllDrivers, loadContactMessages, loadDailyCabs]);
 
-  // Keyboard navigation for photo lightbox & detail drawer
+  // Keyboard navigation for photo lightbox, delete dialogs & detail drawer
   useEffect(() => {
-    if (!lightbox && !drawerDriverId && !sidebarOpen) return;
+    if (
+      !lightbox &&
+      !confirmDeleteDriver &&
+      !confirmDeleteContact &&
+      !confirmDeleteDailyCab &&
+      !drawerDriverId &&
+      !sidebarOpen
+    ) {
+      return;
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (lightbox) {
@@ -337,7 +563,13 @@ export default function SuperAdminPage() {
       }
 
       if (e.key === "Escape") {
-        if (drawerDriverId) {
+        if (confirmDeleteDriver && deletingId === null) {
+          setConfirmDeleteDriver(null);
+        } else if (confirmDeleteContact && deletingContactId === null) {
+          setConfirmDeleteContact(null);
+        } else if (confirmDeleteDailyCab && deletingDailyCabId === null) {
+          setConfirmDeleteDailyCab(null);
+        } else if (drawerDriverId) {
           setDrawerDriverId(null);
         } else if (sidebarOpen) {
           setSidebarOpen(false);
@@ -347,7 +579,17 @@ export default function SuperAdminPage() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [lightbox, drawerDriverId, sidebarOpen]);
+  }, [
+    lightbox,
+    confirmDeleteDriver,
+    deletingId,
+    confirmDeleteContact,
+    deletingContactId,
+    confirmDeleteDailyCab,
+    deletingDailyCabId,
+    drawerDriverId,
+    sidebarOpen,
+  ]);
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -476,6 +718,440 @@ export default function SuperAdminPage() {
     }
   };
 
+  const handleConfirmPermanentDelete = async () => {
+    if (!confirmDeleteDriver || deletingId !== null) return;
+
+    const targetDriver = confirmDeleteDriver;
+    const driverName = (targetDriver.full_name || "Unnamed Driver").trim();
+    const driverPlate = (
+      targetDriver.taxi_number ||
+      targetDriver.plate_number ||
+      "—"
+    )
+      .trim()
+      .toUpperCase();
+
+    setDeletingId(targetDriver.id);
+    setActionBanner(null);
+
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken =
+        sessionData.session?.access_token || session?.access_token || "";
+
+      if (!accessToken) {
+        setActionBanner({
+          kind: "error",
+          text: "Your Super Admin session expired. Please sign in again.",
+        });
+        setDeletingId(null);
+        setConfirmDeleteDriver(null);
+        return;
+      }
+
+      const response = await fetch("/api/admin/delete-driver", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({ driverId: targetDriver.id }),
+      });
+
+      const result = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        deletedPhotosCount?: number;
+        authUserDeleted?: boolean;
+      };
+
+      if (!response.ok || !result.ok) {
+        setActionBanner({
+          kind: "error",
+          text:
+            result.error ||
+            `Failed to permanently delete ${driverName} (${driverPlate}).`,
+        });
+        setDeletingId(null);
+        setConfirmDeleteDriver(null);
+        return;
+      }
+
+      // Immediately remove deleted driver from UI state & close open drawer if matching
+      setDrivers((prev) =>
+        prev.filter((item) => String(item.id) !== String(targetDriver.id))
+      );
+
+      if (drawerDriverId === String(targetDriver.id)) {
+        setDrawerDriverId(null);
+      }
+
+      setConfirmDeleteDriver(null);
+      setActionBanner({
+        kind: "success",
+        text: `Permanently deleted ${driverName} (${driverPlate}) — profile, ${
+          result.deletedPhotosCount ?? 0
+        } storage photo(s)${
+          result.authUserDeleted ? ", and Supabase login account" : ""
+        } removed forever.`,
+      });
+    } catch (err) {
+      setActionBanner({
+        kind: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Unexpected network error while deleting driver.",
+      });
+      setConfirmDeleteDriver(null);
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleUpdateContactStatus = async (
+    msg: AdminContactMessageRow,
+    nextStatus: ContactInquiryStatus
+  ) => {
+    if (updatingContactId !== null) return;
+    setUpdatingContactId(msg.id);
+    setActionBanner(null);
+
+    const fullName =
+      `${msg.first_name || ""} ${msg.last_name || ""}`.trim() || "Sender";
+
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken =
+        sessionData.session?.access_token || session?.access_token || "";
+
+      let updatedOk = false;
+      let errText = "";
+
+      if (accessToken) {
+        const res = await fetch("/api/admin/contact-messages", {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({ id: msg.id, status: nextStatus }),
+        });
+        const payload = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+        };
+        if (res.ok && payload.ok) {
+          updatedOk = true;
+        } else {
+          errText = payload.error || "";
+        }
+      }
+
+      if (!updatedOk) {
+        const { error } = await supabase
+          .from("contact_messages")
+          .update({ status: nextStatus })
+          .eq("id", msg.id);
+        if (!error) {
+          updatedOk = true;
+        } else {
+          errText = error.message;
+        }
+      }
+
+      // Always reflect status in UI; surface error only if it wasn't a missing optional status column
+      setContactMessages((prev) =>
+        prev.map((item) =>
+          String(item.id) === String(msg.id)
+            ? { ...item, status: nextStatus }
+            : item
+        )
+      );
+
+      if (!updatedOk && !/column .*status/i.test(errText)) {
+        setActionBanner({
+          kind: "error",
+          text: `Could not persist status for ${fullName}: ${errText}`,
+        });
+      } else {
+        setActionBanner({
+          kind: "success",
+          text: `Marked inquiry from ${fullName} as ${nextStatus.toUpperCase()}.`,
+        });
+      }
+    } catch (err) {
+      setActionBanner({
+        kind: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Unexpected error updating inquiry status.",
+      });
+    } finally {
+      setUpdatingContactId(null);
+    }
+  };
+
+  const handleConfirmDeleteContactMessage = async () => {
+    if (!confirmDeleteContact || deletingContactId !== null) return;
+
+    const target = confirmDeleteContact;
+    const fullName =
+      `${target.first_name || ""} ${target.last_name || ""}`.trim() ||
+      "Contact Inquiry";
+
+    setDeletingContactId(target.id);
+    setActionBanner(null);
+
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken =
+        sessionData.session?.access_token || session?.access_token || "";
+
+      let deletedOk = false;
+      let errText = "";
+
+      if (accessToken) {
+        const res = await fetch("/api/admin/contact-messages", {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({ id: target.id }),
+        });
+        const payload = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+        };
+        if (res.ok && payload.ok) {
+          deletedOk = true;
+        } else {
+          errText = payload.error || "";
+        }
+      }
+
+      if (!deletedOk) {
+        const { error } = await supabase
+          .from("contact_messages")
+          .delete()
+          .eq("id", target.id);
+        if (!error) {
+          deletedOk = true;
+        } else {
+          errText = error.message;
+        }
+      }
+
+      if (!deletedOk) {
+        setActionBanner({
+          kind: "error",
+          text: `Could not delete inquiry from ${fullName}: ${errText}`,
+        });
+        setDeletingContactId(null);
+        setConfirmDeleteContact(null);
+        return;
+      }
+
+      setContactMessages((prev) =>
+        prev.filter((item) => String(item.id) !== String(target.id))
+      );
+      setConfirmDeleteContact(null);
+      setActionBanner({
+        kind: "success",
+        text: `Deleted Contact Us inquiry from ${fullName}.`,
+      });
+    } catch (err) {
+      setActionBanner({
+        kind: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Unexpected error deleting contact inquiry.",
+      });
+      setConfirmDeleteContact(null);
+    } finally {
+      setDeletingContactId(null);
+    }
+  };
+
+  const handleUpdateDailyCabStatus = async (
+    cab: SupabaseDailyCabRow,
+    nextStatus: "open" | "all_booked" | "cancelled"
+  ) => {
+    if (updatingDailyCabId !== null) return;
+    setUpdatingDailyCabId(cab.id);
+    setActionBanner(null);
+
+    const total = Math.max(1, Number(cab.total_seats) || 4);
+    const currentBooked = Math.max(0, Number(cab.booked_seats) || 0);
+    const nextBooked =
+      nextStatus === "all_booked"
+        ? total
+        : nextStatus === "open" && currentBooked >= total
+        ? 0
+        : currentBooked;
+
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken =
+        sessionData.session?.access_token || session?.access_token || "";
+
+      let updatedOk = false;
+      let errText = "";
+
+      if (accessToken) {
+        const res = await fetch("/api/admin/daily-cabs", {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({
+            id: cab.id,
+            status: nextStatus,
+            booked_seats: nextBooked,
+          }),
+        });
+        const payload = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+        };
+        if (res.ok && payload.ok) {
+          updatedOk = true;
+        } else {
+          errText = payload.error || "";
+        }
+      }
+
+      if (!updatedOk) {
+        const { error } = await supabase
+          .from("daily_cabs")
+          .update({ status: nextStatus, booked_seats: nextBooked })
+          .eq("id", cab.id);
+        if (!error) {
+          updatedOk = true;
+        } else {
+          errText = error.message;
+        }
+      }
+
+      if (!updatedOk) {
+        setActionBanner({
+          kind: "error",
+          text: `Could not update Daily Cab (${cab.from_location} → ${cab.to_location}): ${errText}`,
+        });
+        setUpdatingDailyCabId(null);
+        return;
+      }
+
+      setDailyCabs((prev) =>
+        prev.map((item) =>
+          String(item.id) === String(cab.id)
+            ? { ...item, status: nextStatus, booked_seats: nextBooked }
+            : item
+        )
+      );
+
+      setActionBanner({
+        kind: "success",
+        text:
+          nextStatus === "all_booked"
+            ? `Closed booking for ${cab.from_location} → ${cab.to_location} (${cab.taxi_number}). Removed from public /daily-cabs.`
+            : `Re-opened Daily Cab ${cab.from_location} → ${cab.to_location} (${cab.taxi_number}).`,
+      });
+    } catch (err) {
+      setActionBanner({
+        kind: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Unexpected error updating daily cab.",
+      });
+    } finally {
+      setUpdatingDailyCabId(null);
+    }
+  };
+
+  const handleConfirmDeleteDailyCabRow = async () => {
+    if (!confirmDeleteDailyCab || deletingDailyCabId !== null) return;
+    const target = confirmDeleteDailyCab;
+    setDeletingDailyCabId(target.id);
+    setActionBanner(null);
+
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken =
+        sessionData.session?.access_token || session?.access_token || "";
+
+      let deletedOk = false;
+      let errText = "";
+
+      if (accessToken) {
+        const res = await fetch("/api/admin/daily-cabs", {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({ id: target.id }),
+        });
+        const payload = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+        };
+        if (res.ok && payload.ok) {
+          deletedOk = true;
+        } else {
+          errText = payload.error || "";
+        }
+      }
+
+      if (!deletedOk) {
+        const { error } = await supabase
+          .from("daily_cabs")
+          .delete()
+          .eq("id", target.id);
+        if (!error) {
+          deletedOk = true;
+        } else {
+          errText = error.message;
+        }
+      }
+
+      if (!deletedOk) {
+        setActionBanner({
+          kind: "error",
+          text: `Could not delete Daily Cab: ${errText}`,
+        });
+        setDeletingDailyCabId(null);
+        setConfirmDeleteDailyCab(null);
+        return;
+      }
+
+      setDailyCabs((prev) =>
+        prev.filter((item) => String(item.id) !== String(target.id))
+      );
+      setConfirmDeleteDailyCab(null);
+      setActionBanner({
+        kind: "success",
+        text: `Deleted Daily Cab (${target.from_location} → ${target.to_location}, ${target.taxi_number}).`,
+      });
+    } catch (err) {
+      setActionBanner({
+        kind: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : "Unexpected error deleting daily cab.",
+      });
+      setConfirmDeleteDailyCab(null);
+    } finally {
+      setDeletingDailyCabId(null);
+    }
+  };
+
   // Live badge & KPI counts
   const todayApplicationsCount = useMemo(
     () => drivers.filter((d) => isRegisteredToday(d.created_at)).length,
@@ -504,6 +1180,185 @@ export default function SuperAdminPage() {
     [drivers]
   );
 
+  const newContactMessagesCount = useMemo(
+    () =>
+      contactMessages.filter((m) => resolveContactStatus(m) === "new").length,
+    [contactMessages]
+  );
+
+  // Daily Cabs summary counts & live search filtering
+  const todayIsoForAdmin = getLocalTodayIso();
+
+  const todaysDailyCabsCount = useMemo(
+    () => dailyCabs.filter((c) => c.travel_date === todayIsoForAdmin).length,
+    [dailyCabs, todayIsoForAdmin]
+  );
+
+  const openDailyCabsCount = useMemo(
+    () =>
+      dailyCabs.filter((c) => {
+        const total = Math.max(1, Number(c.total_seats) || 4);
+        const booked = Math.max(0, Number(c.booked_seats) || 0);
+        return c.status === "open" && total - booked > 0;
+      }).length,
+    [dailyCabs]
+  );
+
+  const allBookedDailyCabsCount = useMemo(
+    () =>
+      dailyCabs.filter((c) => {
+        const total = Math.max(1, Number(c.total_seats) || 4);
+        const booked = Math.max(0, Number(c.booked_seats) || 0);
+        return (
+          c.status === "all_booked" ||
+          (c.status === "open" && total - booked <= 0)
+        );
+      }).length,
+    [dailyCabs]
+  );
+
+  const visibleDailyCabs = useMemo(() => {
+    const rawQ = searchQuery.trim().toLowerCase();
+    const compactQ = rawQ.replace(/\s+/g, " ");
+    const alnumQ = normalizeAlnum(searchQuery);
+    const rawDigitsQ = searchQuery.replace(/\D/g, "");
+    const tenDigitQ =
+      rawDigitsQ.length === 12 && rawDigitsQ.startsWith("91")
+        ? rawDigitsQ.slice(2)
+        : rawDigitsQ;
+
+    const kpiFiltered = dailyCabs.filter((c) => {
+      const total = Math.max(1, Number(c.total_seats) || 4);
+      const booked = Math.max(0, Number(c.booked_seats) || 0);
+      if (dailyCabKpiFilter === "today") {
+        return c.travel_date === todayIsoForAdmin;
+      }
+      if (dailyCabKpiFilter === "open") {
+        return c.status === "open" && total - booked > 0;
+      }
+      if (dailyCabKpiFilter === "all_booked") {
+        return (
+          c.status === "all_booked" ||
+          (c.status === "open" && total - booked <= 0)
+        );
+      }
+      return true;
+    });
+
+    if (!compactQ) return kpiFiltered;
+
+    return kpiFiltered.filter((c) => {
+      const driverName = (c.driver_name || "")
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      const driverAlnum = normalizeAlnum(c.driver_name);
+      const plateRaw = (c.taxi_number || "").toLowerCase();
+      const plateAlnum = normalizeAlnum(c.taxi_number);
+      const fromLoc = (c.from_location || "")
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      const toLoc = (c.to_location || "").toLowerCase().replace(/\s+/g, " ");
+      const routeCombined = `${fromLoc} ${toLoc}`;
+      const routeAlnum = normalizeAlnum(routeCombined);
+      const vehicleLower = (c.vehicle_name || "")
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      const phoneRaw = (c.phone || "").toLowerCase();
+      const whatsappRaw = (c.whatsapp || "").toLowerCase();
+      const phoneDigits = (c.phone || "").replace(/\D/g, "");
+      const whatsappDigits = (c.whatsapp || "").replace(/\D/g, "");
+
+      if (
+        driverName.includes(compactQ) ||
+        plateRaw.includes(compactQ) ||
+        fromLoc.includes(compactQ) ||
+        toLoc.includes(compactQ) ||
+        routeCombined.includes(compactQ) ||
+        vehicleLower.includes(compactQ) ||
+        phoneRaw.includes(compactQ) ||
+        whatsappRaw.includes(compactQ)
+      ) {
+        return true;
+      }
+
+      if (
+        alnumQ.length > 0 &&
+        (plateAlnum.includes(alnumQ) ||
+          driverAlnum.includes(alnumQ) ||
+          routeAlnum.includes(alnumQ))
+      ) {
+        return true;
+      }
+
+      if (
+        tenDigitQ.length >= 3 &&
+        (phoneDigits.includes(tenDigitQ) ||
+          whatsappDigits.includes(tenDigitQ) ||
+          (rawDigitsQ.length >= 3 &&
+            (phoneDigits.includes(rawDigitsQ) ||
+              whatsappDigits.includes(rawDigitsQ))))
+      ) {
+        return true;
+      }
+
+      return false;
+    });
+  }, [dailyCabs, dailyCabKpiFilter, searchQuery, todayIsoForAdmin]);
+
+  // Filtered Contact Us submissions by top search bar
+  const visibleContactMessages = useMemo(() => {
+    const rawQ = searchQuery.trim().toLowerCase();
+    const compactQ = rawQ.replace(/\s+/g, " ");
+    const alnumQ = normalizeAlnum(searchQuery);
+    const rawDigitsQ = searchQuery.replace(/\D/g, "");
+    const tenDigitQ =
+      rawDigitsQ.length === 12 && rawDigitsQ.startsWith("91")
+        ? rawDigitsQ.slice(2)
+        : rawDigitsQ;
+
+    if (!compactQ) return contactMessages;
+
+    return contactMessages.filter((m) => {
+      const fullName = `${m.first_name || ""} ${m.last_name || ""}`
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      const fullNameAlnum = normalizeAlnum(fullName);
+      const phoneRaw = (m.phone || "").toLowerCase();
+      const whatsappRaw = (m.whatsapp || "").toLowerCase();
+      const phoneDigits = (m.phone || "").replace(/\D/g, "");
+      const whatsappDigits = (m.whatsapp || "").replace(/\D/g, "");
+      const emailLower = (m.email || "").toLowerCase();
+      const msgLower = (m.message || "").toLowerCase().replace(/\s+/g, " ");
+
+      if (
+        fullName.includes(compactQ) ||
+        phoneRaw.includes(compactQ) ||
+        whatsappRaw.includes(compactQ) ||
+        emailLower.includes(compactQ) ||
+        msgLower.includes(compactQ)
+      ) {
+        return true;
+      }
+
+      if (alnumQ.length > 0 && fullNameAlnum.includes(alnumQ)) {
+        return true;
+      }
+
+      if (
+        tenDigitQ.length >= 3 &&
+        (phoneDigits.includes(tenDigitQ) ||
+          whatsappDigits.includes(tenDigitQ) ||
+          (rawDigitsQ.length >= 3 &&
+            (phoneDigits.includes(rawDigitsQ) ||
+              whatsappDigits.includes(rawDigitsQ))))
+      ) {
+        return true;
+      }
+
+      return false;
+    });
+  }, [contactMessages, searchQuery]);
+
   // Selected driver inside Detail Drawer (for Directory view)
   const drawerDriver = useMemo(
     () =>
@@ -513,10 +1368,16 @@ export default function SuperAdminPage() {
     [drivers, drawerDriverId]
   );
 
-  // Filtered drivers by active sidebar nav + live search query
+  // Filtered drivers by active sidebar nav + multi-field live search query
   const visibleDrivers = useMemo(() => {
     const rawQ = searchQuery.trim().toLowerCase();
+    const compactQ = rawQ.replace(/\s+/g, " ");
     const alnumQ = normalizeAlnum(searchQuery);
+    const rawDigitsQ = searchQuery.replace(/\D/g, "");
+    const tenDigitQ =
+      rawDigitsQ.length === 12 && rawDigitsQ.startsWith("91")
+        ? rawDigitsQ.slice(2)
+        : rawDigitsQ;
 
     const sectionFiltered = drivers.filter((d) => {
       if (activeNav === "today") {
@@ -538,30 +1399,75 @@ export default function SuperAdminPage() {
       return true;
     });
 
-    if (!rawQ) return sectionFiltered;
+    if (!compactQ) return sectionFiltered;
 
     return sectionFiltered.filter((d) => {
-      const fullName = (d.full_name || "").toLowerCase();
-      const plateRaw = (d.taxi_number || "").toLowerCase();
-      const plateAlnum = normalizeAlnum(d.taxi_number);
-      const district = (d.district || "").toLowerCase();
-      const location = (d.location || "").toLowerCase();
-      const vehicle = (d.vehicle_name || "").toLowerCase();
-      const phone = (d.phone || "").toLowerCase();
-      const whatsapp = (d.whatsapp || "").toLowerCase();
+      const fullName = (d.full_name || "").toLowerCase().replace(/\s+/g, " ");
+      const fullNameAlnum = normalizeAlnum(d.full_name);
+
+      const plateCombined = `${d.taxi_number || ""} ${
+        d.plate_number || ""
+      }`.toLowerCase();
+      const plateAlnum = normalizeAlnum(
+        `${d.taxi_number || ""}${d.plate_number || ""}`
+      );
+
+      const district = (d.district || "").toLowerCase().replace(/\s+/g, " ");
+      const location = (d.location || "").toLowerCase().replace(/\s+/g, " ");
+      const locationDistrictCombined = `${location} ${district}`;
+      const locationDistrictAlnum = normalizeAlnum(locationDistrictCombined);
+
+      const vehicleCombined = `${d.vehicle_name || ""} ${
+        d.vehicle_model || ""
+      }`
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      const vehicleAlnum = normalizeAlnum(vehicleCombined);
+
+      const phoneRaw = (d.phone || "").toLowerCase();
+      const whatsappRaw = (d.whatsapp || "").toLowerCase();
+      const phoneDigits = (d.phone || "").replace(/\D/g, "");
+      const whatsappDigits = (d.whatsapp || "").replace(/\D/g, "");
+
       const driverEmail = (d.email || "").toLowerCase();
 
-      return (
-        fullName.includes(rawQ) ||
-        plateRaw.includes(rawQ) ||
-        (alnumQ.length > 0 && plateAlnum.includes(alnumQ)) ||
-        district.includes(rawQ) ||
-        location.includes(rawQ) ||
-        vehicle.includes(rawQ) ||
-        phone.includes(rawQ) ||
-        whatsapp.includes(rawQ) ||
-        driverEmail.includes(rawQ)
-      );
+      const matchesText =
+        fullName.includes(compactQ) ||
+        plateCombined.includes(compactQ) ||
+        district.includes(compactQ) ||
+        location.includes(compactQ) ||
+        locationDistrictCombined.includes(compactQ) ||
+        vehicleCombined.includes(compactQ) ||
+        phoneRaw.includes(compactQ) ||
+        whatsappRaw.includes(compactQ) ||
+        driverEmail.includes(compactQ);
+
+      if (matchesText) return true;
+
+      // Normalized space/dash-insensitive match for plate numbers, vehicle models, names & locations
+      if (
+        alnumQ.length > 0 &&
+        (plateAlnum.includes(alnumQ) ||
+          vehicleAlnum.includes(alnumQ) ||
+          fullNameAlnum.includes(alnumQ) ||
+          locationDistrictAlnum.includes(alnumQ))
+      ) {
+        return true;
+      }
+
+      // Space/dash/+91-insensitive phone & WhatsApp number match
+      if (
+        tenDigitQ.length >= 3 &&
+        (phoneDigits.includes(tenDigitQ) ||
+          whatsappDigits.includes(tenDigitQ) ||
+          (rawDigitsQ.length >= 3 &&
+            (phoneDigits.includes(rawDigitsQ) ||
+              whatsappDigits.includes(rawDigitsQ))))
+      ) {
+        return true;
+      }
+
+      return false;
     });
   }, [drivers, activeNav, searchQuery]);
 
@@ -640,6 +1546,22 @@ export default function SuperAdminPage() {
       emptyTitle: "No Rejected Applications",
       emptyDesc: "There are currently no rejected driver applications.",
     },
+    daily_cabs: {
+      title: "Daily Cabs",
+      subtitle:
+        "Scheduled intercity & empty-return cab listings published by Himachal drivers",
+      emptyTitle: "No Daily Cabs Listed Yet",
+      emptyDesc:
+        "When drivers publish trips via 'Move to Cab' in their dashboard, they appear here automatically.",
+    },
+    contact: {
+      title: "Contact Us Form",
+      subtitle:
+        "Direct passenger & driver inquiries submitted via hptaxidriver.com/contact",
+      emptyTitle: "No Contact Messages Yet",
+      emptyDesc:
+        "Messages submitted on the Contact Us page will appear here immediately.",
+    },
   };
 
   const isReviewCardsView =
@@ -678,8 +1600,11 @@ export default function SuperAdminPage() {
   const renderFullReviewCard = (driver: AdminDriverRow) => {
     const isVerified = Boolean(driver.is_verified);
     const isRejected = !isVerified && driver.status === "rejected";
-    const isRowBusy =
+    const isUpdatingThis =
       updatingId !== null && String(updatingId) === String(driver.id);
+    const isDeletingThis =
+      deletingId !== null && String(deletingId) === String(driver.id);
+    const isRowBusy = isUpdatingThis || isDeletingThis;
 
     const cleanPhone = normalizeTenDigitPhone(driver.phone);
     const cleanWhatsapp =
@@ -982,6 +1907,20 @@ export default function SuperAdminPage() {
               <span>Live Profile</span>
             </Link>
           )}
+
+          <button
+            type="button"
+            disabled={isRowBusy}
+            onClick={() => setConfirmDeleteDriver(driver)}
+            className="admin-action-btn is-delete"
+          >
+            {isDeletingThis ? (
+              <Loader2 size={15} className="admin-spin" />
+            ) : (
+              <Trash2 size={15} />
+            )}
+            <span>Delete Taxi Driver</span>
+          </button>
         </div>
       </article>
     );
@@ -1265,6 +2204,65 @@ export default function SuperAdminPage() {
               </span>
             </button>
           )}
+
+          <div className="admin-sidebar-sub-lbl">DAILY TRIPS &amp; INQUIRIES</div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setDailyCabKpiFilter("all");
+              handleSelectNav("daily_cabs");
+            }}
+            className={`admin-nav-item ${
+              activeNav === "daily_cabs" ? "is-active" : ""
+            }`}
+          >
+            <span className="admin-nav-icon">
+              <CalendarClock size={17} />
+            </span>
+            <span className="admin-nav-text">
+              <strong>Daily Cabs</strong>
+              <small>
+                {openDailyCabsCount} open • {dailyCabs.length} total
+              </small>
+            </span>
+            <span
+              className={`admin-nav-badge ${
+                openDailyCabsCount > 0 ? "is-verified" : "is-neutral"
+              }`}
+            >
+              {openDailyCabsCount}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSelectNav("contact")}
+            className={`admin-nav-item ${
+              activeNav === "contact" ? "is-active" : ""
+            }`}
+          >
+            <span className="admin-nav-icon">
+              <Inbox size={17} />
+            </span>
+            <span className="admin-nav-text">
+              <strong>Contact Us Form</strong>
+              <small>
+                {newContactMessagesCount > 0
+                  ? `${newContactMessagesCount} unread • ${contactMessages.length} total`
+                  : `${contactMessages.length} total inquiries`}
+              </small>
+            </span>
+            <span
+              className={`admin-nav-badge ${
+                newContactMessagesCount > 0 ? "is-pending" : "is-neutral"
+              }`}
+            >
+              {newContactMessagesCount > 0
+                ? newContactMessagesCount
+                : contactMessages.length}
+            </span>
+          </button>
         </nav>
 
         {/* Bottom Logged-In Admin Badge & Sign Out */}
@@ -1307,7 +2305,7 @@ export default function SuperAdminPage() {
               aria-label="Open admin menu"
             >
               <Menu size={20} />
-              {pendingReviewCount > 0 && (
+              {pendingReviewCount + newContactMessagesCount > 0 && (
                 <span className="admin-mobile-menu-dot" />
               )}
             </button>
@@ -1325,8 +2323,20 @@ export default function SuperAdminPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search name, plate (HP01...), district, phone..."
-                aria-label="Search drivers"
+                placeholder={
+                  activeNav === "contact"
+                    ? "Search contact name, phone, email, or message..."
+                    : activeNav === "daily_cabs"
+                    ? "Search cab route (From/To), driver, plate (HP01...), phone..."
+                    : "Search name, plate (HP01...), district, vehicle, phone, email..."
+                }
+                aria-label={
+                  activeNav === "contact"
+                    ? "Search contact messages"
+                    : activeNav === "daily_cabs"
+                    ? "Search daily cabs"
+                    : "Search drivers across all fields"
+                }
               />
               {searchQuery && (
                 <button
@@ -1342,14 +2352,22 @@ export default function SuperAdminPage() {
 
             <button
               type="button"
-              onClick={() => void loadAllDrivers()}
-              disabled={loadingDrivers}
+              onClick={() => {
+                void loadAllDrivers();
+                void loadContactMessages();
+                void loadDailyCabs();
+              }}
+              disabled={loadingDrivers || loadingContacts || loadingDailyCabs}
               className="admin-header-btn is-refresh"
-              title="Refresh drivers from Supabase"
+              title="Refresh data from Supabase"
             >
               <RefreshCw
                 size={15}
-                className={loadingDrivers ? "admin-spin" : ""}
+                className={
+                  loadingDrivers || loadingContacts || loadingDailyCabs
+                    ? "admin-spin"
+                    : ""
+                }
               />
               <span>Refresh</span>
             </button>
@@ -1367,72 +2385,141 @@ export default function SuperAdminPage() {
 
         {/* Main Workspace Body */}
         <main className="admin-workspace-body">
-          {/* Top Compact 4-Card KPI Summary Bar */}
-          <section className="admin-kpi-grid" aria-label="KPI summary">
-            <button
-              type="button"
-              onClick={() => setActiveNav("today")}
-              className={`admin-kpi-card ${
-                activeNav === "today" ? "is-selected is-today" : ""
-              }`}
+          {/* Top Summary KPI Bar (3 Daily Cabs KPIs when Daily Cabs tab active, otherwise 4 Driver KPIs) */}
+          {activeNav === "daily_cabs" ? (
+            <section
+              className="admin-kpi-grid is-three-col"
+              aria-label="Daily Cabs summary"
             >
-              <div className="admin-kpi-icon is-today">
-                <CalendarCheck2 size={18} />
-              </div>
-              <div className="admin-kpi-copy">
-                <span>Applied Today</span>
-                <strong>{todayApplicationsCount}</strong>
-              </div>
-            </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setDailyCabKpiFilter((prev) =>
+                    prev === "today" ? "all" : "today"
+                  )
+                }
+                className={`admin-kpi-card ${
+                  dailyCabKpiFilter === "today" ? "is-selected is-today" : ""
+                }`}
+              >
+                <div className="admin-kpi-icon is-today">
+                  <CalendarCheck2 size={18} />
+                </div>
+                <div className="admin-kpi-copy">
+                  <span>Today&apos;s Cabs</span>
+                  <strong>{todaysDailyCabsCount}</strong>
+                </div>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveNav("pending")}
-              className={`admin-kpi-card ${
-                activeNav === "pending" ? "is-selected is-pending" : ""
-              }`}
-            >
-              <div className="admin-kpi-icon is-pending">
-                <Clock size={18} />
-              </div>
-              <div className="admin-kpi-copy">
-                <span>Pending Review</span>
-                <strong>{pendingReviewCount}</strong>
-              </div>
-            </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setDailyCabKpiFilter((prev) =>
+                    prev === "open" ? "all" : "open"
+                  )
+                }
+                className={`admin-kpi-card ${
+                  dailyCabKpiFilter === "open" ? "is-selected is-verified" : ""
+                }`}
+              >
+                <div className="admin-kpi-icon is-verified">
+                  <Car size={18} />
+                </div>
+                <div className="admin-kpi-copy">
+                  <span>Open / Live Cabs</span>
+                  <strong>{openDailyCabsCount}</strong>
+                </div>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveNav("total")}
-              className={`admin-kpi-card ${
-                activeNav === "total" ? "is-selected is-total" : ""
-              }`}
-            >
-              <div className="admin-kpi-icon is-total">
-                <Users size={18} />
-              </div>
-              <div className="admin-kpi-copy">
-                <span>Total Listed Drivers</span>
-                <strong>{totalDriversCount}</strong>
-              </div>
-            </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setDailyCabKpiFilter((prev) =>
+                    prev === "all_booked" ? "all" : "all_booked"
+                  )
+                }
+                className={`admin-kpi-card ${
+                  dailyCabKpiFilter === "all_booked"
+                    ? "is-selected is-pending"
+                    : ""
+                }`}
+              >
+                <div className="admin-kpi-icon is-pending">
+                  <Lock size={18} />
+                </div>
+                <div className="admin-kpi-copy">
+                  <span>All Booked (Closed)</span>
+                  <strong>{allBookedDailyCabsCount}</strong>
+                </div>
+              </button>
+            </section>
+          ) : (
+            <section className="admin-kpi-grid" aria-label="KPI summary">
+              <button
+                type="button"
+                onClick={() => setActiveNav("today")}
+                className={`admin-kpi-card ${
+                  activeNav === "today" ? "is-selected is-today" : ""
+                }`}
+              >
+                <div className="admin-kpi-icon is-today">
+                  <CalendarCheck2 size={18} />
+                </div>
+                <div className="admin-kpi-copy">
+                  <span>Applied Today</span>
+                  <strong>{todayApplicationsCount}</strong>
+                </div>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveNav("verified")}
-              className={`admin-kpi-card ${
-                activeNav === "verified" ? "is-selected is-verified" : ""
-              }`}
-            >
-              <div className="admin-kpi-icon is-verified">
-                <ShieldCheck size={18} />
-              </div>
-              <div className="admin-kpi-copy">
-                <span>Verified Live</span>
-                <strong>{totalVerifiedCount}</strong>
-              </div>
-            </button>
-          </section>
+              <button
+                type="button"
+                onClick={() => setActiveNav("pending")}
+                className={`admin-kpi-card ${
+                  activeNav === "pending" ? "is-selected is-pending" : ""
+                }`}
+              >
+                <div className="admin-kpi-icon is-pending">
+                  <Clock size={18} />
+                </div>
+                <div className="admin-kpi-copy">
+                  <span>Pending Review</span>
+                  <strong>{pendingReviewCount}</strong>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveNav("total")}
+                className={`admin-kpi-card ${
+                  activeNav === "total" ? "is-selected is-total" : ""
+                }`}
+              >
+                <div className="admin-kpi-icon is-total">
+                  <Users size={18} />
+                </div>
+                <div className="admin-kpi-copy">
+                  <span>Total Listed Drivers</span>
+                  <strong>{totalDriversCount}</strong>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveNav("verified")}
+                className={`admin-kpi-card ${
+                  activeNav === "verified" ? "is-selected is-verified" : ""
+                }`}
+              >
+                <div className="admin-kpi-icon is-verified">
+                  <ShieldCheck size={18} />
+                </div>
+                <div className="admin-kpi-copy">
+                  <span>Verified Live</span>
+                  <strong>{totalVerifiedCount}</strong>
+                </div>
+              </button>
+            </section>
+          )}
 
           {/* Status Feedback & Error Banners */}
           {actionBanner && (
@@ -1461,37 +2548,648 @@ export default function SuperAdminPage() {
             </div>
           )}
 
-          {fetchError && (
+          {activeNav === "daily_cabs" && dailyCabsFetchError && (
             <div className="admin-alert admin-alert-error" role="alert">
               <AlertTriangle size={17} />
               <span>
-                Failed to fetch drivers: <strong>{fetchError}</strong>
+                Failed to fetch daily cabs:{" "}
+                <strong>{dailyCabsFetchError}</strong>
               </span>
             </div>
           )}
 
+          {activeNav === "contact" && contactFetchError && (
+            <div className="admin-alert admin-alert-error" role="alert">
+              <AlertTriangle size={17} />
+              <span>
+                Failed to fetch contact messages:{" "}
+                <strong>{contactFetchError}</strong>
+              </span>
+            </div>
+          )}
+
+          {activeNav !== "contact" &&
+            activeNav !== "daily_cabs" &&
+            fetchError && (
+              <div className="admin-alert admin-alert-error" role="alert">
+                <AlertTriangle size={17} />
+                <span>
+                  Failed to fetch drivers: <strong>{fetchError}</strong>
+                </span>
+              </div>
+            )}
+
           {/* Section Count Toolbar */}
           <div className="admin-list-toolbar">
-            <p className="admin-list-count">
-              Showing <strong>{visibleDrivers.length}</strong>{" "}
-              {visibleDrivers.length === 1 ? "driver" : "drivers"} in{" "}
-              <span>{currentMeta.title}</span>
-              {searchQuery.trim() ? ` matching "${searchQuery.trim()}"` : ""}
-            </p>
+            {activeNav === "daily_cabs" ? (
+              <p className="admin-list-count">
+                Showing <strong>{visibleDailyCabs.length}</strong>{" "}
+                {visibleDailyCabs.length === 1 ? "daily cab" : "daily cabs"} in{" "}
+                <span>Daily Cabs</span> (
+                <strong>{openDailyCabsCount}</strong> open/live)
+                {dailyCabKpiFilter !== "all"
+                  ? ` • filtered by ${dailyCabKpiFilter.replace("_", " ")}`
+                  : ""}
+                {searchQuery.trim()
+                  ? ` matching "${searchQuery.trim()}"`
+                  : ""}
+              </p>
+            ) : activeNav === "contact" ? (
+              <p className="admin-list-count">
+                Showing <strong>{visibleContactMessages.length}</strong>{" "}
+                {visibleContactMessages.length === 1 ? "message" : "messages"}{" "}
+                in <span>Contact Us Form</span> (
+                <strong>{newContactMessagesCount}</strong> new/unread)
+                {searchQuery.trim()
+                  ? ` matching "${searchQuery.trim()}"`
+                  : ""}
+              </p>
+            ) : (
+              <p className="admin-list-count">
+                Showing <strong>{visibleDrivers.length}</strong>{" "}
+                {visibleDrivers.length === 1 ? "driver" : "drivers"} in{" "}
+                <span>{currentMeta.title}</span>
+                {searchQuery.trim()
+                  ? ` matching "${searchQuery.trim()}"`
+                  : ""}
+              </p>
+            )}
 
-            {searchQuery.trim() && (
+            {(searchQuery.trim() ||
+              (activeNav === "daily_cabs" && dailyCabKpiFilter !== "all")) && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => {
+                  setSearchQuery("");
+                  if (activeNav === "daily_cabs") {
+                    setDailyCabKpiFilter("all");
+                  }
+                }}
                 className="admin-clear-filter-link"
               >
-                Clear search
+                Clear filters
               </button>
             )}
           </div>
 
           {/* Empty / Loading / Active View Content */}
-          {loadingDrivers && drivers.length === 0 ? (
+          {activeNav === "daily_cabs" ? (
+            loadingDailyCabs && dailyCabs.length === 0 ? (
+              <div className="admin-empty-card">
+                <Loader2 size={28} className="admin-spin" />
+                <h2>Loading Daily Cabs...</h2>
+                <p>Syncing scheduled trips from public.daily_cabs.</p>
+              </div>
+            ) : visibleDailyCabs.length === 0 ? (
+              <div className="admin-empty-card">
+                <div className="admin-empty-icon">
+                  <CalendarClock size={26} />
+                </div>
+                <h2>
+                  {searchQuery.trim() || dailyCabKpiFilter !== "all"
+                    ? "No Daily Cabs Match Your Filter"
+                    : currentMeta.emptyTitle}
+                </h2>
+                <p>
+                  {searchQuery.trim() || dailyCabKpiFilter !== "all"
+                    ? "Try clearing the search bar or KPI filter to view all scheduled cabs."
+                    : currentMeta.emptyDesc}
+                </p>
+                {(searchQuery.trim() || dailyCabKpiFilter !== "all") && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setDailyCabKpiFilter("all");
+                    }}
+                    className="admin-empty-reset-btn"
+                  >
+                    Reset Filters
+                  </button>
+                )}
+              </div>
+            ) : (
+              /* ===================================================
+                 VIEW MODE D: DAILY CABS BORDERED SCROLLABLE TABLE
+                 =================================================== */
+              <div className="admin-table-scroll-container">
+                <table className="admin-directory-table">
+                  <thead>
+                    <tr>
+                      <th>Route (From → To)</th>
+                      <th>Date &amp; Time</th>
+                      <th>Driver Name</th>
+                      <th>Yellow Plate &amp; Vehicle</th>
+                      <th>Seats</th>
+                      <th>Contact</th>
+                      <th>Status</th>
+                      <th className="is-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleDailyCabs.map((cab) => {
+                      const rowId = String(cab.id);
+                      const total = Math.max(1, Number(cab.total_seats) || 4);
+                      const booked = Math.max(
+                        0,
+                        Math.min(total, Number(cab.booked_seats) || 0)
+                      );
+                      const available = Math.max(0, total - booked);
+                      const isOpen = cab.status === "open" && available > 0;
+                      const isCancelled = cab.status === "cancelled";
+                      const cleanPhone = normalizeTenDigitPhone(cab.phone);
+                      const cleanWhatsapp =
+                        normalizeTenDigitPhone(cab.whatsapp) || cleanPhone;
+                      const plateUpper = (
+                        cab.taxi_number || "—"
+                      ).toUpperCase();
+                      const isUpdatingThis =
+                        updatingDailyCabId !== null &&
+                        String(updatingDailyCabId) === rowId;
+                      const isDeletingThis =
+                        deletingDailyCabId !== null &&
+                        String(deletingDailyCabId) === rowId;
+
+                      return (
+                        <tr key={rowId}>
+                          {/* 1. Route */}
+                          <td>
+                            <div className="admin-cab-route-inline">
+                              <strong>{cab.from_location || "—"}</strong>
+                              <ArrowRight size={14} />
+                              <strong>{cab.to_location || "—"}</strong>
+                            </div>
+                          </td>
+
+                          {/* 2. Date & Time */}
+                          <td>
+                            <span className="admin-dir-cell-primary">
+                              {formatCabDate(cab.travel_date)}
+                            </span>
+                            <span className="admin-dir-cell-sep">•</span>
+                            <span className="admin-dir-cell-muted">
+                              {formatCabTime(cab.travel_time)}
+                            </span>
+                          </td>
+
+                          {/* 3. Driver Name */}
+                          <td>
+                            <strong className="admin-dir-driver-name">
+                              {cab.driver_name || "HP Taxi Driver"}
+                            </strong>
+                          </td>
+
+                          {/* 4. Yellow Plate & Vehicle */}
+                          <td>
+                            <div className="admin-cab-plate-veh">
+                              <span className="admin-yellow-plate is-compact">
+                                <span className="admin-plate-ind">IND</span>
+                                <strong>{plateUpper}</strong>
+                              </span>
+                              <span className="admin-dir-cell-primary">
+                                {cab.vehicle_name || "—"}
+                              </span>
+                            </div>
+                          </td>
+
+                          {/* 5. Seats: Booked / Total (Available) */}
+                          <td>
+                            <span className="admin-dir-cell-primary">
+                              {booked} / {total}
+                            </span>{" "}
+                            <span
+                              className={`admin-cab-avail-tag ${
+                                available > 0 ? "is-open" : "is-full"
+                              }`}
+                            >
+                              ({available} Empty)
+                            </span>
+                          </td>
+
+                          {/* 6. Contact */}
+                          <td>
+                            <div className="admin-contact-phones-inline">
+                              {cleanPhone ? (
+                                <a
+                                  href={`tel:+91${cleanPhone}`}
+                                  className="admin-bio-link admin-dir-phone-link"
+                                >
+                                  +91-{cleanPhone}
+                                </a>
+                              ) : (
+                                <span className="admin-dir-cell-muted">—</span>
+                              )}
+                              {cleanWhatsapp && (
+                                <a
+                                  href={buildDailyCabAdminWhatsAppUrl(cab)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="admin-dir-wa-tag admin-wa-clickable"
+                                >
+                                  WA
+                                </a>
+                              )}
+                            </div>
+                          </td>
+
+                          {/* 7. Status */}
+                          <td>
+                            {isOpen ? (
+                              <span className="admin-status-pill is-verified">
+                                <CheckCircle2 size={12} />
+                                <span>Open</span>
+                              </span>
+                            ) : isCancelled ? (
+                              <span className="admin-status-pill is-rejected">
+                                <XCircle size={12} />
+                                <span>Cancelled</span>
+                              </span>
+                            ) : (
+                              <span className="admin-status-pill is-pending">
+                                <Lock size={12} />
+                                <span>All Booked</span>
+                              </span>
+                            )}
+                          </td>
+
+                          {/* 8. Actions */}
+                          <td className="is-right">
+                            <div className="admin-dir-actions">
+                              {cleanPhone && (
+                                <a
+                                  href={`tel:+91${cleanPhone}`}
+                                  className="admin-quick-btn is-call"
+                                  title={`Call +91-${cleanPhone}`}
+                                >
+                                  <PhoneCall size={13} />
+                                  <span>Call</span>
+                                </a>
+                              )}
+
+                              {cleanWhatsapp && (
+                                <a
+                                  href={buildDailyCabAdminWhatsAppUrl(cab)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="admin-quick-btn is-whatsapp"
+                                  title="Message Driver on WhatsApp"
+                                >
+                                  <MessageCircle size={13} />
+                                  <span>WhatsApp</span>
+                                </a>
+                              )}
+
+                              {isOpen ? (
+                                <button
+                                  type="button"
+                                  disabled={isUpdatingThis}
+                                  onClick={() =>
+                                    void handleUpdateDailyCabStatus(
+                                      cab,
+                                      "all_booked"
+                                    )
+                                  }
+                                  className="admin-quick-btn is-close-cab"
+                                  title="Mark All Booked & hide from public /daily-cabs"
+                                >
+                                  {isUpdatingThis ? (
+                                    <Loader2 size={13} className="admin-spin" />
+                                  ) : (
+                                    <Lock size={13} />
+                                  )}
+                                  <span>Close Booking</span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  disabled={isUpdatingThis}
+                                  onClick={() =>
+                                    void handleUpdateDailyCabStatus(cab, "open")
+                                  }
+                                  className="admin-quick-btn is-reopen-cab"
+                                  title="Re-open Daily Cab listing"
+                                >
+                                  {isUpdatingThis ? (
+                                    <Loader2 size={13} className="admin-spin" />
+                                  ) : (
+                                    <RotateCcw size={13} />
+                                  )}
+                                  <span>Re-open</span>
+                                </button>
+                              )}
+
+                              <button
+                                type="button"
+                                disabled={isDeletingThis}
+                                onClick={() => setConfirmDeleteDailyCab(cab)}
+                                className="admin-quick-btn is-delete"
+                                title="Delete Daily Cab listing"
+                              >
+                                {isDeletingThis ? (
+                                  <Loader2 size={13} className="admin-spin" />
+                                ) : (
+                                  <Trash2 size={13} />
+                                )}
+                                <span>Delete</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )
+          ) : activeNav === "contact" ? (
+            loadingContacts && contactMessages.length === 0 ? (
+              <div className="admin-empty-card">
+                <Loader2 size={28} className="admin-spin" />
+                <h2>Loading Contact Us Submissions...</h2>
+                <p>Syncing inquiries from public.contact_messages.</p>
+              </div>
+            ) : visibleContactMessages.length === 0 ? (
+              <div className="admin-empty-card">
+                <div className="admin-empty-icon">
+                  <Inbox size={26} />
+                </div>
+                <h2>
+                  {searchQuery.trim()
+                    ? "No Contact Messages Match Your Search"
+                    : currentMeta.emptyTitle}
+                </h2>
+                <p>
+                  {searchQuery.trim()
+                    ? "Try clearing the search bar to see all Contact Us submissions."
+                    : currentMeta.emptyDesc}
+                </p>
+                {searchQuery.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="admin-empty-reset-btn"
+                  >
+                    Clear Search
+                  </button>
+                )}
+              </div>
+            ) : (
+              /* ===================================================
+                 VIEW MODE C: CONTACT US FORM SUBMISSIONS TABLE
+                 =================================================== */
+              <div className="admin-table-scroll-container">
+                <table className="admin-directory-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Phone &amp; WhatsApp</th>
+                      <th>Email</th>
+                      <th>Message</th>
+                      <th>Date &amp; Time</th>
+                      <th>Status</th>
+                      <th className="is-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleContactMessages.map((msg) => {
+                      const rowId = String(msg.id);
+                      const fullName =
+                        `${msg.first_name || ""} ${msg.last_name || ""}`.trim() ||
+                        "Visitor";
+                      const cleanPhone = normalizeTenDigitPhone(msg.phone);
+                      const cleanWhatsapp =
+                        normalizeTenDigitPhone(msg.whatsapp) || cleanPhone;
+                      const rawWhatsappEntered = normalizeTenDigitPhone(
+                        msg.whatsapp
+                      );
+                      const msgEmail = msg.email?.trim() || "";
+                      const status = resolveContactStatus(msg);
+                      const rawMessage = (msg.message || "").trim();
+                      const isLongMsg = rawMessage.length > 130;
+                      const isExpanded = Boolean(expandedContactIds[rowId]);
+                      const displayMsg =
+                        isLongMsg && !isExpanded
+                          ? `${rawMessage.slice(0, 130)}…`
+                          : rawMessage;
+                      const isUpdatingThis =
+                        updatingContactId !== null &&
+                        String(updatingContactId) === rowId;
+                      const isDeletingThis =
+                        deletingContactId !== null &&
+                        String(deletingContactId) === rowId;
+
+                      return (
+                        <tr
+                          key={rowId}
+                          className={
+                            status === "new" ? "is-unread-contact-row" : ""
+                          }
+                        >
+                          {/* 1. Name */}
+                          <td>
+                            <div className="admin-dir-driver-cell">
+                              <span className="admin-contact-initial">
+                                {fullName.charAt(0).toUpperCase()}
+                              </span>
+                              <strong className="admin-dir-driver-name">
+                                {fullName}
+                              </strong>
+                            </div>
+                          </td>
+
+                          {/* 2. Phone & WhatsApp */}
+                          <td>
+                            <div className="admin-contact-phones-inline">
+                              {cleanPhone ? (
+                                <a
+                                  href={`tel:+91${cleanPhone}`}
+                                  className="admin-bio-link admin-dir-phone-link"
+                                >
+                                  +91-{cleanPhone}
+                                </a>
+                              ) : (
+                                <span className="admin-dir-cell-muted">—</span>
+                              )}
+
+                              {rawWhatsappEntered ? (
+                                <a
+                                  href={`https://wa.me/91${rawWhatsappEntered}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="admin-dir-wa-tag admin-wa-clickable"
+                                  title="Open WhatsApp chat"
+                                >
+                                  WA: +91-{rawWhatsappEntered}
+                                </a>
+                              ) : cleanPhone ? (
+                                <a
+                                  href={`https://wa.me/91${cleanPhone}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="admin-dir-wa-tag admin-wa-clickable"
+                                  title="Open WhatsApp chat"
+                                >
+                                  WA
+                                </a>
+                              ) : null}
+                            </div>
+                          </td>
+
+                          {/* 3. Email */}
+                          <td>
+                            {msgEmail ? (
+                              <a
+                                href={`mailto:${msgEmail}`}
+                                className="admin-bio-link admin-dir-email-link"
+                              >
+                                {msgEmail}
+                              </a>
+                            ) : (
+                              <span className="admin-dir-cell-muted">N/A</span>
+                            )}
+                          </td>
+
+                          {/* 4. Message */}
+                          <td className="admin-contact-message-cell">
+                            <p className="admin-contact-message-text">
+                              {displayMsg || "—"}
+                            </p>
+                            {isLongMsg && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedContactIds((prev) => ({
+                                    ...prev,
+                                    [rowId]: !isExpanded,
+                                  }))
+                                }
+                                className="admin-contact-expand-btn"
+                              >
+                                {isExpanded ? "Show less" : "Read full message"}
+                              </button>
+                            )}
+                          </td>
+
+                          {/* 5. Date & Time */}
+                          <td>
+                            <span className="admin-dir-cell-muted">
+                              {formatRegistrationDate(msg.created_at)}
+                            </span>
+                          </td>
+
+                          {/* 6. Status Pill + Quick Toggle */}
+                          <td>
+                            <div className="admin-contact-status-cell">
+                              {status === "resolved" ? (
+                                <span className="admin-status-pill is-verified">
+                                  <CheckCircle2 size={12} />
+                                  <span>Resolved</span>
+                                </span>
+                              ) : status === "read" ? (
+                                <span className="admin-status-pill is-read">
+                                  <Eye size={12} />
+                                  <span>Read</span>
+                                </span>
+                              ) : (
+                                <span className="admin-status-pill is-pending">
+                                  <Clock size={12} />
+                                  <span>New</span>
+                                </span>
+                              )}
+
+                              {status === "new" && (
+                                <button
+                                  type="button"
+                                  disabled={isUpdatingThis}
+                                  onClick={() =>
+                                    void handleUpdateContactStatus(msg, "read")
+                                  }
+                                  className="admin-status-toggle-btn"
+                                >
+                                  Mark Read
+                                </button>
+                              )}
+
+                              {status !== "resolved" ? (
+                                <button
+                                  type="button"
+                                  disabled={isUpdatingThis}
+                                  onClick={() =>
+                                    void handleUpdateContactStatus(
+                                      msg,
+                                      "resolved"
+                                    )
+                                  }
+                                  className="admin-status-toggle-btn is-resolve"
+                                >
+                                  Resolved
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  disabled={isUpdatingThis}
+                                  onClick={() =>
+                                    void handleUpdateContactStatus(msg, "read")
+                                  }
+                                  className="admin-status-toggle-btn"
+                                >
+                                  Reopen
+                                </button>
+                              )}
+                            </div>
+                          </td>
+
+                          {/* 7. Actions */}
+                          <td className="is-right">
+                            <div className="admin-dir-actions">
+                              {cleanPhone && (
+                                <a
+                                  href={`tel:+91${cleanPhone}`}
+                                  className="admin-quick-btn is-call"
+                                  title={`Call +91-${cleanPhone}`}
+                                >
+                                  <PhoneCall size={13} />
+                                  <span>Call</span>
+                                </a>
+                              )}
+
+                              {cleanWhatsapp && (
+                                <a
+                                  href={buildContactWhatsAppUrl(msg)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="admin-quick-btn is-whatsapp"
+                                  title="Reply on WhatsApp"
+                                >
+                                  <MessageCircle size={13} />
+                                  <span>WhatsApp</span>
+                                </a>
+                              )}
+
+                              <button
+                                type="button"
+                                disabled={isDeletingThis}
+                                onClick={() => setConfirmDeleteContact(msg)}
+                                className="admin-quick-btn is-delete"
+                                title={`Delete inquiry from ${fullName}`}
+                              >
+                                {isDeletingThis ? (
+                                  <Loader2 size={13} className="admin-spin" />
+                                ) : (
+                                  <Trash2 size={13} />
+                                )}
+                                <span>Delete</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )
+          ) : loadingDrivers && drivers.length === 0 ? (
             <div className="admin-empty-card">
               <Loader2 size={28} className="admin-spin" />
               <h2>Loading Drivers from Supabase...</h2>
@@ -1536,278 +3234,203 @@ export default function SuperAdminPage() {
             </div>
           ) : (
             /* ===================================================
-               VIEW MODE B: SCANNABLE DIRECTORY TABLE + MOBILE LIST
+               VIEW MODE B: BORDERED GRID TABLE WITH HORIZONTAL SCROLL
                (Total Taxi Drivers / All Verified Drivers)
                =================================================== */
-            <div className="admin-directory-card">
-              <div className="admin-table-wrap">
-                <table className="admin-directory-table">
-                  <thead>
-                    <tr>
-                      <th>Driver</th>
-                      <th>Yellow Plate</th>
-                      <th>District &amp; Vehicle</th>
-                      <th>Contact (Phone / WA / Email)</th>
-                      <th>Status</th>
-                      <th className="is-right">Quick Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {visibleDrivers.map((driver) => {
-                      const cleanPhone = normalizeTenDigitPhone(driver.phone);
-                      const cleanWhatsapp =
-                        normalizeTenDigitPhone(driver.whatsapp) || cleanPhone;
-                      const plateUpper = (
-                        driver.taxi_number || "—"
-                      ).toUpperCase();
-                      const photoSlots = buildPhotoSlots(driver);
-                      const driverEmail = driver.email?.trim() || "";
+            <div className="admin-table-scroll-container">
+              <table className="admin-directory-table">
+                <thead>
+                  <tr>
+                    <th>Driver</th>
+                    <th>Yellow Plate</th>
+                    <th>Location &amp; District</th>
+                    <th>Vehicle &amp; Experience</th>
+                    <th>Phone &amp; WhatsApp</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th className="is-right">Quick Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleDrivers.map((driver) => {
+                    const cleanPhone = normalizeTenDigitPhone(driver.phone);
+                    const cleanWhatsapp =
+                      normalizeTenDigitPhone(driver.whatsapp) || cleanPhone;
+                    const plateUpper = (
+                      driver.taxi_number ||
+                      driver.plate_number ||
+                      "—"
+                    ).toUpperCase();
+                    const photoSlots = buildPhotoSlots(driver);
+                    const driverEmail = driver.email?.trim() || "";
+                    const isDeletingThisRow =
+                      deletingId !== null &&
+                      String(deletingId) === String(driver.id);
 
-                      return (
-                        <tr key={String(driver.id)}>
-                          {/* 1. Driver Photo & Name */}
-                          <td>
-                            <div className="admin-dir-driver-cell">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  openPhotoLightbox(
-                                    driver,
-                                    photoSlots,
-                                    "profile"
-                                  )
-                                }
-                                className="admin-dir-avatar"
-                                title="Zoom profile photo"
-                              >
-                                {driver.profile_photo_url ? (
-                                  <img
-                                    src={driver.profile_photo_url}
-                                    alt={driver.full_name}
-                                  />
-                                ) : (
-                                  <span>
-                                    {(driver.full_name || "D")
-                                      .charAt(0)
-                                      .toUpperCase()}
-                                  </span>
-                                )}
-                              </button>
-                              <div className="admin-dir-name-meta">
-                                <strong>
-                                  {driver.full_name || "Unnamed Driver"}
-                                </strong>
-                                <span>
-                                  Joined {formatShortDate(driver.created_at)}
-                                  {driverEmail ? ` • ${driverEmail}` : ""}
-                                </span>
-                              </div>
-                            </div>
-                          </td>
-
-                          {/* 2. Yellow Plate */}
-                          <td>
-                            <span className="admin-yellow-plate is-compact">
-                              <span className="admin-plate-ind">IND</span>
-                              <strong>{plateUpper}</strong>
-                            </span>
-                          </td>
-
-                          {/* 3. District & Vehicle */}
-                          <td>
-                            <div className="admin-dir-stack-cell">
-                              <strong>
-                                {driver.location || "—"},{" "}
-                                {driver.district || "—"}
-                              </strong>
-                              <span>
-                                {driver.vehicle_name || "—"} •{" "}
-                                {driver.capacity || "—"} •{" "}
-                                {driver.experience_years ?? 0} yrs
-                              </span>
-                            </div>
-                          </td>
-
-                          {/* 4. Phone, WhatsApp & Email */}
-                          <td>
-                            <div className="admin-dir-stack-cell">
-                              {cleanPhone ? (
-                                <a
-                                  href={`tel:+91${cleanPhone}`}
-                                  className="admin-bio-link"
-                                >
-                                  <strong>+91-{cleanPhone}</strong>
-                                </a>
+                    return (
+                      <tr key={String(driver.id)}>
+                        {/* 1. Driver Photo & Name */}
+                        <td>
+                          <div className="admin-dir-driver-cell">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openPhotoLightbox(driver, photoSlots, "profile")
+                              }
+                              className="admin-dir-avatar"
+                              title="Inspect profile photo"
+                            >
+                              {driver.profile_photo_url ? (
+                                <img
+                                  src={driver.profile_photo_url}
+                                  alt={driver.full_name}
+                                />
                               ) : (
-                                <strong>—</strong>
+                                <span>
+                                  {(driver.full_name || "D")
+                                    .charAt(0)
+                                    .toUpperCase()}
+                                </span>
                               )}
-                              <span>
-                                WA:{" "}
-                                {cleanWhatsapp ? `+91-${cleanWhatsapp}` : "—"}
-                              </span>
-                              <span>
-                                Email: {driverEmail || "N/A"}
-                              </span>
-                            </div>
-                          </td>
-
-                          {/* 5. Status Badge */}
-                          <td>{renderStatusBadge(driver)}</td>
-
-                          {/* 6. Quick Actions */}
-                          <td className="is-right">
-                            <div className="admin-dir-actions">
-                              {cleanPhone && (
-                                <a
-                                  href={`tel:+91${cleanPhone}`}
-                                  className="admin-quick-btn is-call"
-                                  title={`Call +91-${cleanPhone}`}
-                                >
-                                  <PhoneCall size={14} />
-                                  <span>Call</span>
-                                </a>
-                              )}
-
-                              {cleanWhatsapp && (
-                                <a
-                                  href={buildOwnerWhatsAppUrl(driver)}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="admin-quick-btn is-whatsapp"
-                                  title="Send Owner WhatsApp Message"
-                                >
-                                  <MessageCircle size={14} />
-                                  <span>WhatsApp</span>
-                                </a>
-                              )}
-
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setDrawerDriverId(String(driver.id))
-                                }
-                                className="admin-quick-btn is-details"
-                              >
-                                <Images size={14} />
-                                <span>Details / Photos</span>
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Mobile / Tablet Responsive Directory Cards (<= 920px) */}
-              <div className="admin-mobile-dir-list">
-                {visibleDrivers.map((driver) => {
-                  const cleanPhone = normalizeTenDigitPhone(driver.phone);
-                  const cleanWhatsapp =
-                    normalizeTenDigitPhone(driver.whatsapp) || cleanPhone;
-                  const plateUpper = (driver.taxi_number || "—").toUpperCase();
-                  const photoSlots = buildPhotoSlots(driver);
-
-                  return (
-                    <article
-                      key={String(driver.id)}
-                      className="admin-mobile-dir-card"
-                    >
-                      <div className="admin-mobile-dir-top">
-                        <div className="admin-dir-driver-cell">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              openPhotoLightbox(driver, photoSlots, "profile")
-                            }
-                            className="admin-dir-avatar"
-                          >
-                            {driver.profile_photo_url ? (
-                              <img
-                                src={driver.profile_photo_url}
-                                alt={driver.full_name}
-                              />
-                            ) : (
-                              <span>
-                                {(driver.full_name || "D")
-                                  .charAt(0)
-                                  .toUpperCase()}
-                              </span>
-                            )}
-                          </button>
-                          <div className="admin-dir-name-meta">
-                            <strong>
+                            </button>
+                            <strong className="admin-dir-driver-name">
                               {driver.full_name || "Unnamed Driver"}
                             </strong>
-                            <span>
-                              {driver.location || "—"}, {driver.district || "—"}
-                            </span>
                           </div>
-                        </div>
+                        </td>
 
-                        {renderStatusBadge(driver)}
-                      </div>
+                        {/* 2. Yellow Plate */}
+                        <td>
+                          <span className="admin-yellow-plate is-compact">
+                            <span className="admin-plate-ind">IND</span>
+                            <strong>{plateUpper}</strong>
+                          </span>
+                        </td>
 
-                      <div className="admin-mobile-dir-mid">
-                        <span className="admin-yellow-plate is-compact">
-                          <span className="admin-plate-ind">IND</span>
-                          <strong>{plateUpper}</strong>
-                        </span>
-                        <span className="admin-mobile-dir-veh">
-                          {driver.vehicle_name || "—"} •{" "}
-                          {driver.capacity || "—"}
-                        </span>
-                      </div>
+                        {/* 3. Location & District */}
+                        <td>
+                          <span className="admin-dir-cell-primary">
+                            {driver.location || "—"}, {driver.district || "—"}
+                          </span>
+                        </td>
 
-                      <div className="admin-mobile-dir-phones">
-                        <span>
-                          Phone: <strong>+91-{cleanPhone || "—"}</strong>
-                        </span>
-                        <span>
-                          WA: <strong>+91-{cleanWhatsapp || "—"}</strong>
-                        </span>
-                        <span>
-                          Email: <strong>{driver.email?.trim() || "N/A"}</strong>
-                        </span>
-                      </div>
+                        {/* 4. Vehicle & Experience */}
+                        <td>
+                          <span className="admin-dir-cell-primary">
+                            {driver.vehicle_name ||
+                              driver.vehicle_model ||
+                              "—"}
+                          </span>
+                          <span className="admin-dir-cell-sep">•</span>
+                          <span className="admin-dir-cell-muted">
+                            {driver.capacity || "—"} (
+                            {driver.experience_years ?? 0} yrs)
+                          </span>
+                        </td>
 
-                      <div className="admin-mobile-dir-actions">
-                        {cleanPhone && (
-                          <a
-                            href={`tel:+91${cleanPhone}`}
-                            className="admin-quick-btn is-call"
-                          >
-                            <PhoneCall size={13} />
-                            <span>Call</span>
-                          </a>
-                        )}
+                        {/* 5. Phone & WhatsApp */}
+                        <td>
+                          {cleanPhone ? (
+                            <a
+                              href={`tel:+91${cleanPhone}`}
+                              className="admin-bio-link admin-dir-phone-link"
+                            >
+                              +91-{cleanPhone}
+                            </a>
+                          ) : (
+                            <span className="admin-dir-cell-muted">—</span>
+                          )}
+                          {cleanWhatsapp && cleanWhatsapp !== cleanPhone && (
+                            <span className="admin-dir-wa-tag">
+                              WA: +91-{cleanWhatsapp}
+                            </span>
+                          )}
+                        </td>
 
-                        {cleanWhatsapp && (
-                          <a
-                            href={buildOwnerWhatsAppUrl(driver)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="admin-quick-btn is-whatsapp"
-                          >
-                            <MessageCircle size={13} />
-                            <span>WhatsApp</span>
-                          </a>
-                        )}
+                        {/* 6. Email */}
+                        <td>
+                          {driverEmail ? (
+                            <a
+                              href={`mailto:${driverEmail}`}
+                              className="admin-bio-link admin-dir-email-link"
+                            >
+                              {driverEmail}
+                            </a>
+                          ) : (
+                            <span className="admin-dir-cell-muted">N/A</span>
+                          )}
+                        </td>
 
-                        <button
-                          type="button"
-                          onClick={() => setDrawerDriverId(String(driver.id))}
-                          className="admin-quick-btn is-details"
-                        >
-                          <Images size={13} />
-                          <span>Details / Photos</span>
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+                        {/* 7. Status Badge */}
+                        <td>{renderStatusBadge(driver)}</td>
+
+                        {/* 8. Joined Date */}
+                        <td>
+                          <span className="admin-dir-cell-muted">
+                            {formatShortDate(driver.created_at)}
+                          </span>
+                        </td>
+
+                        {/* 9. Quick Actions (Single Compact Row) */}
+                        <td className="is-right">
+                          <div className="admin-dir-actions">
+                            {cleanPhone && (
+                              <a
+                                href={`tel:+91${cleanPhone}`}
+                                className="admin-quick-btn is-call"
+                                title={`Call +91-${cleanPhone}`}
+                              >
+                                <PhoneCall size={13} />
+                                <span>Call</span>
+                              </a>
+                            )}
+
+                            {cleanWhatsapp && (
+                              <a
+                                href={buildOwnerWhatsAppUrl(driver)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="admin-quick-btn is-whatsapp"
+                                title="Send Owner WhatsApp Message"
+                              >
+                                <MessageCircle size={13} />
+                                <span>WhatsApp</span>
+                              </a>
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setDrawerDriverId(String(driver.id))
+                              }
+                              className="admin-quick-btn is-details"
+                            >
+                              <Images size={13} />
+                              <span>Details / Photos</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              disabled={isDeletingThisRow}
+                              onClick={() => setConfirmDeleteDriver(driver)}
+                              className="admin-quick-btn is-delete"
+                              title={`Delete ${driver.full_name || "driver"}`}
+                            >
+                              {isDeletingThisRow ? (
+                                <Loader2 size={13} className="admin-spin" />
+                              ) : (
+                                <Trash2 size={13} />
+                              )}
+                              <span>Delete</span>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           )}
         </main>
@@ -1848,6 +3471,278 @@ export default function SuperAdminPage() {
 
             <div className="admin-drawer-body">
               {renderFullReviewCard(drawerDriver)}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================
+          PERMANENT DELETE CONFIRMATION MODAL
+         ========================================================= */}
+      {confirmDeleteDriver && (
+        <div
+          className="admin-confirm-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="admin-delete-confirm-title"
+          onClick={() => {
+            if (deletingId === null) {
+              setConfirmDeleteDriver(null);
+            }
+          }}
+        >
+          <div
+            className="admin-confirm-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="admin-confirm-top-row">
+              <div className="admin-confirm-icon">
+                <AlertTriangle size={22} />
+              </div>
+              <button
+                type="button"
+                disabled={deletingId !== null}
+                onClick={() => setConfirmDeleteDriver(null)}
+                className="admin-confirm-close-x"
+                aria-label="Close confirmation popup"
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            <div className="admin-confirm-head">
+              <h2 id="admin-delete-confirm-title">Delete Taxi Driver?</h2>
+              <span className="admin-yellow-plate is-compact">
+                <span className="admin-plate-ind">IND</span>
+                <strong>
+                  {(
+                    confirmDeleteDriver.taxi_number ||
+                    confirmDeleteDriver.plate_number ||
+                    "TAXI"
+                  ).toUpperCase()}
+                </strong>
+              </span>
+            </div>
+
+            <p className="admin-confirm-desc">
+              Are you sure you want to permanently delete{" "}
+              <strong>
+                {(confirmDeleteDriver.full_name || "Unnamed Driver").trim()} (
+                {(
+                  confirmDeleteDriver.taxi_number ||
+                  confirmDeleteDriver.plate_number ||
+                  "N/A"
+                )
+                  .trim()
+                  .toUpperCase()}
+                )
+              </strong>
+              ? This will remove their profile, all 4 photos, and their login
+              account from Supabase forever. This action cannot be undone.
+            </p>
+
+            <div className="admin-confirm-actions">
+              <button
+                type="button"
+                disabled={deletingId !== null}
+                onClick={() => setConfirmDeleteDriver(null)}
+                className="admin-confirm-btn is-cancel"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                disabled={deletingId !== null}
+                onClick={() => void handleConfirmPermanentDelete()}
+                className="admin-confirm-btn is-danger"
+              >
+                {deletingId !== null ? (
+                  <>
+                    <Loader2 size={15} className="admin-spin" />
+                    <span>Deleting Permanently...</span>
+                  </>
+                ) : (
+                  <>
+                    <Trash2 size={15} />
+                    <span>Yes, Delete Permanently</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================
+          DELETE CONTACT MESSAGE CONFIRMATION MODAL
+         ========================================================= */}
+      {confirmDeleteContact && (
+        <div
+          className="admin-confirm-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="admin-delete-contact-title"
+          onClick={() => {
+            if (deletingContactId === null) {
+              setConfirmDeleteContact(null);
+            }
+          }}
+        >
+          <div
+            className="admin-confirm-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="admin-confirm-top-row">
+              <div className="admin-confirm-icon">
+                <AlertTriangle size={22} />
+              </div>
+              <button
+                type="button"
+                disabled={deletingContactId !== null}
+                onClick={() => setConfirmDeleteContact(null)}
+                className="admin-confirm-close-x"
+                aria-label="Close confirmation popup"
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            <div className="admin-confirm-head">
+              <h2 id="admin-delete-contact-title">Delete Contact Message?</h2>
+            </div>
+
+            <p className="admin-confirm-desc">
+              Are you sure you want to permanently delete the Contact Us inquiry
+              from{" "}
+              <strong>
+                {`${confirmDeleteContact.first_name || ""} ${
+                  confirmDeleteContact.last_name || ""
+                }`.trim() || "this sender"}
+              </strong>{" "}
+              ({confirmDeleteContact.phone || "No phone"})? This action cannot
+              be undone.
+            </p>
+
+            <div className="admin-confirm-actions">
+              <button
+                type="button"
+                disabled={deletingContactId !== null}
+                onClick={() => setConfirmDeleteContact(null)}
+                className="admin-confirm-btn is-cancel"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                disabled={deletingContactId !== null}
+                onClick={() => void handleConfirmDeleteContactMessage()}
+                className="admin-confirm-btn is-danger"
+              >
+                {deletingContactId !== null ? (
+                  <>
+                    <Loader2 size={15} className="admin-spin" />
+                    <span>Deleting...</span>
+                  </>
+                ) : (
+                  <>
+                    <Trash2 size={15} />
+                    <span>Yes, Delete Permanently</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================
+          DELETE DAILY CAB CONFIRMATION MODAL
+         ========================================================= */}
+      {confirmDeleteDailyCab && (
+        <div
+          className="admin-confirm-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="admin-delete-daily-cab-title"
+          onClick={() => {
+            if (deletingDailyCabId === null) {
+              setConfirmDeleteDailyCab(null);
+            }
+          }}
+        >
+          <div
+            className="admin-confirm-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="admin-confirm-top-row">
+              <div className="admin-confirm-icon">
+                <AlertTriangle size={22} />
+              </div>
+              <button
+                type="button"
+                disabled={deletingDailyCabId !== null}
+                onClick={() => setConfirmDeleteDailyCab(null)}
+                className="admin-confirm-close-x"
+                aria-label="Close confirmation popup"
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            <div className="admin-confirm-head">
+              <h2 id="admin-delete-daily-cab-title">Delete Daily Cab?</h2>
+              <span className="admin-yellow-plate is-compact">
+                <span className="admin-plate-ind">IND</span>
+                <strong>
+                  {(confirmDeleteDailyCab.taxi_number || "TAXI").toUpperCase()}
+                </strong>
+              </span>
+            </div>
+
+            <p className="admin-confirm-desc">
+              Are you sure you want to permanently delete the Daily Cab listing{" "}
+              <strong>
+                {confirmDeleteDailyCab.from_location} →{" "}
+                {confirmDeleteDailyCab.to_location}
+              </strong>{" "}
+              ({formatCabDate(confirmDeleteDailyCab.travel_date)} •{" "}
+              {formatCabTime(confirmDeleteDailyCab.travel_time)}) by{" "}
+              <strong>
+                {confirmDeleteDailyCab.driver_name || "this driver"}
+              </strong>
+              ? This action cannot be undone.
+            </p>
+
+            <div className="admin-confirm-actions">
+              <button
+                type="button"
+                disabled={deletingDailyCabId !== null}
+                onClick={() => setConfirmDeleteDailyCab(null)}
+                className="admin-confirm-btn is-cancel"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                disabled={deletingDailyCabId !== null}
+                onClick={() => void handleConfirmDeleteDailyCabRow()}
+                className="admin-confirm-btn is-danger"
+              >
+                {deletingDailyCabId !== null ? (
+                  <>
+                    <Loader2 size={15} className="admin-spin" />
+                    <span>Deleting...</span>
+                  </>
+                ) : (
+                  <>
+                    <Trash2 size={15} />
+                    <span>Yes, Delete Permanently</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </div>
