@@ -269,6 +269,60 @@
   padding: 12px 18px;
 }
 
+.navbar-user-greeting {
+  background-color: #0f172a;
+  color: #facc15;
+  border-color: #0f172a;
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35);
+}
+
+.navbar-user-greeting:hover {
+  background-color: #1e293b;
+  color: #fde047;
+  box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.45);
+}
+
+.navbar-user-avatar-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #facc15;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navbar-mobile-auth-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.navbar-mobile-auth-btns .navbar-cta-mobile {
+  margin-top: 0;
+}
+
+.navbar-login-mobile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  width: 100%;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 10px 14px !important;
+  border-radius: 999px;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+}
+
 @media (max-width: 1200px) {
   .navbar-links {
     gap: 15px;

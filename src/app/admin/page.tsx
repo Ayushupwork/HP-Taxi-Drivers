@@ -42,6 +42,7 @@ import {
   isSupabaseConfigured,
   type SupabaseDriverRow,
 } from "@/lib/supabase";
+import { triggerNotificationEmail } from "@/lib/emailClient";
 import "./Admin.css";
 
 type AdminNavSection =
@@ -441,6 +442,18 @@ export default function SuperAdminPage() {
           String(item.id) === String(driver.id) ? updatedRow : item
         )
       );
+
+      // Fire status_update email stub when driver has an email address on record
+      const targetEmail = (updatedRow.email || driver.email || "").trim();
+      if (targetEmail) {
+        void triggerNotificationEmail({
+          type: "status_update",
+          to: targetEmail,
+          driverName: driver.full_name,
+          taxiNumber: driver.taxi_number,
+          status: nextStatus,
+        });
+      }
 
       setActionBanner({
         kind: "success",
@@ -1534,7 +1547,7 @@ export default function SuperAdminPage() {
                       <th>Driver</th>
                       <th>Yellow Plate</th>
                       <th>District &amp; Vehicle</th>
-                      <th>Phone &amp; WhatsApp</th>
+                      <th>Contact (Phone / WA / Email)</th>
                       <th>Status</th>
                       <th className="is-right">Quick Actions</th>
                     </tr>
@@ -1615,7 +1628,7 @@ export default function SuperAdminPage() {
                             </div>
                           </td>
 
-                          {/* 4. Phone & WhatsApp */}
+                          {/* 4. Phone, WhatsApp & Email */}
                           <td>
                             <div className="admin-dir-stack-cell">
                               {cleanPhone ? (
@@ -1631,6 +1644,9 @@ export default function SuperAdminPage() {
                               <span>
                                 WA:{" "}
                                 {cleanWhatsapp ? `+91-${cleanWhatsapp}` : "—"}
+                              </span>
+                              <span>
+                                Email: {driverEmail || "N/A"}
                               </span>
                             </div>
                           </td>
@@ -1750,6 +1766,9 @@ export default function SuperAdminPage() {
                         </span>
                         <span>
                           WA: <strong>+91-{cleanWhatsapp || "—"}</strong>
+                        </span>
+                        <span>
+                          Email: <strong>{driver.email?.trim() || "N/A"}</strong>
                         </span>
                       </div>
 

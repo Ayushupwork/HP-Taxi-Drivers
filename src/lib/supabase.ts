@@ -20,6 +20,8 @@ export const supabase = createClient(
 
 export interface SupabaseDriverRow {
   id: string | number;
+  user_id?: string | null;
+  email?: string | null;
   full_name: string;
   taxi_number: string;
   vehicle_name: string;

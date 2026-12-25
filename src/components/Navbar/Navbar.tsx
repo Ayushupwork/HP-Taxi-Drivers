@@ -1,15 +1,57 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Menu, X, UserPlus, Languages } from "lucide-react";
+import { useState, useEffect } from "react";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
+import { Menu, X, UserPlus, Languages, User, LogIn } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import TopBar from "@/components/TopBar/TopBar";
 import "./Navbar.css";
 
+function extractFirstName(user: SupabaseUser | null): string {
+  if (!user) return "";
+  const fullName =
+    (user.user_metadata?.full_name as string | undefined)?.trim() || "";
+  const rawFirst = fullName
+    ? fullName.split(/\s+/)[0]
+    : (user.email || "").split("@")[0] || "Driver";
+  return rawFirst.length > 14 ? `${rawFirst.slice(0, 14)}…` : rawFirst;
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [authUser, setAuthUser] = useState<SupabaseUser | null>(null);
   const { lang, setLang, t } = useLanguage();
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let mounted = true;
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (mounted) {
+          setAuthUser(data.session?.user ?? null);
+        }
+      })
+      .catch(() => undefined);
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (mounted) {
+        setAuthUser(nextSession?.user ?? null);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const firstName = extractFirstName(authUser);
 
   return (
     <>
@@ -35,7 +77,11 @@ export default function Navbar() {
           </nav>
 
           <div className="navbar-actions">
-            <div className="lang-switcher" role="group" aria-label="Language Switcher">
+            <div
+              className="lang-switcher"
+              role="group"
+              aria-label="Language Switcher"
+            >
               <Languages size={15} className="lang-switcher-icon" />
               <button
                 type="button"
@@ -49,18 +95,33 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang("hi")}
-                className={`lang-btn lang-btn-hi ${lang === "hi" ? "active" : ""}`}
+                className={`lang-btn lang-btn-hi ${
+                  lang === "hi" ? "active" : ""
+                }`}
                 aria-pressed={lang === "hi"}
               >
                 हिंदी
               </button>
             </div>
 
-            <Link href="/register" className="navbar-cta navbar-cta-desktop">
-              <UserPlus size={16} className="navbar-cta-icon" />
-              <span>{t.nav.cta}</span>
-              <span className="navbar-free-badge">{t.nav.freeBadge}</span>
-            </Link>
+            {authUser ? (
+              <Link
+                href="/dashboard"
+                className="navbar-cta navbar-user-greeting navbar-cta-desktop"
+                title="Open Driver Dashboard"
+              >
+                <span className="navbar-user-avatar-dot">
+                  <User size={13} />
+                </span>
+                <span>Hi, {firstName}</span>
+              </Link>
+            ) : (
+              <Link href="/login" className="navbar-cta navbar-cta-desktop">
+                <UserPlus size={16} className="navbar-cta-icon" />
+                <span>{t.nav.cta}</span>
+                <span className="navbar-free-badge">{t.nav.freeBadge}</span>
+              </Link>
+            )}
 
             <button
               type="button"
@@ -90,15 +151,42 @@ export default function Navbar() {
             <Link href="/contact" onClick={() => setOpen(false)}>
               {t.nav.contact}
             </Link>
-            <Link
-              href="/register"
-              onClick={() => setOpen(false)}
-              className="navbar-cta navbar-cta-mobile"
-            >
-              <UserPlus size={16} className="navbar-cta-icon" />
-              <span>{t.nav.cta}</span>
-              <span className="navbar-free-badge">{t.nav.freeBadge}</span>
-            </Link>
+
+            {authUser ? (
+              <Link
+                href="/dashboard"
+                onClick={() => setOpen(false)}
+                className="navbar-cta navbar-user-greeting navbar-cta-mobile"
+              >
+                <span className="navbar-user-avatar-dot">
+                  <User size={13} />
+                </span>
+                <span>
+                  Hi, {firstName} •{" "}
+                  {lang === "hi" ? "ड्राइवर डैशबोर्ड" : "Driver Dashboard"}
+                </span>
+              </Link>
+            ) : (
+              <div className="navbar-mobile-auth-btns">
+                <Link
+                  href="/login"
+                  onClick={() => setOpen(false)}
+                  className="navbar-login-mobile"
+                >
+                  <LogIn size={15} />
+                  <span>{lang === "hi" ? "ड्राइवर लॉगिन" : "Driver Sign In"}</span>
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={() => setOpen(false)}
+                  className="navbar-cta navbar-cta-mobile"
+                >
+                  <UserPlus size={16} className="navbar-cta-icon" />
+                  <span>{t.nav.cta}</span>
+                  <span className="navbar-free-badge">{t.nav.freeBadge}</span>
+                </Link>
+              </div>
+            )}
           </div>
         )}
       </header>

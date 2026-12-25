@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import type { Session } from "@supabase/supabase-js";
 import {
   AlertTriangle,
   ArrowRight,
@@ -14,6 +15,8 @@ import {
   ImagePlus,
   Info,
   Loader2,
+  Lock,
+  LogIn,
   MapPin,
   MessageCircle,
   PhoneCall,
@@ -34,6 +37,7 @@ import {
   type HimachalDistrictKey,
 } from "@/data/drivers";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { triggerNotificationEmail } from "@/lib/emailClient";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Register.css";
 
@@ -397,6 +401,10 @@ function doesOcrMatchTaxiNumber(
 export default function RegisterDriverPage() {
   const { lang, t } = useLanguage();
   const r = t.registerPage;
+  const isHi = lang === "hi";
+
+  const [authSession, setAuthSession] = useState<Session | null>(null);
+  const [authChecking, setAuthChecking] = useState<boolean>(true);
 
   const [form, setForm] = useState<RegisterFormState>(INITIAL_FORM);
   const [profilePhoto, setProfilePhoto] = useState<ValidatedTaxiPhoto | null>(
@@ -446,6 +454,61 @@ export default function RegisterDriverPage() {
         ocrWorkerRef.current.terminate().catch(() => undefined);
         ocrWorkerRef.current = null;
       }
+    };
+  }, []);
+
+  // Sync logged-in Supabase Auth driver session & pre-fill name/phone from metadata
+  useEffect(() => {
+    if (!isSupabaseConfigured) {
+      setAuthChecking(false);
+      return;
+    }
+
+    let mounted = true;
+
+    const applySessionPrefill = (nextSession: Session | null) => {
+      setAuthSession(nextSession);
+      setAuthChecking(false);
+      if (nextSession?.user) {
+        const metaName =
+          (
+            nextSession.user.user_metadata?.full_name as string | undefined
+          )?.trim() || "";
+        const metaPhone = sanitizeTenDigits(
+          (nextSession.user.user_metadata?.phone as string | undefined) || ""
+        );
+        setForm((prev) => ({
+          ...prev,
+          fullName: prev.fullName || metaName,
+          phone: prev.phone || metaPhone,
+        }));
+      }
+    };
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (mounted) {
+          applySessionPrefill(data.session ?? null);
+        }
+      })
+      .catch(() => {
+        if (mounted) {
+          setAuthChecking(false);
+        }
+      });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (mounted) {
+        applySessionPrefill(nextSession);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
     };
   }, []);
 
@@ -883,6 +946,15 @@ export default function RegisterDriverPage() {
       return;
     }
 
+    if (!authSession?.user) {
+      setSubmitError(
+        isHi
+          ? "कृपया टैक्सी प्रोफ़ाइल सबमिट करने से पहले अपने ड्राइवर अकाउंट में लॉगिन करें।"
+          : "Please sign in to your Driver Account before submitting your taxi profile."
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
     const formattedTaxiNumber = form.taxiNumber.trim().toUpperCase();
@@ -944,9 +1016,11 @@ export default function RegisterDriverPage() {
         form.sameAsPhone ? form.phone : form.whatsapp
       ).trim();
 
-      // 2. Insert new pending driver row into Supabase `drivers` table
+      // 2. Insert new pending driver row into Supabase `drivers` table tied to user_id & email
       const { error: insertError } = await supabase.from("drivers").insert([
         {
+          user_id: authSession.user.id,
+          email: authSession.user.email || null,
           full_name: form.fullName.trim(),
           taxi_number: formattedTaxiNumber,
           vehicle_name: form.vehicleName.trim(),
@@ -1025,6 +1099,16 @@ export default function RegisterDriverPage() {
           interior: photos.interiorPhoto,
         },
       };
+
+      // Fire admin new-driver alert email stub (safe no-op if RESEND_API_KEY is unset)
+      void triggerNotificationEmail({
+        type: "admin_new_driver",
+        driverName: form.fullName.trim(),
+        taxiNumber: formattedTaxiNumber,
+        district: form.district,
+        phone: form.phone,
+        driverEmail: authSession.user.email || "",
+      });
 
       setErrors({});
       setSubmitError(null);
@@ -1276,8 +1360,12 @@ export default function RegisterDriverPage() {
                 </div>
 
                 <div className="register-success-actions">
-                  <Link href="/drivers" className="register-btn-primary">
-                    <span>{r.browseDriversBtn}</span>
+                  <Link href="/dashboard" className="register-btn-primary">
+                    <span>
+                      {isHi
+                        ? "मेरा ड्राइवर डैशबोर्ड खोलें"
+                        : "Open My Driver Dashboard"}
+                    </span>
                     <ArrowRight size={17} />
                   </Link>
                   <button
@@ -1290,11 +1378,87 @@ export default function RegisterDriverPage() {
                   </button>
                 </div>
               </div>
+            ) : authChecking ? (
+              <div className="register-auth-gate-card">
+                <Loader2 size={28} className="register-spin-icon" />
+                <p>
+                  {isHi
+                    ? "आपका ड्राइवर लॉगिन जाँचा जा रहा है..."
+                    : "Checking your driver account session..."}
+                </p>
+              </div>
+            ) : !authSession ? (
+              /* =======================================================
+                 LOGGED-OUT GATE: PROMPT TO SIGN UP OR SIGN IN FIRST
+                 ======================================================= */
+              <div className="register-auth-gate-card">
+                <div className="register-auth-gate-icon">
+                  <Lock size={26} />
+                </div>
+                <span className="register-pending-pill">
+                  <ShieldCheck size={14} />
+                  <span>
+                    {isHi
+                      ? "कदम 1 — ड्राइवर अकाउंट आवश्यक"
+                      : "Step 1 — Driver Account Required"}
+                  </span>
+                </span>
+                <h2 className="register-auth-gate-title">
+                  {isHi
+                    ? "टैक्सी रजिस्टर करने से पहले लॉगिन या साइन अप करें"
+                    : "Create or Sign In to Your Driver Account First"}
+                </h2>
+                <p className="register-auth-gate-desc">
+                  {isHi
+                    ? "ताकि हर पीली प्लेट टैक्सी प्रोफ़ाइल आपके असली ड्राइवर अकाउंट से जुड़ी रहे और आप कभी भी डैशबोर्ड से अपनी फ़ोटो, मोबाइल नंबर या सत्यापन स्थिति देख व बदल सकें।"
+                    : "Every taxi listing on hptaxidriver.com is tied to your personal Driver Account so you can track verification status and update your photos or phone number anytime."}
+                </p>
+
+                <div className="register-auth-gate-actions">
+                  <Link
+                    href="/signup?next=/register"
+                    className="register-btn-primary"
+                  >
+                    <UserPlus size={16} />
+                    <span>
+                      {isHi
+                        ? "नया ड्राइवर अकाउंट बनाएं (फ्री)"
+                        : "Create Free Driver Account"}
+                    </span>
+                  </Link>
+                  <Link
+                    href="/login?next=/register"
+                    className="register-btn-secondary"
+                  >
+                    <LogIn size={16} />
+                    <span>
+                      {isHi
+                        ? "पहले से अकाउंट है? लॉगिन करें"
+                        : "Sign In to Existing Account"}
+                    </span>
+                  </Link>
+                </div>
+              </div>
             ) : (
               /* =======================================================
-                 DRIVER ACCOUNT REGISTRATION FORM CARD
+                 DRIVER ACCOUNT REGISTRATION FORM CARD (LOGGED IN)
                  ======================================================= */
               <div className="register-form-card">
+                <div className="register-signed-in-bar">
+                  <span className="register-signed-in-pill">
+                    <CheckCircle2 size={14} />
+                    <span>
+                      {isHi ? "लॉगिन अकाउंट:" : "Signed in as"}{" "}
+                      <strong>{authSession.user.email}</strong>
+                    </span>
+                  </span>
+                  <Link href="/dashboard" className="register-dashboard-shortcut">
+                    <span>
+                      {isHi ? "डैशबोर्ड खोलें →" : "My Dashboard →"}
+                    </span>
+                  </Link>
+                </div>
+
                 <div className="register-card-header">
                   <h2 className="register-card-title">{r.cardTitle}</h2>
                   <p className="register-card-subtitle">{r.cardSubtitle}</p>

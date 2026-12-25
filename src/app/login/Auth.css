@@ -1,0 +1,378 @@
+/* =========================================================
+   DRIVER AUTH PAGES (/login, /signup, /forgot-password) — PURE CSS
+   ========================================================= */
+
+@keyframes driverAuthSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.driver-auth-spin {
+  animation: driverAuthSpin 0.9s linear infinite;
+  flex-shrink: 0;
+}
+
+.driver-auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 18px 64px;
+  background: radial-gradient(
+      circle at 50% 0%,
+      rgba(250, 204, 21, 0.34) 0%,
+      transparent 58%
+    ),
+    linear-gradient(180deg, #fffef7 0%, #fefce8 100%);
+}
+
+.driver-auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 34px 30px 28px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px -16px rgba(15, 23, 42, 0.14),
+    0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.driver-auth-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #eab308 0%, #facc15 55%, #fde047 100%);
+}
+
+.driver-auth-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.driver-auth-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  background-color: #fef9c3;
+  border: 1px solid #eab308;
+  color: #0f172a;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.driver-auth-title {
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.22;
+  margin-bottom: 6px;
+}
+
+.driver-auth-subtitle {
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.driver-auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.48;
+  margin-bottom: 16px;
+}
+
+.driver-auth-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.driver-auth-alert.is-error {
+  background-color: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  color: #991b1b;
+}
+
+.driver-auth-alert.is-success {
+  background-color: #f0fdf4;
+  border: 1.5px solid #86efac;
+  color: #166534;
+}
+
+.driver-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.driver-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.driver-auth-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.driver-auth-field label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.driver-auth-forgot-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a16207;
+  transition: color 0.18s ease;
+}
+
+.driver-auth-forgot-link:hover {
+  color: #0f172a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.driver-auth-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 13px;
+  padding: 0 12px;
+  gap: 9px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.driver-auth-input-box.has-prefix {
+  padding-left: 0;
+}
+
+.driver-auth-input-box:focus-within {
+  background-color: #ffffff;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.28);
+}
+
+.driver-auth-prefix {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.85rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.driver-auth-icon {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.driver-auth-input-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.driver-auth-input-box input::placeholder {
+  color: #64748b;
+}
+
+.driver-auth-eye-btn {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.driver-auth-eye-btn:hover {
+  color: #0f172a;
+}
+
+.driver-auth-hint {
+  font-size: 0.77rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.driver-auth-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 13px 20px;
+  border-radius: 13px;
+  border: 2px solid #0f172a;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.32);
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
+}
+
+.driver-auth-submit:hover:not(:disabled) {
+  background-color: #facc15;
+  color: #0f172a;
+  border-color: #ca8a04;
+  transform: translateY(-1px);
+}
+
+.driver-auth-submit:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+.driver-auth-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #475569;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.driver-auth-switch-link {
+  color: #0f172a;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #eab308;
+  text-underline-offset: 3px;
+}
+
+.driver-auth-switch-link:hover {
+  color: #a16207;
+}
+
+@media (max-width: 500px) {
+  .driver-auth-main {
+    padding: 20px 14px 32px;
+  }
+
+  .driver-auth-card {
+    padding: 22px 16px 18px;
+    border-radius: 18px;
+  }
+
+  .driver-auth-header {
+    margin-bottom: 14px;
+  }
+
+  .driver-auth-pill {
+    font-size: 10.5px;
+    padding: 4.5px 10px;
+    margin-bottom: 8px;
+  }
+
+  .driver-auth-title {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .driver-auth-subtitle {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .driver-auth-form {
+    gap: 12px;
+  }
+
+  .driver-auth-field {
+    gap: 5px;
+  }
+
+  .driver-auth-field label {
+    font-size: 12px;
+  }
+
+  .driver-auth-forgot-link {
+    font-size: 11.5px;
+  }
+
+  .driver-auth-input-box {
+    height: 40px;
+    border-radius: 10px;
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .driver-auth-prefix {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .driver-auth-input-box input {
+    font-size: 12.5px;
+  }
+
+  .driver-auth-hint {
+    font-size: 11px;
+  }
+
+  .driver-auth-submit {
+    font-size: 12.5px;
+    padding: 10.5px 16px;
+    border-radius: 10px;
+  }
+
+  .driver-auth-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 12px;
+  }
+}
