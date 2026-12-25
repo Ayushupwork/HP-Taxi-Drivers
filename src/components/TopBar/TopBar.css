@@ -1,13 +1,13 @@
 .top-announcement-bar {
   width: 100%;
-  min-height: 36px;
+  min-height: 38px;
   background-color: #facc15;
   color: #0f172a;
   border-bottom: 1px solid rgba(15, 23, 42, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 16px;
+  padding: 7px 18px;
   position: relative;
   z-index: 55;
 }
@@ -28,7 +28,7 @@
 }
 
 .top-announcement-text {
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #0f172a;
   line-height: 1.35;

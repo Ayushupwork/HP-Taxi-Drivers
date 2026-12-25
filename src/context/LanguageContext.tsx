@@ -473,28 +473,16 @@ const translations = {
       changePhotoBtn: "Change",
       removePhotoBtn: "Remove",
       photoReadyBadge: "Ready for Verification",
-      plateChecklistBadge: "High-Res OK • Number Plate Must Be Clear",
+      platePreviewNoticeLabel: "Notice:",
+      platePreviewNoticeBody:
+        "Make sure the number plate is clearly visible and is a yellow commercial plate. Otherwise, when our team reviews it, your account may be rejected if the yellow plate is not clear.",
       interiorChecklistBadge: "High-Res OK • Dashboard & Seats View",
 
-      plateCheckingMsg:
-        "Checking yellow commercial plate & reading taxi number...",
-      plateYellowMatchedMsg:
-        "✓ Yellow commercial number plate detected and matches your taxi number.",
-      plateNotYellowMsg:
-        "Yellow commercial number plate not detected. Only yellow plate taxis are allowed—please upload a clear photo showing your yellow plate.",
-      plateEnterNumberHint:
-        "Yellow plate detected — enter your Taxi / Vehicle Number above to confirm plate match.",
-      plateNumberMismatchMsg:
-        "Yellow plate detected, but your entered taxi number could not be read clearly. Upload a sharper photo or request manual verification below.",
-      plateManualFallbackLabel:
-        "My plate is yellow and clear — send for manual verification",
-      plateManualApprovedTag: "Queued for Manual Yellow-Plate Verification",
-
-      frontPhotoTitle: "Front Photo (with Number Plate clearly visible)",
+      frontPhotoTitle: "Front Photo (Clear Number Plate)",
       frontPhotoDesc:
         "Front view showing the full taxi number plate clearly. Blurry or cropped plates won't pass verification.",
 
-      backPhotoTitle: "Back Photo (with Number Plate clearly visible)",
+      backPhotoTitle: "Back Photo (Clear Number Plate)",
       backPhotoDesc:
         "Rear view showing the full back number plate clearly.",
 
@@ -503,7 +491,14 @@ const translations = {
         "Take this photo from the back seat facing forward so the dashboard, front seats, and cabin cleanliness are clearly visible.",
 
       verificationNote:
-        "Verification Note: All 3 uploaded taxi photos will be checked against your entered taxi number before the Verified badge is activated on your profile.",
+        "Verification Note: The taxi and number plate photos you upload will be sent to the HP Taxi Drivers (hptaxidriver.com) team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
+      verificationNoteParts: {
+        prefix:
+          "Verification Note: The taxi and number plate photos you upload will be sent to the ",
+        boldBrand: "HP Taxi Drivers (hptaxidriver.com)",
+        suffix:
+          " team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
+      },
 
       declarationTitle: "Mandatory Legal Declaration (Commercial Yellow Plate Only)",
       declarationText: {
@@ -554,10 +549,6 @@ const translations = {
           "Image file is too large (max 10 MB). Please choose a smaller photo.",
         photoLowResPrefix:
           "Image resolution is too small (min width 600px required so details are readable). Selected:",
-        plateCheckPending:
-          "Please wait a moment while we finish checking your number plate photo.",
-        plateVerificationFailed:
-          "Yellow commercial plate verification did not pass. Please upload a clear yellow-plate photo or tick manual verification.",
         declaration:
           "You must accept the mandatory yellow-plate commercial taxi legal declaration before submitting.",
         supabaseNotConfigured:
@@ -1058,22 +1049,10 @@ const translations = {
       changePhotoBtn: "बदलें",
       removePhotoBtn: "हटाएं",
       photoReadyBadge: "सत्यापन हेतु तैयार",
-      plateChecklistBadge: "हाई-रेज़ोल्यूशन पास • नंबर प्लेट साफ़ है",
+      platePreviewNoticeLabel: "सूचना:",
+      platePreviewNoticeBody:
+        "इस बात का ध्यान रखें कि नंबर प्लेट क्लियर दिखनी चाहिए और पीली प्लेट ही होनी चाहिए, अन्यथा जब हमारी टीम इसे चेक करेगी तो पीली प्लेट साफ़-सुथरी न होने पर आपका अकाउंट रिजेक्ट किया जा सकता है।",
       interiorChecklistBadge: "हाई-रेज़ोल्यूशन पास • डैशबोर्ड व सीट दृश्य",
-
-      plateCheckingMsg:
-        "पीली कमर्शियल नंबर प्लेट और टैक्सी नंबर की जाँच हो रही है...",
-      plateYellowMatchedMsg:
-        "✓ पीली कमर्शियल नंबर प्लेट साफ़ दिख रही है और आपके टैक्सी नंबर से मेल खाती है।",
-      plateNotYellowMsg:
-        "पीली कमर्शियल नंबर प्लेट नहीं दिख रही है। केवल पीली प्लेट वाली टैक्सियाँ ही मान्य हैं—कृपया साफ़ रोशनी में नई फोटो अपलोड करें।",
-      plateEnterNumberHint:
-        "पीली प्लेट दिख रही है — नंबर मिलान के लिए ऊपर अपना टैक्सी नंबर दर्ज करें।",
-      plateNumberMismatchMsg:
-        "पीली प्लेट दिख रही है, लेकिन फ़ोटो में आपका टैक्सी नंबर साफ़ पढ़ा नहीं जा सका। कृपया साफ़ फ़ोटो अपलोड करें या नीचे मैनुअल सत्यापन चुनें।",
-      plateManualFallbackLabel:
-        "मेरी नंबर प्लेट पीली और साफ़ है — मैनुअल सत्यापन के लिए भेजें",
-      plateManualApprovedTag: "मैनुअल पीली-प्लेट सत्यापन हेतु चिह्नित",
 
       frontPhotoTitle: "सामने की फ़ोटो (नंबर प्लेट साफ़ दिखाई दे)",
       frontPhotoDesc:
@@ -1088,7 +1067,14 @@ const translations = {
         "यह फ़ोटो पीछे की सीट से आगे की ओर लें ताकि डैशबोर्ड, आगे की सीटें और केबिन की साफ़-सफ़ाई स्पष्ट दिखाई दे।",
 
       verificationNote:
-        "सत्यापन सूचना: आपकी प्रोफ़ाइल पर 'Verified' बैज सक्रिय करने से पहले तीनों अपलोड की गई फ़ोटो का मिलान आपके द्वारा दर्ज टैक्सी नंबर से किया जाएगा।",
+        "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब एचपी टैक्सी ड्राइवर्स (hptaxidriver.com) टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
+      verificationNoteParts: {
+        prefix:
+          "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब ",
+        boldBrand: "एचपी टैक्सी ड्राइवर्स (hptaxidriver.com)",
+        suffix:
+          " टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
+      },
 
       declarationTitle:
         "अनिवार्य कानूनी घोषणा (केवल पीली नंबर प्लेट कमर्शियल टैक्सी हेतु)",
@@ -1140,10 +1126,6 @@ const translations = {
           "फ़ोटो का साइज़ बहुत बड़ा है (अधिकतम 10 MB)। कृपया छोटी फ़ोटो चुनें।",
         photoLowResPrefix:
           "फ़ोटो का रेज़ोल्यूशन बहुत कम है (साफ़ दिखने के लिए चौड़ाई कम से कम 600px होनी चाहिए)। चुनी गई फ़ोटो:",
-        plateCheckPending:
-          "कृपया प्रतीक्षा करें, आपकी नंबर प्लेट फ़ोटो की जाँच चल रही है।",
-        plateVerificationFailed:
-          "पीली कमर्शियल नंबर प्लेट सत्यापित नहीं हुई। कृपया साफ़ पीली प्लेट वाली फ़ोटो अपलोड करें या मैनुअल सत्यापन चुनें।",
         declaration:
           "सबमिट करने से पहले अनिवार्य पीली-प्लेट कमर्शियल टैक्सी कानूनी घोषणा को स्वीकार करना आवश्यक है।",
         supabaseNotConfigured:

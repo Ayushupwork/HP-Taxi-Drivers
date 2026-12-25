@@ -25,28 +25,28 @@
   background-color: rgba(255, 255, 255, 0.96);
   border: 1.5px solid rgba(15, 23, 42, 0.16);
   color: #0f172a;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .drivers-title {
-  font-size: clamp(1.9rem, 3.5vw, 2.65rem);
+  font-size: clamp(2.15rem, 3.7vw, 2.9rem);
   font-weight: 800;
   color: #0f172a;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .drivers-subtitle {
   color: #0f172a;
   opacity: 0.9;
-  max-width: 640px;
-  font-size: 1rem;
+  max-width: 660px;
+  font-size: 1.06rem;
   font-weight: 500;
 }
 

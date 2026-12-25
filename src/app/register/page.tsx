@@ -42,14 +42,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import "./Register.css";
 
 type PhotoSlotKey = "frontPhoto" | "backPhoto" | "interiorPhoto";
-type PlatePhotoSlotKey = "frontPhoto" | "backPhoto";
-
-export interface PlateCheckAnalysis {
-  status: "checking" | "done";
-  isYellowDetected: boolean;
-  ocrNormalizedText: string;
-  manualOverride: boolean;
-}
 
 export interface ValidatedTaxiPhoto {
   file: File;
@@ -59,7 +51,7 @@ export interface ValidatedTaxiPhoto {
 }
 
 /**
- * Supabase-ready registration payload structure for future Auth + DB + Storage hookup
+ * Supabase-ready registration payload structure for Auth + DB + Storage
  */
 export interface DriverRegistrationPayload {
   fullName: string;
@@ -75,7 +67,6 @@ export interface DriverRegistrationPayload {
   phone: string;
   whatsapp: string;
   acceptedDeclaration: true;
-  manualPlateVerificationRequested: boolean;
   uploadedUrls?: {
     profile: string;
     front: string;
@@ -150,252 +141,17 @@ function sanitizeTenDigits(raw: string): string {
 
 function readImageDimensions(
   objectUrl: string
-): Promise<{ width: number; height: number; img: HTMLImageElement }> {
+): Promise<{ width: number; height: number }> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      resolve({ width: img.naturalWidth, height: img.naturalHeight, img });
+      resolve({ width: img.naturalWidth, height: img.naturalHeight });
     };
     img.onerror = () => {
       reject(new Error("Invalid image"));
     };
     img.src = objectUrl;
   });
-}
-
-function isPlatePhotoSlot(slot: PhotoSlotKey): slot is PlatePhotoSlotKey {
-  return slot === "frontPhoto" || slot === "backPhoto";
-}
-
-/**
- * Convert RGB [0..255] to HSV (h in 0..360, s in 0..1, v in 0..1)
- */
-function rgbToHsv(
-  rRaw: number,
-  gRaw: number,
-  bRaw: number
-): { h: number; s: number; v: number } {
-  const r = rRaw / 255;
-  const g = gRaw / 255;
-  const b = bRaw / 255;
-
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const delta = max - min;
-
-  let h = 0;
-  if (delta > 0) {
-    if (max === r) {
-      h = 60 * (((g - b) / delta) % 6);
-    } else if (max === g) {
-      h = 60 * ((b - r) / delta + 2);
-    } else {
-      h = 60 * ((r - g) / delta + 4);
-    }
-  }
-  if (h < 0) h += 360;
-
-  const s = max === 0 ? 0 : delta / max;
-  const v = max;
-  return { h, s, v };
-}
-
-function isCommercialYellowPixel(h: number, s: number, v: number): boolean {
-  // Commercial Indian HSRP yellow plate range (~32° golden-yellow to ~68° bright yellow)
-  return h >= 32 && h <= 68 && s >= 0.27 && v >= 0.34;
-}
-
-function isWhiteOrGreyPlatePixel(s: number, v: number): boolean {
-  return s <= 0.19 && v >= 0.52;
-}
-
-interface OcrWordBox {
-  text: string;
-  x0: number;
-  y0: number;
-  x1: number;
-  y1: number;
-}
-
-/**
- * Free client-side HTML5 <canvas> HSV color check:
- * 1. Samples non-dark background pixels around detected OCR plate text bounding boxes (when available).
- * 2. Scans plate-sized patches across the lower-center bumper/tailgate zone (x: 15%..85%, y: 32%..92%)
- *    for a meaningful cluster of commercial yellow pixels vs white/grey private plate pixels.
- */
-function detectYellowPlateOnCanvas(
-  ctx: CanvasRenderingContext2D,
-  canvasWidth: number,
-  canvasHeight: number,
-  ocrWordBoxes: OcrWordBox[]
-): boolean {
-  const sampleBoxStats = (
-    x0Raw: number,
-    y0Raw: number,
-    x1Raw: number,
-    y1Raw: number,
-    step = 2
-  ) => {
-    const x0 = Math.max(0, Math.floor(x0Raw));
-    const y0 = Math.max(0, Math.floor(y0Raw));
-    const w = Math.min(canvasWidth - x0, Math.ceil(x1Raw - x0Raw));
-    const h = Math.min(canvasHeight - y0, Math.ceil(y1Raw - y0Raw));
-    if (w <= 2 || h <= 2) {
-      return { yellow: 0, white: 0, nonDark: 0, total: 0 };
-    }
-
-    const data = ctx.getImageData(x0, y0, w, h).data;
-    let yellow = 0;
-    let white = 0;
-    let nonDark = 0;
-    let total = 0;
-
-    for (let py = 0; py < h; py += step) {
-      for (let px = 0; px < w; px += step) {
-        const idx = (py * w + px) * 4;
-        const { h: hue, s, v } = rgbToHsv(
-          data[idx],
-          data[idx + 1],
-          data[idx + 2]
-        );
-        total++;
-        if (v >= 0.3) {
-          nonDark++;
-          if (isCommercialYellowPixel(hue, s, v)) {
-            yellow++;
-          } else if (isWhiteOrGreyPlatePixel(s, v)) {
-            white++;
-          }
-        }
-      }
-    }
-
-    return { yellow, white, nonDark, total };
-  };
-
-  // 1. Check detected alphanumeric OCR word bounding boxes first
-  const plateCandidateBoxes = ocrWordBoxes.filter((b) =>
-    /[A-Z0-9]{2,}/i.test(b.text.replace(/[^A-Z0-9]/gi, ""))
-  );
-
-  if (plateCandidateBoxes.length > 0) {
-    let ocrYellow = 0;
-    let ocrWhite = 0;
-    let ocrNonDark = 0;
-
-    for (const box of plateCandidateBoxes) {
-      const padX = Math.max(5, (box.x1 - box.x0) * 0.14);
-      const padY = Math.max(5, (box.y1 - box.y0) * 0.22);
-      const stats = sampleBoxStats(
-        box.x0 - padX,
-        box.y0 - padY,
-        box.x1 + padX,
-        box.y1 + padY,
-        1
-      );
-      ocrYellow += stats.yellow;
-      ocrWhite += stats.white;
-      ocrNonDark += stats.nonDark;
-
-      // If any individual alphanumeric plate token sits directly on a yellow plate background
-      if (
-        stats.nonDark >= 16 &&
-        stats.yellow / stats.nonDark >= 0.24 &&
-        stats.yellow > stats.white * 0.55
-      ) {
-        return true;
-      }
-    }
-
-    if (
-      ocrNonDark >= 24 &&
-      ocrYellow / ocrNonDark >= 0.2 &&
-      ocrYellow > ocrWhite * 0.45
-    ) {
-      return true;
-    }
-  }
-
-  // 2. Scan lower-center bumper/tailgate region (x: 15%..85%, y: 30%..94%) using plate-aspect patches
-  const regionX0 = canvasWidth * 0.15;
-  const regionX1 = canvasWidth * 0.85;
-  const regionY0 = canvasHeight * 0.3;
-  const regionY1 = canvasHeight * 0.94;
-  const regionW = regionX1 - regionX0;
-  const regionH = regionY1 - regionY0;
-
-  const cols = 7;
-  const rows = 6;
-  const patchW = regionW / cols;
-  const patchH = regionH / rows;
-
-  let qualifyingYellowPatches = 0;
-  let peakPatchYellowRatio = 0;
-
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const px0 = regionX0 + c * patchW;
-      const py0 = regionY0 + r * patchH;
-      const stats = sampleBoxStats(px0, py0, px0 + patchW, py0 + patchH, 2);
-      if (stats.nonDark < 15) continue;
-
-      const yellowRatio = stats.yellow / stats.nonDark;
-      if (yellowRatio > peakPatchYellowRatio) {
-        peakPatchYellowRatio = yellowRatio;
-      }
-      if (yellowRatio >= 0.22 && stats.yellow > stats.white * 0.5) {
-        qualifyingYellowPatches++;
-      }
-    }
-  }
-
-  return peakPatchYellowRatio >= 0.28 || qualifyingYellowPatches >= 2;
-}
-
-function normalizeAlnum(raw: string): string {
-  return raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
-}
-
-function toDigitSkeleton(raw: string): string {
-  return normalizeAlnum(raw)
-    .replace(/O/g, "0")
-    .replace(/[IL]/g, "1")
-    .replace(/Z/g, "2")
-    .replace(/S/g, "5")
-    .replace(/B/g, "8");
-}
-
-/**
- * Compare entered taxi number (e.g. "HP 01 M 1234") against normalized OCR output.
- */
-function doesOcrMatchTaxiNumber(
-  enteredTaxiNumber: string,
-  ocrNormalized: string
-): boolean {
-  const cleanEntered = normalizeAlnum(enteredTaxiNumber);
-  if (cleanEntered.length < 4 || !ocrNormalized) return false;
-
-  if (ocrNormalized.includes(cleanEntered)) return true;
-
-  const enteredSkeleton = toDigitSkeleton(cleanEntered);
-  const ocrSkeleton = toDigitSkeleton(ocrNormalized);
-  if (ocrSkeleton.includes(enteredSkeleton)) return true;
-
-  // Check trailing 4 registration digits + state/RTO prefix (e.g., "HP" + "1234")
-  const trailingDigitsMatch = cleanEntered.match(/(\d{3,4})$/);
-  const statePrefix = cleanEntered.slice(0, 2);
-  if (trailingDigitsMatch) {
-    const trailingDigits = trailingDigitsMatch[1];
-    const hasTrailing =
-      ocrNormalized.includes(trailingDigits) ||
-      ocrSkeleton.includes(trailingDigits);
-    const hasState =
-      ocrNormalized.includes(statePrefix) ||
-      ocrSkeleton.includes(toDigitSkeleton(statePrefix));
-    if (hasTrailing && hasState) return true;
-  }
-
-  return false;
 }
 
 export default function RegisterDriverPage() {
@@ -417,12 +173,6 @@ export default function RegisterDriverPage() {
     backPhoto: null,
     interiorPhoto: null,
   });
-  const [plateChecks, setPlateChecks] = useState<
-    Record<PlatePhotoSlotKey, PlateCheckAnalysis | null>
-  >({
-    frontPhoto: null,
-    backPhoto: null,
-  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -438,22 +188,13 @@ export default function RegisterDriverPage() {
     interiorPhoto: null,
   });
   const activeUrlsRef = useRef<Set<string>>(new Set());
-  const ocrWorkerRef = useRef<import("tesseract.js").Worker | null>(null);
-  const scanJobCounterRef = useRef<Record<PlatePhotoSlotKey, number>>({
-    frontPhoto: 0,
-    backPhoto: 0,
-  });
 
-  // Clean up created object URLs and Tesseract worker on unmount
+  // Clean up created object URLs on unmount
   useEffect(() => {
     const urlSet = activeUrlsRef.current;
     return () => {
       urlSet.forEach((url) => URL.revokeObjectURL(url));
       urlSet.clear();
-      if (ocrWorkerRef.current) {
-        ocrWorkerRef.current.terminate().catch(() => undefined);
-        ocrWorkerRef.current = null;
-      }
     };
   }, []);
 
@@ -620,112 +361,6 @@ export default function RegisterDriverPage() {
     }
   };
 
-  const runPlateOcrAndYellowCheck = async (
-    slot: PlatePhotoSlotKey,
-    imgEl: HTMLImageElement
-  ) => {
-    const jobId = ++scanJobCounterRef.current[slot];
-    setPlateChecks((prev) => ({
-      ...prev,
-      [slot]: {
-        status: "checking",
-        isYellowDetected: false,
-        ocrNormalizedText: "",
-        manualOverride: false,
-      },
-    }));
-
-    // Draw scaled image onto offscreen HTML5 <canvas> for zero-cost HSV & OCR scan
-    const maxScanWidth = 900;
-    const scale =
-      imgEl.naturalWidth > maxScanWidth ? maxScanWidth / imgEl.naturalWidth : 1;
-    const canvasWidth = Math.max(1, Math.round(imgEl.naturalWidth * scale));
-    const canvasHeight = Math.max(1, Math.round(imgEl.naturalHeight * scale));
-
-    const canvas = document.createElement("canvas");
-    canvas.width = canvasWidth;
-    canvas.height = canvasHeight;
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-
-    let ocrNormalizedText = "";
-    const ocrBoxes: OcrWordBox[] = [];
-
-    if (ctx) {
-      ctx.drawImage(imgEl, 0, 0, canvasWidth, canvasHeight);
-    }
-
-    try {
-      const Tesseract = await import("tesseract.js");
-      if (!ocrWorkerRef.current) {
-        ocrWorkerRef.current = await Tesseract.createWorker("eng");
-      }
-      const result = await ocrWorkerRef.current.recognize(
-        canvas,
-        {},
-        { text: true, blocks: true }
-      );
-      ocrNormalizedText = normalizeAlnum(result.data.text || "");
-
-      if (result.data.blocks) {
-        for (const block of result.data.blocks) {
-          for (const para of block.paragraphs || []) {
-            for (const line of para.lines || []) {
-              for (const word of line.words || []) {
-                if (word.bbox && word.text) {
-                  ocrBoxes.push({
-                    text: word.text,
-                    x0: word.bbox.x0,
-                    y0: word.bbox.y0,
-                    x1: word.bbox.x1,
-                    y1: word.bbox.y1,
-                  });
-                }
-              }
-            }
-          }
-        }
-      }
-    } catch {
-      // Fallback gracefully to canvas color check + manual verification option if OCR fails
-    }
-
-    if (scanJobCounterRef.current[slot] !== jobId) return;
-
-    const isYellowDetected = ctx
-      ? detectYellowPlateOnCanvas(ctx, canvasWidth, canvasHeight, ocrBoxes)
-      : false;
-
-    setPlateChecks((prev) => ({
-      ...prev,
-      [slot]: {
-        status: "done",
-        isYellowDetected,
-        ocrNormalizedText,
-        manualOverride: false,
-      },
-    }));
-  };
-
-  const handleToggleManualPlateOverride = (
-    slot: PlatePhotoSlotKey,
-    checked: boolean
-  ) => {
-    setPlateChecks((prev) => {
-      const current = prev[slot];
-      if (!current) return prev;
-      return {
-        ...prev,
-        [slot]: {
-          ...current,
-          manualOverride: checked,
-        },
-      };
-    });
-    if (checked) {
-      clearError(slot);
-    }
-  };
-
   const handlePhotoSelect = async (
     slot: PhotoSlotKey,
     e: React.ChangeEvent<HTMLInputElement>
@@ -747,7 +382,7 @@ export default function RegisterDriverPage() {
 
     const tempUrl = URL.createObjectURL(file);
     try {
-      const { width, height, img } = await readImageDimensions(tempUrl);
+      const { width, height } = await readImageDimensions(tempUrl);
       if (width < MIN_IMAGE_WIDTH) {
         URL.revokeObjectURL(tempUrl);
         setErrors((prev) => ({
@@ -776,11 +411,6 @@ export default function RegisterDriverPage() {
         };
       });
       clearError(slot);
-
-      // Run OCR + Yellow Number Plate Canvas check ONLY on Front Photo & Back Photo
-      if (isPlatePhotoSlot(slot)) {
-        void runPlateOcrAndYellowCheck(slot, img);
-      }
     } catch {
       URL.revokeObjectURL(tempUrl);
       setErrors((prev) => ({ ...prev, [slot]: r.errors.photoInvalidType }));
@@ -789,10 +419,6 @@ export default function RegisterDriverPage() {
   };
 
   const handleRemovePhoto = (slot: PhotoSlotKey) => {
-    if (isPlatePhotoSlot(slot)) {
-      scanJobCounterRef.current[slot]++;
-      setPlateChecks((prev) => ({ ...prev, [slot]: null }));
-    }
     setPhotos((prev) => {
       const existing = prev[slot];
       if (existing) {
@@ -861,34 +487,10 @@ export default function RegisterDriverPage() {
 
     if (!photos.frontPhoto) {
       nextErrors.frontPhoto = r.errors.photoRequired;
-    } else if (plateChecks.frontPhoto?.status === "checking") {
-      nextErrors.frontPhoto = r.errors.plateCheckPending;
-    } else if (plateChecks.frontPhoto) {
-      const frontMatched =
-        plateChecks.frontPhoto.isYellowDetected &&
-        doesOcrMatchTaxiNumber(
-          form.taxiNumber,
-          plateChecks.frontPhoto.ocrNormalizedText
-        );
-      if (!frontMatched && !plateChecks.frontPhoto.manualOverride) {
-        nextErrors.frontPhoto = r.errors.plateVerificationFailed;
-      }
     }
 
     if (!photos.backPhoto) {
       nextErrors.backPhoto = r.errors.photoRequired;
-    } else if (plateChecks.backPhoto?.status === "checking") {
-      nextErrors.backPhoto = r.errors.plateCheckPending;
-    } else if (plateChecks.backPhoto) {
-      const backMatched =
-        plateChecks.backPhoto.isYellowDetected &&
-        doesOcrMatchTaxiNumber(
-          form.taxiNumber,
-          plateChecks.backPhoto.ocrNormalizedText
-        );
-      if (!backMatched && !plateChecks.backPhoto.manualOverride) {
-        nextErrors.backPhoto = r.errors.plateVerificationFailed;
-      }
     }
 
     if (!photos.interiorPhoto) {
@@ -1083,10 +685,6 @@ export default function RegisterDriverPage() {
         phone: form.phone,
         whatsapp: finalWhatsapp,
         acceptedDeclaration: true,
-        manualPlateVerificationRequested: Boolean(
-          plateChecks.frontPhoto?.manualOverride ||
-            plateChecks.backPhoto?.manualOverride
-        ),
         uploadedUrls: {
           profile: profilePhotoUrl,
           front: frontPhotoUrl,
@@ -1144,10 +742,6 @@ export default function RegisterDriverPage() {
       backPhoto: null,
       interiorPhoto: null,
     });
-    setPlateChecks({
-      frontPhoto: null,
-      backPhoto: null,
-    });
     setForm(INITIAL_FORM);
     setErrors({});
     setSubmitError(null);
@@ -1173,25 +767,25 @@ export default function RegisterDriverPage() {
     slot: PhotoSlotKey;
     title: string;
     desc: string;
-    checklistLabel: string;
+    isPlateSlot: boolean;
   }[] = [
     {
       slot: "frontPhoto",
       title: r.frontPhotoTitle,
       desc: r.frontPhotoDesc,
-      checklistLabel: r.plateChecklistBadge,
+      isPlateSlot: true,
     },
     {
       slot: "backPhoto",
       title: r.backPhotoTitle,
       desc: r.backPhotoDesc,
-      checklistLabel: r.plateChecklistBadge,
+      isPlateSlot: true,
     },
     {
       slot: "interiorPhoto",
       title: r.interiorPhotoTitle,
       desc: r.interiorPhotoDesc,
-      checklistLabel: r.interiorChecklistBadge,
+      isPlateSlot: false,
     },
   ];
 
@@ -1446,13 +1040,16 @@ export default function RegisterDriverPage() {
               <div className="register-form-card">
                 <div className="register-signed-in-bar">
                   <span className="register-signed-in-pill">
-                    <CheckCircle2 size={14} />
+                    <CheckCircle2 size={15} />
                     <span>
                       {isHi ? "लॉगिन अकाउंट:" : "Signed in as"}{" "}
                       <strong>{authSession.user.email}</strong>
                     </span>
                   </span>
-                  <Link href="/dashboard" className="register-dashboard-shortcut">
+                  <Link
+                    href="/dashboard"
+                    className="register-dashboard-shortcut"
+                  >
                     <span>
                       {isHi ? "डैशबोर्ड खोलें →" : "My Dashboard →"}
                     </span>
@@ -1460,6 +1057,19 @@ export default function RegisterDriverPage() {
                 </div>
 
                 <div className="register-card-header">
+                  <div className="register-card-header-top">
+                    <span className="register-free-pill">
+                      <ShieldCheck size={14} />
+                      <span>
+                        {isHi
+                          ? "आधिकारिक पीली प्लेट रजिस्ट्रेशन"
+                          : "Official Yellow-Plate Registration"}
+                      </span>
+                    </span>
+                    <span className="register-steps-count-pill">
+                      {isHi ? "5 आसान चरण" : "5 Quick Sections"}
+                    </span>
+                  </div>
                   <h2 className="register-card-title">{r.cardTitle}</h2>
                   <p className="register-card-subtitle">{r.cardSubtitle}</p>
                 </div>
@@ -1470,822 +1080,875 @@ export default function RegisterDriverPage() {
                   className="register-form"
                 >
                   {/* ===================================================
-                      GROUP 1: DRIVER & VEHICLE DETAILS (FIELDS 1 – 6)
+                      SECTION 1: DRIVER & VEHICLE DETAILS
                      =================================================== */}
-                  <div className="register-group">
-                    <h3 className="register-group-title">{r.sectionBasic}</h3>
-
-                    <div className="register-fields-grid">
-                      {/* 1. Full Name */}
-                      <div
-                        className="register-field is-full"
-                        data-field="fullName"
-                      >
-                        <label htmlFor="reg-full-name">
-                          <User size={15} />
-                          <span>{r.fullNameLabel}</span>
-                          <span className="register-req">*</span>
-                        </label>
-                        <input
-                          id="reg-full-name"
-                          type="text"
-                          required
-                          value={form.fullName}
-                          onChange={(e) =>
-                            updateField("fullName", e.target.value)
-                          }
-                          placeholder={r.fullNamePlaceholder}
-                          className={errors.fullName ? "has-error" : ""}
-                        />
-                        {errors.fullName && (
-                          <span className="register-error">
-                            {errors.fullName}
-                          </span>
-                        )}
+                  <section className="register-section-card">
+                    <div className="register-section-head">
+                      <span className="register-section-num">1</span>
+                      <div className="register-section-head-text">
+                        <h3 className="register-group-title">
+                          {r.sectionBasic.replace(/^\d+\.\s*/, "")}
+                        </h3>
+                        <p className="register-section-sub">
+                          {isHi
+                            ? "अपना पूरा नाम, पीली प्लेट गाड़ी नंबर और वाहन विवरण दर्ज करें"
+                            : "Enter your full name, commercial plate number, and vehicle specs"}
+                        </p>
                       </div>
+                    </div>
 
-                      {/* Driver Profile Picture Upload (Circular Avatar Preview) */}
-                      <div
-                        className="register-field is-full"
-                        data-field="profilePhoto"
-                      >
+                    <div className="register-section-body">
+                      <div className="register-fields-grid">
+                        {/* 1. Full Name (Full-width row) */}
                         <div
-                          className={`register-avatar-upload-card ${
-                            profilePhoto ? "has-photo" : ""
-                          } ${errors.profilePhoto ? "has-error" : ""}`}
+                          className="register-field is-full"
+                          data-field="fullName"
                         >
+                          <label htmlFor="reg-full-name">
+                            <User size={15} />
+                            <span>{r.fullNameLabel}</span>
+                            <span className="register-req">*</span>
+                          </label>
                           <input
-                            ref={profileInputRef}
-                            id="reg-profile-photo"
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp"
-                            onChange={handleProfilePhotoSelect}
-                            className="register-hidden-file"
+                            id="reg-full-name"
+                            type="text"
+                            required
+                            value={form.fullName}
+                            onChange={(e) =>
+                              updateField("fullName", e.target.value)
+                            }
+                            placeholder={r.fullNamePlaceholder}
+                            className={errors.fullName ? "has-error" : ""}
                           />
-
-                          <button
-                            type="button"
-                            onClick={() => profileInputRef.current?.click()}
-                            className="register-avatar-circle-btn"
-                            aria-label={r.profilePhotoLabel}
-                          >
-                            {profilePhoto ? (
-                              <>
-                                <img
-                                  src={profilePhoto.previewUrl}
-                                  alt={r.profilePhotoLabel}
-                                  className="register-avatar-preview-img"
-                                />
-                                <span className="register-avatar-corner-badge is-ready">
-                                  <CheckCircle2 size={14} />
-                                </span>
-                              </>
-                            ) : (
-                              <>
-                                <span className="register-avatar-placeholder">
-                                  <User size={34} />
-                                </span>
-                                <span className="register-avatar-corner-badge">
-                                  <Camera size={13} />
-                                </span>
-                              </>
-                            )}
-                          </button>
-
-                          <div className="register-avatar-info">
-                            <div className="register-avatar-title-row">
-                              <span className="register-avatar-title">
-                                {r.profilePhotoLabel}{" "}
-                                <strong className="register-req">*</strong>
-                              </span>
-                              <span className="register-avatar-format-pill">
-                                {r.profilePhotoFormatsTag}
-                              </span>
-                            </div>
-
-                            <p className="register-avatar-helper">
-                              {r.profilePhotoHelper}
-                            </p>
-
-                            <div className="register-avatar-actions">
-                              <button
-                                type="button"
-                                onClick={() => profileInputRef.current?.click()}
-                                className="register-avatar-upload-btn"
-                              >
-                                <Camera size={15} />
-                                <span>
-                                  {profilePhoto
-                                    ? r.profileChangeBtn
-                                    : r.profileUploadBtn}
-                                </span>
-                              </button>
-
-                              {profilePhoto && (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={handleRemoveProfilePhoto}
-                                    className="register-photo-action-btn is-danger"
-                                  >
-                                    <Trash2 size={14} />
-                                    <span>{r.removePhotoBtn}</span>
-                                  </button>
-                                  <span className="register-avatar-ready-pill">
-                                    <CheckCircle2 size={13} />
-                                    <span>{r.profileReadyTag}</span>
-                                  </span>
-                                </>
-                              )}
-                            </div>
-                          </div>
+                          {errors.fullName && (
+                            <span className="register-error">
+                              {errors.fullName}
+                            </span>
+                          )}
                         </div>
 
-                        {errors.profilePhoto && (
-                          <span className="register-error">
-                            {errors.profilePhoto}
-                          </span>
-                        )}
-                      </div>
+                        {/* 2. Taxi / Vehicle Number (Paired 2-col with Vehicle Name) */}
+                        <div className="register-field" data-field="taxiNumber">
+                          <label htmlFor="reg-taxi-number">
+                            <Car size={15} />
+                            <span>{r.taxiNumberLabel}</span>
+                            <span className="register-req">*</span>
+                          </label>
+                          <input
+                            id="reg-taxi-number"
+                            type="text"
+                            required
+                            value={form.taxiNumber}
+                            onChange={(e) =>
+                              updateField(
+                                "taxiNumber",
+                                e.target.value.toUpperCase()
+                              )
+                            }
+                            placeholder={r.taxiNumberPlaceholder}
+                            className={`register-plate-input ${
+                              errors.taxiNumber ? "has-error" : ""
+                            }`}
+                          />
+                          {errors.taxiNumber && (
+                            <span className="register-error">
+                              {errors.taxiNumber}
+                            </span>
+                          )}
+                        </div>
 
-                      {/* 2. Taxi / Vehicle Number + Commercial Permit Yes/No */}
-                      <div
-                        className="register-field is-full"
-                        data-field="taxiNumber"
-                      >
-                        <label htmlFor="reg-taxi-number">
-                          <Car size={15} />
-                          <span>{r.taxiNumberLabel}</span>
-                          <span className="register-req">*</span>
-                        </label>
-                        <input
-                          id="reg-taxi-number"
-                          type="text"
-                          required
-                          value={form.taxiNumber}
-                          onChange={(e) =>
-                            updateField(
-                              "taxiNumber",
-                              e.target.value.toUpperCase()
-                            )
-                          }
-                          placeholder={r.taxiNumberPlaceholder}
-                          className={`register-plate-input ${
-                            errors.taxiNumber ? "has-error" : ""
-                          }`}
-                        />
-                        {errors.taxiNumber && (
-                          <span className="register-error">
-                            {errors.taxiNumber}
-                          </span>
-                        )}
-
-                        {/* Official Commercial Registration Permit Toggle */}
+                        {/* 3. Vehicle Name (Paired 2-col with Taxi Number) */}
                         <div
-                          className={`register-permit-box ${
-                            errors.commercialPermit ? "has-error" : ""
-                          }`}
+                          className="register-field"
+                          data-field="vehicleName"
+                        >
+                          <label htmlFor="reg-vehicle-name">
+                            <Car size={15} />
+                            <span>{r.vehicleNameLabel}</span>
+                            <span className="register-req">*</span>
+                          </label>
+                          <input
+                            id="reg-vehicle-name"
+                            type="text"
+                            required
+                            value={form.vehicleName}
+                            onChange={(e) =>
+                              updateField("vehicleName", e.target.value)
+                            }
+                            placeholder={r.vehicleNamePlaceholder}
+                            className={errors.vehicleName ? "has-error" : ""}
+                          />
+                          {errors.vehicleName && (
+                            <span className="register-error">
+                              {errors.vehicleName}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Commercial Registration Permit Yes / No */}
+                        <div
+                          className="register-field is-full"
                           data-field="commercialPermit"
                         >
-                          <span className="register-permit-question">
-                            <ShieldCheck size={16} />
-                            <span>
-                              {r.commercialQuestion}{" "}
-                              <strong className="register-req">*</strong>
-                            </span>
-                          </span>
-
                           <div
-                            className="register-permit-radios"
-                            role="radiogroup"
-                            aria-label={r.commercialQuestion}
+                            className={`register-permit-box ${
+                              errors.commercialPermit ? "has-error" : ""
+                            }`}
                           >
-                            <label
-                              className={`register-radio-pill ${
-                                form.commercialPermit === "yes"
-                                  ? "is-selected"
-                                  : ""
-                              }`}
-                            >
-                              <input
-                                type="radio"
-                                name="commercialPermit"
-                                value="yes"
-                                checked={form.commercialPermit === "yes"}
-                                onChange={() =>
-                                  updateField("commercialPermit", "yes")
-                                }
-                              />
-                              <span>{r.yesOption}</span>
-                            </label>
+                            <span className="register-permit-question">
+                              <ShieldCheck size={16} />
+                              <span>
+                                {r.commercialQuestion}{" "}
+                                <strong className="register-req">*</strong>
+                              </span>
+                            </span>
 
-                            <label
-                              className={`register-radio-pill ${
-                                form.commercialPermit === "no"
-                                  ? "is-selected"
-                                  : ""
-                              }`}
+                            <div
+                              className="register-permit-radios"
+                              role="radiogroup"
+                              aria-label={r.commercialQuestion}
                             >
-                              <input
-                                type="radio"
-                                name="commercialPermit"
-                                value="no"
-                                checked={form.commercialPermit === "no"}
-                                onChange={() =>
-                                  updateField("commercialPermit", "no")
-                                }
-                              />
-                              <span>{r.noOption}</span>
-                            </label>
+                              <label
+                                className={`register-radio-pill ${
+                                  form.commercialPermit === "yes"
+                                    ? "is-selected"
+                                    : ""
+                                }`}
+                              >
+                                <input
+                                  type="radio"
+                                  name="commercialPermit"
+                                  value="yes"
+                                  checked={form.commercialPermit === "yes"}
+                                  onChange={() =>
+                                    updateField("commercialPermit", "yes")
+                                  }
+                                />
+                                <span>{r.yesOption}</span>
+                              </label>
+
+                              <label
+                                className={`register-radio-pill ${
+                                  form.commercialPermit === "no"
+                                    ? "is-selected"
+                                    : ""
+                                }`}
+                              >
+                                <input
+                                  type="radio"
+                                  name="commercialPermit"
+                                  value="no"
+                                  checked={form.commercialPermit === "no"}
+                                  onChange={() =>
+                                    updateField("commercialPermit", "no")
+                                  }
+                                />
+                                <span>{r.noOption}</span>
+                              </label>
+                            </div>
                           </div>
+                          {errors.commercialPermit && (
+                            <span className="register-error">
+                              {errors.commercialPermit}
+                            </span>
+                          )}
                         </div>
-                        {errors.commercialPermit && (
-                          <span className="register-error">
-                            {errors.commercialPermit}
-                          </span>
-                        )}
-                      </div>
 
-                      {/* 3. Vehicle Name */}
-                      <div
-                        className="register-field"
-                        data-field="vehicleName"
-                      >
-                        <label htmlFor="reg-vehicle-name">
-                          <Car size={15} />
-                          <span>{r.vehicleNameLabel}</span>
-                          <span className="register-req">*</span>
-                        </label>
-                        <input
-                          id="reg-vehicle-name"
-                          type="text"
-                          required
-                          value={form.vehicleName}
-                          onChange={(e) =>
-                            updateField("vehicleName", e.target.value)
-                          }
-                          placeholder={r.vehicleNamePlaceholder}
-                          className={errors.vehicleName ? "has-error" : ""}
-                        />
-                        {errors.vehicleName && (
-                          <span className="register-error">
-                            {errors.vehicleName}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* 4. Seating Capacity Dropdown */}
-                      <div className="register-field" data-field="capacity">
-                        <label htmlFor="reg-capacity">
-                          <Users size={15} />
-                          <span>{r.capacityLabel}</span>
-                          <span className="register-req">*</span>
-                        </label>
-                        <div className="register-select-wrap">
-                          <select
-                            id="reg-capacity"
-                            required
-                            value={form.capacity}
-                            onChange={(e) =>
-                              updateField("capacity", e.target.value)
-                            }
-                            className={errors.capacity ? "has-error" : ""}
-                          >
-                            <option value="" disabled>
-                              {r.capacityPlaceholder}
-                            </option>
-                            {r.capacityOptions.map((opt) => (
-                              <option key={opt.value} value={opt.value}>
-                                {opt.label}
+                        {/* 4. Seating Capacity Dropdown (Paired 2-col with Experience) */}
+                        <div className="register-field" data-field="capacity">
+                          <label htmlFor="reg-capacity">
+                            <Users size={15} />
+                            <span>{r.capacityLabel}</span>
+                            <span className="register-req">*</span>
+                          </label>
+                          <div className="register-select-wrap">
+                            <select
+                              id="reg-capacity"
+                              required
+                              value={form.capacity}
+                              onChange={(e) =>
+                                updateField("capacity", e.target.value)
+                              }
+                              className={errors.capacity ? "has-error" : ""}
+                            >
+                              <option value="" disabled>
+                                {r.capacityPlaceholder}
                               </option>
-                            ))}
-                          </select>
-                          <ChevronDown
-                            size={17}
-                            className="register-select-chevron"
-                          />
+                              {r.capacityOptions.map((opt) => (
+                                <option key={opt.value} value={opt.value}>
+                                  {opt.label}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown
+                              size={17}
+                              className="register-select-chevron"
+                            />
+                          </div>
+                          {errors.capacity && (
+                            <span className="register-error">
+                              {errors.capacity}
+                            </span>
+                          )}
                         </div>
-                        {errors.capacity && (
-                          <span className="register-error">
-                            {errors.capacity}
-                          </span>
-                        )}
-                      </div>
 
-                      {/* 5. Driving Experience (Years) */}
-                      <div
-                        className="register-field"
-                        data-field="experienceYears"
-                      >
-                        <label htmlFor="reg-experience">
-                          <Award size={15} />
-                          <span>{r.experienceLabel}</span>
-                          <span className="register-req">*</span>
-                        </label>
+                        {/* 5. Driving Experience (Years) (Paired 2-col with Capacity) */}
                         <div
-                          className={`register-input-affix-wrap ${
-                            errors.experienceYears ? "has-error" : ""
-                          }`}
+                          className="register-field"
+                          data-field="experienceYears"
                         >
-                          <input
-                            id="reg-experience"
-                            type="number"
-                            min={0}
-                            max={60}
-                            required
-                            value={form.experienceYears}
-                            onChange={(e) =>
-                              updateField("experienceYears", e.target.value)
-                            }
-                            placeholder={r.experiencePlaceholder}
-                          />
-                          <span className="register-affix-tag">
-                            {r.experienceSuffix}
-                          </span>
-                        </div>
-                        {errors.experienceYears && (
-                          <span className="register-error">
-                            {errors.experienceYears}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* 6. Taxi Union Name (Optional) */}
-                      <div className="register-field">
-                        <label htmlFor="reg-union-name">
-                          <ShieldCheck size={15} />
-                          <span>{r.unionNameLabel}</span>
-                          <span className="register-opt">{r.optionalTag}</span>
-                        </label>
-                        <input
-                          id="reg-union-name"
-                          type="text"
-                          value={form.unionName}
-                          onChange={(e) =>
-                            updateField("unionName", e.target.value)
-                          }
-                          placeholder={r.unionNamePlaceholder}
-                        />
-                        <span className="register-helper-text">
-                          {r.unionNameHelper}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* ===================================================
-                      GROUP 2: PRIMARY LOCATION & DISTRICT (FIELD 7)
-                     =================================================== */}
-                  <div className="register-group">
-                    <h3 className="register-group-title">
-                      {r.sectionLocation}
-                    </h3>
-
-                    <div className="register-fields-grid">
-                      {/* Primary Village / Town / Market */}
-                      <div className="register-field" data-field="location">
-                        <label htmlFor="reg-location">
-                          <MapPin size={15} />
-                          <span>{r.locationLabel}</span>
-                          <span className="register-req">*</span>
-                        </label>
-                        <input
-                          id="reg-location"
-                          type="text"
-                          required
-                          value={form.location}
-                          onChange={(e) =>
-                            updateField("location", e.target.value)
-                          }
-                          placeholder={r.locationPlaceholder}
-                          className={errors.location ? "has-error" : ""}
-                        />
-                        <span className="register-helper-text">
-                          {r.locationHelper}
-                        </span>
-                        {errors.location && (
-                          <span className="register-error">
-                            {errors.location}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* District (All 12 Himachal Districts) */}
-                      <div className="register-field" data-field="district">
-                        <label htmlFor="reg-district">
-                          <MapPin size={15} />
-                          <span>{r.districtLabel}</span>
-                          <span className="register-req">*</span>
-                        </label>
-                        <div className="register-select-wrap">
-                          <select
-                            id="reg-district"
-                            required
-                            value={form.district}
-                            onChange={(e) =>
-                              updateField(
-                                "district",
-                                e.target.value as HimachalDistrictKey
-                              )
-                            }
-                            className={errors.district ? "has-error" : ""}
+                          <label htmlFor="reg-experience">
+                            <Award size={15} />
+                            <span>{r.experienceLabel}</span>
+                            <span className="register-req">*</span>
+                          </label>
+                          <div
+                            className={`register-input-affix-wrap ${
+                              errors.experienceYears ? "has-error" : ""
+                            }`}
                           >
-                            <option value="" disabled>
-                              {r.districtPlaceholder}
-                            </option>
-                            {HIMACHAL_DISTRICTS.map((dist) => (
-                              <option key={dist.value} value={dist.value}>
-                                {dist.label[lang]}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown
-                            size={17}
-                            className="register-select-chevron"
-                          />
+                            <input
+                              id="reg-experience"
+                              type="number"
+                              min={0}
+                              max={60}
+                              required
+                              value={form.experienceYears}
+                              onChange={(e) =>
+                                updateField("experienceYears", e.target.value)
+                              }
+                              placeholder={r.experiencePlaceholder}
+                            />
+                            <span className="register-affix-tag">
+                              {r.experienceSuffix}
+                            </span>
+                          </div>
+                          {errors.experienceYears && (
+                            <span className="register-error">
+                              {errors.experienceYears}
+                            </span>
+                          )}
                         </div>
-                        {errors.district && (
-                          <span className="register-error">
-                            {errors.district}
-                          </span>
-                        )}
-                      </div>
 
-                      {/* Live Formatted Location Preview: {location}, {district} */}
-                      <div className="register-location-preview is-full">
-                        <span className="register-preview-lbl">
-                          <MapPin size={15} />
-                          <span>{r.locationPreviewLabel}</span>
-                        </span>
-                        <strong
-                          className={`register-preview-val ${
-                            form.location.trim() && form.district
-                              ? "is-ready"
-                              : ""
-                          }`}
-                        >
-                          {cleanLocationPreview}, {selectedDistrictLabel}
-                        </strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* ===================================================
-                      GROUP 3: CONTACT DETAILS (FIELD 8)
-                     =================================================== */}
-                  <div className="register-group">
-                    <h3 className="register-group-title">{r.sectionContact}</h3>
-
-                    {/* Friendly Helper Note Explaining Calling Phone & WhatsApp Numbers */}
-                    <div className="register-contact-helper-box">
-                      <span className="register-contact-helper-icon">
-                        <MessageCircle size={18} />
-                      </span>
-                      <p>{r.contactHelperNote}</p>
-                    </div>
-
-                    <div className="register-fields-grid">
-                      {/* Phone Number (10 digits, required) */}
-                      <div className="register-field" data-field="phone">
-                        <label htmlFor="reg-phone">
-                          <PhoneCall size={15} />
-                          <span>{r.phoneLabel}</span>
-                          <span className="register-req">*</span>
-                        </label>
-                        <div
-                          className={`register-phone-prefix-wrap ${
-                            errors.phone ? "has-error" : ""
-                          }`}
-                        >
-                          <span className="register-country-code">+91</span>
-                          <input
-                            id="reg-phone"
-                            type="tel"
-                            inputMode="numeric"
-                            maxLength={10}
-                            required
-                            value={form.phone}
-                            onChange={(e) =>
-                              updateField(
-                                "phone",
-                                sanitizeTenDigits(e.target.value)
-                              )
-                            }
-                            placeholder={r.phonePlaceholder}
-                          />
-                        </div>
-                        {errors.phone && (
-                          <span className="register-error">{errors.phone}</span>
-                        )}
-                      </div>
-
-                      {/* WhatsApp Number (optional + Same as Phone Number checkbox) */}
-                      <div className="register-field" data-field="whatsapp">
-                        <div className="register-label-split">
-                          <label htmlFor="reg-whatsapp">
-                            <MessageCircle size={15} />
-                            <span>{r.whatsappLabel}</span>
+                        {/* 6. Taxi Union Name (Optional — full width) */}
+                        <div className="register-field is-full">
+                          <label htmlFor="reg-union-name">
+                            <ShieldCheck size={15} />
+                            <span>{r.unionNameLabel}</span>
                             <span className="register-opt">
                               {r.optionalTag}
                             </span>
                           </label>
-
-                          <label className="register-same-checkbox">
-                            <input
-                              type="checkbox"
-                              checked={form.sameAsPhone}
-                              onChange={(e) =>
-                                handleToggleSameAsPhone(e.target.checked)
-                              }
-                            />
-                            <span>{r.sameAsPhoneLabel}</span>
-                          </label>
-                        </div>
-
-                        <div
-                          className={`register-phone-prefix-wrap ${
-                            form.sameAsPhone ? "is-disabled" : ""
-                          } ${errors.whatsapp ? "has-error" : ""}`}
-                        >
-                          <span className="register-country-code">+91</span>
                           <input
-                            id="reg-whatsapp"
-                            type="tel"
-                            inputMode="numeric"
-                            maxLength={10}
-                            disabled={form.sameAsPhone}
-                            value={
-                              form.sameAsPhone ? form.phone : form.whatsapp
-                            }
+                            id="reg-union-name"
+                            type="text"
+                            value={form.unionName}
                             onChange={(e) =>
-                              updateField(
-                                "whatsapp",
-                                sanitizeTenDigits(e.target.value)
-                              )
+                              updateField("unionName", e.target.value)
                             }
-                            placeholder={r.whatsappPlaceholder}
+                            placeholder={r.unionNamePlaceholder}
                           />
-                        </div>
-                        {errors.whatsapp && (
-                          <span className="register-error">
-                            {errors.whatsapp}
+                          <span className="register-helper-text">
+                            {r.unionNameHelper}
                           </span>
-                        )}
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </section>
 
                   {/* ===================================================
-                      GROUP 4: REQUIRED TAXI PHOTOS (FIELD 9 — 3 BOXES)
+                      SECTION 2: LOCATION & PASSENGER CONTACT
                      =================================================== */}
-                  <div className="register-group">
-                    <div className="register-photos-group-head">
-                      <h3 className="register-group-title">
-                        {r.sectionPhotos}
-                      </h3>
+                  <section className="register-section-card">
+                    <div className="register-section-head">
+                      <span className="register-section-num">2</span>
+                      <div className="register-section-head-text">
+                        <h3 className="register-group-title">
+                          {isHi
+                            ? "स्थान एवं संपर्क नंबर"
+                            : "Location & Contact Details"}
+                        </h3>
+                        <p className="register-section-sub">
+                          {isHi
+                            ? "अपना ज़िला, प्रमुख टैक्सी स्टैंड/शहर और यात्रियों के कॉल/व्हाट्सएप नंबर दें"
+                            : "Select your Himachal district, primary stand/town, and direct passenger numbers"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="register-section-body">
+                      <div className="register-fields-grid">
+                        {/* District (Paired 2-col with Primary Location) */}
+                        <div className="register-field" data-field="district">
+                          <label htmlFor="reg-district">
+                            <MapPin size={15} />
+                            <span>{r.districtLabel}</span>
+                            <span className="register-req">*</span>
+                          </label>
+                          <div className="register-select-wrap">
+                            <select
+                              id="reg-district"
+                              required
+                              value={form.district}
+                              onChange={(e) =>
+                                updateField(
+                                  "district",
+                                  e.target.value as HimachalDistrictKey
+                                )
+                              }
+                              className={errors.district ? "has-error" : ""}
+                            >
+                              <option value="" disabled>
+                                {r.districtPlaceholder}
+                              </option>
+                              {HIMACHAL_DISTRICTS.map((dist) => (
+                                <option key={dist.value} value={dist.value}>
+                                  {dist.label[lang]}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown
+                              size={17}
+                              className="register-select-chevron"
+                            />
+                          </div>
+                          {errors.district && (
+                            <span className="register-error">
+                              {errors.district}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Primary Village / Town / Market */}
+                        <div className="register-field" data-field="location">
+                          <label htmlFor="reg-location">
+                            <MapPin size={15} />
+                            <span>{r.locationLabel}</span>
+                            <span className="register-req">*</span>
+                          </label>
+                          <input
+                            id="reg-location"
+                            type="text"
+                            required
+                            value={form.location}
+                            onChange={(e) =>
+                              updateField("location", e.target.value)
+                            }
+                            placeholder={r.locationPlaceholder}
+                            className={errors.location ? "has-error" : ""}
+                          />
+                          {errors.location && (
+                            <span className="register-error">
+                              {errors.location}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="register-field is-full register-location-meta-row">
+                          <span className="register-helper-text">
+                            {r.locationHelper}
+                          </span>
+
+                          {/* Live Formatted Location Preview: {location}, {district} */}
+                          <div className="register-location-preview">
+                            <span className="register-preview-lbl">
+                              <MapPin size={15} />
+                              <span>{r.locationPreviewLabel}</span>
+                            </span>
+                            <strong
+                              className={`register-preview-val ${
+                                form.location.trim() && form.district
+                                  ? "is-ready"
+                                  : ""
+                              }`}
+                            >
+                              {cleanLocationPreview}, {selectedDistrictLabel}
+                            </strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div
+                        className="register-section-divider"
+                        role="separator"
+                      />
+
+                      {/* Friendly Helper Note Explaining Calling Phone & WhatsApp Numbers */}
+                      <div className="register-contact-helper-box">
+                        <span className="register-contact-helper-icon">
+                          <MessageCircle size={17} />
+                        </span>
+                        <p>{r.contactHelperNote}</p>
+                      </div>
+
+                      <div className="register-fields-grid">
+                        {/* Phone Number (10 digits, required) */}
+                        <div className="register-field" data-field="phone">
+                          <label htmlFor="reg-phone">
+                            <PhoneCall size={15} />
+                            <span>{r.phoneLabel}</span>
+                            <span className="register-req">*</span>
+                          </label>
+                          <div
+                            className={`register-phone-prefix-wrap ${
+                              errors.phone ? "has-error" : ""
+                            }`}
+                          >
+                            <span className="register-country-code">+91</span>
+                            <input
+                              id="reg-phone"
+                              type="tel"
+                              inputMode="numeric"
+                              maxLength={10}
+                              required
+                              value={form.phone}
+                              onChange={(e) =>
+                                updateField(
+                                  "phone",
+                                  sanitizeTenDigits(e.target.value)
+                                )
+                              }
+                              placeholder={r.phonePlaceholder}
+                            />
+                          </div>
+                          {errors.phone && (
+                            <span className="register-error">
+                              {errors.phone}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* WhatsApp Number (optional + Same as Phone Number checkbox) */}
+                        <div className="register-field" data-field="whatsapp">
+                          <div className="register-label-split">
+                            <label htmlFor="reg-whatsapp">
+                              <MessageCircle size={15} />
+                              <span>{r.whatsappLabel}</span>
+                              <span className="register-opt">
+                                {r.optionalTag}
+                              </span>
+                            </label>
+
+                            <label className="register-same-checkbox">
+                              <input
+                                type="checkbox"
+                                checked={form.sameAsPhone}
+                                onChange={(e) =>
+                                  handleToggleSameAsPhone(e.target.checked)
+                                }
+                              />
+                              <span>{r.sameAsPhoneLabel}</span>
+                            </label>
+                          </div>
+
+                          <div
+                            className={`register-phone-prefix-wrap ${
+                              form.sameAsPhone ? "is-disabled" : ""
+                            } ${errors.whatsapp ? "has-error" : ""}`}
+                          >
+                            <span className="register-country-code">+91</span>
+                            <input
+                              id="reg-whatsapp"
+                              type="tel"
+                              inputMode="numeric"
+                              maxLength={10}
+                              disabled={form.sameAsPhone}
+                              value={
+                                form.sameAsPhone ? form.phone : form.whatsapp
+                              }
+                              onChange={(e) =>
+                                updateField(
+                                  "whatsapp",
+                                  sanitizeTenDigits(e.target.value)
+                                )
+                              }
+                              placeholder={r.whatsappPlaceholder}
+                            />
+                          </div>
+                          {errors.whatsapp && (
+                            <span className="register-error">
+                              {errors.whatsapp}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* ===================================================
+                      SECTION 3: DRIVER PROFILE PHOTO
+                     =================================================== */}
+                  <section
+                    className="register-section-card"
+                    data-field="profilePhoto"
+                  >
+                    <div className="register-section-head">
+                      <span className="register-section-num">3</span>
+                      <div className="register-section-head-text">
+                        <h3 className="register-group-title">
+                          {r.profilePhotoLabel}
+                        </h3>
+                        <p className="register-section-sub">
+                          {r.profilePhotoHelper}
+                        </p>
+                      </div>
                       <span className="register-photo-specs-pill">
-                        <Camera size={14} />
+                        <Camera size={13} />
+                        <span>{r.profilePhotoFormatsTag}</span>
+                      </span>
+                    </div>
+
+                    <div className="register-section-body">
+                      <div
+                        className={`register-avatar-upload-card ${
+                          profilePhoto ? "has-photo" : "is-dropzone"
+                        } ${errors.profilePhoto ? "has-error" : ""}`}
+                      >
+                        <input
+                          ref={profileInputRef}
+                          id="reg-profile-photo"
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          onChange={handleProfilePhotoSelect}
+                          className="register-hidden-file"
+                        />
+
+                        <button
+                          type="button"
+                          onClick={() => profileInputRef.current?.click()}
+                          className="register-avatar-circle-btn"
+                          aria-label={r.profilePhotoLabel}
+                        >
+                          {profilePhoto ? (
+                            <>
+                              <img
+                                src={profilePhoto.previewUrl}
+                                alt={r.profilePhotoLabel}
+                                className="register-avatar-preview-img"
+                              />
+                              <span className="register-avatar-corner-badge is-ready">
+                                <CheckCircle2 size={14} />
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="register-avatar-placeholder">
+                                <User size={34} />
+                              </span>
+                              <span className="register-avatar-corner-badge">
+                                <Camera size={13} />
+                              </span>
+                            </>
+                          )}
+                        </button>
+
+                        <div className="register-avatar-info">
+                          <div className="register-avatar-title-row">
+                            <span className="register-avatar-title">
+                              {r.profilePhotoLabel}{" "}
+                              <strong className="register-req">*</strong>
+                            </span>
+                            {profilePhoto && (
+                              <span className="register-avatar-ready-pill">
+                                <CheckCircle2 size={13} />
+                                <span>
+                                  {r.profileReadyTag} • {profilePhoto.width}×
+                                  {profilePhoto.height}px
+                                </span>
+                              </span>
+                            )}
+                          </div>
+
+                          <p className="register-avatar-helper">
+                            {r.profilePhotoHelper}
+                          </p>
+
+                          <div className="register-avatar-actions">
+                            <button
+                              type="button"
+                              onClick={() => profileInputRef.current?.click()}
+                              className={
+                                profilePhoto
+                                  ? "register-photo-action-btn"
+                                  : "register-avatar-upload-btn"
+                              }
+                            >
+                              <Camera size={15} />
+                              <span>
+                                {profilePhoto
+                                  ? r.changePhotoBtn
+                                  : r.profileUploadBtn}
+                              </span>
+                            </button>
+
+                            {profilePhoto && (
+                              <button
+                                type="button"
+                                onClick={handleRemoveProfilePhoto}
+                                className="register-photo-action-btn is-danger"
+                              >
+                                <Trash2 size={14} />
+                                <span>{r.removePhotoBtn}</span>
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {errors.profilePhoto && (
+                        <span className="register-error">
+                          {errors.profilePhoto}
+                        </span>
+                      )}
+                    </div>
+                  </section>
+
+                  {/* ===================================================
+                      SECTION 4: REQUIRED TAXI VERIFICATION PHOTOS (3 BOXES)
+                     =================================================== */}
+                  <section className="register-section-card">
+                    <div className="register-section-head">
+                      <span className="register-section-num">4</span>
+                      <div className="register-section-head-text">
+                        <h3 className="register-group-title">
+                          {r.sectionPhotos.replace(/^\d+\.\s*/, "")}
+                        </h3>
+                        <p className="register-section-sub">
+                          {isHi
+                            ? "गाड़ी के आगे, पीछे (पीली नंबर प्लेट सहित) और अंदर केबिन की साफ़ फ़ोटो अपलोड करें"
+                            : "Upload clear front & rear yellow number plate photos and an interior cabin photo"}
+                        </p>
+                      </div>
+                      <span className="register-photo-specs-pill">
+                        <Camera size={13} />
                         <span>{r.photoSpecsTag}</span>
                       </span>
                     </div>
 
-                    <div className="register-photos-grid">
-                      {photoConfigs.map((cfg) => {
-                        const currentPhoto = photos[cfg.slot];
-                        const slotError = errors[cfg.slot];
+                    <div className="register-section-body">
+                      <div className="register-photos-grid">
+                        {photoConfigs.map((cfg) => {
+                          const currentPhoto = photos[cfg.slot];
+                          const slotError = errors[cfg.slot];
 
-                        return (
-                          <div
-                            key={cfg.slot}
-                            className={`register-photo-box ${
-                              currentPhoto ? "has-photo" : ""
-                            } ${slotError ? "has-error" : ""}`}
-                            data-field={cfg.slot}
-                          >
-                            <div className="register-photo-box-header">
-                              <h4>
-                                {cfg.title}{" "}
-                                <span className="register-req">*</span>
-                              </h4>
-                              <p>{cfg.desc}</p>
-                            </div>
-
-                            <input
-                              ref={(el) => {
-                                fileInputRefs.current[cfg.slot] = el;
-                              }}
-                              id={`input-${cfg.slot}`}
-                              type="file"
-                              accept="image/jpeg,image/png,image/webp"
-                              onChange={(e) => handlePhotoSelect(cfg.slot, e)}
-                              className="register-hidden-file"
-                            />
-
-                            {currentPhoto ? (
-                              <div className="register-photo-preview-area">
-                                <div className="register-preview-img-wrap">
-                                  <img
-                                    src={currentPhoto.previewUrl}
-                                    alt={cfg.title}
-                                  />
-                                  <span className="register-preview-res-badge">
-                                    <CheckCircle2 size={13} />
-                                    <span>
-                                      {r.photoReadyBadge} •{" "}
-                                      {currentPhoto.width}×{currentPhoto.height}
-                                      px
-                                    </span>
-                                  </span>
-                                </div>
-
-                                {isPlatePhotoSlot(cfg.slot) ? (
-                                  (() => {
-                                    const plateSlot = cfg.slot;
-                                    const check = plateChecks[plateSlot];
-
-                                    if (!check || check.status === "checking") {
-                                      return (
-                                        <div className="register-plate-status is-checking">
-                                          <Loader2
-                                            size={15}
-                                            className="register-spin-icon"
-                                          />
-                                          <span>{r.plateCheckingMsg}</span>
-                                        </div>
-                                      );
-                                    }
-
-                                    const hasEnteredPlate =
-                                      form.taxiNumber.trim().length >= 4;
-                                    const ocrMatched =
-                                      hasEnteredPlate &&
-                                      doesOcrMatchTaxiNumber(
-                                        form.taxiNumber,
-                                        check.ocrNormalizedText
-                                      );
-
-                                    if (check.isYellowDetected && ocrMatched) {
-                                      return (
-                                        <div className="register-plate-status is-verified-yellow">
-                                          <span>{r.plateYellowMatchedMsg}</span>
-                                        </div>
-                                      );
-                                    }
-
-                                    const warningText = !check.isYellowDetected
-                                      ? r.plateNotYellowMsg
-                                      : !hasEnteredPlate
-                                        ? r.plateEnterNumberHint
-                                        : r.plateNumberMismatchMsg;
-
-                                    return (
-                                      <div className="register-plate-warning-wrap">
-                                        <div
-                                          className={`register-plate-status ${
-                                            !check.isYellowDetected
-                                              ? "is-not-yellow"
-                                              : "is-partial-amber"
-                                          }`}
-                                        >
-                                          <AlertTriangle size={15} />
-                                          <span>{warningText}</span>
-                                        </div>
-
-                                        <label className="register-manual-fallback">
-                                          <input
-                                            type="checkbox"
-                                            checked={check.manualOverride}
-                                            onChange={(e) =>
-                                              handleToggleManualPlateOverride(
-                                                plateSlot,
-                                                e.target.checked
-                                              )
-                                            }
-                                          />
-                                          <span>
-                                            {r.plateManualFallbackLabel}
-                                          </span>
-                                        </label>
-
-                                        {check.manualOverride && (
-                                          <div className="register-manual-queued-pill">
-                                            <Clock size={13} />
-                                            <span>
-                                              {r.plateManualApprovedTag}
-                                            </span>
-                                          </div>
-                                        )}
-                                      </div>
-                                    );
-                                  })()
-                                ) : (
-                                  <div className="register-preview-checklist">
-                                    <CheckCircle2 size={14} />
-                                    <span>{cfg.checklistLabel}</span>
-                                  </div>
-                                )}
-
-                                <div className="register-preview-controls">
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      fileInputRefs.current[cfg.slot]?.click()
-                                    }
-                                    className="register-photo-action-btn"
-                                  >
-                                    <Camera size={14} />
-                                    <span>{r.changePhotoBtn}</span>
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleRemovePhoto(cfg.slot)}
-                                    className="register-photo-action-btn is-danger"
-                                  >
-                                    <Trash2 size={14} />
-                                    <span>{r.removePhotoBtn}</span>
-                                  </button>
-                                </div>
+                          return (
+                            <div
+                              key={cfg.slot}
+                              className={`register-photo-box ${
+                                currentPhoto ? "has-photo" : ""
+                              } ${slotError ? "has-error" : ""}`}
+                              data-field={cfg.slot}
+                            >
+                              <div className="register-photo-box-header">
+                                <h4>
+                                  {cfg.title}{" "}
+                                  <span className="register-req">*</span>
+                                </h4>
+                                <p>{cfg.desc}</p>
                               </div>
-                            ) : (
-                              <label
-                                htmlFor={`input-${cfg.slot}`}
-                                className="register-upload-dropzone"
-                              >
-                                <span className="register-upload-icon">
-                                  <ImagePlus size={24} />
-                                </span>
-                                <span className="register-upload-cta">
-                                  {r.choosePhotoBtn}
-                                </span>
-                                <span className="register-upload-hint">
-                                  {r.photoSpecsTag}
-                                </span>
-                              </label>
-                            )}
 
-                            {slotError && (
-                              <span className="register-error">
-                                {slotError}
-                              </span>
-                            )}
-                          </div>
-                        );
-                      })}
+                              <input
+                                ref={(el) => {
+                                  fileInputRefs.current[cfg.slot] = el;
+                                }}
+                                id={`input-${cfg.slot}`}
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                onChange={(e) => handlePhotoSelect(cfg.slot, e)}
+                                className="register-hidden-file"
+                              />
+
+                              {currentPhoto ? (
+                                <div className="register-photo-preview-area">
+                                  <div className="register-preview-img-wrap">
+                                    <img
+                                      src={currentPhoto.previewUrl}
+                                      alt={cfg.title}
+                                    />
+                                    <span className="register-preview-res-badge">
+                                      <CheckCircle2 size={13} />
+                                      <span>
+                                        {r.photoReadyBadge} •{" "}
+                                        {currentPhoto.width}×
+                                        {currentPhoto.height}px
+                                      </span>
+                                    </span>
+                                  </div>
+
+                                  {cfg.isPlateSlot ? (
+                                    <div className="register-preview-plate-notice">
+                                      <Info size={15} />
+                                      <span>
+                                        <strong>
+                                          {r.platePreviewNoticeLabel}
+                                        </strong>{" "}
+                                        {r.platePreviewNoticeBody}
+                                      </span>
+                                    </div>
+                                  ) : (
+                                    <div className="register-preview-checklist">
+                                      <CheckCircle2 size={14} />
+                                      <span>{r.interiorChecklistBadge}</span>
+                                    </div>
+                                  )}
+
+                                  <div className="register-preview-controls">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        fileInputRefs.current[cfg.slot]?.click()
+                                      }
+                                      className="register-photo-action-btn"
+                                    >
+                                      <Camera size={14} />
+                                      <span>{r.changePhotoBtn}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleRemovePhoto(cfg.slot)
+                                      }
+                                      className="register-photo-action-btn is-danger"
+                                    >
+                                      <Trash2 size={14} />
+                                      <span>{r.removePhotoBtn}</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              ) : (
+                                <label
+                                  htmlFor={`input-${cfg.slot}`}
+                                  className="register-upload-dropzone"
+                                >
+                                  <span className="register-upload-icon">
+                                    <ImagePlus size={22} />
+                                  </span>
+                                  <span className="register-upload-cta">
+                                    {r.choosePhotoBtn}
+                                  </span>
+                                  <span className="register-upload-hint">
+                                    {r.photoSpecsTag}
+                                  </span>
+                                </label>
+                              )}
+
+                              {slotError && (
+                                <span className="register-error">
+                                  {slotError}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Team Manual Verification Note */}
+                      <div className="register-verification-note">
+                        <Info size={18} />
+                        <p>
+                          {r.verificationNoteParts.prefix}
+                          <strong>{r.verificationNoteParts.boldBrand}</strong>
+                          {r.verificationNoteParts.suffix}
+                        </p>
+                      </div>
                     </div>
+                  </section>
 
-                    {/* Friendly Verification Cross-Check Note */}
-                    <div className="register-verification-note">
-                      <Info size={18} />
-                      <p>{r.verificationNote}</p>
-                    </div>
-                  </div>
-
-                  {/* Mandatory Legal Declaration Checkbox (Yellow Commercial Plate Only) */}
-                  <div
-                    className={`register-declaration-card ${
-                      form.acceptedDeclaration ? "is-accepted" : ""
-                    } ${errors.acceptedDeclaration ? "has-error" : ""}`}
+                  {/* ===================================================
+                      SECTION 5: MANDATORY LEGAL DECLARATION
+                     =================================================== */}
+                  <section
+                    className="register-section-card"
                     data-field="acceptedDeclaration"
                   >
-                    <div className="register-declaration-header">
-                      <AlertTriangle size={18} />
-                      <span>{r.declarationTitle}</span>
-                      <strong className="register-req">*</strong>
+                    <div className="register-section-head">
+                      <span className="register-section-num">5</span>
+                      <div className="register-section-head-text">
+                        <h3 className="register-group-title">
+                          {isHi
+                            ? "कानूनी घोषणा एवं सहमति"
+                            : "Legal Declaration & Agreement"}
+                        </h3>
+                        <p className="register-section-sub">
+                          {isHi
+                            ? "केवल पीली नंबर प्लेट (कमर्शियल) टैक्सी संचालन हेतु अनिवार्य सहमति"
+                            : "Mandatory confirmation for commercial yellow-plate taxi operation"}
+                        </p>
+                      </div>
                     </div>
 
-                    <label
-                      htmlFor="reg-legal-declaration"
-                      className="register-declaration-label"
-                    >
-                      <input
-                        id="reg-legal-declaration"
-                        type="checkbox"
-                        required
-                        checked={form.acceptedDeclaration}
-                        onChange={(e) =>
-                          updateField("acceptedDeclaration", e.target.checked)
-                        }
-                        className="register-declaration-checkbox"
-                      />
-                      <span className="register-declaration-copy">
-                        {r.declarationText.part1}
-                        <strong>{r.declarationText.boldAi}</strong>
-                        {r.declarationText.part2}
-                        <strong className="register-declaration-fine">
-                          {r.declarationText.boldFine}
-                        </strong>
-                        {r.declarationText.part3}
-                        <strong>{r.declarationText.boldAgreement}</strong>
-                        {r.declarationText.part4}
-                      </span>
-                    </label>
+                    <div className="register-section-body">
+                      <div
+                        className={`register-declaration-card ${
+                          form.acceptedDeclaration ? "is-accepted" : ""
+                        } ${errors.acceptedDeclaration ? "has-error" : ""}`}
+                      >
+                        <div className="register-declaration-header">
+                          <AlertTriangle size={18} />
+                          <span>{r.declarationTitle}</span>
+                          <strong className="register-req">*</strong>
+                        </div>
 
-                    {errors.acceptedDeclaration && (
-                      <span className="register-error">
-                        {errors.acceptedDeclaration}
-                      </span>
-                    )}
-                  </div>
+                        <label
+                          htmlFor="reg-legal-declaration"
+                          className="register-declaration-label"
+                        >
+                          <input
+                            id="reg-legal-declaration"
+                            type="checkbox"
+                            required
+                            checked={form.acceptedDeclaration}
+                            onChange={(e) =>
+                              updateField(
+                                "acceptedDeclaration",
+                                e.target.checked
+                              )
+                            }
+                            className="register-declaration-checkbox"
+                          />
+                          {(() => {
+                            const driverName = form.fullName.trim();
+                            const part1Text =
+                              driverName && !isHi
+                                ? r.declarationText.part1.replace(
+                                    /^This\b/,
+                                    "this"
+                                  )
+                                : r.declarationText.part1;
+
+                            return (
+                              <span className="register-declaration-copy">
+                                {driverName ? (
+                                  <>
+                                    <span className="declaration-driver-name">
+                                      {driverName},
+                                    </span>{" "}
+                                  </>
+                                ) : null}
+                                {part1Text}
+                                <strong>{r.declarationText.boldAi}</strong>
+                                {r.declarationText.part2}
+                                <strong className="register-declaration-fine">
+                                  {r.declarationText.boldFine}
+                                </strong>
+                                {r.declarationText.part3}
+                                <strong>
+                                  {r.declarationText.boldAgreement}
+                                </strong>
+                                {r.declarationText.part4}
+                              </span>
+                            );
+                          })()}
+                        </label>
+
+                        {errors.acceptedDeclaration && (
+                          <span className="register-error">
+                            {errors.acceptedDeclaration}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </section>
 
                   {/* Server / Storage Submission Error Banner */}
                   {submitError && (
@@ -2311,13 +1974,26 @@ export default function RegisterDriverPage() {
                     </div>
                   )}
 
-                  {/* Submit Action (Blocked until Mandatory Declaration is Ticked or While Uploading) */}
-                  <div className="register-submit-row">
-                    {!form.acceptedDeclaration && !isSubmitting && (
-                      <p className="register-submit-locked-hint">
-                        {r.declarationRequiredHint}
-                      </p>
-                    )}
+                  {/* Footer Submit Action Bar */}
+                  <div className="register-submit-footer">
+                    <div className="register-submit-footer-info">
+                      {!form.acceptedDeclaration && !isSubmitting ? (
+                        <p className="register-submit-locked-hint">
+                          <AlertTriangle size={15} />
+                          <span>{r.declarationRequiredHint}</span>
+                        </p>
+                      ) : (
+                        <p className="register-submit-ready-hint">
+                          <CheckCircle2 size={15} />
+                          <span>
+                            {isHi
+                              ? "सबमिट करने के लिए तैयार • 100% निःशुल्क लिस्टिंग"
+                              : "Ready to submit • 100% Free Directory Listing"}
+                          </span>
+                        </p>
+                      )}
+                    </div>
+
                     <button
                       type="submit"
                       disabled={!form.acceptedDeclaration || isSubmitting}

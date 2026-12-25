@@ -261,7 +261,7 @@ html[data-lang="hi"] .register-btn-secondary > span {
 }
 
 /* Direct-text Hindi badges (e.g., सभी 12 ज़िले, शून्य कमीशन, संस्थापक का संदेश):
-   +1px optical top balance offsets Hind's deeper bottom descent box */
+   subtle optical top/bottom balance without shrinking desktop pill padding */
 html[data-lang="hi"] .about-badge-pill,
 html[data-lang="hi"] .founder-pill,
 html[data-lang="hi"] .how-step-pill,
@@ -272,12 +272,10 @@ html[data-lang="hi"] .navbar-free-badge,
 html[data-lang="hi"] .founder-exp-floating-pill,
 html[data-lang="hi"] .register-avatar-format-pill,
 html[data-lang="hi"] .register-permit-tag {
-  line-height: 1;
-  padding-top: 5.5px;
-  padding-bottom: 4.5px;
+  line-height: 1.05;
 }
 
-/* Centered Hindi Headings, Centered Sections & Trust Highlight Cards */
+/* Centered Hindi Headings & Centered Sections */
 html[data-lang="hi"] .hero-inner,
 html[data-lang="hi"] .hero-heading,
 html[data-lang="hi"] .section-head-center,
@@ -292,13 +290,13 @@ html[data-lang="hi"] .driver-not-found-card {
   text-align: center;
 }
 
-html[data-lang="hi"] .about-trust-tile {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
 @media (max-width: 500px) {
+  html[data-lang="hi"] .about-trust-tile {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
   html[data-lang="hi"] .about-badge-pill,
   html[data-lang="hi"] .founder-pill,
   html[data-lang="hi"] .how-step-pill,

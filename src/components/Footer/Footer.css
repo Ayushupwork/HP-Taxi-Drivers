@@ -49,18 +49,18 @@
 }
 
 .footer-title {
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.02em;
 }
 
 .footer-text {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   color: #cbd5e1;
-  max-width: 390px;
+  max-width: 400px;
   margin-bottom: 20px;
-  line-height: 1.65;
+  line-height: 1.66;
 }
 
 .footer-trust-pill {
