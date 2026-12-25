@@ -58,8 +58,6 @@ export interface Driver {
   unionName?: string;
   taxiPhotos?: {
     front?: string;
-    back?: string;
-    interior?: string;
   };
   experienceYears: number;
   rating: number;

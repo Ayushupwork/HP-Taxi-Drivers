@@ -922,7 +922,7 @@
 .driver-photo-aspect {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10.5;
+  height: 268px;
   border-radius: 16px;
   overflow: hidden;
   background-color: #fef9c3;
@@ -932,6 +932,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
+  transform-origin: top center;
   display: block;
   transition: transform 0.45s ease;
 }
@@ -2544,7 +2546,7 @@
   }
 
   .driver-photo-aspect {
-    aspect-ratio: 16 / 8.8;
+    height: 242px;
     border-radius: 11px;
   }
 

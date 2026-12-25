@@ -36,10 +36,6 @@ export interface SupabaseDriverRow {
   profile_photo?: string | null;
   front_photo_url?: string | null;
   front_photo?: string | null;
-  back_photo_url?: string | null;
-  back_photo?: string | null;
-  interior_photo_url?: string | null;
-  interior_photo?: string | null;
   declaration_accepted?: boolean;
   status?: string;
   is_verified?: boolean;
@@ -187,12 +183,6 @@ export function mapSupabaseDriverToUiDriver(row: SupabaseDriverRow): Driver {
 
   const profileImg = (row.profile_photo_url || row.profile_photo || "").trim();
   const frontImg = (row.front_photo_url || row.front_photo || "").trim();
-  const backImg = (row.back_photo_url || row.back_photo || "").trim();
-  const interiorImg = (
-    row.interior_photo_url ||
-    row.interior_photo ||
-    ""
-  ).trim();
 
   return {
     id: row.id,
@@ -208,8 +198,6 @@ export function mapSupabaseDriverToUiDriver(row: SupabaseDriverRow): Driver {
     unionName: unionText || undefined,
     taxiPhotos: {
       front: frontImg || undefined,
-      back: backImg || undefined,
-      interior: interiorImg || undefined,
     },
     experienceYears: expYears,
     rating: 4.9,

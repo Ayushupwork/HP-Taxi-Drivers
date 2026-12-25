@@ -81,6 +81,8 @@ function getDriverInitials(name?: string | null): string {
   return `${first}${last}`.toUpperCase();
 }
 
+const DAILY_CABS_INFO_SEEN_KEY = "daily_cabs_info_seen";
+
 export default function DailyCabsPage() {
   const { lang, t } = useLanguage();
   const d = t.dailyCabsPage;
@@ -95,6 +97,50 @@ export default function DailyCabsPage() {
   );
   const [allCabLocations, setAllCabLocations] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [explainerOpen, setExplainerOpen] = useState<boolean>(false);
+
+  const handleCloseExplainer = useCallback(() => {
+    setExplainerOpen(false);
+    try {
+      if (typeof window !== "undefined") {
+        window.sessionStorage.setItem(DAILY_CABS_INFO_SEEN_KEY, "1");
+      }
+    } catch {
+      // Ignore storage errors in restricted/private browser contexts
+    }
+  }, []);
+
+  // Automatically open Hindi explainer popup after 2.5s once per session
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let alreadySeen = false;
+    try {
+      alreadySeen = Boolean(
+        window.sessionStorage.getItem(DAILY_CABS_INFO_SEEN_KEY)
+      );
+    } catch {
+      alreadySeen = false;
+    }
+    if (alreadySeen) return;
+
+    const timerId = window.setTimeout(() => {
+      setExplainerOpen(true);
+    }, 2500);
+
+    return () => window.clearTimeout(timerId);
+  }, []);
+
+  // Close explainer modal on Escape key
+  useEffect(() => {
+    if (!explainerOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleCloseExplainer();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [explainerOpen, handleCloseExplainer]);
 
   // Live filter input state + applied search state
   const [fromInput, setFromInput] = useState<string>("");
@@ -349,7 +395,19 @@ export default function DailyCabsPage() {
           badgeIcon={<CalendarClock size={14} />}
           title={d.title}
           subtitle={d.subtitle}
-        />
+        >
+          <div className="dc-explainer-trigger-wrap">
+            <button
+              type="button"
+              onClick={() => setExplainerOpen(true)}
+              className="dc-explainer-trigger-pill"
+              lang="hi"
+            >
+              <span aria-hidden="true">❓</span>
+              <span>डेली कैब्स क्या है?</span>
+            </button>
+          </div>
+        </PageBanner>
 
         <section className="daily-cabs-body">
           <div className="container">
@@ -681,6 +739,77 @@ export default function DailyCabsPage() {
           <SectionRoadTaxi />
         </section>
       </main>
+
+      {/* Hindi-Only Daily Cabs Explainer Popup Modal */}
+      {explainerOpen && (
+        <div
+          className="dc-explainer-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dc-explainer-heading"
+          lang="hi"
+          onClick={handleCloseExplainer}
+        >
+          <div
+            className="dc-explainer-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={handleCloseExplainer}
+              className="dc-explainer-close"
+              aria-label="पॉपअप बंद करें"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+
+            <div className="dc-explainer-header">
+              <span className="dc-explainer-badge">🚕 आसान जानकारी</span>
+              <h2 id="dc-explainer-heading">डेली कैब्स का क्या मतलब है?</h2>
+              <p className="dc-explainer-intro">
+                जब कोई टैक्सी किसी ट्रिप के बाद खाली वापस लौट रही हो या कहीं जा
+                रही हो, तो उस गाड़ी की खाली सीटें यहाँ दिखाई जाती हैं।
+              </p>
+            </div>
+
+            <div className="dc-explainer-boxes">
+              <div className="dc-explainer-box is-driver">
+                <h3>🚗 ड्राइवर का फायदा:</h3>
+                <p>
+                  कुल्लू, मनाली, दिल्ली, चंडीगढ़ या कहीं से भी सवारी छोड़कर वापस
+                  अपने शहर जा रहे हों, तो अपनी गाड़ी को &apos;डेली कैब&apos; में
+                  लिस्ट करें। इससे आपको रास्ते की सवारी मिलने के अच्छे चांसेस
+                  रहते हैं — गाड़ी खाली नहीं जाएगी और वापसी में भी अतिरिक्त
+                  कमाई हो सकती है।
+                </p>
+              </div>
+
+              <div className="dc-explainer-box is-passenger">
+                <h3>🧳 पैसेंजर का फायदा:</h3>
+                <p>
+                  आपको अपने शहर या रास्ते में बस के मुकाबले आरामदायक टैक्सी
+                  गाड़ी मिल जाती है, जिससे आप आसानी और सुविधा के साथ अपनी मंज़िल
+                  तक पहुँच सकते हैं।
+                </p>
+              </div>
+            </div>
+
+            <div className="dc-explainer-conclusion">
+              <strong>
+                डेली कैब्स का मतलब — ड्राइवर और पैसेंजर, दोनों का फायदा!
+              </strong>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleCloseExplainer}
+              className="dc-explainer-cta"
+            >
+              ठीक है, मैं समझ गया — अब आगे बढ़ो →
+            </button>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>

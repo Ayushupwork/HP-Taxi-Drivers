@@ -63,7 +63,7 @@ function buildEmailContent(payload: EmailNotificationPayload): {
             <li><strong>Phone:</strong> +91-${payload.phone || "—"}</li>
             <li><strong>Email:</strong> ${payload.driverEmail || "N/A"}</li>
           </ul>
-          <p>Open <strong>hptaxidriver.com/admin</strong> to inspect the 4 verification photos and approve or reject this listing.</p>
+          <p>Open <strong>hptaxidriver.com/admin</strong> to inspect the uploaded profile &amp; car front photos and approve or reject this listing.</p>
         </div>
       `,
     };

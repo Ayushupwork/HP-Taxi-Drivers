@@ -9,8 +9,6 @@ import {
   Camera,
   Car,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Globe,
   MapPin,
   MessageCircle,
@@ -31,7 +29,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import "./DriverDetail.css";
 
 interface VehiclePhotoItem {
-  key: "front" | "back" | "interior";
+  key: "front";
   label: string;
   url: string;
 }
@@ -89,63 +87,26 @@ export default function DriverDetailPage() {
   }, [rawId, initialFallback]);
 
   const galleryPhotos: VehiclePhotoItem[] = useMemo(() => {
-    if (!driver?.taxiPhotos) return [];
-    const candidates: {
-      key: "front" | "back" | "interior";
-      label: string;
-      url?: string;
-    }[] = [
+    const frontUrl = driver?.taxiPhotos?.front?.trim() || "";
+    if (!frontUrl || brokenGalleryKeys.front) {
+      return [];
+    }
+    return [
       {
         key: "front",
         label: d.photoFrontLabel,
-        url: driver.taxiPhotos.front,
-      },
-      {
-        key: "back",
-        label: d.photoBackLabel,
-        url: driver.taxiPhotos.back,
-      },
-      {
-        key: "interior",
-        label: d.photoInteriorLabel,
-        url: driver.taxiPhotos.interior,
+        url: frontUrl,
       },
     ];
+  }, [driver, brokenGalleryKeys.front, d.photoFrontLabel]);
 
-    return candidates
-      .filter(
-        (item): item is VehiclePhotoItem =>
-          Boolean(item.url && item.url.trim()) && !brokenGalleryKeys[item.key]
-      )
-      .map((item) => ({
-        ...item,
-        url: item.url.trim(),
-      }));
-  }, [
-    driver,
-    brokenGalleryKeys,
-    d.photoFrontLabel,
-    d.photoBackLabel,
-    d.photoInteriorLabel,
-  ]);
-
-  // Keyboard navigation for Vehicle Photo Lightbox
+  // Keyboard navigation for Vehicle Front Photo Lightbox
   useEffect(() => {
     if (lightboxIndex === null || galleryPhotos.length === 0) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setLightboxIndex(null);
-      } else if (e.key === "ArrowRight") {
-        setLightboxIndex((prev) =>
-          prev !== null ? (prev + 1) % galleryPhotos.length : null
-        );
-      } else if (e.key === "ArrowLeft") {
-        setLightboxIndex((prev) =>
-          prev !== null
-            ? (prev - 1 + galleryPhotos.length) % galleryPhotos.length
-            : null
-        );
       }
     };
 
@@ -334,7 +295,7 @@ export default function DriverDetailPage() {
         {/* Main Content Body */}
         <section className="driver-detail-body">
           <div className="container">
-            {/* NEW MAIN SECTION: Vehicle Photo Gallery (Front, Back, Interior) */}
+            {/* NEW MAIN SECTION: Car Front Photo (Yellow Plate) */}
             {galleryPhotos.length > 0 && (
               <section
                 className="driver-gallery-section"
@@ -358,9 +319,7 @@ export default function DriverDetailPage() {
                   </div>
                 </div>
 
-                <div
-                  className={`driver-gallery-grid count-${galleryPhotos.length}`}
-                >
+                <div className="driver-gallery-grid count-1">
                   {galleryPhotos.map((photo, idx) => (
                     <button
                       key={photo.key}
@@ -602,9 +561,7 @@ export default function DriverDetailPage() {
             <div className="driver-lightbox-header">
               <div className="driver-lightbox-title">
                 <strong>{activeLightboxPhoto.label}</strong>
-                <span>
-                  {plateDisplay} • {lightboxIndex + 1} / {galleryPhotos.length}
-                </span>
+                <span>{plateDisplay}</span>
               </div>
 
               <button
@@ -618,39 +575,10 @@ export default function DriverDetailPage() {
             </div>
 
             <div className="driver-lightbox-stage">
-              {galleryPhotos.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIndex(
-                      (lightboxIndex - 1 + galleryPhotos.length) %
-                        galleryPhotos.length
-                    )
-                  }
-                  className="driver-lightbox-nav is-prev"
-                  aria-label="Previous photo"
-                >
-                  <ChevronLeft size={22} />
-                </button>
-              )}
-
               <img
                 src={activeLightboxPhoto.url}
                 alt={`${driver.vehicle[lang]} — ${activeLightboxPhoto.label}`}
               />
-
-              {galleryPhotos.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIndex((lightboxIndex + 1) % galleryPhotos.length)
-                  }
-                  className="driver-lightbox-nav is-next"
-                  aria-label="Next photo"
-                >
-                  <ChevronRight size={22} />
-                </button>
-              )}
             </div>
           </div>
         </div>

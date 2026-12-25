@@ -37,11 +37,12 @@ import {
   type HimachalDistrictKey,
 } from "@/data/drivers";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { compressImage } from "@/lib/compressImage";
 import { triggerNotificationEmail } from "@/lib/emailClient";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Register.css";
 
-type PhotoSlotKey = "frontPhoto" | "backPhoto" | "interiorPhoto";
+type PhotoSlotKey = "frontPhoto";
 
 export interface ValidatedTaxiPhoto {
   file: File;
@@ -70,13 +71,9 @@ export interface DriverRegistrationPayload {
   uploadedUrls?: {
     profile: string;
     front: string;
-    back: string;
-    interior: string;
   };
   photos: {
     front: ValidatedTaxiPhoto;
-    back: ValidatedTaxiPhoto;
-    interior: ValidatedTaxiPhoto;
   };
 }
 
@@ -130,8 +127,8 @@ const INITIAL_FORM: RegisterFormState = {
 };
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
-const MAX_PROFILE_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024; // 15 MB raw input (auto-compressed before upload)
+const MAX_PROFILE_IMAGE_BYTES = 12 * 1024 * 1024; // 12 MB raw input (auto-compressed before upload)
 const MIN_IMAGE_WIDTH = 600;
 const MIN_PROFILE_DIMENSION = 200;
 
@@ -170,8 +167,6 @@ export default function RegisterDriverPage() {
     Record<PhotoSlotKey, ValidatedTaxiPhoto | null>
   >({
     frontPhoto: null,
-    backPhoto: null,
-    interiorPhoto: null,
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -184,8 +179,6 @@ export default function RegisterDriverPage() {
   const profileInputRef = useRef<HTMLInputElement | null>(null);
   const fileInputRefs = useRef<Record<PhotoSlotKey, HTMLInputElement | null>>({
     frontPhoto: null,
-    backPhoto: null,
-    interiorPhoto: null,
   });
   const activeUrlsRef = useRef<Set<string>>(new Set());
 
@@ -489,14 +482,6 @@ export default function RegisterDriverPage() {
       nextErrors.frontPhoto = r.errors.photoRequired;
     }
 
-    if (!photos.backPhoto) {
-      nextErrors.backPhoto = r.errors.photoRequired;
-    }
-
-    if (!photos.interiorPhoto) {
-      nextErrors.interiorPhoto = r.errors.photoRequired;
-    }
-
     if (!form.acceptedDeclaration) {
       nextErrors.acceptedDeclaration = r.errors.declaration;
     }
@@ -533,13 +518,7 @@ export default function RegisterDriverPage() {
       return;
     }
 
-    if (
-      !profilePhoto ||
-      !photos.frontPhoto ||
-      !photos.backPhoto ||
-      !photos.interiorPhoto ||
-      !form.district
-    ) {
+    if (!profilePhoto || !photos.frontPhoto || !form.district) {
       return;
     }
 
@@ -576,17 +555,18 @@ export default function RegisterDriverPage() {
 
     const uploadPhotoToBucket = async (
       photo: ValidatedTaxiPhoto,
-      kind: "profile" | "front" | "back" | "interior"
+      kind: "profile" | "front"
     ): Promise<string> => {
-      const ext = getFileExtension(photo.file);
+      const compressedFile = await compressImage(photo.file);
+      const ext = getFileExtension(compressedFile);
       const filePath = `${safePlateSlug}-${kind}-${timestamp}.${ext}`;
 
       const { error: uploadError } = await supabase.storage
         .from("driver-photos")
-        .upload(filePath, photo.file, {
+        .upload(filePath, compressedFile, {
           cacheControl: "3600",
           upsert: false,
-          contentType: photo.file.type,
+          contentType: compressedFile.type,
         });
 
       if (uploadError) {
@@ -601,17 +581,10 @@ export default function RegisterDriverPage() {
     };
 
     try {
-      // 1. Upload all 4 verification photos in parallel to `driver-photos` bucket
-      const [
-        profilePhotoUrl,
-        frontPhotoUrl,
-        backPhotoUrl,
-        interiorPhotoUrl,
-      ] = await Promise.all([
+      // 1. Compress & upload both verification photos (profile + car front) in parallel to `driver-photos` bucket
+      const [profilePhotoUrl, frontPhotoUrl] = await Promise.all([
         uploadPhotoToBucket(profilePhoto, "profile"),
         uploadPhotoToBucket(photos.frontPhoto, "front"),
-        uploadPhotoToBucket(photos.backPhoto, "back"),
-        uploadPhotoToBucket(photos.interiorPhoto, "interior"),
       ]);
 
       const finalWhatsapp = (
@@ -635,8 +608,6 @@ export default function RegisterDriverPage() {
           whatsapp: finalWhatsapp || form.phone,
           profile_photo_url: profilePhotoUrl,
           front_photo_url: frontPhotoUrl,
-          back_photo_url: backPhotoUrl,
-          interior_photo_url: interiorPhotoUrl,
           declaration_accepted: true,
           status: "pending_verification",
           is_verified: false,
@@ -688,13 +659,9 @@ export default function RegisterDriverPage() {
         uploadedUrls: {
           profile: profilePhotoUrl,
           front: frontPhotoUrl,
-          back: backPhotoUrl,
-          interior: interiorPhotoUrl,
         },
         photos: {
           front: photos.frontPhoto,
-          back: photos.backPhoto,
-          interior: photos.interiorPhoto,
         },
       };
 
@@ -739,8 +706,6 @@ export default function RegisterDriverPage() {
     setProfilePhoto(null);
     setPhotos({
       frontPhoto: null,
-      backPhoto: null,
-      interiorPhoto: null,
     });
     setForm(INITIAL_FORM);
     setErrors({});
@@ -774,18 +739,6 @@ export default function RegisterDriverPage() {
       title: r.frontPhotoTitle,
       desc: r.frontPhotoDesc,
       isPlateSlot: true,
-    },
-    {
-      slot: "backPhoto",
-      title: r.backPhotoTitle,
-      desc: r.backPhotoDesc,
-      isPlateSlot: true,
-    },
-    {
-      slot: "interiorPhoto",
-      title: r.interiorPhotoTitle,
-      desc: r.interiorPhotoDesc,
-      isPlateSlot: false,
     },
   ];
 
@@ -922,7 +875,7 @@ export default function RegisterDriverPage() {
                     )}
                   </div>
 
-                  {/* Submitted 3 Photo Thumbnails */}
+                  {/* Submitted 2 Photo Thumbnails (Profile + Car Front) */}
                   <div className="register-summary-photos">
                     <span className="register-summary-lbl">
                       {r.summaryPhotos}
@@ -930,24 +883,17 @@ export default function RegisterDriverPage() {
                     <div className="register-summary-thumbs">
                       <div className="register-thumb-card">
                         <img
+                          src={submittedPayload.profilePhoto.previewUrl}
+                          alt={r.profilePhotoLabel}
+                        />
+                        <span>{r.profilePhotoLabel}</span>
+                      </div>
+                      <div className="register-thumb-card">
+                        <img
                           src={submittedPayload.photos.front.previewUrl}
                           alt={r.frontShort}
                         />
                         <span>{r.frontShort}</span>
-                      </div>
-                      <div className="register-thumb-card">
-                        <img
-                          src={submittedPayload.photos.back.previewUrl}
-                          alt={r.backShort}
-                        />
-                        <span>{r.backShort}</span>
-                      </div>
-                      <div className="register-thumb-card">
-                        <img
-                          src={submittedPayload.photos.interior.previewUrl}
-                          alt={r.interiorShort}
-                        />
-                        <span>{r.interiorShort}</span>
                       </div>
                     </div>
                   </div>
@@ -1704,7 +1650,7 @@ export default function RegisterDriverPage() {
                   </section>
 
                   {/* ===================================================
-                      SECTION 4: REQUIRED TAXI VERIFICATION PHOTOS (3 BOXES)
+                      SECTION 4: REQUIRED CAR FRONT PHOTO (YELLOW PLATE)
                      =================================================== */}
                   <section className="register-section-card">
                     <div className="register-section-head">
@@ -1715,8 +1661,8 @@ export default function RegisterDriverPage() {
                         </h3>
                         <p className="register-section-sub">
                           {isHi
-                            ? "गाड़ी के आगे, पीछे (पीली नंबर प्लेट सहित) और अंदर केबिन की साफ़ फ़ोटो अपलोड करें"
-                            : "Upload clear front & rear yellow number plate photos and an interior cabin photo"}
+                            ? "गाड़ी के सामने की साफ़ फ़ोटो अपलोड करें जिसमें पीली कमर्शियल नंबर प्लेट साफ़ दिखाई दे"
+                            : "Upload a clear front photo of your taxi showing the yellow commercial number plate"}
                         </p>
                       </div>
                       <span className="register-photo-specs-pill">
@@ -1775,22 +1721,15 @@ export default function RegisterDriverPage() {
                                     </span>
                                   </div>
 
-                                  {cfg.isPlateSlot ? (
-                                    <div className="register-preview-plate-notice">
-                                      <Info size={15} />
-                                      <span>
-                                        <strong>
-                                          {r.platePreviewNoticeLabel}
-                                        </strong>{" "}
-                                        {r.platePreviewNoticeBody}
-                                      </span>
-                                    </div>
-                                  ) : (
-                                    <div className="register-preview-checklist">
-                                      <CheckCircle2 size={14} />
-                                      <span>{r.interiorChecklistBadge}</span>
-                                    </div>
-                                  )}
+                                  <div className="register-preview-plate-notice">
+                                    <Info size={15} />
+                                    <span>
+                                      <strong>
+                                        {r.platePreviewNoticeLabel}
+                                      </strong>{" "}
+                                      {r.platePreviewNoticeBody}
+                                    </span>
+                                  </div>
 
                                   <div className="register-preview-controls">
                                     <button

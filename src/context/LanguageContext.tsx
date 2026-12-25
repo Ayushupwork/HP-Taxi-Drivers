@@ -263,12 +263,10 @@ const translations = {
       yellowPlateBadgeTag: "Commercial Yellow Plate",
       locationPillLabel: "Location:",
       galleryEyebrow: "Verified Taxi Inspection",
-      galleryHeading: "Vehicle Photos",
+      galleryHeading: "Vehicle Front Photo",
       gallerySubtitle:
-        "Inspect the real commercial taxi, yellow number plate, and cabin interior before you call.",
+        "Inspect the real commercial taxi and clear yellow number plate before you call.",
       photoFrontLabel: "Front View",
-      photoBackLabel: "Back View",
-      photoInteriorLabel: "Interior View",
       tapToZoomLabel: "Click to Zoom",
       closeModalLabel: "Close photo preview",
       aboutHeading: "About the Driver",
@@ -482,7 +480,7 @@ const translations = {
       sectionBasic: "1. Driver & Vehicle Information",
       sectionLocation: "2. Primary Location & District",
       sectionContact: "3. Passenger Contact Numbers",
-      sectionPhotos: "4. Required Taxi Verification Photos",
+      sectionPhotos: "4. Required Car Front Photo (Yellow Plate)",
 
       fullNameLabel: "Full Name",
       fullNamePlaceholder: "e.g., Amit or Amit Kumar",
@@ -556,19 +554,10 @@ const translations = {
       platePreviewNoticeLabel: "Notice:",
       platePreviewNoticeBody:
         "Make sure the number plate is clearly visible and is a yellow commercial plate. Otherwise, when our team reviews it, your account may be rejected if the yellow plate is not clear.",
-      interiorChecklistBadge: "High-Res OK • Dashboard & Seats View",
 
       frontPhotoTitle: "Front Photo (Clear Number Plate)",
       frontPhotoDesc:
         "Front view showing the full taxi number plate clearly. Blurry or cropped plates won't pass verification.",
-
-      backPhotoTitle: "Back Photo (Clear Number Plate)",
-      backPhotoDesc:
-        "Rear view showing the full back number plate clearly.",
-
-      interiorPhotoTitle: "Interior Photo",
-      interiorPhotoDesc:
-        "Take this photo from the back seat facing forward so the dashboard, front seats, and cabin cleanliness are clearly visible.",
 
       verificationNote:
         "Verification Note: The taxi and number plate photos you upload will be sent to the HP Taxi Drivers (hptaxidriver.com) team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
@@ -599,7 +588,7 @@ const translations = {
       submitBtn: "Submit Driver Account (FREE)",
       submittingBtn: "Uploading Photos & Submitting...",
       submittingStatusNote:
-        "Uploading your 4 verification photos and saving your driver profile — please keep this page open...",
+        "Compressing & uploading your 2 verification photos and saving your driver profile — please keep this page open...",
 
       errors: {
         fullName: "Please enter your full name.",
@@ -655,8 +644,6 @@ const translations = {
       summaryPhone: "Calling / WhatsApp",
       summaryPhotos: "Uploaded Verification Photos",
       frontShort: "Front View",
-      backShort: "Back View",
-      interiorShort: "Interior View",
       browseDriversBtn: "Browse Taxi Drivers",
       registerAnotherBtn: "Register Another Taxi",
     },
@@ -919,12 +906,10 @@ const translations = {
       yellowPlateBadgeTag: "पीली कमर्शियल प्लेट",
       locationPillLabel: "स्थान:",
       galleryEyebrow: "सत्यापित टैक्सी निरीक्षण",
-      galleryHeading: "गाड़ी की तस्वीरें",
+      galleryHeading: "गाड़ी की सामने की तस्वीर",
       gallerySubtitle:
-        "कॉल करने से पहले असली कमर्शियल टैक्सी, पीली नंबर प्लेट और अंदर के केबिन की साफ़ तस्वीरें देखें।",
+        "कॉल करने से पहले असली कमर्शियल टैक्सी और साफ़ पीली नंबर प्लेट की तस्वीर देखें।",
       photoFrontLabel: "आगे से",
-      photoBackLabel: "पीछे से",
-      photoInteriorLabel: "अंदर से",
       tapToZoomLabel: "बड़ा करके देखें",
       closeModalLabel: "फ़ोटो बंद करें",
       aboutHeading: "ड्राइवर का परिचय",
@@ -1138,7 +1123,7 @@ const translations = {
       sectionBasic: "1. ड्राइवर एवं गाड़ी की जानकारी",
       sectionLocation: "2. प्रमुख स्थान एवं ज़िला",
       sectionContact: "3. यात्रियों के संपर्क हेतु फ़ोन नंबर",
-      sectionPhotos: "4. टैक्सी सत्यापन हेतु आवश्यक फ़ोटो",
+      sectionPhotos: "4. गाड़ी के सामने की आवश्यक फ़ोटो (पीली प्लेट)",
 
       fullNameLabel: "पूरा नाम",
       fullNamePlaceholder: "जैसे: अमित या अमित कुमार",
@@ -1212,19 +1197,10 @@ const translations = {
       platePreviewNoticeLabel: "सूचना:",
       platePreviewNoticeBody:
         "इस बात का ध्यान रखें कि नंबर प्लेट क्लियर दिखनी चाहिए और पीली प्लेट ही होनी चाहिए, अन्यथा जब हमारी टीम इसे चेक करेगी तो पीली प्लेट साफ़-सुथरी न होने पर आपका अकाउंट रिजेक्ट किया जा सकता है।",
-      interiorChecklistBadge: "हाई-रेज़ोल्यूशन पास • डैशबोर्ड व सीट दृश्य",
 
       frontPhotoTitle: "सामने की फ़ोटो (नंबर प्लेट साफ़ दिखाई दे)",
       frontPhotoDesc:
         "टैक्सी के सामने की फ़ोटो जिसमें पूरी नंबर प्लेट बिल्कुल साफ़ दिखाई दे। धुंधली या कटी हुई नंबर प्लेट सत्यापन में पास नहीं होगी।",
-
-      backPhotoTitle: "पीछे की फ़ोटो (नंबर प्लेट साफ़ दिखाई दे)",
-      backPhotoDesc:
-        "टैक्सी के पीछे की फ़ोटो जिसमें पीछे की पूरी नंबर प्लेट स्पष्ट दिखाई दे।",
-
-      interiorPhotoTitle: "अंदर (इंटीरियर) की फ़ोटो",
-      interiorPhotoDesc:
-        "यह फ़ोटो पीछे की सीट से आगे की ओर लें ताकि डैशबोर्ड, आगे की सीटें और केबिन की साफ़-सफ़ाई स्पष्ट दिखाई दे।",
 
       verificationNote:
         "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब एचपी टैक्सी ड्राइवर्स (hptaxidriver.com) टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
@@ -1256,7 +1232,7 @@ const translations = {
       submitBtn: "ड्राइवर अकाउंट सबमिट करें (फ्री)",
       submittingBtn: "फ़ोटो अपलोड और सबमिट हो रहा है...",
       submittingStatusNote:
-        "आपकी चारों सत्यापन फ़ोटो अपलोड हो रही हैं और ड्राइवर प्रोफ़ाइल सेव की जा रही है — कृपया पेज खुला रखें...",
+        "आपकी दोनों सत्यापन फ़ोटो कंप्रेस व अपलोड हो रही हैं और ड्राइवर प्रोफ़ाइल सेव की जा रही है — कृपया पेज खुला रखें...",
 
       errors: {
         fullName: "कृपया अपना पूरा नाम दर्ज करें।",
@@ -1312,8 +1288,6 @@ const translations = {
       summaryPhone: "कॉल / व्हाट्सएप नंबर",
       summaryPhotos: "अपलोड की गई सत्यापन फ़ोटो",
       frontShort: "सामने की फ़ोटो",
-      backShort: "पीछे की फ़ोटो",
-      interiorShort: "इंटीरियर फ़ोटो",
       browseDriversBtn: "सभी टैक्सी ड्राइवर देखें",
       registerAnotherBtn: "एक और टैक्सी रजिस्टर करें",
     },

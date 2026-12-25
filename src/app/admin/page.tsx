@@ -124,7 +124,7 @@ function isSuperAdminEmail(rawEmail?: string | null): boolean {
 }
 
 interface DriverPhotoItem {
-  key: "profile" | "front" | "back" | "interior";
+  key: "profile" | "front";
   label: string;
   shortLabel: string;
   url: string | null;
@@ -195,25 +195,13 @@ function buildPhotoSlots(driver: AdminDriverRow): DriverPhotoItem[] {
       key: "profile",
       label: "1. Driver Profile Photo",
       shortLabel: "Profile Photo",
-      url: driver.profile_photo_url || null,
+      url: driver.profile_photo_url || driver.profile_photo || null,
     },
     {
       key: "front",
-      label: "2. Taxi Front (Yellow Plate)",
-      shortLabel: "Front Plate",
-      url: driver.front_photo_url || null,
-    },
-    {
-      key: "back",
-      label: "3. Taxi Back (Yellow Plate)",
-      shortLabel: "Back Plate",
-      url: driver.back_photo_url || null,
-    },
-    {
-      key: "interior",
-      label: "4. Cabin Interior",
-      shortLabel: "Interior",
-      url: driver.interior_photo_url || null,
+      label: "2. Car Front Photo (Yellow Plate)",
+      shortLabel: "Car Front Photo",
+      url: driver.front_photo_url || driver.front_photo || null,
     },
   ];
 }
@@ -232,7 +220,7 @@ function buildOwnerWhatsAppUrl(driver: AdminDriverRow): string {
   if (isRejected) {
     message =
       `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Drivers — hptaxidriver.com) बोल रहा हूँ।\n\n` +
-      `आपकी गाड़ी (${plate}) के रजिस्ट्रेशन में पीली कमर्शियल नंबर प्लेट फ़ोटो साफ़ दिखाई नहीं दे रही है। कृपया अपनी टैक्सी की आगे और पीछे की साफ़ पीली नंबर प्लेट फ़ोटो यहाँ भेजें या वेबसाइट पर दोबारा अपलोड करें ताकि हम आपकी प्रोफ़ाइल तुरंत लाइव कर सकें।\n\n` +
+      `आपकी गाड़ी (${plate}) के रजिस्ट्रेशन में पीली कमर्शियल नंबर प्लेट फ़ोटो साफ़ दिखाई नहीं दे रही है। कृपया अपनी टैक्सी के सामने की साफ़ पीली नंबर प्लेट फ़ोटो यहाँ भेजें या वेबसाइट पर दोबारा अपलोड करें ताकि हम आपकी प्रोफ़ाइल तुरंत लाइव कर सकें।\n\n` +
       `Hello ${name}, this is the Owner of HP Taxi Drivers (hptaxidriver.com). Please share/re-upload a clear yellow number-plate photo for vehicle ${plate} so we can approve your profile right away.`;
   } else if (!isVerified) {
     message =
@@ -1772,12 +1760,12 @@ export default function SuperAdminPage() {
           </div>
         </div>
 
-        {/* All 4 Clickable Verification Photos Side-by-Side */}
+        {/* Profile Photo + Car Front Photo Side-by-Side */}
         <div className="admin-photos-section">
           <div className="admin-photos-head">
             <span>
-              4 Verification Photos — Click any photo to open full-screen
-              yellow-plate inspector
+              Verification Photos (Profile + Car Front) — Click any photo to
+              open full-screen yellow-plate inspector
             </span>
           </div>
 
@@ -3537,7 +3525,7 @@ export default function SuperAdminPage() {
                   .toUpperCase()}
                 )
               </strong>
-              ? This will remove their profile, all 4 photos, and their login
+              ? This will remove their profile, uploaded photos, and their login
               account from Supabase forever. This action cannot be undone.
             </p>
 

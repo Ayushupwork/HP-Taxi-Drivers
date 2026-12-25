@@ -63,6 +63,7 @@ import {
   type SupabaseDailyCabRow,
 } from "@/lib/supabase";
 import LocationAutocomplete from "@/components/LocationAutocomplete/LocationAutocomplete";
+import { compressImage } from "@/lib/compressImage";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Dashboard.css";
 
@@ -75,11 +76,7 @@ function extractDefaultSeats(capacityRaw?: string | null): number {
   const parsed = m ? Number(m[1]) : 4;
   return CAB_SEAT_CHOICES.includes(parsed) ? parsed : 4;
 }
-type PhotoFieldKey =
-  | "profile_photo_url"
-  | "front_photo_url"
-  | "back_photo_url"
-  | "interior_photo_url";
+type PhotoFieldKey = "profile_photo_url" | "front_photo_url";
 
 interface PendingPhotoUpload {
   file: File;
@@ -92,7 +89,7 @@ interface LightboxState {
 }
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB raw input (auto-compressed before upload)
 
 const CAPACITY_OPTIONS = [
   "4 Seater",
@@ -217,8 +214,6 @@ export default function DriverDashboardPage() {
   const photoInputRefs = useRef<Record<PhotoFieldKey, HTMLInputElement | null>>({
     profile_photo_url: null,
     front_photo_url: null,
-    back_photo_url: null,
-    interior_photo_url: null,
   });
 
   // Read initial ?tab= query parameter (e.g. from /forgot-password or /daily-cabs redirect)
@@ -799,18 +794,14 @@ export default function DriverDashboardPage() {
       const nextUrls: Record<PhotoFieldKey, string | null> = {
         profile_photo_url: activeDriver.profile_photo_url || null,
         front_photo_url: activeDriver.front_photo_url || null,
-        back_photo_url: activeDriver.back_photo_url || null,
-        interior_photo_url: activeDriver.interior_photo_url || null,
       };
 
       const slotKindMap: Record<PhotoFieldKey, string> = {
         profile_photo_url: "profile",
         front_photo_url: "front",
-        back_photo_url: "back",
-        interior_photo_url: "interior",
       };
 
-      // Upload any newly replaced photos in parallel to `driver-photos`
+      // Compress & upload any newly replaced photos in parallel to `driver-photos`
       const pendingEntries = Object.entries(pendingPhotos) as [
         PhotoFieldKey,
         PendingPhotoUpload | undefined
@@ -819,15 +810,16 @@ export default function DriverDashboardPage() {
       await Promise.all(
         pendingEntries.map(async ([fieldKey, pendingItem]) => {
           if (!pendingItem) return;
-          const ext = getFileExtension(pendingItem.file);
+          const compressedFile = await compressImage(pendingItem.file);
+          const ext = getFileExtension(compressedFile);
           const filePath = `${safePlateSlug}-${slotKindMap[fieldKey]}-${timestamp}.${ext}`;
 
           const { error: uploadErr } = await supabase.storage
             .from("driver-photos")
-            .upload(filePath, pendingItem.file, {
+            .upload(filePath, compressedFile, {
               cacheControl: "3600",
               upsert: false,
-              contentType: pendingItem.file.type,
+              contentType: compressedFile.type,
             });
 
           if (uploadErr) {
@@ -842,11 +834,9 @@ export default function DriverDashboardPage() {
         })
       );
 
-      // If driver was previously rejected and re-uploaded front/back plate photos,
+      // If driver was previously rejected and re-uploaded the front yellow-plate photo,
       // automatically move status back to pending_verification for admin review
-      const reuploadedPlate = Boolean(
-        pendingPhotos.front_photo_url || pendingPhotos.back_photo_url
-      );
+      const reuploadedPlate = Boolean(pendingPhotos.front_photo_url);
       const nextStatus =
         !activeDriver.is_verified &&
         activeDriver.status === "rejected" &&
@@ -868,8 +858,6 @@ export default function DriverDashboardPage() {
           whatsapp: cleanWhatsapp,
           profile_photo_url: nextUrls.profile_photo_url,
           front_photo_url: nextUrls.front_photo_url,
-          back_photo_url: nextUrls.back_photo_url,
-          interior_photo_url: nextUrls.interior_photo_url,
           status: nextStatus,
         })
         .eq("id", activeDriver.id)
@@ -1361,18 +1349,8 @@ export default function DriverDashboardPage() {
     },
     {
       key: "front_photo_url",
-      labelEn: "Front Yellow Plate",
-      labelHi: "आगे की पीली प्लेट",
-    },
-    {
-      key: "back_photo_url",
-      labelEn: "Back Yellow Plate",
-      labelHi: "पीछे की पीली प्लेट",
-    },
-    {
-      key: "interior_photo_url",
-      labelEn: "Cabin Interior",
-      labelHi: "अंदर की फ़ोटो",
+      labelEn: "Car Front Photo (Yellow Plate)",
+      labelHi: "गाड़ी के सामने की फ़ोटो (पीली प्लेट)",
     },
   ];
 
@@ -1532,7 +1510,7 @@ export default function DriverDashboardPage() {
                 {isHi ? "प्रोफ़ाइल व फ़ोटो बदलें" : "Edit Profile & Photos"}
               </strong>
               <small>
-                {isHi ? "नंबर, गाड़ी व 4 फ़ोटो" : "Phone, vehicle & 4 photos"}
+                {isHi ? "नंबर, गाड़ी व फ़ोटो" : "Phone, vehicle & photos"}
               </small>
             </span>
           </button>
@@ -1727,8 +1705,8 @@ export default function DriverDashboardPage() {
                   </h2>
                   <p>
                     {isHi
-                      ? "आपका ड्राइवर लॉगिन तैयार है! अब अपनी पीली नंबर प्लेट टैक्सी की जानकारी और 4 फ़ोटो अपलोड करें ताकि यात्री सीधे आपको कॉल और व्हाट्सएप कर सकें।"
-                      : "Your Driver Account is active! Submit your yellow commercial plate details and 4 verification photos so passengers across Himachal Pradesh can call or WhatsApp you directly with 0% commission."}
+                      ? "आपका ड्राइवर लॉगिन तैयार है! अब अपनी पीली नंबर प्लेट टैक्सी की जानकारी और 2 फ़ोटो अपलोड करें ताकि यात्री सीधे आपको कॉल और व्हाट्सएप कर सकें।"
+                      : "Your Driver Account is active! Submit your yellow commercial plate details and 2 verification photos so passengers across Himachal Pradesh can call or WhatsApp you directly with 0% commission."}
                   </p>
 
                   <Link href="/register" className="dash-primary-cta">
@@ -1782,8 +1760,8 @@ export default function DriverDashboardPage() {
                           </strong>
                           <p>
                             {isHi
-                              ? "आपकी फ़ोटो में पीली नंबर प्लेट साफ़ दिखाई नहीं दे रही थी। कृपया नीचे बटन दबाकर आगे और पीछे की साफ़ फ़ोटो अपडेट करें।"
-                              : "Please re-upload clear front and back photos showing your yellow commercial number plate so Admin can approve your listing."}
+                              ? "आपकी फ़ोटो में पीली नंबर प्लेट साफ़ दिखाई नहीं दे रही थी। कृपया नीचे बटन दबाकर गाड़ी के सामने की साफ़ पीली प्लेट फ़ोटो अपडेट करें।"
+                              : "Please re-upload a clear front photo showing your yellow commercial number plate so Admin can approve your listing."}
                           </p>
                         </div>
                       </div>
@@ -1961,12 +1939,12 @@ export default function DriverDashboardPage() {
                       </div>
                     </div>
 
-                    {/* All 4 Verification Photos */}
+                    {/* Uploaded 2 Verification Photos (Profile + Car Front) */}
                     <div className="dash-photos-block">
                       <h3>
                         {isHi
-                          ? "अपलोड की गई 4 सत्यापन फ़ोटो (बड़ा देखने के लिए क्लिक करें)"
-                          : "Uploaded 4 Verification Photos (Tap any photo to inspect)"}
+                          ? "अपलोड की गई सत्यापन फ़ोटो (बड़ा देखने के लिए क्लिक करें)"
+                          : "Uploaded Verification Photos (Tap any photo to inspect)"}
                       </h3>
                       <div className="dash-photos-grid">
                         {photoDefinitions.map((def) => {
@@ -2354,12 +2332,12 @@ export default function DriverDashboardPage() {
                       </div>
                     </div>
 
-                    {/* Re-upload Any of the 4 Photos */}
+                    {/* Re-upload Profile & Car Front Photos */}
                     <div className="dash-reupload-section">
                       <h3>
                         {isHi
                           ? "फ़ोटो बदलें / री-अपलोड करें (JPG, PNG, WEBP)"
-                          : "Replace / Re-upload Any of Your 4 Photos"}
+                          : "Replace / Re-upload Your Photos"}
                       </h3>
 
                       <div className="dash-reupload-grid">

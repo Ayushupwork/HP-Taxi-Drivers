@@ -15,9 +15,13 @@ interface DriverRowForDeletion {
   full_name?: string | null;
   taxi_number?: string | null;
   profile_photo_url?: string | null;
+  profile_photo?: string | null;
   front_photo_url?: string | null;
+  front_photo?: string | null;
   back_photo_url?: string | null;
+  back_photo?: string | null;
   interior_photo_url?: string | null;
+  interior_photo?: string | null;
 }
 
 /**
@@ -115,12 +119,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // 3. Fetch driver row (for user_id and all 4 photo URLs)
+    // 3. Fetch driver row (select * so schema works whether legacy back/interior columns exist or not)
     const { data: driver, error: fetchError } = await supabaseAdmin
       .from("drivers")
-      .select(
-        "id, user_id, email, full_name, taxi_number, profile_photo_url, front_photo_url, back_photo_url, interior_photo_url"
-      )
+      .select("*")
       .eq("id", rawDriverId)
       .maybeSingle<DriverRowForDeletion>();
 
@@ -141,14 +143,18 @@ export async function POST(request: Request) {
       );
     }
 
-    // 4. Delete all associated photos from `driver-photos` Storage bucket
+    // 4. Delete profile & front photos (plus any legacy back/interior photos on older records) from `driver-photos`
     const photoPaths = Array.from(
       new Set(
         [
           extractDriverPhotoPath(driver.profile_photo_url),
+          extractDriverPhotoPath(driver.profile_photo),
           extractDriverPhotoPath(driver.front_photo_url),
+          extractDriverPhotoPath(driver.front_photo),
           extractDriverPhotoPath(driver.back_photo_url),
+          extractDriverPhotoPath(driver.back_photo),
           extractDriverPhotoPath(driver.interior_photo_url),
+          extractDriverPhotoPath(driver.interior_photo),
         ].filter((p): p is string => Boolean(p))
       )
     );
