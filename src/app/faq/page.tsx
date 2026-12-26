@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FAQ_ITEMS } from "@/components/FaqSection";
+import { FAQ_ITEMS } from "@/data/faqItems";
 import FaqPageClient from "./FaqPageClient";
 
 export const metadata: Metadata = {

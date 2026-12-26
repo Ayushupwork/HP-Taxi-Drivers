@@ -36,6 +36,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-lang="en"
+      data-scroll-behavior="smooth"
       className={`${outfit.variable} ${hind.variable}`}
       suppressHydrationWarning
     >
