@@ -16,6 +16,7 @@ import {
   PhoneCall,
   RotateCcw,
   Search,
+  Send,
   User,
   UserCheck,
   Users,
@@ -27,6 +28,7 @@ import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import PageBanner from "@/components/PageBanner/PageBanner";
 import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
 import LocationAutocomplete from "@/components/LocationAutocomplete/LocationAutocomplete";
+import RequestCabModal from "@/components/RequestCabModal";
 import { TOP_DRIVERS } from "@/data/drivers";
 import {
   supabase,
@@ -137,6 +139,7 @@ export default function DailyCabsPage() {
   const [allCabLocations, setAllCabLocations] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [explainerOpen, setExplainerOpen] = useState<boolean>(false);
+  const [requestCabOpen, setRequestCabOpen] = useState<boolean>(false);
 
   const handleCloseExplainer = useCallback(() => {
     setExplainerOpen(false);
@@ -547,6 +550,18 @@ export default function DailyCabsPage() {
                 <p>{d.emptyDesc}</p>
 
                 <div className="dc-state-actions">
+                  <button
+                    type="button"
+                    onClick={() => setRequestCabOpen(true)}
+                    className="dc-btn-callback"
+                  >
+                    <Send size={15} />
+                    <span>
+                      {isHi
+                        ? "अपने रूट की गाड़ी नहीं मिल रही? कॉलबैक मंगाएं"
+                        : "Can't find a cab on your route? Request a Callback"}
+                    </span>
+                  </button>
                   {hasAnyFilter && (
                     <button
                       type="button"
@@ -802,6 +817,34 @@ export default function DailyCabsPage() {
               </div>
             )}
 
+            {/* Subtle Passenger Callback Lead Strip */}
+            {!loading && filteredCabs.length > 0 && (
+              <div className="dc-bottom-callback-strip">
+                <div className="dc-callback-strip-copy">
+                  <strong>
+                    {isHi
+                      ? "अपने रूट या तारीख की गाड़ी नहीं मिल रही?"
+                      : "Can't find a cab on your route?"}
+                  </strong>
+                  <span>
+                    {isHi
+                      ? "अपना पिकअप, ड्रॉप और तारीख भेजें — उपलब्ध लोकल टैक्सी ड्राइवर सीधे आपको कॉल करेंगे।"
+                      : "Share your pickup, drop & travel date — an available verified local driver will call you directly."}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setRequestCabOpen(true)}
+                  className="dc-btn-callback"
+                >
+                  <Send size={15} />
+                  <span>
+                    {isHi ? "कॉलबैक मंगाएं" : "Request a Callback"}
+                  </span>
+                </button>
+              </div>
+            )}
+
             {/* Bottom Driver Invitation Banner */}
             {filteredCabs.length > 0 && (
               <div className="dc-bottom-driver-strip">
@@ -896,6 +939,15 @@ export default function DailyCabsPage() {
           </div>
         </div>
       )}
+
+      {/* Passenger Quick Cab Lead Modal */}
+      <RequestCabModal
+        isOpen={requestCabOpen}
+        onClose={() => setRequestCabOpen(false)}
+        initialFrom={fromInput.trim() || appliedFilters.from}
+        initialTo={toInput.trim() || appliedFilters.to}
+        initialDate={dateInput || appliedFilters.date}
+      />
 
       <Footer />
     </div>

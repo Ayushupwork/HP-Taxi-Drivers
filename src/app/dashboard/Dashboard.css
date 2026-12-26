@@ -2121,3 +2121,42 @@
     font-size: 12px;
   }
 }
+
+
+/* Daily Cab WhatsApp Trip Poster Trigger Button */
+.dash-cab-share-poster-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  background-color: #16a34a;
+  border: 1.5px solid #15803d;
+  color: #ffffff;
+  font-size: 0.81rem;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.dash-cab-share-poster-btn:hover:not(:disabled) {
+  background-color: #15803d;
+  transform: translateY(-1px);
+}
+
+.dash-cab-share-poster-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+  .dash-cab-share-poster-btn {
+    width: 100%;
+    font-size: 12px;
+    min-height: 36px;
+  }
+}

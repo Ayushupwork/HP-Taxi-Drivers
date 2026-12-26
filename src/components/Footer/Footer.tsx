@@ -52,6 +52,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/fare-calculator">
+                  <span>{t.footer.fareCalculator}</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+              </li>
+              <li>
+                <Link href="/travel-help">
+                  <span>{t.footer.travelHelp}</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+              </li>
+              <li>
                 <Link href="/blog">
                   <span>{t.footer.blog}</span>
                   <ArrowUpRight size={14} />

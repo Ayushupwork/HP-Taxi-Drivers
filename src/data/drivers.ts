@@ -63,6 +63,7 @@ export interface Driver {
   rating: number;
   trips: string;
   verified: boolean;
+  isFoundingDriver?: boolean;
   available: boolean;
   availabilityText: BilingualText;
   routeTag: BilingualText;
@@ -758,6 +759,7 @@ export const TOP_DRIVERS: Driver[] = [
     rating: 4.9,
     trips: "1,200+",
     verified: true,
+    isFoundingDriver: true,
     available: true,
     availabilityText: { en: "Available 24/7", hi: "24/7 उपलब्ध" },
     routeTag: {
@@ -799,6 +801,7 @@ export const TOP_DRIVERS: Driver[] = [
     rating: 4.8,
     trips: "1,850+",
     verified: true,
+    isFoundingDriver: true,
     available: true,
     availabilityText: { en: "Available Now", hi: "अभी उपलब्ध" },
     routeTag: {
@@ -840,6 +843,7 @@ export const TOP_DRIVERS: Driver[] = [
     rating: 4.9,
     trips: "940+",
     verified: true,
+    isFoundingDriver: true,
     available: true,
     availabilityText: { en: "Available 24/7", hi: "24/7 उपलब्ध" },
     routeTag: {
@@ -881,6 +885,7 @@ export const TOP_DRIVERS: Driver[] = [
     rating: 4.7,
     trips: "2,100+",
     verified: true,
+    isFoundingDriver: true,
     available: true,
     availabilityText: { en: "Available Now", hi: "अभी उपलब्ध" },
     routeTag: {
@@ -922,6 +927,7 @@ export const TOP_DRIVERS: Driver[] = [
     rating: 4.8,
     trips: "1,150+",
     verified: true,
+    isFoundingDriver: true,
     available: true,
     availabilityText: { en: "Available 24/7", hi: "24/7 उपलब्ध" },
     routeTag: {
@@ -963,6 +969,7 @@ export const TOP_DRIVERS: Driver[] = [
     rating: 4.8,
     trips: "780+",
     verified: true,
+    isFoundingDriver: true,
     available: true,
     availabilityText: { en: "Available Now", hi: "अभी उपलब्ध" },
     routeTag: {

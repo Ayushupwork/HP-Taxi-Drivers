@@ -13,9 +13,13 @@ import {
   MessageCircle,
   PhoneCall,
   ShieldCheck,
+  Award,
 } from "lucide-react";
 import { generateQrMatrix } from "@/lib/qrCode";
-import type { SupabaseDriverRow } from "@/lib/supabase";
+import {
+  isFoundingLaunchDriver,
+  type SupabaseDriverRow,
+} from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./DigitalDriverCard.css";
 
@@ -793,6 +797,15 @@ export default function DigitalDriverCard({
             HP Taxi Drivers • Verified Taxi •{" "}
             <strong>hptaxidriver.com</strong>
           </span>
+          {isFoundingLaunchDriver(
+            driver.created_at,
+            Boolean(driver.is_verified)
+          ) && (
+            <span className="ddc-founding-pill">
+              <Award size={12} />
+              <span>{isHi ? "संस्थापक ड्राइवर" : "Founding Driver"}</span>
+            </span>
+          )}
         </div>
 
         {/* 2. Two-Column Visiting Card Body */}

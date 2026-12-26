@@ -1435,3 +1435,102 @@
     gap: 6px;
   }
 }
+
+/* =========================================================
+   PASSENGER CALLBACK LEAD BUTTON & STRIP
+   ========================================================= */
+.dc-btn-callback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #facc15;
+  color: #0f172a;
+  border: 1.5px solid #eab308;
+  border-radius: 11px;
+  padding: 11px 18px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -8px rgba(234, 179, 8, 0.55);
+  transition: transform 0.16s ease, background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.dc-btn-callback:hover {
+  background-color: #eab308;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -8px rgba(234, 179, 8, 0.65);
+}
+
+.dc-bottom-callback-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef9c3 100%);
+  border: 1.5px solid #fde047;
+  box-shadow: 0 8px 22px -14px rgba(15, 23, 42, 0.12);
+}
+
+.dc-callback-strip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dc-callback-strip-copy strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dc-callback-strip-copy span {
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+  .dc-bottom-callback-strip {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+}
+
+@media (max-width: 500px) {
+  .dc-state-actions .dc-btn-callback {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    font-size: 12.5px;
+    padding: 10px 14px;
+  }
+
+  .dc-bottom-callback-strip {
+    padding: 14px;
+    border-radius: 14px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dc-callback-strip-copy strong {
+    font-size: 13.5px;
+  }
+
+  .dc-callback-strip-copy span {
+    font-size: 12px;
+  }
+
+  .dc-bottom-callback-strip .dc-btn-callback {
+    width: 100%;
+    font-size: 12.5px;
+    padding: 10px 14px;
+  }
+}

@@ -166,10 +166,31 @@ function resolveCanonicalDistrict(rawDistrict: string): {
   return { en: "Mandi", hi: "मंडी" };
 }
 
+const FOUNDING_WAVE_CUTOFF_MS = Date.parse("2027-06-30T23:59:59Z");
+const MAX_FOUNDING_DRIVERS_COUNT = 100;
+
+/**
+ * Derives whether a verified driver qualifies for the gold "Founding Driver" badge
+ * purely from existing `created_at` & launch-wave order (zero new DB columns).
+ */
+export function isFoundingLaunchDriver(
+  createdAt?: string | null,
+  isVerified = true
+): boolean {
+  if (!isVerified) return false;
+  if (!createdAt) return true;
+  const parsed = Date.parse(createdAt);
+  if (Number.isNaN(parsed)) return true;
+  return parsed <= FOUNDING_WAVE_CUTOFF_MS;
+}
+
 /**
  * Maps a verified Supabase `drivers` table row into our bilingual UI `Driver` shape.
  */
-export function mapSupabaseDriverToUiDriver(row: SupabaseDriverRow): Driver {
+export function mapSupabaseDriverToUiDriver(
+  row: SupabaseDriverRow,
+  foundingOverride?: boolean
+): Driver {
   const dist = resolveCanonicalDistrict(row.district || "Mandi");
   const cleanLoc = (row.location || dist.en).trim().replace(/,+$/, "");
   const cleanPhone = normalizeTenDigitPhone(row.phone);
@@ -203,6 +224,10 @@ export function mapSupabaseDriverToUiDriver(row: SupabaseDriverRow): Driver {
     rating: 4.9,
     trips: "Verified",
     verified: Boolean(row.is_verified),
+    isFoundingDriver:
+      foundingOverride !== undefined
+        ? foundingOverride
+        : isFoundingLaunchDriver(row.created_at, Boolean(row.is_verified)),
     available: true,
     availabilityText: { en: "Available 24/7", hi: "24/7 उपलब्ध" },
     routeTag: {
@@ -256,40 +281,197 @@ export function mapSupabaseDriverToUiDriver(row: SupabaseDriverRow): Driver {
   };
 }
 
+const VERIFIED_DRIVERS_CACHE_TTL_MS = 60_000;
+
+let verifiedDriversCache: {
+  data: Driver[];
+  timestamp: number;
+} | null = null;
+
+let verifiedDriversInflight: Promise<Driver[]> | null = null;
+
 /**
- * Fetches verified drivers (`is_verified = true`) from Supabase.
+ * Fetches verified drivers (`is_verified = true`) from Supabase with a lightweight
+ * 60-second in-memory cache + in-flight deduplication so navigating `/` -> `/drivers`
+ * does not re-download the same driver list twice.
  * Falls back to `TOP_DRIVERS` only when Supabase is unconfigured, errors, or returns 0 verified rows.
  */
-export async function fetchVerifiedDrivers(): Promise<Driver[]> {
+export async function fetchVerifiedDrivers(
+  forceRefresh = false
+): Promise<Driver[]> {
   if (!isSupabaseConfigured) {
     return TOP_DRIVERS;
   }
 
-  try {
-    let { data, error } = await supabase
-      .from("drivers")
-      .select("*")
-      .eq("is_verified", true)
-      .order("created_at", { ascending: false });
+  const now = Date.now();
+  if (
+    !forceRefresh &&
+    verifiedDriversCache &&
+    now - verifiedDriversCache.timestamp < VERIFIED_DRIVERS_CACHE_TTL_MS
+  ) {
+    return verifiedDriversCache.data;
+  }
 
-    // Retry without order("created_at") if schema uses a different timestamp column
-    if (error && /created_at/i.test(error.message)) {
-      const retry = await supabase
+  if (!forceRefresh && verifiedDriversInflight) {
+    return verifiedDriversInflight;
+  }
+
+  const loadPromise = (async (): Promise<Driver[]> => {
+    try {
+      let { data, error } = await supabase
         .from("drivers")
         .select("*")
-        .eq("is_verified", true);
-      data = retry.data;
-      error = retry.error;
-    }
+        .eq("is_verified", true)
+        .order("created_at", { ascending: false });
 
-    if (error || !data || data.length === 0) {
+      // Retry without order("created_at") if schema uses a different timestamp column
+      if (error && /created_at/i.test(error.message)) {
+        const retry = await supabase
+          .from("drivers")
+          .select("*")
+          .eq("is_verified", true);
+        data = retry.data;
+        error = retry.error;
+      }
+
+      if (error || !data || data.length === 0) {
+        return TOP_DRIVERS;
+      }
+
+      const rows = data as SupabaseDriverRow[];
+      const totalRows = rows.length;
+      const mapped = rows.map((row, idx) => {
+        // Rows are ordered by `created_at` descending (newest first), so the earliest
+        // `MAX_FOUNDING_DRIVERS_COUNT` verified drivers sit at the tail of `rows`.
+        const isWithinFirstHundred =
+          totalRows <= MAX_FOUNDING_DRIVERS_COUNT ||
+          idx >= totalRows - MAX_FOUNDING_DRIVERS_COUNT;
+        const qualifies =
+          isWithinFirstHundred &&
+          isFoundingLaunchDriver(row.created_at, Boolean(row.is_verified));
+        return mapSupabaseDriverToUiDriver(row, qualifies);
+      });
+      verifiedDriversCache = {
+        data: mapped,
+        timestamp: Date.now(),
+      };
+      return mapped;
+    } catch {
       return TOP_DRIVERS;
+    } finally {
+      verifiedDriversInflight = null;
     }
+  })();
 
-    return (data as SupabaseDriverRow[]).map(mapSupabaseDriverToUiDriver);
-  } catch {
-    return TOP_DRIVERS;
+  verifiedDriversInflight = loadPromise;
+  return loadPromise;
+}
+
+const OPEN_DAILY_CABS_CACHE_TTL_MS = 45_000;
+
+let openDailyCabsCache: {
+  data: SupabaseDailyCabRow[];
+  timestamp: number;
+} | null = null;
+
+let openDailyCabsInflight: Promise<SupabaseDailyCabRow[]> | null = null;
+
+/**
+ * Fetches upcoming open Daily Cabs (`status = 'open'`, `travel_date >= today`, seats > 0)
+ * with a lightweight 45-second in-memory cache to protect Supabase free-tier limits.
+ */
+export async function fetchOpenDailyCabs(
+  forceRefresh = false
+): Promise<SupabaseDailyCabRow[]> {
+  if (!isSupabaseConfigured) {
+    return [];
   }
+
+  const now = Date.now();
+  if (
+    !forceRefresh &&
+    openDailyCabsCache &&
+    now - openDailyCabsCache.timestamp < OPEN_DAILY_CABS_CACHE_TTL_MS
+  ) {
+    return openDailyCabsCache.data;
+  }
+
+  if (!forceRefresh && openDailyCabsInflight) {
+    return openDailyCabsInflight;
+  }
+
+  const loadPromise = (async (): Promise<SupabaseDailyCabRow[]> => {
+    try {
+      const todayIso = getLocalTodayIso();
+      const { data, error } = await supabase
+        .from("daily_cabs")
+        .select("*")
+        .eq("status", "open")
+        .gte("travel_date", todayIso)
+        .order("travel_date", { ascending: true })
+        .limit(40);
+
+      if (error || !data) {
+        return [];
+      }
+
+      const validOpen = (data as SupabaseDailyCabRow[]).filter((cab) => {
+        const total = Math.max(1, Number(cab.total_seats) || 4);
+        const booked = Math.max(0, Number(cab.booked_seats) || 0);
+        return total - booked > 0;
+      });
+
+      openDailyCabsCache = {
+        data: validOpen,
+        timestamp: Date.now(),
+      };
+      return validOpen;
+    } catch {
+      return [];
+    } finally {
+      openDailyCabsInflight = null;
+    }
+  })();
+
+  openDailyCabsInflight = loadPromise;
+  return loadPromise;
+}
+
+/**
+ * Returns any active upcoming open Daily Cabs belonging to a specific driver
+ * (matched by `driver_id` or normalized `taxi_number`), reusing the 45s cache.
+ */
+export async function fetchDriverOpenDailyCabs(
+  driverId: string | number,
+  taxiNumber?: string | null
+): Promise<SupabaseDailyCabRow[]> {
+  const allOpen = await fetchOpenDailyCabs();
+  if (allOpen.length === 0) return [];
+
+  const targetIdStr = String(driverId || "").trim();
+  const targetPlate = (taxiNumber || "")
+    .replace(/[^A-Za-z0-9]/g, "")
+    .toUpperCase();
+
+  return allOpen.filter((cab) => {
+    if (
+      targetIdStr &&
+      cab.driver_id !== null &&
+      cab.driver_id !== undefined &&
+      String(cab.driver_id) === targetIdStr
+    ) {
+      return true;
+    }
+    if (targetPlate) {
+      const cabPlate = (cab.taxi_number || "")
+        .replace(/[^A-Za-z0-9]/g, "")
+        .toUpperCase();
+      if (cabPlate && cabPlate === targetPlate) {
+        return true;
+      }
+    }
+    return false;
+  });
 }
 
 /**

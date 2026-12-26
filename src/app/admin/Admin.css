@@ -1733,6 +1733,49 @@
   max-width: 390px;
 }
 
+.admin-directory-table tbody tr.is-cab-request-row {
+  background-color: #fffbeb;
+}
+
+.admin-directory-table tbody tr.is-cab-request-row:hover {
+  background-color: #fef9c3;
+}
+
+.admin-directory-table tbody tr.is-cab-request-row td:first-child {
+  box-shadow: inset 4px 0 0 #eab308;
+}
+
+.admin-cab-lead-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: #0f172a;
+  color: #facc15;
+  border: 1px solid #eab308;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.admin-quick-btn.is-forward-lead {
+  background-color: #16a34a;
+  border: 1px solid #15803d;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.admin-quick-btn.is-forward-lead:hover {
+  background-color: #15803d;
+  border-color: #166534;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 .admin-contact-message-text {
   margin: 0;
   font-size: 0.83rem;

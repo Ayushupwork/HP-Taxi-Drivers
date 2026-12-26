@@ -71,7 +71,7 @@ export default function AboutPage() {
                     <ArrowRight size={16} />
                   </Link>
                   <Link
-                    href="/register"
+                    href="/signup"
                     className="about-btn-yellow"
                   >
                     <UserPlus size={16} />

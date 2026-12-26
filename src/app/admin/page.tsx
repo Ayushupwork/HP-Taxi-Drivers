@@ -32,6 +32,7 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
+  Share2,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -235,6 +236,35 @@ function buildOwnerWhatsAppUrl(driver: AdminDriverRow): string {
   }
 
   return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
+function buildForwardCabLeadWhatsAppUrl(
+  rawMessage: string,
+  passengerName: string,
+  passengerPhone: string
+): string {
+  const cleanDetails = rawMessage.replace(/^\[CAB REQUEST\]\s*/i, "").trim();
+  const formattedDetails = cleanDetails
+    .split("|")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => `• ${part}`)
+    .join("\n");
+
+  const safeName =
+    passengerName && passengerName !== "Passenger Cab Lead"
+      ? passengerName
+      : "Direct Passenger";
+
+  const text =
+    `🚕 *नई सवारी बुकिंग लीड — HP Taxi Drivers (hptaxidriver.com)*\n\n` +
+    `👤 *सवारी (Passenger):* ${safeName}\n` +
+    (passengerPhone ? `📞 *फ़ोन / कॉल:* +91-${passengerPhone}\n` : "") +
+    `${formattedDetails}\n\n` +
+    `जो सत्यापित ड्राइवर भाई इस रूट पर उपलब्ध हों, कृपया सीधे सवारी को कॉल या WhatsApp करें (0% कमीशन)।\n` +
+    `🔗 https://hptaxidriver.com`;
+
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
 export default function SuperAdminPage() {
@@ -2953,12 +2983,17 @@ export default function SuperAdminPage() {
                       const msgEmail = msg.email?.trim() || "";
                       const status = resolveContactStatus(msg);
                       const rawMessage = (msg.message || "").trim();
-                      const isLongMsg = rawMessage.length > 130;
+                      const isCabRequest =
+                        /^\[CAB REQUEST\]/i.test(rawMessage);
+                      const cleanBodyMessage = isCabRequest
+                        ? rawMessage.replace(/^\[CAB REQUEST\]\s*/i, "").trim()
+                        : rawMessage;
+                      const isLongMsg = cleanBodyMessage.length > 130;
                       const isExpanded = Boolean(expandedContactIds[rowId]);
                       const displayMsg =
                         isLongMsg && !isExpanded
-                          ? `${rawMessage.slice(0, 130)}…`
-                          : rawMessage;
+                          ? `${cleanBodyMessage.slice(0, 130)}…`
+                          : cleanBodyMessage;
                       const isUpdatingThis =
                         updatingContactId !== null &&
                         String(updatingContactId) === rowId;
@@ -2969,9 +3004,9 @@ export default function SuperAdminPage() {
                       return (
                         <tr
                           key={rowId}
-                          className={
+                          className={`${
                             status === "new" ? "is-unread-contact-row" : ""
-                          }
+                          } ${isCabRequest ? "is-cab-request-row" : ""}`.trim()}
                         >
                           {/* 1. Name */}
                           <td>
@@ -3039,6 +3074,12 @@ export default function SuperAdminPage() {
 
                           {/* 4. Message */}
                           <td className="admin-contact-message-cell">
+                            {isCabRequest && (
+                              <span className="admin-cab-lead-badge">
+                                <Car size={12} />
+                                <span>CAB REQUEST LEAD</span>
+                              </span>
+                            )}
                             <p className="admin-contact-message-text">
                               {displayMsg || "—"}
                             </p>
@@ -3130,6 +3171,23 @@ export default function SuperAdminPage() {
                           {/* 7. Actions */}
                           <td className="is-right">
                             <div className="admin-dir-actions">
+                              {isCabRequest && (
+                                <a
+                                  href={buildForwardCabLeadWhatsAppUrl(
+                                    rawMessage,
+                                    fullName,
+                                    cleanPhone
+                                  )}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="admin-quick-btn is-forward-lead"
+                                  title="Forward passenger cab lead to a driver or taxi union group on WhatsApp"
+                                >
+                                  <Share2 size={13} />
+                                  <span>Forward Lead on WhatsApp</span>
+                                </a>
+                              )}
+
                               {cleanPhone && (
                                 <a
                                   href={`tel:+91${cleanPhone}`}

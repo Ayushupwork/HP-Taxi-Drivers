@@ -38,6 +38,7 @@ import {
   RefreshCw,
   RotateCcw,
   Save,
+  Share2,
   ShieldAlert,
   ShieldCheck,
   Trash2,
@@ -64,6 +65,7 @@ import {
 } from "@/lib/supabase";
 import LocationAutocomplete from "@/components/LocationAutocomplete/LocationAutocomplete";
 import DigitalDriverCard from "@/components/DigitalDriverCard";
+import DailyCabShareCard from "@/components/DailyCabShareCard";
 import { compressImage } from "@/lib/compressImage";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Dashboard.css";
@@ -166,6 +168,8 @@ export default function DriverDashboardPage() {
   const [pendingPhotos, setPendingPhotos] = useState<
     Partial<Record<PhotoFieldKey, PendingPhotoUpload>>
   >({});
+  const [sharePosterCab, setSharePosterCab] =
+    useState<SupabaseDailyCabRow | null>(null);
   const [savingEdit, setSavingEdit] = useState(false);
   const [editBanner, setEditBanner] = useState<{
     kind: "success" | "error";
@@ -1267,8 +1271,24 @@ export default function DriverDashboardPage() {
                     </div>
                   </div>
 
-                  {/* Trip Lifecycle Actions: All Booked / Re-open / Delete */}
+                  {/* Trip Lifecycle Actions: Share Poster / All Booked / Re-open / Delete */}
                   <div className="dash-cab-item-actions">
+                    {isOpen && (
+                      <button
+                        type="button"
+                        disabled={isRowBusy}
+                        onClick={() => setSharePosterCab(cab)}
+                        className="dash-cab-share-poster-btn"
+                      >
+                        <Share2 size={14} />
+                        <span>
+                          {isHi
+                            ? "ट्रिप पोस्टर शेयर करें"
+                            : "Share Trip Poster"}
+                        </span>
+                      </button>
+                    )}
+
                     {isOpen ? (
                       <button
                         type="button"
@@ -3030,6 +3050,13 @@ export default function DriverDashboardPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {sharePosterCab && (
+        <DailyCabShareCard
+          cab={sharePosterCab}
+          onClose={() => setSharePosterCab(null)}
+        />
       )}
     </div>
   );

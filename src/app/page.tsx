@@ -22,6 +22,8 @@ import {
   Wallet,
   Globe,
   Zap,
+  Calendar,
+  Clock,
 } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -34,7 +36,13 @@ import {
   filterSearchSuggestions,
   type Driver,
 } from "@/data/drivers";
-import { fetchVerifiedDrivers } from "@/lib/supabase";
+import {
+  fetchVerifiedDrivers,
+  fetchOpenDailyCabs,
+  formatCabDate,
+  formatCabTime,
+  type SupabaseDailyCabRow,
+} from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Home.css";
 
@@ -115,6 +123,7 @@ export default function HomePage() {
   const router = useRouter();
   const { lang, t } = useLanguage();
   const [drivers, setDrivers] = useState<Driver[]>(TOP_DRIVERS);
+  const [liveDailyCabs, setLiveDailyCabs] = useState<SupabaseDailyCabRow[]>([]);
   const [query, setQuery] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
@@ -126,6 +135,11 @@ export default function HomePage() {
     fetchVerifiedDrivers().then((liveDrivers) => {
       if (active) {
         setDrivers(liveDrivers);
+      }
+    });
+    fetchOpenDailyCabs().then((openCabs) => {
+      if (active) {
+        setLiveDailyCabs(openCabs);
       }
     });
     return () => {
@@ -576,6 +590,105 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
+          2B. TODAY'S RETURNING DAILY CABS STRIP (HIDDEN IF 0 CABS)
+         =================================================== */}
+      {liveDailyCabs.length > 0 && (
+        <section
+          className="home-daily-cabs-strip"
+          aria-label={
+            lang === "hi"
+              ? "आज की उपलब्ध डेली कैब्स"
+              : "Today's Returning Daily Cabs"
+          }
+        >
+          <div className="container">
+            <div className="home-dc-header">
+              <div className="home-dc-title-group">
+                <span className="home-dc-live-pill">
+                  <span className="home-dc-live-dot" />
+                  <span>
+                    {lang === "hi"
+                      ? "लाइव खाली वापसी सीटें • 0% कमीशन"
+                      : "Live Empty Return Seats • 0% Commission"}
+                  </span>
+                </span>
+                <h2>
+                  {lang === "hi"
+                    ? "आज और आने वाले दिनों की डेली कैब्स"
+                    : "Today's Returning Daily Cabs"}
+                </h2>
+              </div>
+
+              <Link href="/daily-cabs" className="home-dc-view-all">
+                <span>
+                  {lang === "hi"
+                    ? `सभी डेली कैब्स देखें (${liveDailyCabs.length})`
+                    : `View All Daily Cabs (${liveDailyCabs.length})`}
+                </span>
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            <div className="home-dc-cards-row">
+              {liveDailyCabs.slice(0, 4).map((cab) => {
+                const total = Math.max(1, Number(cab.total_seats) || 4);
+                const booked = Math.max(0, Number(cab.booked_seats) || 0);
+                const emptySeats = Math.max(1, total - booked);
+
+                return (
+                  <Link
+                    key={String(cab.id)}
+                    href="/daily-cabs"
+                    className="home-dc-mini-card"
+                  >
+                    <div className="home-dc-route-line">
+                      <strong>{cab.from_location}</strong>
+                      <ArrowRight size={15} />
+                      <strong>{cab.to_location}</strong>
+                    </div>
+
+                    <div className="home-dc-meta-row">
+                      <span className="home-dc-seats-badge">
+                        <span className="home-dc-live-dot" />
+                        <span>
+                          {lang === "hi"
+                            ? `${emptySeats} सीट खाली`
+                            : `${emptySeats} ${
+                                emptySeats === 1 ? "Seat" : "Seats"
+                              } Empty`}
+                        </span>
+                      </span>
+
+                      <span className="home-dc-date-chip">
+                        <Calendar size={12} />
+                        <span>{formatCabDate(cab.travel_date)}</span>
+                      </span>
+                      <span className="home-dc-date-chip">
+                        <Clock size={12} />
+                        <span>{formatCabTime(cab.travel_time)}</span>
+                      </span>
+                    </div>
+
+                    <div className="home-dc-vehicle-line">
+                      <span className="home-dc-plate-tag">
+                        IND {(cab.taxi_number || "HP").toUpperCase()}
+                      </span>
+                      <span className="home-dc-car-name">
+                        {cab.vehicle_name}
+                      </span>
+                      <span className="home-dc-book-arrow">
+                        {lang === "hi" ? "सीट देखें →" : "View →"}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ===================================================
           3. TOP TAXI DRIVERS SECTION (UNIFORM DIRECTORY CARDS)
          =================================================== */}
       <section
@@ -784,6 +897,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FaqSection compact variant="dark" />
 
       {/* ===================================================
           4. MESSAGE FROM THE FOUNDER (2-COLUMN EXECUTIVE SPLIT)
@@ -1052,8 +1167,6 @@ export default function HomePage() {
 
         <SectionRoadTaxi reverse onYellow />
       </section>
-
-      <FaqSection compact />
 
       <Footer />
     </div>

@@ -1,3 +1,13 @@
+/* Keep all Homepage sections aligned to one generous desktop container width */
+@media (min-width: 981px) {
+  .page-wrapper .container {
+    max-width: 1280px;
+    width: 100%;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
 /* =========================================================
    SHARED SIDE-PROFILE TAXI SVG HELPER
    ========================================================= */
@@ -1314,25 +1324,32 @@
 }
 
 /* =========================================================
-   4. FOUNDER'S MESSAGE (2-COLUMN EXECUTIVE SHOWCASE — INTACT)
+   4. FOUNDER'S MESSAGE (2-COLUMN EXECUTIVE SHOWCASE — FULL CONTAINER WIDTH)
    ========================================================= */
 .founder-section {
   background-color: #ffffff;
   padding: 96px 0 0;
 }
 
+.founder-section > .container {
+  width: 100%;
+}
+
 .founder-showcase {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
   background-color: #0f172a;
   background-image: radial-gradient(
     circle at 88% 20%,
-    rgba(250, 204, 21, 0.14) 0%,
-    transparent 45%
+    rgba(250, 204, 21, 0.15) 0%,
+    transparent 48%
   );
   border-radius: 32px;
-  padding: 52px;
+  padding: 56px;
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 52px;
   align-items: center;
   box-shadow: 0 28px 60px -18px rgba(15, 23, 42, 0.32);
   position: relative;
@@ -1343,7 +1360,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .founder-pill {
@@ -1353,12 +1370,12 @@
   text-align: center;
   background-color: #facc15;
   color: #0f172a;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   line-height: 1;
-  padding: 6px 15px;
+  padding: 7px 16px;
   border-radius: 999px;
 }
 
@@ -1367,22 +1384,23 @@
 }
 
 .founder-heading {
-  font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
   font-weight: 800;
   color: #ffffff;
-  margin-bottom: 20px;
+  line-height: 1.22;
+  margin-bottom: 22px;
 }
 
 .founder-paragraph {
-  font-size: 1.03rem;
+  font-size: 1.08rem;
   color: #cbd5e1;
-  margin-bottom: 16px;
-  line-height: 1.72;
+  margin-bottom: 18px;
+  line-height: 1.76;
 }
 
 .founder-sig-block {
-  margin-top: 28px;
-  padding-top: 22px;
+  margin-top: 30px;
+  padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: stretch;
@@ -1403,7 +1421,7 @@
 }
 
 .founder-sig-name {
-  font-size: 1.04rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: #ffffff;
 }
@@ -1413,7 +1431,7 @@
   align-items: center;
   gap: 7px;
   width: fit-content;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: #facc15;
   transition: color 0.2s ease, opacity 0.2s ease;
@@ -1426,26 +1444,29 @@
 }
 
 .founder-sig-place {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: #94a3b8;
   font-weight: 500;
 }
 
 .founder-portrait-side {
+  width: 100%;
   display: flex;
   justify-content: center;
+  padding-right: 12px;
+  padding-bottom: 12px;
 }
 
 .founder-portrait-wrapper {
   position: relative;
   width: 100%;
-  max-width: 450px;
+  max-width: 100%;
 }
 
 .founder-portrait-glow {
   position: absolute;
   inset: 0;
-  transform: translate(14px, 14px);
+  transform: translate(12px, 12px);
   border-radius: 26px;
   background-color: #facc15;
   z-index: 1;
@@ -1463,9 +1484,8 @@
 
 .founder-portrait-box img {
   width: 100%;
-  aspect-ratio: 4 / 4.65;
-  object-fit: cover;
-  object-position: top center;
+  height: auto;
+  object-fit: contain;
   display: block;
 }
 
@@ -2000,8 +2020,13 @@
     gap: 38px;
   }
 
+  .founder-portrait-side {
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
   .founder-portrait-wrapper {
-    max-width: 410px;
+    max-width: 480px;
   }
 
   .how-story-row {
@@ -3131,5 +3156,235 @@
   .how-connector-node svg {
     width: 12px;
     height: 12px;
+  }
+}
+
+
+/* =========================================================
+   2B. HOMEPAGE "TODAY'S RETURNING DAILY CABS" HORIZONTAL STRIP
+   ========================================================= */
+.home-daily-cabs-strip {
+  background-color: #0f172a;
+  border-top: 2px solid #facc15;
+  border-bottom: 2px solid #facc15;
+  padding: 36px 0 40px;
+}
+
+.home-dc-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.home-dc-title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.home-dc-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.48);
+  color: #86efac;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.home-dc-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  flex-shrink: 0;
+}
+
+.home-dc-title-group h2 {
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.22;
+}
+
+.home-dc-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #facc15;
+  color: #0f172a;
+  border: 1.5px solid #facc15;
+  font-size: 0.88rem;
+  font-weight: 900;
+  line-height: 1.1;
+  padding: 11px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.home-dc-view-all:hover {
+  background-color: #fde047;
+  transform: translateY(-2px);
+}
+
+.home-dc-cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.home-dc-mini-card {
+  background-color: rgba(30, 41, 59, 0.88);
+  border: 1.5px solid rgba(148, 163, 184, 0.24);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.home-dc-mini-card:hover {
+  transform: translateY(-3px);
+  border-color: #facc15;
+  background-color: rgba(30, 41, 59, 1);
+}
+
+.home-dc-route-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.home-dc-route-line svg {
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+.home-dc-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.home-dc-seats-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #dcfce7;
+  color: #14532d;
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 4px 9px;
+  border-radius: 999px;
+  line-height: 1.1;
+}
+
+.home-dc-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  line-height: 1.1;
+}
+
+.home-dc-vehicle-line {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.home-dc-plate-tag {
+  background-color: #facc15;
+  color: #0f172a;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.73rem;
+  font-weight: 900;
+  padding: 2.5px 7px;
+  border-radius: 5px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.home-dc-car-name {
+  color: #e2e8f0;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-dc-book-arrow {
+  margin-left: auto;
+  color: #facc15;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 500px) {
+  .home-daily-cabs-strip {
+    padding: 20px 0 22px;
+  }
+
+  .home-dc-header {
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+
+  .home-dc-live-pill {
+    font-size: 10.5px;
+    padding: 4px 9px;
+  }
+
+  .home-dc-title-group h2 {
+    font-size: 17.5px;
+  }
+
+  .home-dc-view-all {
+    width: 100%;
+    font-size: 12px;
+    padding: 9px 14px;
+  }
+
+  .home-dc-cards-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .home-dc-mini-card {
+    padding: 12px 13px;
+    border-radius: 13px;
+    gap: 8px;
+  }
+
+  .home-dc-route-line {
+    font-size: 14.5px;
   }
 }

@@ -17,12 +17,14 @@ import {
   CheckCircle2,
   ChevronDown,
   RotateCcw,
+  Send,
   X,
 } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import PageBanner from "@/components/PageBanner/PageBanner";
+import RequestCabModal from "@/components/RequestCabModal";
 import {
   TOP_DRIVERS,
   HIMACHAL_DISTRICTS,
@@ -36,10 +38,18 @@ import { fetchVerifiedDrivers } from "@/lib/supabase";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Drivers.css";
 
+type QuickCorridorFilter =
+  | "all"
+  | "sedan_4"
+  | "suv_7"
+  | "hospital"
+  | "airport";
+
 function DriversListContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { lang, t } = useLanguage();
+  const isHi = lang === "hi";
   const initialQuery =
     searchParams.get("q") || searchParams.get("search") || "";
   const initialDistrict = searchParams.get("district") || "";
@@ -47,6 +57,9 @@ function DriversListContent() {
 
   const [search, setSearch] = useState(initialQuery);
   const [selectedDistrict, setSelectedDistrict] = useState(initialDistrict);
+  const [corridorFilter, setCorridorFilter] =
+    useState<QuickCorridorFilter>("all");
+  const [requestCabOpen, setRequestCabOpen] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showRegister, setShowRegister] = useState(initialRegister);
   const [submitted, setSubmitted] = useState(false);
@@ -113,12 +126,20 @@ function DriversListContent() {
     [search, locationSuggestions, drivers]
   );
 
-  const filtered = useMemo(
-    () => filterDrivers(drivers, search, selectedDistrict),
-    [drivers, search, selectedDistrict]
-  );
+  const filtered = useMemo(() => {
+    const base = filterDrivers(drivers, search, selectedDistrict);
+    if (corridorFilter === "sedan_4") {
+      return base.filter((d) => d.seats <= 5);
+    }
+    if (corridorFilter === "suv_7") {
+      return base.filter((d) => d.seats >= 6);
+    }
+    return base;
+  }, [drivers, search, selectedDistrict, corridorFilter]);
 
-  const hasActiveFilters = Boolean(search.trim() || selectedDistrict);
+  const hasActiveFilters = Boolean(
+    search.trim() || selectedDistrict || corridorFilter !== "all"
+  );
 
   const handleSelectSuggestion = (item: SearchSuggestionItem) => {
     setSearch(item.fillQuery[lang]);
@@ -129,6 +150,7 @@ function DriversListContent() {
   const handleResetFilters = () => {
     setSearch("");
     setSelectedDistrict("");
+    setCorridorFilter("all");
     setShowSuggestions(false);
     if (
       searchParams.get("q") ||
@@ -144,7 +166,59 @@ function DriversListContent() {
     setSubmitted(true);
   };
 
-  const whatsappPrefillEncoded = encodeURIComponent(t.topDrivers.whatsappPrefill);
+  const contextualWhatsappText = useMemo(() => {
+    if (corridorFilter === "hospital") {
+      return isHi
+        ? "नमस्ते, मुझे आपका नंबर hptaxidriver.com से मिला — मुझे PGI / AIIMS / अस्पताल यात्रा के लिए गाड़ी चाहिए। क्या आप उपलब्ध हैं?"
+        : "Hello, I found your taxi contact on hptaxidriver.com — I need a cab for a PGI / AIIMS / Hospital trip. Are you available?";
+    }
+    if (corridorFilter === "airport") {
+      return isHi
+        ? "नमस्ते, मुझे आपका नंबर hptaxidriver.com से मिला — मुझे एयरपोर्ट / रेलवे स्टेशन पिकअप या ड्रॉप के लिए गाड़ी चाहिए।"
+        : "Hello, I found your taxi contact on hptaxidriver.com — I need a cab for an Airport / Railway Station pickup or drop.";
+    }
+    if (corridorFilter === "suv_7") {
+      return isHi
+        ? "नमस्ते, मुझे आपका नंबर hptaxidriver.com से मिला — हमें परिवार व सामान के लिए 6–7 सीटर बड़ी गाड़ी चाहिए।"
+        : "Hello, I found your taxi contact on hptaxidriver.com — we need a 6–7 Seater SUV/MUV for family travel.";
+    }
+    if (corridorFilter === "sedan_4") {
+      return isHi
+        ? "नमस्ते, मुझे आपका नंबर hptaxidriver.com से मिला — मुझे 4-सीटर सेडान टैक्सी की जानकारी चाहिए।"
+        : "Hello, I found your taxi contact on hptaxidriver.com — I would like to inquire about a 4-Seater Sedan cab.";
+    }
+    return t.topDrivers.whatsappPrefill;
+  }, [corridorFilter, isHi, t.topDrivers.whatsappPrefill]);
+
+  const whatsappPrefillEncoded = encodeURIComponent(contextualWhatsappText);
+
+  const quickFilterChips: {
+    key: QuickCorridorFilter;
+    labelEn: string;
+    labelHi: string;
+  }[] = [
+    { key: "all", labelEn: "All", labelHi: "सभी" },
+    {
+      key: "sedan_4",
+      labelEn: "4-Seater Sedan",
+      labelHi: "4-सीटर सेडान",
+    },
+    {
+      key: "suv_7",
+      labelEn: "6–7 Seater SUV/MUV",
+      labelHi: "6–7 सीटर बड़ी गाड़ी",
+    },
+    {
+      key: "hospital",
+      labelEn: "🏥 PGI / AIIMS / Hospital",
+      labelHi: "🏥 PGI / एम्स / अस्पताल",
+    },
+    {
+      key: "airport",
+      labelEn: "✈️ Airport / Train",
+      labelHi: "✈️ एयरपोर्ट / रेलवे स्टेशन",
+    },
+  ];
 
   return (
     <main className="drivers-main">
@@ -327,6 +401,32 @@ function DriversListContent() {
             </div>
           </div>
 
+          {/* 1-Tap Quick Corridor & Vehicle Filter Chips */}
+          <div
+            className="drivers-quick-chips-row"
+            role="group"
+            aria-label={
+              isHi ? "त्वरित गाड़ी व यात्रा फ़िल्टर" : "Quick cab & corridor filters"
+            }
+          >
+            {quickFilterChips.map((chip) => {
+              const isActive = corridorFilter === chip.key;
+              return (
+                <button
+                  key={chip.key}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setCorridorFilter(chip.key)}
+                  className={`drivers-corridor-chip ${
+                    isActive ? "is-active" : ""
+                  }`}
+                >
+                  {isHi ? chip.labelHi : chip.labelEn}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Filter Meta Row: Result Count + Subtle Clear Filters Button */}
           <div className="drivers-filter-meta">
             <p className="drivers-result-count">
@@ -366,14 +466,29 @@ function DriversListContent() {
               {t.driversPage.noResultsTitle}
             </h2>
             <p className="drivers-empty-desc">{t.driversPage.noResults}</p>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="drivers-reset-btn"
-            >
-              <RotateCcw size={15} />
-              <span>{t.driversPage.clearSearch}</span>
-            </button>
+            <div className="drivers-empty-actions">
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="drivers-reset-btn"
+              >
+                <RotateCcw size={15} />
+                <span>{t.driversPage.clearSearch}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRequestCabOpen(true)}
+                className="drivers-request-callback-btn"
+              >
+                <Send size={15} />
+                <span>
+                  {isHi
+                    ? "अपने रूट की गाड़ी नहीं मिली? कॉलबैक मंगाएं"
+                    : "Can't find a cab on your route? Request a Callback"}
+                </span>
+              </button>
+            </div>
           </div>
         ) : (
           <div className="drivers-grid">
@@ -398,6 +513,15 @@ function DriversListContent() {
                         </span>
                       )}
 
+                      {driver.isFoundingDriver && (
+                        <span className="drivers-floating-founding">
+                          <Award size={12} />
+                          <span>
+                            {isHi ? "संस्थापक ड्राइवर" : "Founding Driver"}
+                          </span>
+                        </span>
+                      )}
+
                       <span className="drivers-floating-avail">
                         <span className="drivers-avail-pulse" />
                         <span>{driver.availabilityText[lang]}</span>
@@ -416,12 +540,23 @@ function DriversListContent() {
                         {driver.name[lang]}
                       </h2>
 
-                      {driver.verified && (
-                        <span className="drivers-mobile-verified">
-                          <ShieldCheck size={13} />
-                          <span>{t.topDrivers.verifiedBadge}</span>
-                        </span>
-                      )}
+                      <div className="drivers-mobile-badges-inline">
+                        {driver.verified && (
+                          <span className="drivers-mobile-verified">
+                            <ShieldCheck size={13} />
+                            <span>{t.topDrivers.verifiedBadge}</span>
+                          </span>
+                        )}
+
+                        {driver.isFoundingDriver && (
+                          <span className="drivers-mobile-founding">
+                            <Award size={12} />
+                            <span>
+                              {isHi ? "संस्थापक ड्राइवर" : "Founding Driver"}
+                            </span>
+                          </span>
+                        )}
+                      </div>
 
                       <span className="drivers-mobile-avail">
                         <span className="drivers-avail-pulse" />
@@ -524,6 +659,33 @@ function DriversListContent() {
             })}
           </div>
         )}
+
+        {/* Subtle Request-a-Callback Strip Below Driver Results */}
+        {filtered.length > 0 && (
+          <div className="drivers-bottom-callback-strip">
+            <p>
+              {isHi
+                ? "अपने गाँव, सुबह जल्दी एयरपोर्ट या अस्पताल रूट की गाड़ी नहीं मिल रही?"
+                : "Can't find a cab on your exact route or early-morning timing?"}
+            </p>
+            <button
+              type="button"
+              onClick={() => setRequestCabOpen(true)}
+              className="drivers-request-callback-btn"
+            >
+              <Send size={15} />
+              <span>
+                {isHi ? "कॉलबैक के लिए रिक्वेस्ट भेजें" : "Request a Callback"}
+              </span>
+            </button>
+          </div>
+        )}
+
+        <RequestCabModal
+          isOpen={requestCabOpen}
+          onClose={() => setRequestCabOpen(false)}
+          initialFrom={search.trim()}
+        />
       </div>
     </main>
   );

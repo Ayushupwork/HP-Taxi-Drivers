@@ -1,0 +1,608 @@
+.th-page-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fafc;
+}
+
+.th-main-section {
+  position: relative;
+  padding: 38px 0 84px;
+}
+
+.th-section-block {
+  margin-bottom: 40px;
+}
+
+.th-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+  max-width: 760px;
+}
+
+.th-eyebrow {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: #fef9c3;
+  border: 1px solid #fde047;
+  color: #854d0e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.th-section-header h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.th-section-header p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+/* 1. Emergency Cards Grid */
+.th-emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.th-emergency-card {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.th-emergency-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px -16px rgba(15, 23, 42, 0.2);
+}
+
+.th-emergency-card.is-red {
+  border-top: 4px solid #dc2626;
+}
+
+.th-emergency-card.is-green {
+  border-top: 4px solid #16a34a;
+}
+
+.th-emergency-card.is-amber {
+  border-top: 4px solid #eab308;
+}
+
+.th-emergency-card.is-blue {
+  border-top: 4px solid #0284c7;
+}
+
+.th-emergency-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.th-emergency-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+.th-emergency-card.is-red .th-emergency-badge {
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+
+.th-emergency-card.is-green .th-emergency-badge {
+  background-color: #f0fdf4;
+  color: #15803d;
+}
+
+.th-emergency-card.is-amber .th-emergency-badge {
+  background-color: #fef9c3;
+  color: #854d0e;
+}
+
+.th-emergency-card.is-blue .th-emergency-badge {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.th-emergency-number {
+  font-size: 1.85rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.th-emergency-card h3 {
+  margin: 2px 0 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.32;
+}
+
+.th-emergency-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #475569;
+  line-height: 1.52;
+}
+
+.th-dial-btn {
+  margin-top: auto;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.th-emergency-card.is-red .th-dial-btn {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.th-emergency-card.is-red .th-dial-btn:hover {
+  background-color: #b91c1c;
+}
+
+.th-dial-btn:hover {
+  background-color: #1e293b;
+  transform: translateY(-1px);
+}
+
+/* Secondary Helplines Strip */
+.th-secondary-helplines {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.th-sec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.th-sec-pill svg {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.th-sec-pill a {
+  font-weight: 800;
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+/* 2. Highway & Tunnel Guidance Cards */
+.th-corridors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.th-corridor-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.th-corridor-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.71rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.th-corridor-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.32;
+}
+
+.th-corridor-route {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background-color: #fef9c3;
+  border: 1px solid #fde047;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.th-corridor-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.th-corridor-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.52;
+}
+
+.th-corridor-list li svg {
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* 3. Snow & Monsoon Checklists */
+.th-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.th-checklist-card {
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.th-checklist-card.is-snow {
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 55%);
+  border-color: #bae6fd;
+}
+
+.th-checklist-card.is-monsoon {
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%);
+  border-color: #fde68a;
+}
+
+.th-checklist-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.th-checklist-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #0f172a;
+  color: #facc15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.th-checklist-tag {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.th-checklist-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.th-check-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.th-check-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: #1e293b;
+  line-height: 1.52;
+}
+
+.th-check-items li svg {
+  color: #16a34a;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Bottom CTA Banner */
+.th-bottom-cta-card {
+  background: linear-gradient(145deg, #0b1120 0%, #0f172a 60%, #1e293b 100%);
+  border: 1.5px solid rgba(250, 204, 21, 0.4);
+  border-radius: 20px;
+  padding: 28px 30px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.45);
+}
+
+.th-bottom-cta-copy {
+  max-width: 640px;
+}
+
+.th-bottom-cta-copy h2 {
+  margin: 0 0 6px;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.th-bottom-cta-copy p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.52;
+}
+
+.th-bottom-cta-btns {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.th-btn-yellow,
+.th-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.th-btn-yellow {
+  background-color: #facc15;
+  color: #0f172a;
+  border: 1.5px solid #eab308;
+}
+
+.th-btn-yellow:hover {
+  background-color: #fde047;
+  transform: translateY(-1px);
+}
+
+.th-btn-outline {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+}
+
+.th-btn-outline:hover {
+  border-color: #facc15;
+  color: #facc15;
+}
+
+/* Tablet Breakpoints */
+@media (max-width: 1040px) {
+  .th-emergency-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .th-corridors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .th-bottom-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .th-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Compact Mobile (<= 500px) */
+@media (max-width: 500px) {
+  .th-main-section {
+    padding: 20px 0 60px;
+  }
+
+  .th-section-block {
+    margin-bottom: 26px;
+  }
+
+  .th-section-header {
+    margin-bottom: 14px;
+  }
+
+  .th-section-header h2 {
+    font-size: 18.5px;
+  }
+
+  .th-section-header p {
+    font-size: 12.5px;
+  }
+
+  .th-emergency-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .th-emergency-card {
+    padding: 13px 11px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  .th-emergency-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .th-emergency-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .th-emergency-number {
+    font-size: 22px;
+  }
+
+  .th-emergency-card h3 {
+    font-size: 13px;
+  }
+
+  .th-emergency-card p {
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+
+  .th-dial-btn {
+    font-size: 11.5px;
+    padding: 9.5px 8px;
+    border-radius: 9px;
+    gap: 5px;
+  }
+
+  .th-secondary-helplines {
+    gap: 7px;
+  }
+
+  .th-sec-pill {
+    font-size: 11.5px;
+    padding: 6px 11px;
+  }
+
+  .th-corridor-card,
+  .th-checklist-card {
+    padding: 15px 13px;
+    border-radius: 15px;
+  }
+
+  .th-corridor-card h3,
+  .th-checklist-head h3 {
+    font-size: 15.5px;
+  }
+
+  .th-corridor-route {
+    font-size: 11.5px;
+  }
+
+  .th-corridor-list li,
+  .th-check-items li {
+    font-size: 12px;
+  }
+
+  .th-bottom-cta-card {
+    padding: 18px 15px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+
+  .th-bottom-cta-copy h2 {
+    font-size: 17px;
+  }
+
+  .th-bottom-cta-copy p {
+    font-size: 12.5px;
+  }
+
+  .th-bottom-cta-btns {
+    width: 100%;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .th-btn-yellow,
+  .th-btn-outline {
+    width: 100%;
+    font-size: 13px;
+    padding: 11px 14px;
+    border-radius: 10px;
+  }
+}
