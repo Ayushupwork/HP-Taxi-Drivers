@@ -199,7 +199,7 @@ export function mapSupabaseDriverToUiDriver(
   const seats = parseSeatsFromCapacity(row.capacity || "4 Seater");
   const expYears = Number(row.experience_years) || 1;
   const vehicleName = (row.vehicle_name || "Commercial Taxi").trim();
-  const fullName = (row.full_name || "HP Taxi Driver").trim();
+  const fullName = (row.full_name || "Verified Driver").trim();
   const unionText = row.union_name?.trim() || "";
 
   const profileImg = (row.profile_photo_url || row.profile_photo || "").trim();

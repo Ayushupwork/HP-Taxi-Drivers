@@ -22,8 +22,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       hi: "ड्राइवर भाइयों के लिए",
     },
     question: {
-      en: "Is HP Taxi Drivers free for taxi drivers?",
-      hi: "क्या एचपी टैक्सी ड्राइवर्स ड्राइवर भाइयों के लिए फ्री है?",
+      en: "Is HP Taxi Hub free for taxi drivers?",
+      hi: "क्या एचपी टैक्सी हब ड्राइवर भाइयों के लिए फ्री है?",
     },
     answer: {
       en: "Yes! Right now, the platform is 100% free for the first 3 to 6 months so more Himachal Pradesh taxi drivers can join, list their verified yellow-plate vehicles, and get direct customer calls without paying any commission.",

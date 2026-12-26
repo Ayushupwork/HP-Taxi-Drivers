@@ -951,7 +951,7 @@ export default function RegisterDriverPage() {
                 <p className="register-auth-gate-desc">
                   {isHi
                     ? "ताकि हर पीली प्लेट टैक्सी प्रोफ़ाइल आपके असली ड्राइवर अकाउंट से जुड़ी रहे और आप कभी भी डैशबोर्ड से अपनी फ़ोटो, मोबाइल नंबर या सत्यापन स्थिति देख व बदल सकें।"
-                    : "Every taxi listing on hptaxidriver.com is tied to your personal Driver Account so you can track verification status and update your photos or phone number anytime."}
+                    : "Every taxi listing on hptaxihub.com is tied to your personal Driver Account so you can track verification status and update your photos or phone number anytime."}
                 </p>
 
                 <div className="register-auth-gate-actions">

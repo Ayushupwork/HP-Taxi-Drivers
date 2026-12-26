@@ -12,6 +12,7 @@ import {
   Sparkles,
   UserPlus,
   Navigation,
+  LifeBuoy,
 } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -100,6 +101,14 @@ export default function BlogGuideClient({
                 <Clock size={14} />
                 <span>{guide.readTime[lang]}</span>
               </span>
+              <Link href="/travel-help" className="guide-meta-pill">
+                <LifeBuoy size={14} />
+                <span>
+                  {lang === "hi"
+                    ? "हाईवे हेल्पलाइन (112/108/1077)"
+                    : "Road Helpline (112/108/1077)"}
+                </span>
+              </Link>
             </div>
           </div>
 

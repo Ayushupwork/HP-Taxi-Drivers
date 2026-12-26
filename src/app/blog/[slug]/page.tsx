@@ -21,25 +21,31 @@ export async function generateMetadata({
 
   if (!guide) {
     return {
-      title: "City Taxi Guide Not Found — HP Taxi Drivers",
+      title: "City Taxi Guide Not Found",
     };
   }
 
-  const canonicalUrl = `https://hptaxidriver.com/blog/${guide.slug}`;
+  const canonicalUrl = `https://hptaxihub.com/blog/${guide.slug}`;
 
   return {
-    title: `${guide.seoTitle} — HP Taxi Drivers`,
+    title: guide.seoTitle,
     description: guide.seoDescription,
     keywords: guide.seoKeywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${guide.seoTitle} — HP Taxi Drivers`,
+      title: `${guide.seoTitle} | HP Taxi Hub`,
       description: guide.seoDescription,
       url: canonicalUrl,
-      siteName: "HP Taxi Drivers",
+      siteName: "HP Taxi Hub",
       type: "article",
+      locale: "en_IN",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${guide.seoTitle} | HP Taxi Hub`,
+      description: guide.seoDescription,
     },
   };
 }
@@ -65,29 +71,62 @@ export default async function CityTaxiGuidePage({ params }: RouteProps) {
   );
   const relatedGuides = [...sameDistrictOrCat, ...fallbackOthers].slice(0, 4);
 
-  const articleJsonLd = {
+  const canonicalUrl = `https://hptaxihub.com/blog/${guide.slug}`;
+
+  const jsonLdGraph = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: guide.seoTitle,
-    description: guide.seoDescription,
-    author: {
-      "@type": "Organization",
-      name: "HP Taxi Drivers",
-      url: "https://hptaxidriver.com",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "HP Taxi Drivers",
-      url: "https://hptaxidriver.com",
-    },
-    mainEntityOfPage: `https://hptaxidriver.com/blog/${guide.slug}`,
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: guide.seoTitle,
+        description: guide.seoDescription,
+        author: {
+          "@type": "Organization",
+          name: "HP Taxi Hub",
+          url: "https://hptaxihub.com",
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "HP Taxi Hub",
+          url: "https://hptaxihub.com",
+          logo: {
+            "@type": "ImageObject",
+            url: "https://hptaxihub.com/images/logo.webp",
+          },
+        },
+        mainEntityOfPage: canonicalUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://hptaxihub.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "HP Taxi Travel Guides",
+            item: "https://hptaxihub.com/blog",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: guide.seoTitle,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
       />
       <BlogGuideClient guide={guide} relatedGuides={relatedGuides} />
     </>

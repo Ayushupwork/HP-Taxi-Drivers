@@ -392,8 +392,8 @@ export default function DriverDetailClient({
                     const booked = Math.max(0, Number(cab.booked_seats) || 0);
                     const emptySeats = Math.max(1, total - booked);
                     const cabWaMsg = isHi
-                      ? `नमस्ते ${driver.name.hi}, मैंने hptaxidriver.com पर आपकी ${cab.from_location} से ${cab.to_location} (${formatCabDate(cab.travel_date)}, ${formatCabTime(cab.travel_time)}) की डेली कैब देखी। क्या सीट उपलब्ध है?`
-                      : `Hello ${driver.name.en}, I saw your ${cab.from_location} to ${cab.to_location} Daily Cab (${formatCabDate(cab.travel_date)} at ${formatCabTime(cab.travel_time)}) on hptaxidriver.com. Are seats available?`;
+                      ? `नमस्ते ${driver.name.hi}, मैंने hptaxihub.com पर आपकी ${cab.from_location} से ${cab.to_location} (${formatCabDate(cab.travel_date)}, ${formatCabTime(cab.travel_time)}) की डेली कैब देखी। क्या सीट उपलब्ध है?`
+                      : `Hello ${driver.name.en}, I saw your ${cab.from_location} to ${cab.to_location} Daily Cab (${formatCabDate(cab.travel_date)} at ${formatCabTime(cab.travel_time)}) on hptaxihub.com. Are seats available?`;
                     const cabWaHref = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
                       cabWaMsg
                     )}`;

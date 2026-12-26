@@ -44,7 +44,7 @@ export default function AboutPage() {
           subtitle={a.bannerSubtitle}
         />
 
-        {/* 2. About HP Taxi Drivers — 2-Column Mission & Problem Solved */}
+        {/* 2. About HP Taxi Hub — 2-Column Mission & Problem Solved */}
         <section className="about-mission-section">
           <div className="container">
             <div className="about-mission-grid">

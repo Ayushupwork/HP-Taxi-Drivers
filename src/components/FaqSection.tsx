@@ -182,7 +182,7 @@ export default function FaqSection({
           <p>
             {lang === "hi"
               ? "विशेष सूचना: शुरुआती 3 से 6 महीनों के लिए हिमाचल के सभी टैक्सी ड्राइवर भाइयों के लिए अकाउंट बनाना और गाड़ी जोड़ना 100% मुफ़्त है।"
-              : "Driver Launch Offer: Joining HP Taxi Drivers is 100% free for all Himachal taxi drivers for the first 3 to 6 months — zero joining fee, zero commission."}
+              : "Driver Launch Offer: Joining HP Taxi Hub is 100% free for all Himachal taxi drivers for the first 3 to 6 months — zero joining fee, zero commission."}
           </p>
         </div>
 

@@ -478,7 +478,7 @@ function scorePenalty(modules: boolean[][]): number {
  * representing a standards-compliant ISO/IEC 18004 QR Code for `text`.
  */
 export function generateQrMatrix(text: string): boolean[][] {
-  const payload = text.trim() || "https://hptaxidriver.com";
+  const payload = text.trim() || "https://hptaxihub.com";
   const utf8Bytes = new TextEncoder().encode(payload);
   const spec = selectVersionSpec(utf8Bytes.length);
   const size = 17 + spec.version * 4;

@@ -38,8 +38,8 @@ export default function FaqPageClient() {
         }
         subtitle={
           lang === "hi"
-            ? "एचपी टैक्सी ड्राइवर्स पर मुफ़्त ड्राइवर अकाउंट, 0% कमीशन, डेली कैब्स और सत्यापित पीली प्लेट टैक्सी बुकिंग की पूरी जानकारी।"
-            : "Everything drivers and passengers need to know about HP Taxi Drivers — free registration for the first 3 to 6 months, 0% commission, Daily Cabs, and yellow-plate verification."
+            ? "एचपी टैक्सी हब पर मुफ़्त ड्राइवर अकाउंट, 0% कमीशन, डेली कैब्स और सत्यापित पीली प्लेट टैक्सी बुकिंग की पूरी जानकारी।"
+            : "Everything drivers and passengers need to know about HP Taxi Hub — free registration for the first 3 to 6 months, 0% commission, Daily Cabs, and yellow-plate verification."
         }
       />
 

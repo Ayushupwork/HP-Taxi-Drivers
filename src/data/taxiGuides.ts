@@ -104,8 +104,8 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "शिमला में लोकल पीली प्लेट टैक्सी ही क्यों चुनें?",
         },
         body: {
-          en: "Navigating Shimla's narrow cart roads, restricted zones near Mall Road, steep inclines in Sanjauli or Lakkar Bazaar, and winter frost near Kufri requires genuine local hill driving experience. On HP Taxi Drivers (hptaxidriver.com), every listed Shimla operator owns or drives a verified commercial yellow-plate vehicle and knows the quickest bypass routes during peak tourist traffic.",
-          hi: "शिमला की संकरी पहाड़ी सड़कों, संजौली व लक्कड़ बाज़ार की चढ़ाई और सर्दियों में कुफरी व नारकंडा के रास्तों पर सुरक्षित सफ़र के लिए अनुभवी लोकल ड्राइवर सबसे भरोसेमंद होते हैं। एचपी टैक्सी ड्राइवर्स पर जुड़े सभी शिमला ड्राइवरों के पास वैध पीली कमर्शियल नंबर प्लेट गाड़ी और वर्षों का पहाड़ी अनुभव है।",
+          en: "Navigating Shimla's narrow cart roads, restricted zones near Mall Road, steep inclines in Sanjauli or Lakkar Bazaar, and winter frost near Kufri requires genuine local hill driving experience. On HP Taxi Hub (hptaxihub.com), every listed Shimla operator owns or drives a verified commercial yellow-plate vehicle and knows the quickest bypass routes during peak tourist traffic.",
+          hi: "शिमला की संकरी पहाड़ी सड़कों, संजौली व लक्कड़ बाज़ार की चढ़ाई और सर्दियों में कुफरी व नारकंडा के रास्तों पर सुरक्षित सफ़र के लिए अनुभवी लोकल ड्राइवर सबसे भरोसेमंद होते हैं। एचपी टैक्सी हब पर जुड़े सभी शिमला ड्राइवरों के पास वैध पीली कमर्शियल नंबर प्लेट गाड़ी और वर्षों का पहाड़ी अनुभव है।",
         },
       },
       {
@@ -203,7 +203,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "0% कमीशन — सीधे गाड़ी मालिक से बात करें",
         },
         body: {
-          en: "Instead of negotiating with street touts at Mall Road or paying inflated online package fees, browse verified Manali drivers on hptaxidriver.com. Inspect the car's front photo and yellow plate number, then call or WhatsApp the driver directly.",
+          en: "Instead of negotiating with street touts at Mall Road or paying inflated online package fees, browse verified Manali drivers on hptaxihub.com. Inspect the car's front photo and yellow plate number, then call or WhatsApp the driver directly.",
           hi: "मॉल रोड पर एजेंटों के चक्कर लगाने या ऑनलाइन महंगे पैकेज लेने के बजाय सीधे गाड़ी मालिक की प्रोफ़ाइल और गाड़ी की तस्वीर देखें और एक क्लिक में कॉल या व्हाट्सएप पर बात पक्की करें।",
         },
       },
@@ -282,7 +282,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "मंडी, नेरचौक और सुंदरनगर में भरोसेमंद लोकल टैक्सी सेवा",
         },
         body: {
-          en: "Positioned right at the heart of Himachal Pradesh along the Chandigarh–Manali four-lane highway, Mandi serves commuters heading toward IIT Mandi Kamand, Shri Lal Bahadur Shastri Medical College Ner Chowk, Rewalsar, and scenic valleys like Barot and Janjehli. With HP Taxi Drivers, you always have multiple verified local taxi contacts at your fingertips.",
+          en: "Positioned right at the heart of Himachal Pradesh along the Chandigarh–Manali four-lane highway, Mandi serves commuters heading toward IIT Mandi Kamand, Shri Lal Bahadur Shastri Medical College Ner Chowk, Rewalsar, and scenic valleys like Barot and Janjehli. With HP Taxi Hub, you always have multiple verified local taxi contacts at your fingertips.",
           hi: "चंडीगढ़–मनाली फोरलेन पर स्थित मंडी ज़िला मध्य हिमाचल का सबसे प्रमुख केंद्र है। चाहे नेरचौक मेडिकल कॉलेज जाना हो, आईआईटी कमांद पहुँचना हो या रिवालसर व पराशर घूमना हो — यहाँ आपको अपने क्षेत्र के सत्यापित लोकल टैक्सी ड्राइवरों के सीधे नंबर तुरंत मिलते हैं।",
         },
       },
@@ -381,7 +381,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "यात्रा से पहले पीली कमर्शियल नंबर प्लेट देखें",
         },
         body: {
-          en: "Every driver listed on HP Taxi Drivers submits their front vehicle photo with a visible commercial yellow number plate, which our team manually checks before approval. You speak directly with the driver and pay zero commission.",
+          en: "Every driver listed on HP Taxi Hub submits their front vehicle photo with a visible commercial yellow number plate, which our team manually checks before approval. You speak directly with the driver and pay zero commission.",
           hi: "हमारी टीम हर ड्राइवर की पीली कमर्शियल नंबर प्लेट और गाड़ी की सामने की फ़ोटो की जाँच करने के बाद ही प्रोफ़ाइल लाइव करती है। आप सीधे ड्राइवर से बात करके निश्चिंत यात्रा कर सकते हैं।",
         },
       },
@@ -460,7 +460,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सरकाघाट और आसपास के गाँवों में समय पर टैक्सी की सुविधा",
         },
         body: {
-          en: "In towns and villages around Sarkaghat, Dharmpur, Bhambla, Sandhole, and Jahu, families often rely on just one or two saved taxi numbers. When an urgent hospital checkup at AIIMS Bilaspur or PGI Chandigarh comes up — or an early morning bus/train connection is needed — finding an available cab quickly used to be stressful. HP Taxi Drivers brings verified local Sarkaghat taxi owners onto one fast mobile directory.",
+          en: "In towns and villages around Sarkaghat, Dharmpur, Bhambla, Sandhole, and Jahu, families often rely on just one or two saved taxi numbers. When an urgent hospital checkup at AIIMS Bilaspur or PGI Chandigarh comes up — or an early morning bus/train connection is needed — finding an available cab quickly used to be stressful. HP Taxi Hub brings verified local Sarkaghat taxi owners onto one fast mobile directory.",
           hi: "सरकाघाट, धर्मपुर, भांबला, संधोल और जाहू के गाँवों में अक्सर लोगों के पास केवल एक-दो टैक्सी नंबर ही होते हैं। अचानक एम्स बिलासपुर या पीजीआई चंडीगढ़ जाने की ज़रूरत पड़ने पर तुरंत गाड़ी मिलना मुश्किल हो जाता था। अब आप एक क्लिक में अपने ही इलाके के सत्यापित टैक्सी ड्राइवरों से सीधे बात कर सकते हैं।",
         },
       },
@@ -727,7 +727,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "हमीरपुर के परिवारों, छात्रों और श्रद्धालुओं के लिए भरोसेमंद टैक्सी",
         },
         body: {
-          en: "With dense road connectivity across every tehsil — Hamirpur, Nadaun, Sujanpur, Barsar, and Bhoranj — residents, NIT Hamirpur students, and devotees visiting Baba Balak Nath Deotsidh frequently need punctual cabs for Una/Amb railway stations, Chandigarh Airport, and hospital visits. HP Taxi Drivers connects you directly with verified local operators.",
+          en: "With dense road connectivity across every tehsil — Hamirpur, Nadaun, Sujanpur, Barsar, and Bhoranj — residents, NIT Hamirpur students, and devotees visiting Baba Balak Nath Deotsidh frequently need punctual cabs for Una/Amb railway stations, Chandigarh Airport, and hospital visits. HP Taxi Hub connects you directly with verified local operators.",
           hi: "हमीरपुर, नादौन, सुजानपुर, बड़सर और भोरंज के परिवारों, एनआईटी हमीरपुर के छात्रों और बाबा बालक नाथ दियोटसिद्ध आने वाले श्रद्धालुओं को ऊना/अंब स्टेशन, चंडीगढ़ एयरपोर्ट व अस्पताल जाने के लिए समय पर टैक्सी की आवश्यकता होती है। यहाँ आपको सीधे लोकल ड्राइवरों के नंबर मिलते हैं।",
         },
       },
@@ -816,7 +816,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सोलन, कसौली और चायल में सुगम लोकल टैक्सी सेवा",
         },
         body: {
-          en: "From weekend travellers visiting Kasauli, Barog, and Chail to students at universities around Solan/Waknaghat and professionals in Baddi-Nalagarh, Solan district sees constant travel along NH-5. HP Taxi Drivers lets you skip expensive hotel desk commissions and call local yellow-plate drivers directly.",
+          en: "From weekend travellers visiting Kasauli, Barog, and Chail to students at universities around Solan/Waknaghat and professionals in Baddi-Nalagarh, Solan district sees constant travel along NH-5. HP Taxi Hub lets you skip expensive hotel desk commissions and call local yellow-plate drivers directly.",
           hi: "कसौली, बड़ोग और चायल घूमने आने वाले पर्यटकों से लेकर सोलन/वाकनाघाट के छात्रों और बद्दी-नालागढ़ के यात्रियों तक — यहाँ आप बिना किसी होटल या एजेंट कमीशन के सीधे लोकल पीली प्लेट टैक्सी ड्राइवरों से संपर्क कर सकते हैं।",
         },
       },
@@ -994,7 +994,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "एम्स बिलासपुर और घुमारवीं में भरोसेमंद लोकल टैक्सी सुविधा",
         },
         body: {
-          en: "With AIIMS Bilaspur at Kothipura serving families from all across Himachal Pradesh and the Kiratpur–Nerchowk four-lane highway cutting travel times dramatically, reliable local taxis in Bilaspur and Ghumarwin are more essential than ever. HP Taxi Drivers gives patients, families, and pilgrims direct access to verified local yellow-plate drivers.",
+          en: "With AIIMS Bilaspur at Kothipura serving families from all across Himachal Pradesh and the Kiratpur–Nerchowk four-lane highway cutting travel times dramatically, reliable local taxis in Bilaspur and Ghumarwin are more essential than ever. HP Taxi Hub gives patients, families, and pilgrims direct access to verified local yellow-plate drivers.",
           hi: "कोठीपुरा स्थित एम्स बिलासपुर में पूरे हिमाचल से मरीज और परिवार आते हैं। बिलासपुर, घुमारवीं, झंडूता और स्वारघाट के सत्यापित लोकल टैक्सी ड्राइवरों के सीधे नंबर यहाँ एक ही जगह उपलब्ध हैं ताकि ज़रूरत के समय तुरंत गाड़ी मिल सके।",
         },
       },
@@ -1083,7 +1083,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "ऊना और अंब अंदौरा रेलवे स्टेशन से पूरे हिमाचल के लिए सीधी टैक्सी",
         },
         body: {
-          en: "Una Himachal and Amb Andaura railway stations connect Delhi and Chandigarh directly to lower and central Himachal via Vande Bharat, Jan Shatabdi, and Himachal Express trains. Instead of scrambling for a cab outside the platform after arrival, contact a verified local Una yellow-plate driver ahead of time on HP Taxi Drivers.",
+          en: "Una Himachal and Amb Andaura railway stations connect Delhi and Chandigarh directly to lower and central Himachal via Vande Bharat, Jan Shatabdi, and Himachal Express trains. Instead of scrambling for a cab outside the platform after arrival, contact a verified local Una yellow-plate driver ahead of time on HP Taxi Hub.",
           hi: "वंदे भारत, जनशताब्दी और हिमाचल एक्सप्रेस ट्रेनों से ऊना या अंब अंदौरा स्टेशन उतरने वाले यात्रियों को हमीरपुर, चिंतपूर्णी, कांगड़ा, धर्मशाला या सरकाघाट जाने के लिए टैक्सी चाहिए होती है। यहाँ आप ट्रेन पहुँचने से पहले ही लोकल सत्यापित ड्राइवर से बात पक्की कर सकते हैं।",
         },
       },
@@ -1191,7 +1191,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "पीली नंबर प्लेट व गाड़ी की फ़ोटो देखें — शून्य कमीशन",
         },
         body: {
-          en: "Inspect the driver's verified yellow commercial plate badge and front car photo on HP Taxi Drivers before calling. Agree on your temple circuit and fare directly without middlemen.",
+          en: "Inspect the driver's verified yellow commercial plate badge and front car photo on HP Taxi Hub before calling. Agree on your temple circuit and fare directly without middlemen.",
           hi: "कॉल करने से पहले ड्राइवर प्रोफ़ाइल पर सत्यापित पीली नंबर प्लेट बैज और गाड़ी की सामने की फ़ोटो देखें और बिना किसी एजेंट शुल्क के सीधा किराया तय करें।",
         },
       },
@@ -1379,8 +1379,8 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "शून्य एजेंट शुल्क और सत्यापित पीली नंबर प्लेट",
         },
         body: {
-          en: "Browse verified Kangra drivers on HP Taxi Drivers, check their front vehicle photo and yellow commercial plate badge, and call or WhatsApp directly.",
-          hi: "एचपी टैक्सी ड्राइवर्स पर कांगड़ा क्षेत्र के ड्राइवरों की पीली नंबर प्लेट और गाड़ी की तस्वीर जांचें और सीधे फ़ोन या व्हाट्सएप पर बुकिंग करें।",
+          en: "Browse verified Kangra drivers on HP Taxi Hub, check their front vehicle photo and yellow commercial plate badge, and call or WhatsApp directly.",
+          hi: "एचपी टैक्सी हब पर कांगड़ा क्षेत्र के ड्राइवरों की पीली नंबर प्लेट और गाड़ी की तस्वीर जांचें और सीधे फ़ोन या व्हाट्सएप पर बुकिंग करें।",
         },
       },
       {
@@ -1567,7 +1567,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और सीधा पारदर्शी किराया",
         },
         body: {
-          en: "View real vehicle front photos and verified yellow plate badges on HP Taxi Drivers and speak straight to the cab owner with zero middlemen.",
+          en: "View real vehicle front photos and verified yellow plate badges on HP Taxi Hub and speak straight to the cab owner with zero middlemen.",
           hi: "ड्राइवर प्रोफ़ाइल पर गाड़ी की असली सामने की तस्वीर और पीली नंबर प्लेट देखें तथा बिना किसी एजेंट के सीधे गाड़ी मालिक से किराया तय करें।",
         },
       },
@@ -1661,7 +1661,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली फ़ोटो और पीली प्लेट देखें — कोई एजेंट शुल्क नहीं",
         },
         body: {
-          en: "Check each driver's verified commercial yellow plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check each driver's verified commercial yellow plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर सत्यापित पीली कमर्शियल नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे ड्राइवर को कॉल या व्हाट्सएप करें।",
         },
       },
@@ -1849,7 +1849,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Every approved driver profile on HP Taxi Drivers includes a verified yellow plate badge and front car photo — zero middlemen, 100% direct fare.",
+          en: "Every approved driver profile on HP Taxi Hub includes a verified yellow plate badge and front car photo — zero middlemen, 100% direct fare.",
           hi: "हर सत्यापित ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर मौजूद है — बीच में कोई एजेंट नहीं।",
         },
       },
@@ -1943,7 +1943,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "0% कमीशन और सत्यापित पीली कमर्शियल नंबर प्लेट",
         },
         body: {
-          en: "Check the driver's profile photo, car front photo, and yellow commercial plate badge on HP Taxi Drivers and call directly without hotel desk markups.",
+          en: "Check the driver's profile photo, car front photo, and yellow commercial plate badge on HP Taxi Hub and call directly without hotel desk markups.",
           hi: "होटल या एजेंट को अतिरिक्त कमीशन देने के बजाय सीधे ड्राइवर की प्रोफ़ाइल और पीली प्लेट वाली गाड़ी की फ़ोटो देखकर कॉल करें।",
         },
       },
@@ -2037,7 +2037,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली प्लेट टैक्सी मालिकों से सीधी बुकिंग",
         },
         body: {
-          en: "Inspect the driver's car front photo and commercial yellow plate on HP Taxi Drivers and finalize your Narkanda/Shimla pickup directly with zero agent cut.",
+          en: "Inspect the driver's car front photo and commercial yellow plate on HP Taxi Hub and finalize your Narkanda/Shimla pickup directly with zero agent cut.",
           hi: "ड्राइवर प्रोफ़ाइल पर गाड़ी की सामने की तस्वीर और पीली नंबर प्लेट देखें तथा बिना किसी एजेंट कमीशन के सीधी बुकिंग करें।",
         },
       },
@@ -2131,8 +2131,8 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की सामने की फ़ोटो व पीली प्लेट देखें — सीधे ड्राइवर से बात करें",
         },
         body: {
-          en: "Browse verified Kullu & Manali drivers on HP Taxi Drivers, verify their yellow commercial plate, and call or WhatsApp directly with zero middleman fees.",
-          hi: "एचपी टैक्सी ड्राइवर्स पर कुल्लू व मनाली के ड्राइवरों की पीली कमर्शियल नंबर प्लेट और गाड़ी की तस्वीर देखकर बिना किसी एजेंट शुल्क के सीधी बुकिंग करें।",
+          en: "Browse verified Kullu & Manali drivers on HP Taxi Hub, verify their yellow commercial plate, and call or WhatsApp directly with zero middleman fees.",
+          hi: "एचपी टैक्सी हब पर कुल्लू व मनाली के ड्राइवरों की पीली कमर्शियल नंबर प्लेट और गाड़ी की तस्वीर देखकर बिना किसी एजेंट शुल्क के सीधी बुकिंग करें।",
         },
       },
       {
@@ -2225,7 +2225,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और शून्य बिचौलिए",
         },
         body: {
-          en: "Inspect the driver's car front photo and verified yellow plate badge on HP Taxi Drivers and agree on your round-trip waiting fare directly.",
+          en: "Inspect the driver's car front photo and verified yellow plate badge on HP Taxi Hub and agree on your round-trip waiting fare directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर गाड़ी की सामने की तस्वीर और पीली नंबर प्लेट देखकर सीधे कॉल या व्हाट्सएप पर राउंड-ट्रिप किराया तय करें।",
         },
       },
@@ -2323,7 +2323,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की फ़ोटो और पीली प्लेट देखें — कोई एजेंट कमीशन नहीं",
         },
         body: {
-          en: "Inspect the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Drivers and coordinate directly on Call or WhatsApp.",
+          en: "Inspect the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Hub and coordinate directly on Call or WhatsApp.",
           hi: "प्रोफ़ाइल पर गाड़ी की असली सामने की फ़ोटो और पीली नंबर प्लेट देखकर सीधे कॉल या व्हाट्सएप पर किराया पक्का करें।",
         },
       },
@@ -2417,7 +2417,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली नंबर प्लेट और गाड़ी की असली सामने की फ़ोटो",
         },
         body: {
-          en: "Check each driver's verified commercial yellow plate badge and front car photo on HP Taxi Drivers and finalize your fare directly via Call or WhatsApp.",
+          en: "Check each driver's verified commercial yellow plate badge and front car photo on HP Taxi Hub and finalize your fare directly via Call or WhatsApp.",
           hi: "प्रोफ़ाइल पर पीली कमर्शियल नंबर प्लेट और गाड़ी की तस्वीर देखें तथा बिना किसी एजेंट कमीशन के सीधे ड्राइवर से किराया तय करें।",
         },
       },
@@ -2501,7 +2501,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "डलहौज़ी, डैनकुंड और चमेरा झील में परिवार के साथ सुकूनभरा भ्रमण",
         },
         body: {
-          en: "Spread across five pine-clad hills in Chamba district, Dalhousie is best explored with a polite local driver who knows the timings for Kalatop forest entry, Dainkund Peak parking, Chamera Lake boating, and Khajjiar meadows. On HP Taxi Drivers, you connect directly with verified yellow-plate cab owners.",
+          en: "Spread across five pine-clad hills in Chamba district, Dalhousie is best explored with a polite local driver who knows the timings for Kalatop forest entry, Dainkund Peak parking, Chamera Lake boating, and Khajjiar meadows. On HP Taxi Hub, you connect directly with verified yellow-plate cab owners.",
           hi: "पाँच सुंदर पहाड़ियों पर बसे डलहौज़ी में कालाटोप, डैनकुंड पीक, पंचपुला, चमेरा झील और खज्जियार घूमने के लिए स्थानीय अनुभवी ड्राइवर सबसे बेहतर साथी होते हैं। यहाँ आप बिना किसी होटल डेस्क कमीशन के सीधे गाड़ी मालिक से बात करते हैं।",
         },
       },
@@ -2605,7 +2605,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "पीली नंबर प्लेट जांचें और 0% कमीशन पर सीधी बुकिंग करें",
         },
         body: {
-          en: "Check the driver's verified yellow commercial plate badge and car front photo on HP Taxi Drivers and coordinate directly via Phone or WhatsApp.",
+          en: "Check the driver's verified yellow commercial plate badge and car front photo on HP Taxi Hub and coordinate directly via Phone or WhatsApp.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप पर बुकिंग पक्की करें।",
         },
       },
@@ -2699,7 +2699,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "बुकिंग से पहले पीली नंबर प्लेट और गाड़ी की फ़ोटो देखें",
         },
         body: {
-          en: "Inspect the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Drivers and call directly with zero middleman fees.",
+          en: "Inspect the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Hub and call directly with zero middleman fees.",
           hi: "प्रोफ़ाइल पर पीली कमर्शियल नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर बिना किसी बिचौलिए के सीधे कॉल करें।",
         },
       },
@@ -2793,7 +2793,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और 0% कमीशन",
         },
         body: {
-          en: "Check the driver's profile photo, car front photo, and yellow plate badge on HP Taxi Drivers and call or WhatsApp straight away.",
+          en: "Check the driver's profile photo, car front photo, and yellow plate badge on HP Taxi Hub and call or WhatsApp straight away.",
           hi: "ड्राइवर प्रोफ़ाइल पर गाड़ी की सामने की तस्वीर और पीली नंबर प्लेट देखकर सीधे कॉल या व्हाट्सएप पर बात पक्की करें।",
         },
       },
@@ -2887,7 +2887,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की सामने की फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified yellow commercial plate badge and car front photo on HP Taxi Drivers and call or WhatsApp directly without agent markups.",
+          en: "Check the driver's verified yellow commercial plate badge and car front photo on HP Taxi Hub and call or WhatsApp directly without agent markups.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर बिना किसी एजेंट कमीशन के सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -2981,7 +2981,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "पीली नंबर प्लेट व गाड़ी की फ़ोटो देखें — बिना होटल कमीशन सीधी बुकिंग",
         },
         body: {
-          en: "Inspect the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Drivers and call directly.",
+          en: "Inspect the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Hub and call directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -3075,7 +3075,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सीधा संपर्क एवं सत्यापित पीली कमर्शियल नंबर प्लेट",
         },
         body: {
-          en: "Inspect real front car photos and yellow plate badges on HP Taxi Drivers and call or WhatsApp the vehicle owner directly with 0% commission.",
+          en: "Inspect real front car photos and yellow plate badges on HP Taxi Hub and call or WhatsApp the vehicle owner directly with 0% commission.",
           hi: "प्रोफ़ाइल पर गाड़ी की सामने की तस्वीर और पीली नंबर प्लेट देखें तथा बिना किसी एजेंट शुल्क के सीधे गाड़ी मालिक से बात करें।",
         },
       },
@@ -3169,8 +3169,8 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली नंबर प्लेट और ड्राइवर से सीधा समन्वय",
         },
         body: {
-          en: "Share your Shimla hotel name directly on Call or WhatsApp with a verified yellow-plate driver from HP Taxi Drivers — zero middleman commission.",
-          hi: "एचपी टैक्सी ड्राइवर्स पर सत्यापित ड्राइवर को कॉल या व्हाट्सएप करके अपने होटल का नाम बताएं — बिना किसी एजेंट कमीशन के सीधा किराया तय करें।",
+          en: "Share your Shimla hotel name directly on Call or WhatsApp with a verified yellow-plate driver from HP Taxi Hub — zero middleman commission.",
+          hi: "एचपी टैक्सी हब पर सत्यापित ड्राइवर को कॉल या व्हाट्सएप करके अपने होटल का नाम बताएं — बिना किसी एजेंट कमीशन के सीधा किराया तय करें।",
         },
       },
       {
@@ -3263,8 +3263,8 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की सामने की फ़ोटो व पीली प्लेट जांचें — 0% कमीशन",
         },
         body: {
-          en: "Browse verified Manali drivers on HP Taxi Drivers, inspect their car front photo and yellow commercial plate, and message or call directly.",
-          hi: "एचपी टैक्सी ड्राइवर्स पर मनाली के ड्राइवरों की पीली कमर्शियल नंबर प्लेट और गाड़ी की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
+          en: "Browse verified Manali drivers on HP Taxi Hub, inspect their car front photo and yellow commercial plate, and message or call directly.",
+          hi: "एचपी टैक्सी हब पर मनाली के ड्राइवरों की पीली कमर्शियल नंबर प्लेट और गाड़ी की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
       {
@@ -3357,7 +3357,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "पीली कमर्शियल नंबर प्लेट और गाड़ी की फ़ोटो सीधे जांचें",
         },
         body: {
-          en: "Inspect the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and agree on your itinerary directly.",
+          en: "Inspect the driver's verified commercial plate badge and front car photo on HP Taxi Hub and agree on your itinerary directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर बिना किसी एजेंट शुल्क के सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -3441,8 +3441,8 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "स्पीति यात्रा के लिए असली हिमाचली पहाड़ी ड्राइवर ही क्यों चुनें?",
         },
         body: {
-          en: "Crossing altitudes above 14,500 feet at Kunzum La and Komic—alongside shooting-stone zones in upper Kinnaur and glacial stream crossings between Gramphu, Batal, and Kaza—requires years of Himalayan expedition experience. Booking directly with a verified Himachal yellow-plate owner-driver on HP Taxi Drivers gives you authentic route pacing for altitude acclimatization and saves thousands in travel agency markups.",
-          hi: "14,500 फीट से अधिक ऊँचाई वाले कुंजुम दर्रे, हिक्किम-कोमिक और बातल के ग्लेशियर नालों पर गाड़ी चलाना हर किसी के बस की बात नहीं है। एचपी टैक्सी ड्राइवर्स पर आप बिना किसी महंगी ट्रैवल एजेंसी के सीधे अनुभवी हिमाचली पीली प्लेट गाड़ी मालिक से बात करते हैं, जो ऊँचाई के अनुकूलन (एक्लाइमेटाइजेशन) और मौसम का पूरा ध्यान रखते हैं।",
+          en: "Crossing altitudes above 14,500 feet at Kunzum La and Komic—alongside shooting-stone zones in upper Kinnaur and glacial stream crossings between Gramphu, Batal, and Kaza—requires years of Himalayan expedition experience. Booking directly with a verified Himachal yellow-plate owner-driver on HP Taxi Hub gives you authentic route pacing for altitude acclimatization and saves thousands in travel agency markups.",
+          hi: "14,500 फीट से अधिक ऊँचाई वाले कुंजुम दर्रे, हिक्किम-कोमिक और बातल के ग्लेशियर नालों पर गाड़ी चलाना हर किसी के बस की बात नहीं है। एचपी टैक्सी हब पर आप बिना किसी महंगी ट्रैवल एजेंसी के सीधे अनुभवी हिमाचली पीली प्लेट गाड़ी मालिक से बात करते हैं, जो ऊँचाई के अनुकूलन (एक्लाइमेटाइजेशन) और मौसम का पूरा ध्यान रखते हैं।",
         },
       },
       {
@@ -3539,7 +3539,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सुंदरनगर और आसपास के क्षेत्रों के लिए त्वरित टैक्सी सुविधा",
         },
         body: {
-          en: "Known for its scenic BSL balancing reservoir, educational institutions, and gateway roads toward Karsog/Kamrunag and Mandi, Sundernagar sits directly on the Chandigarh–Manali four-lane corridor. HP Taxi Drivers lets Sundernagar families, students, and travellers contact verified local yellow-plate drivers in seconds.",
+          en: "Known for its scenic BSL balancing reservoir, educational institutions, and gateway roads toward Karsog/Kamrunag and Mandi, Sundernagar sits directly on the Chandigarh–Manali four-lane corridor. HP Taxi Hub lets Sundernagar families, students, and travellers contact verified local yellow-plate drivers in seconds.",
           hi: "बीएसएल झील, शिक्षण संस्थानों और करसोग/कमरूनाग मार्ग के प्रवेश द्वार सुंदरनगर से रोज़ाना सैकड़ों यात्री चंडीगढ़, शिमला, एम्स बिलासपुर और मनाली की यात्रा करते हैं। यहाँ आपको सुंदरनगर के सत्यापित लोकल पीली प्लेट ड्राइवरों के सीधे नंबर एक क्लिक में मिलते हैं।",
         },
       },
@@ -3633,7 +3633,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "नेरचौक मेडिकल कॉलेज और फोरलेन चौक पर समय पर टैक्सी सुविधा",
         },
         body: {
-          en: "Home to Shri Lal Bahadur Shastri Government Medical College & Hospital in fertile Balh Valley and the main junction connecting Mandi, Sundernagar, Rewalsar, and Sarkaghat, Ner Chowk requires round-the-clock taxi availability for patient families, doctors, students, and commuters. HP Taxi Drivers puts verified local yellow-plate drivers one tap away.",
+          en: "Home to Shri Lal Bahadur Shastri Government Medical College & Hospital in fertile Balh Valley and the main junction connecting Mandi, Sundernagar, Rewalsar, and Sarkaghat, Ner Chowk requires round-the-clock taxi availability for patient families, doctors, students, and commuters. HP Taxi Hub puts verified local yellow-plate drivers one tap away.",
           hi: "उपजाऊ बल्ह घाटी के केंद्र नेरचौक में मेडिकल कॉलेज अस्पताल होने के साथ-साथ मंडी, सुंदरनगर, रिवालसर और सरकाघाट की सड़कें मिलती हैं। मरीजों के परिजनों, डॉक्टरों और आम यात्रियों को यहाँ किसी भी समय भरोसेमंद पीली प्लेट टैक्सी का सीधा नंबर तुरंत मिल जाता है।",
         },
       },
@@ -3643,7 +3643,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और गाड़ी की असली फ़ोटो",
         },
         body: {
-          en: "Check the driver's verified yellow commercial plate badge and car front photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified yellow commercial plate badge and car front photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -3727,7 +3727,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "जोगिंदरनगर, चौंतड़ा और बरोट वैली के लिए भरोसेमंद लोकल टैक्सी",
         },
         body: {
-          en: "Famous for the historic Shanan Hydel Project, haulage trolley ridge, and Kangra Valley Toy Train terminus, Jogindernagar (along with Ghatasani and Chauntra) is the primary road gateway to serene Barot Valley and neighbouring Bir Billing. HP Taxi Drivers connects local families and tourists directly with verified yellow-plate operators across Mandi and Kangra.",
+          en: "Famous for the historic Shanan Hydel Project, haulage trolley ridge, and Kangra Valley Toy Train terminus, Jogindernagar (along with Ghatasani and Chauntra) is the primary road gateway to serene Barot Valley and neighbouring Bir Billing. HP Taxi Hub connects local families and tourists directly with verified yellow-plate operators across Mandi and Kangra.",
           hi: "ऐतिहासिक शानन पावर हाउस और टॉय ट्रेन के अंतिम स्टेशन जोगिंदरनगर (तथा समीपवर्ती घटासनी व चौंतड़ा) से ही खूबसूरत बरोट घाटी और बीड़ बिलिंग का मुख्य रास्ता जाता है। यहाँ से आप लोकल और बाहरी यात्रा के लिए सीधे सत्यापित पीली प्लेट ड्राइवर बुक कर सकते हैं।",
         },
       },
@@ -3737,7 +3737,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और 0% कमीशन",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -3821,7 +3821,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "बद्दी-बरोटीवाला में एयरपोर्ट और हिमाचल यात्रा के लिए भरोसेमंद टैक्सी",
         },
         body: {
-          en: "As Asia's largest pharmaceutical manufacturing hub, Baddi-Barotiwala hosts thousands of visiting professionals alongside engineers and families from across Himachal Pradesh (Kangra, Mandi, Hamirpur, Bilaspur, and Una). HP Taxi Drivers gives both corporate travellers and residents direct access to verified yellow-plate cab owners without middleman agency markups.",
+          en: "As Asia's largest pharmaceutical manufacturing hub, Baddi-Barotiwala hosts thousands of visiting professionals alongside engineers and families from across Himachal Pradesh (Kangra, Mandi, Hamirpur, Bilaspur, and Una). HP Taxi Hub gives both corporate travellers and residents direct access to verified yellow-plate cab owners without middleman agency markups.",
           hi: "एशिया के प्रमुख फ़ार्मा व औद्योगिक केंद्र बद्दी-बरोटीवाला में रोज़ाना कंपनी विज़िटर्स को चंडीगढ़ एयरपोर्ट व कालका स्टेशन जाने और यहाँ कार्यरत हिमाचली परिवारों को अपने गृह ज़िले (कांगड़ा, मंडी, हमीरपुर, ऊना, बिलासपुर) जाने के लिए भरोसेमंद टैक्सी की आवश्यकता होती है।",
         },
       },
@@ -3831,7 +3831,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "पीली कमर्शियल नंबर प्लेट और गाड़ी की असली फ़ोटो जांचें",
         },
         body: {
-          en: "Inspect the driver's verified commercial yellow plate badge and front car photo on HP Taxi Drivers and call or WhatsApp straight away.",
+          en: "Inspect the driver's verified commercial yellow plate badge and front car photo on HP Taxi Hub and call or WhatsApp straight away.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप पर पिकअप समय तय करें।",
         },
       },
@@ -3925,7 +3925,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Review the driver's verified commercial yellow plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Review the driver's verified commercial yellow plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे फ़ोन या व्हाट्सएप पर किराया तय करें।",
         },
       },
@@ -4009,7 +4009,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "नालागढ़ उपमंडल के गाँवों और उद्योगों के लिए सीधी टैक्सी सुविधा",
         },
         body: {
-          en: "Combining heritage tourism at Nalagarh Fort and Ramshehar with bustling industrial estates along the Baddi–Nalagarh–Ropar corridor, Nalagarh serves corporate visitors, wedding guests, and rural families alike. HP Taxi Drivers lets you connect directly with verified local yellow-plate drivers anytime.",
+          en: "Combining heritage tourism at Nalagarh Fort and Ramshehar with bustling industrial estates along the Baddi–Nalagarh–Ropar corridor, Nalagarh serves corporate visitors, wedding guests, and rural families alike. HP Taxi Hub lets you connect directly with verified local yellow-plate drivers anytime.",
           hi: "ऐतिहासिक नालागढ़ किले, रामशहर पहाड़ियों और बद्दी–नालागढ़–रोपड़ औद्योगिक कॉरिडोर में आने वाले मेहमानों व स्थानीय परिवारों के लिए यहाँ सत्यापित पीली प्लेट टैक्सी ड्राइवरों के सीधे नंबर तुरंत उपलब्ध हैं।",
         },
       },
@@ -4019,7 +4019,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और कोई बिचौलिया नहीं",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -4103,7 +4103,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "यमुना तट पर बसे पांवटा साहिब में भरोसेमंद लोकल टैक्सी सेवा",
         },
         body: {
-          en: "Revered for historic Gurudwara Shri Paonta Sahib on the Yamuna riverbanks and thriving industrial clusters, Paonta Sahib connects Sirmaur hills directly with Dehradun (45 km), Yamunanagar, Ambala, and Chandigarh. HP Taxi Drivers gives pilgrims, families, and business visitors instant direct contacts of verified local yellow-plate drivers.",
+          en: "Revered for historic Gurudwara Shri Paonta Sahib on the Yamuna riverbanks and thriving industrial clusters, Paonta Sahib connects Sirmaur hills directly with Dehradun (45 km), Yamunanagar, Ambala, and Chandigarh. HP Taxi Hub gives pilgrims, families, and business visitors instant direct contacts of verified local yellow-plate drivers.",
           hi: "पवित्र यमुना नदी के तट पर स्थित ऐतिहासिक गुरुद्वारा श्री पांवटा साहिब से देहरादून मात्र 45 किमी दूर है और यहाँ से नाहन, रेणुका जी, शिलाई, चंडीगढ़ व हरिद्वार के सीधे मार्ग जाते हैं। यहाँ आप बिना किसी एजेंट कमीशन के सीधे स्थानीय पीली प्लेट ड्राइवरों को कॉल कर सकते हैं।",
         },
       },
@@ -4113,7 +4113,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की सामने की फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Drivers before calling or messaging on WhatsApp.",
+          en: "Check the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Hub before calling or messaging on WhatsApp.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप पर किराया तय करें।",
         },
       },
@@ -4197,7 +4197,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "नाहन, त्रिलोकपुर और रेणुका जी के लिए भरोसेमंद लोकल टैक्सी",
         },
         body: {
-          en: "Perched cleanly atop the Shivalik ridge overlooking Rani Tal and Chaugan, Nahan is the headquarters of Sirmaur district and gateway to Maa Bala Sundari Temple at Trilokpur, Himachal's largest natural lake at Shri Renuka Ji, and Churdhar trek bases at Nohradhar/Haripurdhar. HP Taxi Drivers connects residents, pilgrims, and weekend travellers directly with verified local yellow-plate drivers.",
+          en: "Perched cleanly atop the Shivalik ridge overlooking Rani Tal and Chaugan, Nahan is the headquarters of Sirmaur district and gateway to Maa Bala Sundari Temple at Trilokpur, Himachal's largest natural lake at Shri Renuka Ji, and Churdhar trek bases at Nohradhar/Haripurdhar. HP Taxi Hub connects residents, pilgrims, and weekend travellers directly with verified local yellow-plate drivers.",
           hi: "सिरमौर ज़िले का मुख्यालय नाहन अपने शांत वातावरण, रानी ताल, समीपवर्ती त्रिलोकपुर माँ बाला सुंदरी धाम और हिमाचल की सबसे बड़ी प्राकृतिक झील श्री रेणुका जी के लिए प्रसिद्ध है। यहाँ से आप लोकल व चंडीगढ़/अंबाला यात्रा के लिए सीधे सत्यापित पीली प्लेट ड्राइवर बुक कर सकते हैं।",
         },
       },
@@ -4207,7 +4207,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -4291,7 +4291,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "रामपुर बुशहर, सराहन और किन्नौर मार्ग पर भरोसेमंद लोकल टैक्सी",
         },
         body: {
-          en: "Famous for Padam Palace, the historic International Lavi Fair, nearby Nathpa Jhakri hydro projects, and the sacred Shri Bhimakali Temple up at Sarahan, Rampur Bushahr is the lifeline hub between Shimla (130 km) and Kinnaur. HP Taxi Drivers connects local families, hydro employees, and tourists directly with verified yellow-plate mountain drivers.",
+          en: "Famous for Padam Palace, the historic International Lavi Fair, nearby Nathpa Jhakri hydro projects, and the sacred Shri Bhimakali Temple up at Sarahan, Rampur Bushahr is the lifeline hub between Shimla (130 km) and Kinnaur. HP Taxi Hub connects local families, hydro employees, and tourists directly with verified yellow-plate mountain drivers.",
           hi: "ऐतिहासिक पदम पैलेस, अंतरराष्ट्रीय लवी मेले, झाकड़ी परियोजना और समीपवर्ती सराहन श्री भीमाकाली मंदिर के लिए प्रसिद्ध रामपुर बुशहर अपर शिमला व किन्नौर का मुख्य केंद्र है। यहाँ से आप शिमला, चंडीगढ़ या किन्नौर जाने के लिए सीधे सत्यापित पीली प्लेट ड्राइवरों से संपर्क कर सकते हैं।",
         },
       },
@@ -4301,7 +4301,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और 0% कमीशन",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -4395,7 +4395,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली सामने की फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "View each driver's verified commercial yellow plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "View each driver's verified commercial yellow plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर बिना किसी एजेंट शुल्क के सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -4483,7 +4483,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "चौपाल, नेरवा और सरांह क्षेत्र के लिए भरोसेमंद लोकल टैक्सी",
         },
         body: {
-          en: "Reached via the scenic deodar-lined Khirki stretch from Theog, Chopal sub-division connects remote apple villages, Nerwa, Kupvi, and the sacred Bijat Maharaj shrine at Sarain (shortest trek base to Churdhar Peak) with Shimla and Chandigarh. HP Taxi Drivers gives local families and pilgrims direct phone access to verified yellow-plate mountain drivers.",
+          en: "Reached via the scenic deodar-lined Khirki stretch from Theog, Chopal sub-division connects remote apple villages, Nerwa, Kupvi, and the sacred Bijat Maharaj shrine at Sarain (shortest trek base to Churdhar Peak) with Shimla and Chandigarh. HP Taxi Hub gives local families and pilgrims direct phone access to verified yellow-plate mountain drivers.",
           hi: "ठियोग से घने देवदार के खिड़की जंगल मार्ग द्वारा जुड़ा चौपाल उपमंडल सेब बागानों, नेरवा, कुपवी और चूड़धार शिखर के सरांह मार्ग का प्रमुख केंद्र है। यहाँ से शिमला, अस्पताल या चंडीगढ़ जाने के लिए आप सीधे स्थानीय पीली प्लेट ड्राइवरों से संपर्क कर सकते हैं।",
         },
       },
@@ -4493,7 +4493,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य बिचौलिए",
         },
         body: {
-          en: "Inspect the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Inspect the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -4577,7 +4577,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "रोहड़ू, जुब्बल, कोटखाई और हाटकोटी में भरोसेमंद लोकल टैक्सी सेवा",
         },
         body: {
-          en: "Nestled on the banks of the Pabbar River ~115 km from Shimla, Rohru serves orchard families, devotees visiting ancient Mata Hatkoti Temple, and adventurers ascending spectacular Chanshal Pass. HP Taxi Drivers lets you speak straight with verified local yellow-plate operators for punctual Shimla, IGMC, and Chandigarh travel.",
+          en: "Nestled on the banks of the Pabbar River ~115 km from Shimla, Rohru serves orchard families, devotees visiting ancient Mata Hatkoti Temple, and adventurers ascending spectacular Chanshal Pass. HP Taxi Hub lets you speak straight with verified local yellow-plate operators for punctual Shimla, IGMC, and Chandigarh travel.",
           hi: "पब्बर नदी के किनारे बसा रोहड़ू सेब उत्पादक परिवारों, प्राचीन हाटकोटी माता मंदिर के श्रद्धालुओं और चांशल पास जाने वाले पर्यटकों का मुख्य केंद्र है। यहाँ से शिमला, आईजीएमसी अस्पताल व चंडीगढ़ जाने के लिए सीधे सत्यापित पीली प्लेट ड्राइवर बुक करें।",
         },
       },
@@ -4587,7 +4587,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली सामने की फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial yellow plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial yellow plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर बिना किसी बिचौलिए के सीधे कॉल करें।",
         },
       },
@@ -4671,7 +4671,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "ठियोग, फागू और मतियाना में हर समय भरोसेमंद लोकल टैक्सी",
         },
         body: {
-          en: "Situated right beyond Fagu and Kufri at 2,310 meters, Theog is the busiest transport junction in Upper Shimla as well as home to luxury ridge resorts and quiet orchard stays in Matiana and Cheog. Booking directly via HP Taxi Drivers connects you straight with verified local yellow-plate drivers without resort markup.",
+          en: "Situated right beyond Fagu and Kufri at 2,310 meters, Theog is the busiest transport junction in Upper Shimla as well as home to luxury ridge resorts and quiet orchard stays in Matiana and Cheog. Booking directly via HP Taxi Hub connects you straight with verified local yellow-plate drivers without resort markup.",
           hi: "फागू और कुफरी से ठीक आगे स्थित ठियोग अपर शिमला का सबसे प्रमुख यातायात केंद्र है और यहीं पर कई प्रसिद्ध रिसॉर्ट व होमस्टे भी बने हैं। यहाँ से आप बिना किसी रिसॉर्ट या एजेंट कमीशन के सीधे स्थानीय पीली प्लेट ड्राइवर बुक कर सकते हैं।",
         },
       },
@@ -4681,7 +4681,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और 0% कमीशन",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -4765,7 +4765,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "मशोबरा, नालदेहरा और तत्तापानी भ्रमण के लिए सुगम लोकल टैक्सी",
         },
         body: {
-          en: "Preferred by families seeking quiet deodar forests away from busy Shimla streets, Mashobra and Naldehra feature spread-out hillside resorts where public taxis rarely stand outside. Having direct numbers of verified Shimla yellow-plate drivers on HP Taxi Drivers gives you instant on-call sightseeing and airport/train transfers at honest local rates.",
+          en: "Preferred by families seeking quiet deodar forests away from busy Shimla streets, Mashobra and Naldehra feature spread-out hillside resorts where public taxis rarely stand outside. Having direct numbers of verified Shimla yellow-plate drivers on HP Taxi Hub gives you instant on-call sightseeing and airport/train transfers at honest local rates.",
           hi: "शिमला की भीड़भाड़ से दूर शांत देवदार वनों में स्थित मशोबरा और नालदेहरा में कॉटेज व रिसॉर्ट दूर-दूर बसे होते हैं जहाँ बाहर तुरंत टैक्सी मिलना कठिन होता है। यहाँ से आप सीधे शिमला के सत्यापित पीली प्लेट ड्राइवरों को कॉल करके उचित किराये पर गाड़ी बुला सकते हैं।",
         },
       },
@@ -4775,7 +4775,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की सामने की फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "View each driver's verified commercial yellow plate badge and front car photo on HP Taxi Drivers and coordinate directly.",
+          en: "View each driver's verified commercial yellow plate badge and front car photo on HP Taxi Hub and coordinate directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -4869,7 +4869,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -4963,7 +4963,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and discuss your Kinnaur itinerary directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and discuss your Kinnaur itinerary directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे फ़ोन या व्हाट्सएप पर अपना किन्नौर टूर तय करें।",
         },
       },
@@ -5047,7 +5047,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "संपूर्ण किन्नौर और स्पीति मार्ग का मुख्य केंद्र — रिकांग पिओ",
         },
         body: {
-          en: "Whether you arrive at Reckong Peo by bus and need a cab up to Kalpa or deeper into Baspa Valley (Sangla–Chitkul), are obtaining Inner-Line Permits at the Reckong Peo DC office before crossing Pooh/Khab into Spiti, or live in Kinnaur and need a reliable cab to Shimla or Chandigarh, HP Taxi Drivers connects you directly with verified yellow-plate drivers.",
+          en: "Whether you arrive at Reckong Peo by bus and need a cab up to Kalpa or deeper into Baspa Valley (Sangla–Chitkul), are obtaining Inner-Line Permits at the Reckong Peo DC office before crossing Pooh/Khab into Spiti, or live in Kinnaur and need a reliable cab to Shimla or Chandigarh, HP Taxi Hub connects you directly with verified yellow-plate drivers.",
           hi: "चाहे बस से रिकांग पिओ पहुँचकर कल्पा या सांगला-छितकुल के लिए टैक्सी चाहिए हो, पूह-नाको होकर स्पीति जाना हो या स्थानीय परिवारों को शिमला व चंडीगढ़ की यात्रा करनी हो — यहाँ आपको किन्नौर के सत्यापित पीली प्लेट ड्राइवरों के सीधे नंबर मिलते हैं।",
         },
       },
@@ -5057,7 +5057,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट कमीशन",
         },
         body: {
-          en: "Inspect the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Inspect the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -5151,7 +5151,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की सामने की फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial yellow plate badge and real car front photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप पर किराया तय करें।",
         },
       },
@@ -5235,7 +5235,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "रिवालसर (त्सो पेमा) और आसपास के गाँवों के लिए सुगम लोकल टैक्सी",
         },
         body: {
-          en: "Known to Tibetan Buddhists worldwide as Tso Pema and home to ancient Hindu Rishi Lomash temples, Gurudwara Rewalsar Sahib, and the towering Guru Rinpoche statue, Rewalsar welcomes international pilgrims alongside daily commuters between Mandi, Ner Chowk, and Sarkaghat. HP Taxi Drivers gives you direct verified yellow-plate cab contacts with zero middlemen.",
+          en: "Known to Tibetan Buddhists worldwide as Tso Pema and home to ancient Hindu Rishi Lomash temples, Gurudwara Rewalsar Sahib, and the towering Guru Rinpoche statue, Rewalsar welcomes international pilgrims alongside daily commuters between Mandi, Ner Chowk, and Sarkaghat. HP Taxi Hub gives you direct verified yellow-plate cab contacts with zero middlemen.",
           hi: "प्राचीन लोमश ऋषि मंदिरों, ऐतिहासिक गुरुद्वारा साहिब और बौद्ध धर्म के पवित्र त्सो पेमा (123 फीट गुरु पद्मसंभव प्रतिमा) के कारण रिवालसर में देश-विदेश से यात्री आते हैं। साथ ही कलखर, सरकाघाट और नेरचौक के स्थानीय परिवारों को भी यहाँ से तुरंत सत्यापित पीली प्लेट टैक्सी मिल जाती है।",
         },
       },
@@ -5245,7 +5245,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और गाड़ी की असली फ़ोटो",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -5329,7 +5329,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "करसोग, चिंडी और माहूनाग क्षेत्र के लिए भरोसेमंद लोकल टैक्सी",
         },
         body: {
-          en: "Blessed with ancient Pandava-era shrines like Mamleshwar Mahadev and Kamaksha Devi alongside pine-fringed apple orchards at Chindi, Karsog sub-division relies heavily on dependable local taxis for trips to Shimla (IGMC), Sundernagar, Mandi, and Chandigarh. HP Taxi Drivers connects you directly with verified yellow-plate cab owners.",
+          en: "Blessed with ancient Pandava-era shrines like Mamleshwar Mahadev and Kamaksha Devi alongside pine-fringed apple orchards at Chindi, Karsog sub-division relies heavily on dependable local taxis for trips to Shimla (IGMC), Sundernagar, Mandi, and Chandigarh. HP Taxi Hub connects you directly with verified yellow-plate cab owners.",
           hi: "प्राचीन ममलेश्वर महादेव, कामाक्षा देवी व माहूनाग मंदिरों तथा चिंडी के सेब बागानों से सजी करसोग घाटी से शिमला, सुंदरनगर, मंडी व चंडीगढ़ जाने के लिए यहाँ सत्यापित पीली प्लेट टैक्सी ड्राइवरों के सीधे नंबर उपलब्ध हैं।",
         },
       },
@@ -5339,7 +5339,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और 0% कमीशन",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -5423,7 +5423,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "पधर और चौहार/द्रंग घाटी के परिवारों के लिए समय पर टैक्सी सुविधा",
         },
         body: {
-          en: "Serving rural panchayats across Drang and lower Chohar valley along the Mandi–Pathankot highway, Padhar connects residents swiftly toward Mandi/Ner Chowk in the east and Jogindernagar/Kangra (Tanda Medical College & Gaggal Airport) in the west. HP Taxi Drivers puts verified local yellow-plate drivers right on your phone.",
+          en: "Serving rural panchayats across Drang and lower Chohar valley along the Mandi–Pathankot highway, Padhar connects residents swiftly toward Mandi/Ner Chowk in the east and Jogindernagar/Kangra (Tanda Medical College & Gaggal Airport) in the west. HP Taxi Hub puts verified local yellow-plate drivers right on your phone.",
           hi: "मंडी–पठानकोट हाईवे पर स्थित पधर उपमंडल से एक ओर मंडी व नेरचौक मेडिकल कॉलेज और दूसरी ओर जोगिंदरनगर, बरोट व टांडा अस्पताल का सीधा संपर्क है। यहाँ आप बिना किसी बिचौलिए के अपने ही क्षेत्र के सत्यापित पीली प्लेट ड्राइवरों को सीधे कॉल कर सकते हैं।",
         },
       },
@@ -5433,7 +5433,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -5517,7 +5517,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "औट टनल से तीर्थन घाटी और बंजार तक सुगम पहाड़ी सफ़र",
         },
         body: {
-          en: "Overnight Volvo buses heading to Kullu-Manali drop Tirthan Valley travellers right at Aut Tunnel between 4:30 AM and 7:00 AM, where finding a cab on the spot can be tricky. Pre-booking a verified local yellow-plate Kullu/Banjar driver via HP Taxi Drivers ensures a warm welcome at Aut and smooth riverside driving up along the Tirthan River to Sai Ropa, Nagini, Gushaini, or Pekhri.",
+          en: "Overnight Volvo buses heading to Kullu-Manali drop Tirthan Valley travellers right at Aut Tunnel between 4:30 AM and 7:00 AM, where finding a cab on the spot can be tricky. Pre-booking a verified local yellow-plate Kullu/Banjar driver via HP Taxi Hub ensures a warm welcome at Aut and smooth riverside driving up along the Tirthan River to Sai Ropa, Nagini, Gushaini, or Pekhri.",
           hi: "दिल्ली और चंडीगढ़ से आने वाली वोल्वो बसें तीर्थन घाटी के पर्यटकों को सुबह 5 से 7 बजे के बीच औट टनल पर उतारती हैं। पहले से स्थानीय पीली प्लेट ड्राइवर से बात कर लेने पर आपको औट में गाड़ी तैयार मिलती है और आप सीधे गुशैणी, नगिनी या बंजार स्थित अपने होमस्टे पहुँचते हैं।",
         },
       },
@@ -5527,7 +5527,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and share your bus arrival time directly on WhatsApp.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and share your bus arrival time directly on WhatsApp.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे व्हाट्सएप पर अपनी बस का समय साझा करें।",
         },
       },
@@ -5621,7 +5621,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की सामने की फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -5705,7 +5705,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "नग्गर, पतलीकूहल और रायसन के लिए भरोसेमंद लोकल टैक्सी सुविधा",
         },
         body: {
-          en: "Once the ancient capital of Kullu Kingdom overlooking the Beas valley from the quiet left bank opposite Patlikuhal, Naggar attracts heritage travellers, artists, and workation guests. Because public cabs are fewer on the upper village slopes toward Rumsu and Jana Waterfall, saving verified local Kullu/Manali yellow-plate driver contacts on HP Taxi Drivers keeps every excursion effortless.",
+          en: "Once the ancient capital of Kullu Kingdom overlooking the Beas valley from the quiet left bank opposite Patlikuhal, Naggar attracts heritage travellers, artists, and workation guests. Because public cabs are fewer on the upper village slopes toward Rumsu and Jana Waterfall, saving verified local Kullu/Manali yellow-plate driver contacts on HP Taxi Hub keeps every excursion effortless.",
           hi: "ब्यास नदी के शांत लेफ़्ट-बैंक पर बसा कुल्लू रियासत की प्राचीन राजधानी नग्गर अपने 500 वर्ष पुराने काष्ठ-पत्थर महल, रोरिक गैलरी और जाना वाटरफ़ॉल के लिए प्रसिद्ध है। यहाँ के होमस्टे से मनाली, कसोल या भुंतर एयरपोर्ट जाने के लिए सीधे स्थानीय पीली प्लेट ड्राइवर को कॉल करें।",
         },
       },
@@ -5715,7 +5715,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -5799,7 +5799,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "नूरपुर, जसूर और जवाली क्षेत्र के लिए भरोसेमंद लोकल टैक्सी",
         },
         body: {
-          en: "Home to 11th-century Nurpur Fort and the unique Brij Raj Swami Temple, Nurpur (along with commercial Jassur bazaar) sits right on the Pathankot–Mandi NH-154 four-lane corridor and the Lahru shortcut to Dalhousie/Chamba. HP Taxi Drivers connects Nurpur families and travellers directly with verified local yellow-plate drivers.",
+          en: "Home to 11th-century Nurpur Fort and the unique Brij Raj Swami Temple, Nurpur (along with commercial Jassur bazaar) sits right on the Pathankot–Mandi NH-154 four-lane corridor and the Lahru shortcut to Dalhousie/Chamba. HP Taxi Hub connects Nurpur families and travellers directly with verified local yellow-plate drivers.",
           hi: "ऐतिहासिक नूरपुर किले और बृजराज स्वामी मंदिर के लिए प्रसिद्ध नूरपुर व जसूर पठानकोट–मंडी हाईवे का प्रमुख केंद्र है और यहीं लाहड़ू से डलहौज़ी-चंबा का सीधा मार्ग भी जाता है। यहाँ से आप बिना किसी एजेंट कमीशन के सीधे सत्यापित पीली प्लेट ड्राइवर बुक कर सकते हैं।",
         },
       },
@@ -5809,7 +5809,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य बिचौलिए",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -5893,7 +5893,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "देहरा गोपीपुर, परागपुर-गरली और ढलियारा में सुगम लोकल टैक्सी",
         },
         body: {
-          en: "Lying on the banks of the Beas River along the Chandigarh–Una–Dharamshala highway, Dehra Gopipur sits within 10–25 minutes of Baglamukhi Bankhandi, Jwalamukhi, and Chintpurni, as well as heritage cobble-street villages Pragpur and Garli. HP Taxi Drivers gives local households, university visitors, and pilgrims instant direct driver contacts.",
+          en: "Lying on the banks of the Beas River along the Chandigarh–Una–Dharamshala highway, Dehra Gopipur sits within 10–25 minutes of Baglamukhi Bankhandi, Jwalamukhi, and Chintpurni, as well as heritage cobble-street villages Pragpur and Garli. HP Taxi Hub gives local households, university visitors, and pilgrims instant direct driver contacts.",
           hi: "ब्यास नदी के किनारे बसे देहरा गोपीपुर से माँ बगलामुखी, ज्वाला जी और चिंतपूर्णी मात्र 10 से 25 मिनट की दूरी पर हैं, और पास ही ऐतिहासिक परागपुर-गरली गाँव भी स्थित हैं। यहाँ से अंब स्टेशन, टांडा अस्पताल व चंडीगढ़ जाने के लिए सीधे पीली प्लेट ड्राइवर बुक करें।",
         },
       },
@@ -5903,7 +5903,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -5987,7 +5987,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "नगरोटा बगवां और टांडा मेडिकल कॉलेज में भरोसेमंद 24/7 टैक्सी सेवा",
         },
         body: {
-          en: "Serving Kangra's biggest healthcare and education hub—RPGMC Tanda Medical College alongside Rajiv Gandhi Govt. Engineering College—Nagrota Bagwan sits centrally between Kangra (10 km), Chamunda Devi (8 km), Dharamshala (20 km), and Palampur (22 km). HP Taxi Drivers gives patient families, doctors, students, and residents direct verified cab contacts round the clock.",
+          en: "Serving Kangra's biggest healthcare and education hub—RPGMC Tanda Medical College alongside Rajiv Gandhi Govt. Engineering College—Nagrota Bagwan sits centrally between Kangra (10 km), Chamunda Devi (8 km), Dharamshala (20 km), and Palampur (22 km). HP Taxi Hub gives patient families, doctors, students, and residents direct verified cab contacts round the clock.",
           hi: "उत्तरी हिमाचल के सबसे बड़े अस्पताल टांडा मेडिकल कॉलेज और इंजीनियरिंग व फ़ार्मेसी कॉलेजों का केंद्र नगरोटा बगवां कांगड़ा, धर्मशाला और पालमपुर के ठीक बीच स्थित है। यहाँ मरीजों के परिजनों, छात्रों और स्थानीय निवासियों को किसी भी समय सत्यापित पीली प्लेट टैक्सी का सीधा नंबर मिल जाता है।",
         },
       },
@@ -5997,7 +5997,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और 0% कमीशन",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "ड्राइवर प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6081,7 +6081,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "शाहपुर, रैत और द्रम्मण के परिवारों व छात्रों के लिए सीधी टैक्सी",
         },
         body: {
-          en: "Positioned along the scenic Dhauladhar foothills on NH-154 right before Rait and Gaggal Airport, Shahpur serves Central University students, defence families, and commuters heading to Dharamshala, Pathankot, Sihunta-Chuari, and Tanda Hospital. HP Taxi Drivers connects you directly with verified local yellow-plate operators.",
+          en: "Positioned along the scenic Dhauladhar foothills on NH-154 right before Rait and Gaggal Airport, Shahpur serves Central University students, defence families, and commuters heading to Dharamshala, Pathankot, Sihunta-Chuari, and Tanda Hospital. HP Taxi Hub connects you directly with verified local yellow-plate operators.",
           hi: "धौलाधार पर्वतों की तलहटी में बसे शाहपुर, रैत और द्रम्मण से गग्गल एयरपोर्ट व धर्मशाला बेहद नज़दीक हैं। यहाँ के परिवारों, छात्रों और यात्रियों को पठानकोट स्टेशन, टांडा अस्पताल या चंडीगढ़ जाने के लिए सीधे सत्यापित पीली प्लेट ड्राइवर मिल जाते हैं।",
         },
       },
@@ -6091,7 +6091,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6185,7 +6185,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6279,7 +6279,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6363,7 +6363,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "तीसा (भंजराड़ू) और चुराह घाटी के परिवारों व यात्रियों के लिए सीधी टैक्सी",
         },
         body: {
-          en: "Serving the vast apple-growing and cedar-clad villages of Churah sub-division north of Chamba—and welcoming summer adventure travellers heading past Bairagarh and Satrundi over snow-walled 14,500-foot Sach Pass into Pangi Valley—Tissa (Bhanjraru) demands genuine local mountain driving mastery. HP Taxi Drivers connects you directly with verified yellow-plate operators.",
+          en: "Serving the vast apple-growing and cedar-clad villages of Churah sub-division north of Chamba—and welcoming summer adventure travellers heading past Bairagarh and Satrundi over snow-walled 14,500-foot Sach Pass into Pangi Valley—Tissa (Bhanjraru) demands genuine local mountain driving mastery. HP Taxi Hub connects you directly with verified yellow-plate operators.",
           hi: "चंबा के उत्तर में बसी विशाल चुराह घाटी के मुख्यालय तीसा (भंजराड़ू) से एक ओर स्थानीय परिवार चंबा, पठानकोट व टांडा अस्पताल की यात्रा करते हैं, तो दूसरी ओर गर्मियों में पर्यटक बैरागढ़ होकर 14,500 फीट ऊँचे साच पास व पांगी घाटी जाते हैं। इन ऊँचे पहाड़ी रास्तों के लिए स्थानीय पीली प्लेट ड्राइवर सबसे भरोसेमंद होते हैं।",
         },
       },
@@ -6373,7 +6373,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6457,7 +6457,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "नादौन और आसपास के गाँवों के लिए समय पर भरोसेमंद टैक्सी",
         },
         body: {
-          en: "Situated on the scenic Beas riverbank where highways from Hamirpur, Jwalamukhi (Kangra), and Amb/Una converge, Nadaun sees busy daily travel for Vande Bharat trains at Amb Andaura, pilgrimage to Jwala Ji and Gurudwara Nadaun Sahib, and trips to Chandigarh and Delhi. HP Taxi Drivers connects you directly with verified local yellow-plate operators.",
+          en: "Situated on the scenic Beas riverbank where highways from Hamirpur, Jwalamukhi (Kangra), and Amb/Una converge, Nadaun sees busy daily travel for Vande Bharat trains at Amb Andaura, pilgrimage to Jwala Ji and Gurudwara Nadaun Sahib, and trips to Chandigarh and Delhi. HP Taxi Hub connects you directly with verified local yellow-plate operators.",
           hi: "ब्यास नदी के किनारे बसे नादौन में हमीरपुर, ज्वालामुखी और अंब-ऊना की मुख्य सड़कें मिलती हैं। अंब अंदौरा से वंदे भारत ट्रेन पकड़ने, ज्वाला जी दर्शन करने या चंडीगढ़ व दिल्ली जाने के लिए यहाँ आपको सीधे स्थानीय पीली प्लेट ड्राइवरों के नंबर मिलते हैं।",
         },
       },
@@ -6467,7 +6467,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6551,7 +6551,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "बड़सर, मैहरे और बिझड़ी के परिवारों के लिए हर समय उपलब्ध टैक्सी",
         },
         body: {
-          en: "Centered around bustling Mehre market on the Hamirpur–Una highway, Barsar sub-division serves both local families commuting to Una railway station, AIIMS Bilaspur, and Chandigarh as well as pilgrims ascending to Baba Balak Nath Deotsidh. HP Taxi Drivers connects you directly with verified local yellow-plate drivers in seconds.",
+          en: "Centered around bustling Mehre market on the Hamirpur–Una highway, Barsar sub-division serves both local families commuting to Una railway station, AIIMS Bilaspur, and Chandigarh as well as pilgrims ascending to Baba Balak Nath Deotsidh. HP Taxi Hub connects you directly with verified local yellow-plate drivers in seconds.",
           hi: "हमीरपुर–ऊना मुख्य मार्ग पर स्थित बड़सर (मैहरे) उपमंडल से दियोटसिद्ध बाबा बालक नाथ मात्र 14 किमी दूर है और यहीं से ऊना स्टेशन, एम्स बिलासपुर व चंडीगढ़ का सीधा संपर्क है। यहाँ आप बिना किसी एजेंट के अपने इलाके के सत्यापित पीली प्लेट ड्राइवरों को सीधे कॉल कर सकते हैं।",
         },
       },
@@ -6561,7 +6561,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल नंबर प्लेट और 0% कमीशन",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6645,7 +6645,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "घुमारवीं, भराड़ी और झंडूता क्षेत्र में हर समय भरोसेमंद टैक्सी",
         },
         body: {
-          en: "Linking Bilaspur with Hamirpur (via Bhota), Sarkaghat (via Kuthera/Jahu), and Shahtalai/Jhandutta—and sitting minutes from the Kiratpur–Nerchowk four-lane expressway—Ghumarwin enjoys rapid travel to both AIIMS Bilaspur and Chandigarh. HP Taxi Drivers gives Ghumarwin families direct phone & WhatsApp contacts of verified local yellow-plate drivers.",
+          en: "Linking Bilaspur with Hamirpur (via Bhota), Sarkaghat (via Kuthera/Jahu), and Shahtalai/Jhandutta—and sitting minutes from the Kiratpur–Nerchowk four-lane expressway—Ghumarwin enjoys rapid travel to both AIIMS Bilaspur and Chandigarh. HP Taxi Hub gives Ghumarwin families direct phone & WhatsApp contacts of verified local yellow-plate drivers.",
           hi: "बिलासपुर ज़िले के प्रमुख व्यापारिक शहर घुमारवीं से हमीरपुर, सरकाघाट (जाहू), झंडूता और शाहतलाई की सड़कें जुड़ी हैं तथा फोरलेन बनने से एम्स बिलासपुर व चंडीगढ़ पहुँचना बेहद तेज़ हो गया है। यहाँ से आप बिना किसी बिचौलिए के सीधे अपने क्षेत्र के सत्यापित पीली प्लेट ड्राइवर बुक कर सकते हैं।",
         },
       },
@@ -6655,7 +6655,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6739,7 +6739,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "अंब अंदौरा रेलवे स्टेशन से पूरे कांगड़ा, ऊना व हमीरपुर के लिए सीधी टैक्सी",
         },
         body: {
-          en: "Since the launch of the New Delhi–Amb Andaura Vande Bharat Express alongside Himachal Express and Jan Shatabdi services, Amb has become the single most convenient train gateway for Shaktipeeth pilgrims (Chintpurni, Baglamukhi, Jwala Ji, Kangra) and tourists bound for Dharamshala, McLeod Ganj, Palampur, and Bir Billing. Pre-booking a verified yellow-plate local driver on HP Taxi Drivers guarantees zero waiting at the platform.",
+          en: "Since the launch of the New Delhi–Amb Andaura Vande Bharat Express alongside Himachal Express and Jan Shatabdi services, Amb has become the single most convenient train gateway for Shaktipeeth pilgrims (Chintpurni, Baglamukhi, Jwala Ji, Kangra) and tourists bound for Dharamshala, McLeod Ganj, Palampur, and Bir Billing. Pre-booking a verified yellow-plate local driver on HP Taxi Hub guarantees zero waiting at the platform.",
           hi: "नई दिल्ली–अंब अंदौरा वंदे भारत एक्सप्रेस शुरू होने के बाद अंब स्टेशन माता चिंतपूर्णी, बगलामुखी, ज्वाला जी तथा धर्मशाला, मैक्लोडगंज और हमीरपुर जाने वाले यात्रियों का सबसे प्रमुख रेल द्वार बन चुका है। पहले से स्थानीय सत्यापित पीली प्लेट ड्राइवर बुक कर लेने पर ट्रेन उतरते ही आपकी गाड़ी स्टेशन के बाहर तैयार मिलती है।",
         },
       },
@@ -6749,7 +6749,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6833,7 +6833,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गगरेट, मुबारकपुर और दौलतपुर चौक में भरोसेमंद लोकल टैक्सी सुविधा",
         },
         body: {
-          en: "Sitting right across Mangarh barrier from Hoshiarpur and joined closely with Mubarakpur highway crossroads and Daulatpur Chowk railway station (final terminus of the Delhi–Himachal Express), Gagret serves rail commuters, industrial visitors, and Doaba/Punjab pilgrims entering Himachal. HP Taxi Drivers gives you direct verified yellow-plate cab contacts with zero middlemen.",
+          en: "Sitting right across Mangarh barrier from Hoshiarpur and joined closely with Mubarakpur highway crossroads and Daulatpur Chowk railway station (final terminus of the Delhi–Himachal Express), Gagret serves rail commuters, industrial visitors, and Doaba/Punjab pilgrims entering Himachal. HP Taxi Hub gives you direct verified yellow-plate cab contacts with zero middlemen.",
           hi: "होशियारपुर सीमा से सटे गगरेट, मुबारकपुर चौक और दौलतपुर चौक रेलवे स्टेशन (हिमाचल एक्सप्रेस का अंतिम स्टेशन) से रोज़ाना यात्री चिंतपूर्णी, कांगड़ा, धर्मशाला, जालंधर और चंडीगढ़ की यात्रा करते हैं। यहाँ से आप बिना किसी एजेंट कमीशन के सीधे स्थानीय पीली प्लेट ड्राइवर बुक कर सकते हैं।",
         },
       },
@@ -6843,7 +6843,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -6927,7 +6927,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "अर्की, कुनिहार और दाड़लाघाट के परिवारों के लिए भरोसेमंद लोकल टैक्सी",
         },
         body: {
-          en: "Known for Baghal princely heritage at Arki Fort, sacred Luturu Mahadev cave shrine, and the busy Shalaghat–Darlaghat corridor on the Shimla–Bilaspur highway, Arki sub-division enjoys quick routes to Shimla (42 km), Solan, AIIMS Bilaspur, and Chandigarh. HP Taxi Drivers connects local residents and visitors straight with verified yellow-plate cab owners.",
+          en: "Known for Baghal princely heritage at Arki Fort, sacred Luturu Mahadev cave shrine, and the busy Shalaghat–Darlaghat corridor on the Shimla–Bilaspur highway, Arki sub-division enjoys quick routes to Shimla (42 km), Solan, AIIMS Bilaspur, and Chandigarh. HP Taxi Hub connects local residents and visitors straight with verified yellow-plate cab owners.",
           hi: "बाघल रियासत के ऐतिहासिक अर्की किले, पवित्र लुटरू महादेव मंदिर तथा शिमला–बिलासपुर मार्ग पर स्थित शालाघाट व दाड़लाघाट के निवासियों के लिए यहाँ शिमला, एम्स बिलासपुर, सोलन और चंडीगढ़ जाने हेतु सत्यापित पीली प्लेट टैक्सी ड्राइवरों के सीधे नंबर उपलब्ध हैं।",
         },
       },
@@ -6937,7 +6937,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -7021,7 +7021,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "राजगढ़, बड़ू साहिब और नोहराधार (चूड़धार) के लिए भरोसेमंद टैक्सी",
         },
         body: {
-          en: "Celebrated as the Peach Bowl of India in upper Sirmaur just 40 km from Solan, Rajgarh is the main gateway for parents and devotees visiting Akal Academy & Eternal University at Baru Sahib, trekkers climbing sacred Churdhar Peak from Nohradhar, and offbeat travellers exploring Habban Valley. HP Taxi Drivers gives you direct verified yellow-plate cab contacts without middlemen.",
+          en: "Celebrated as the Peach Bowl of India in upper Sirmaur just 40 km from Solan, Rajgarh is the main gateway for parents and devotees visiting Akal Academy & Eternal University at Baru Sahib, trekkers climbing sacred Churdhar Peak from Nohradhar, and offbeat travellers exploring Habban Valley. HP Taxi Hub gives you direct verified yellow-plate cab contacts without middlemen.",
           hi: "आड़ू के बागानों (पीच वैली) के लिए प्रसिद्ध सिरमौर का राजगढ़ उपमंडल सोलन से मात्र 40 किमी दूर है। गुरुद्वारा बड़ू साहिब (इटरनल यूनिवर्सिटी), पवित्र चूड़धार यात्रा के बेस नोहराधार और हाब्बन वैली जाने के लिए यहाँ से सीधे स्थानीय पीली प्लेट ड्राइवर बुक करें।",
         },
       },
@@ -7031,7 +7031,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट शुल्क",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -7115,7 +7115,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "केलांग, जिस्पा और उदयपुर मार्ग पर अनुभवी स्थानीय ड्राइवर का भरोसा",
         },
         body: {
-          en: "Overlooking the lush Bhaga valley above the Tandi confluence of Chandra and Bhaga rivers, Keylong is the administrative heart of Lahaul & Spiti where highways branch north toward Jispa, Shinkula (Zanskar), and Baralacha La (Ladakh), west to sacred Trilokinath and Udaipur, east in summer toward Chandratal/Kaza, and south via Atal Tunnel to Manali. HP Taxi Drivers connects you directly with verified yellow-plate mountain operators.",
+          en: "Overlooking the lush Bhaga valley above the Tandi confluence of Chandra and Bhaga rivers, Keylong is the administrative heart of Lahaul & Spiti where highways branch north toward Jispa, Shinkula (Zanskar), and Baralacha La (Ladakh), west to sacred Trilokinath and Udaipur, east in summer toward Chandratal/Kaza, and south via Atal Tunnel to Manali. HP Taxi Hub connects you directly with verified yellow-plate mountain operators.",
           hi: "भागा घाटी में तांदी संगम के ऊपर बसा केलांग लाहौल-स्पीति का मुख्य केंद्र है, जहाँ से एक मार्ग जिस्पा, शिंकुला (ज़ांस्कर) व बारालाचा (लद्दाख) जाता है, दूसरा त्रिलोकीनाथ-उदयपुर और तीसरा अटल टनल होकर मनाली पहुँचता है। इन उच्च हिमालयी मार्गों पर स्थानीय पीली प्लेट ड्राइवर सबसे सुरक्षित यात्रा कराते हैं।",
         },
       },
@@ -7125,7 +7125,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "सत्यापित पीली कमर्शियल प्लेट और शून्य एजेंट कमीशन",
         },
         body: {
-          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Drivers and call or WhatsApp directly.",
+          en: "Check the driver's verified commercial plate badge and front car photo on HP Taxi Hub and call or WhatsApp directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की असली सामने की तस्वीर देखकर सीधे कॉल या व्हाट्सएप करें।",
         },
       },
@@ -7219,7 +7219,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "गाड़ी की असली सामने की फ़ोटो और पीली कमर्शियल प्लेट जांचें",
         },
         body: {
-          en: "Review each driver's verified commercial plate badge and front car photo on HP Taxi Drivers and coordinate your Spiti trip directly.",
+          en: "Review each driver's verified commercial plate badge and front car photo on HP Taxi Hub and coordinate your Spiti trip directly.",
           hi: "प्रोफ़ाइल पर पीली नंबर प्लेट और गाड़ी की सामने की तस्वीर देखकर सीधे फ़ोन या व्हाट्सएप पर अपनी स्पीति यात्रा तय करें।",
         },
       },

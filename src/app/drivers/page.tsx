@@ -169,23 +169,23 @@ function DriversListContent() {
   const contextualWhatsappText = useMemo(() => {
     if (corridorFilter === "hospital") {
       return isHi
-        ? "नमस्ते, मुझे आपका नंबर hptaxidriver.com से मिला — मुझे PGI / AIIMS / अस्पताल यात्रा के लिए गाड़ी चाहिए। क्या आप उपलब्ध हैं?"
-        : "Hello, I found your taxi contact on hptaxidriver.com — I need a cab for a PGI / AIIMS / Hospital trip. Are you available?";
+        ? "नमस्ते, मुझे आपका नंबर hptaxihub.com से मिला — मुझे PGI / AIIMS / अस्पताल यात्रा के लिए गाड़ी चाहिए। क्या आप उपलब्ध हैं?"
+        : "Hello, I found your taxi contact on hptaxihub.com — I need a cab for a PGI / AIIMS / Hospital trip. Are you available?";
     }
     if (corridorFilter === "airport") {
       return isHi
-        ? "नमस्ते, मुझे आपका नंबर hptaxidriver.com से मिला — मुझे एयरपोर्ट / रेलवे स्टेशन पिकअप या ड्रॉप के लिए गाड़ी चाहिए।"
-        : "Hello, I found your taxi contact on hptaxidriver.com — I need a cab for an Airport / Railway Station pickup or drop.";
+        ? "नमस्ते, मुझे आपका नंबर hptaxihub.com से मिला — मुझे एयरपोर्ट / रेलवे स्टेशन पिकअप या ड्रॉप के लिए गाड़ी चाहिए।"
+        : "Hello, I found your taxi contact on hptaxihub.com — I need a cab for an Airport / Railway Station pickup or drop.";
     }
     if (corridorFilter === "suv_7") {
       return isHi
-        ? "नमस्ते, मुझे आपका नंबर hptaxidriver.com से मिला — हमें परिवार व सामान के लिए 6–7 सीटर बड़ी गाड़ी चाहिए।"
-        : "Hello, I found your taxi contact on hptaxidriver.com — we need a 6–7 Seater SUV/MUV for family travel.";
+        ? "नमस्ते, मुझे आपका नंबर hptaxihub.com से मिला — हमें परिवार व सामान के लिए 6–7 सीटर बड़ी गाड़ी चाहिए।"
+        : "Hello, I found your taxi contact on hptaxihub.com — we need a 6–7 Seater SUV/MUV for family travel.";
     }
     if (corridorFilter === "sedan_4") {
       return isHi
-        ? "नमस्ते, मुझे आपका नंबर hptaxidriver.com से मिला — मुझे 4-सीटर सेडान टैक्सी की जानकारी चाहिए।"
-        : "Hello, I found your taxi contact on hptaxidriver.com — I would like to inquire about a 4-Seater Sedan cab.";
+        ? "नमस्ते, मुझे आपका नंबर hptaxihub.com से मिला — मुझे 4-सीटर सेडान टैक्सी की जानकारी चाहिए।"
+        : "Hello, I found your taxi contact on hptaxihub.com — I would like to inquire about a 4-Seater Sedan cab.";
     }
     return t.topDrivers.whatsappPrefill;
   }, [corridorFilter, isHi, t.topDrivers.whatsappPrefill]);

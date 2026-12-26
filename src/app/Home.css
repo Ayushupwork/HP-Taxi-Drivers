@@ -475,18 +475,21 @@
   }
 }
 
-/* Metrics Dock Anchored cleanly at Base of Hero */
+/* Metrics Dock Anchored cleanly at Base of Hero — Full-Width Edge-to-Edge Navy */
 .hero-dock-wrap {
   position: relative;
   z-index: 6;
-  background-color: #0f172a;
+  width: 100%;
   max-width: 100%;
-  padding-top: 22px;
-  padding-bottom: 24px;
+  background-color: #0f172a;
+  margin: 0;
+  padding: 22px 24px 24px;
+  box-sizing: border-box;
 }
 
 .hero-metrics-dock {
   max-width: 1000px;
+  width: 100%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -898,47 +901,50 @@
 
 .drivers-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   align-items: stretch;
 }
 
 .driver-booking-card {
   background-color: #ffffff;
-  border-radius: 22px;
+  border-radius: 18px;
   border: 1px solid rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   height: 100%;
-  box-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.12),
-    0 2px 8px rgba(15, 23, 42, 0.04);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s ease, border-color 0.32s ease;
+  min-width: 0;
+  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
 .driver-booking-card:hover {
-  transform: translateY(-7px);
+  transform: translateY(-5px);
   border-color: #facc15;
-  box-shadow: 0 26px 50px -14px rgba(15, 23, 42, 0.2),
+  box-shadow: 0 22px 42px -14px rgba(15, 23, 42, 0.2),
     0 6px 16px -4px rgba(234, 179, 8, 0.15);
 }
 
-/* Rounded Inset Top Photo Header with Locked Aspect Ratio */
+/* Rounded Inset Top Photo Header with Strictly Locked Uniform Height */
 .driver-mobile-header,
 .driver-mobile-loc-bar {
   display: none;
 }
 
 .driver-photo-frame-wrap {
-  padding: 12px 12px 0;
+  padding: 9px 9px 0;
   flex-shrink: 0;
 }
 
 .driver-photo-aspect {
   position: relative;
   width: 100%;
-  height: 268px;
-  border-radius: 16px;
+  height: 170px;
+  min-height: 170px;
+  max-height: 170px;
+  border-radius: 13px;
   overflow: hidden;
   background-color: #fef9c3;
 }
@@ -971,69 +977,71 @@
 
 .driver-floating-verified {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #15803d;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+}
+
+.driver-floating-avail {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   gap: 5px;
-  background-color: rgba(255, 255, 255, 0.96);
-  color: #15803d;
-  font-size: 0.73rem;
-  font-weight: 800;
-  line-height: 1;
-  padding: 5px 11px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-}
-
-.driver-floating-avail {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 6px;
   background-color: rgba(15, 23, 42, 0.88);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.67rem;
   font-weight: 600;
   line-height: 1;
-  padding: 5px 11px;
+  padding: 4px 8px;
   border-radius: 999px;
 }
 
 .avail-live-pulse {
-  width: 7px;
-  height: 7px;
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 50%;
   background-color: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28);
+  box-shadow: 0 0 0 2.5px rgba(34, 197, 94, 0.28);
 }
 
-/* Uniform Card Body */
+/* Compact Uniform Card Body */
 .driver-booking-body {
-  padding: 18px 20px 20px;
+  padding: 13px 13px 14px;
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
 }
 
 .driver-name-block {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+  min-width: 0;
 }
 
 .driver-booking-name {
-  font-size: 1.24rem;
+  font-size: 1.04rem;
   font-weight: 800;
   color: #0f172a;
   line-height: 1.25;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1042,8 +1050,8 @@
 .driver-booking-city {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.88rem;
+  gap: 4px;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #64748b;
   white-space: nowrap;
@@ -1054,15 +1062,17 @@
 .driver-booking-city svg {
   color: #ca8a04;
   flex-shrink: 0;
+  width: 13px;
+  height: 13px;
 }
 
 /* 3 Sleek Full-Width Single-Line Horizontal Rows */
 .driver-specs-list {
   background-color: #fffdf5;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 2px 13px;
-  margin-bottom: 18px;
+  border-radius: 10px;
+  padding: 2px 10px;
+  margin-bottom: 12px;
   display: flex;
   flex-direction: column;
 }
@@ -1071,8 +1081,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  height: 38px;
+  gap: 8px;
+  height: 31px;
 }
 
 .driver-spec-line + .driver-spec-line {
@@ -1082,8 +1092,8 @@
 .driver-spec-key {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.82rem;
+  gap: 5px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #64748b;
   white-space: nowrap;
@@ -1093,10 +1103,12 @@
 .driver-spec-key svg {
   color: #ca8a04;
   flex-shrink: 0;
+  width: 13px;
+  height: 13px;
 }
 
 .driver-spec-value {
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #0f172a;
   white-space: nowrap;
@@ -1106,18 +1118,18 @@
   min-width: 0;
 }
 
-/* Card Footer: 3 High-Craft Action Buttons */
+/* Card Footer: 3 Compact Action Buttons */
 .driver-booking-footer {
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .driver-primary-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 7px;
 }
 
 .btn-driver-call {
@@ -1125,18 +1137,27 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 7px;
+  gap: 5px;
   background-color: #0f172a;
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.79rem;
   line-height: 1.1;
-  padding: 11px 14px;
-  border-radius: 12px;
+  padding: 8.5px 8px;
+  border-radius: 9px;
   border: 1.5px solid #0f172a;
-  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.28);
+  white-space: nowrap;
+  box-shadow: 0 5px 12px -4px rgba(15, 23, 42, 0.28);
   transition: background-color 0.2s ease, transform 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.btn-driver-call svg,
+.btn-driver-whatsapp svg,
+.btn-driver-details svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex-shrink: 0;
 }
 
 .btn-call-phone-icon {
@@ -1147,8 +1168,8 @@
 .btn-driver-call:hover {
   background-color: #1e293b;
   border-color: #1e293b;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px -4px rgba(15, 23, 42, 0.36);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.36);
 }
 
 .btn-driver-whatsapp {
@@ -1156,24 +1177,25 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 7px;
+  gap: 5px;
   background-color: #16a34a;
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.79rem;
   line-height: 1.1;
-  padding: 11px 14px;
-  border-radius: 12px;
+  padding: 8.5px 8px;
+  border-radius: 9px;
   border: 1.5px solid #15803d;
-  box-shadow: 0 6px 16px -4px rgba(22, 163, 74, 0.3);
+  white-space: nowrap;
+  box-shadow: 0 5px 12px -4px rgba(22, 163, 74, 0.3);
   transition: background-color 0.2s ease, transform 0.2s ease,
     box-shadow 0.2s ease;
 }
 
 .btn-driver-whatsapp:hover {
   background-color: #15803d;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px -4px rgba(22, 163, 74, 0.38);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 16px -4px rgba(22, 163, 74, 0.38);
 }
 
 .btn-driver-details {
@@ -1181,16 +1203,17 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 7px;
+  gap: 5px;
   width: 100%;
   background-color: #fef9c3;
   color: #854d0e;
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   line-height: 1.1;
-  padding: 10px 14px;
-  border-radius: 12px;
+  padding: 8px 10px;
+  border-radius: 9px;
   border: 1.5px solid #facc15;
+  white-space: nowrap;
   transition: background-color 0.22s ease, color 0.22s ease,
     border-color 0.22s ease, transform 0.22s ease;
 }
@@ -1224,7 +1247,7 @@
 }
 
 /* =========================================================
-   3B. WHY JOIN HP TAXI DRIVERS SECTION (3 WHITE CARDS)
+   3B. WHY JOIN HP TAXI HUB SECTION (3 WHITE CARDS)
    ========================================================= */
 .why-join-section {
   background-color: #f8fafc;
@@ -1998,6 +2021,12 @@
 /* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
+@media (max-width: 1060px) {
+  .drivers-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .about-split-top {
     grid-template-columns: 1fr;
@@ -2007,7 +2036,7 @@
   .about-cards-grid,
   .drivers-cards-grid,
   .why-join-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .why-join-card:last-child:nth-child(odd) {
@@ -2564,8 +2593,7 @@
   }
 
   .hero-dock-wrap {
-    padding-top: 12px;
-    padding-bottom: 13px;
+    padding: 12px 12px 13px;
   }
 
   .hero-metrics-dock {
@@ -2804,7 +2832,7 @@
     font-size: 12px;
   }
 
-  /* 3B. WHY JOIN HP TAXI DRIVERS SECTION (<= 500px) */
+  /* 3B. WHY JOIN HP TAXI HUB SECTION (<= 500px) */
   .why-join-section {
     padding: 28px 0 24px;
   }
@@ -3161,74 +3189,80 @@
 
 
 /* =========================================================
-   2B. HOMEPAGE "TODAY'S RETURNING DAILY CABS" HORIZONTAL STRIP
+   2B. HOMEPAGE "TODAY'S RETURNING DAILY CABS" COMPACT 4x2 STRIP
    ========================================================= */
 .home-daily-cabs-strip {
   background-color: #0f172a;
   border-top: 2px solid #facc15;
   border-bottom: 2px solid #facc15;
-  padding: 36px 0 40px;
+  padding: 48px 0 48px;
 }
 
 .home-dc-header {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .home-dc-title-group {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 5px;
 }
 
 .home-dc-live-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   background-color: rgba(34, 197, 94, 0.16);
   border: 1px solid rgba(74, 222, 128, 0.48);
   color: #86efac;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 800;
   line-height: 1.1;
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
 }
 
 .home-dc-live-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background-color: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  box-shadow: 0 0 0 2.5px rgba(34, 197, 94, 0.25);
   flex-shrink: 0;
 }
 
 .home-dc-title-group h2 {
-  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  font-size: clamp(1.22rem, 2vw, 1.52rem);
   font-weight: 900;
   color: #ffffff;
   margin: 0;
-  line-height: 1.22;
+  line-height: 1.2;
+}
+
+.home-dc-bottom-cta-wrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
 }
 
 .home-dc-view-all {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   background-color: #facc15;
   color: #0f172a;
   border: 1.5px solid #facc15;
-  font-size: 0.88rem;
+  font-size: 0.83rem;
   font-weight: 900;
   line-height: 1.1;
-  padding: 11px 18px;
+  padding: 9px 18px;
   border-radius: 999px;
   white-space: nowrap;
   transition: transform 0.18s ease, background-color 0.18s ease;
@@ -3241,23 +3275,24 @@
 
 .home-dc-cards-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .home-dc-mini-card {
   background-color: rgba(30, 41, 59, 0.88);
   border: 1.5px solid rgba(148, 163, 184, 0.24);
-  border-radius: 16px;
-  padding: 16px 18px;
+  border-radius: 13px;
+  padding: 11px 12px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 7px;
   transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .home-dc-mini-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: #facc15;
   background-color: rgba(30, 41, 59, 1);
 }
@@ -3265,72 +3300,85 @@
 .home-dc-route-line {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.05rem;
+  gap: 6px;
+  font-size: 0.88rem;
   font-weight: 900;
   color: #ffffff;
-  line-height: 1.25;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.home-dc-route-line strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .home-dc-route-line svg {
   color: #facc15;
   flex-shrink: 0;
+  width: 13px;
+  height: 13px;
 }
 
 .home-dc-meta-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 5px;
 }
 
 .home-dc-seats-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   background-color: #dcfce7;
   color: #14532d;
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 900;
-  padding: 4px 9px;
+  padding: 3px 7px;
   border-radius: 999px;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .home-dc-date-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   background-color: rgba(15, 23, 42, 0.75);
   border: 1px solid rgba(148, 163, 184, 0.22);
   color: #cbd5e1;
-  font-size: 0.74rem;
+  font-size: 0.67rem;
   font-weight: 700;
-  padding: 4px 8px;
+  padding: 3px 6px;
   border-radius: 999px;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .home-dc-vehicle-line {
   margin-top: auto;
-  padding-top: 9px;
+  padding-top: 7px;
   border-top: 1px dashed rgba(148, 163, 184, 0.2);
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
+  gap: 6px;
+  font-size: 0.72rem;
+  min-width: 0;
 }
 
 .home-dc-plate-tag {
   background-color: #facc15;
   color: #0f172a;
   font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.73rem;
+  font-size: 0.65rem;
   font-weight: 900;
-  padding: 2.5px 7px;
-  border-radius: 5px;
+  padding: 2px 5px;
+  border-radius: 4px;
   line-height: 1.1;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .home-dc-car-name {
@@ -3339,6 +3387,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .home-dc-book-arrow {
@@ -3346,25 +3395,42 @@
   color: #facc15;
   font-weight: 800;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1060px) {
+  .home-dc-cards-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .home-dc-cards-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 500px) {
   .home-daily-cabs-strip {
-    padding: 20px 0 22px;
+    padding: 36px 0 36px;
   }
 
   .home-dc-header {
-    margin-bottom: 12px;
-    gap: 10px;
+    margin-bottom: 11px;
+    gap: 8px;
   }
 
   .home-dc-live-pill {
-    font-size: 10.5px;
-    padding: 4px 9px;
+    font-size: 10px;
+    padding: 3.5px 9px;
   }
 
   .home-dc-title-group h2 {
-    font-size: 17.5px;
+    font-size: 16.5px;
+  }
+
+  .home-dc-bottom-cta-wrap {
+    margin-top: 22px;
   }
 
   .home-dc-view-all {
@@ -3375,16 +3441,16 @@
 
   .home-dc-cards-row {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 9px;
   }
 
   .home-dc-mini-card {
-    padding: 12px 13px;
-    border-radius: 13px;
-    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    gap: 6px;
   }
 
   .home-dc-route-line {
-    font-size: 14.5px;
+    font-size: 13.5px;
   }
 }

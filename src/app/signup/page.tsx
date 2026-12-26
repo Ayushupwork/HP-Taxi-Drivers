@@ -167,7 +167,7 @@ function SignupFormContent() {
           </h1>
           <p className="driver-auth-subtitle">
             {isHi
-              ? "hptaxidriver.com पर अपनी पीली प्लेट टैक्सी जोड़ने और डैशबोर्ड से प्रोफ़ाइल मैनेज करने के लिए साइन अप करें।"
+              ? "hptaxihub.com पर अपनी पीली प्लेट टैक्सी जोड़ने और डैशबोर्ड से प्रोफ़ाइल मैनेज करने के लिए साइन अप करें।"
               : "Create your account to register your yellow-plate taxi and manage your photos & phone numbers anytime."}
           </p>
         </div>

@@ -510,7 +510,7 @@ export default function HomePage() {
         </div>
 
         {/* Metrics Dock Below the Mountain Road */}
-        <div className="container hero-dock-wrap">
+        <div className="hero-dock-wrap">
           <div className="hero-metrics-dock">
             {t.hero.stats.map((stat) => (
               <div key={stat.value} className="hero-metric-item">
@@ -618,19 +618,10 @@ export default function HomePage() {
                     : "Today's Returning Daily Cabs"}
                 </h2>
               </div>
-
-              <Link href="/daily-cabs" className="home-dc-view-all">
-                <span>
-                  {lang === "hi"
-                    ? `सभी डेली कैब्स देखें (${liveDailyCabs.length})`
-                    : `View All Daily Cabs (${liveDailyCabs.length})`}
-                </span>
-                <ArrowRight size={16} />
-              </Link>
             </div>
 
             <div className="home-dc-cards-row">
-              {liveDailyCabs.slice(0, 4).map((cab) => {
+              {liveDailyCabs.slice(0, 8).map((cab) => {
                 const total = Math.max(1, Number(cab.total_seats) || 4);
                 const booked = Math.max(0, Number(cab.booked_seats) || 0);
                 const emptySeats = Math.max(1, total - booked);
@@ -684,6 +675,21 @@ export default function HomePage() {
                 );
               })}
             </div>
+
+            <div className="home-dc-bottom-cta-wrap">
+              <Link href="/daily-cabs" className="home-dc-view-all">
+                <span>
+                  {lang === "hi"
+                    ? liveDailyCabs.length > 8
+                      ? `सभी डेली कैब्स देखें (${liveDailyCabs.length})`
+                      : "सभी डेली कैब्स देखें"
+                    : liveDailyCabs.length > 8
+                    ? `View All Daily Cabs (${liveDailyCabs.length})`
+                    : "View All Daily Cabs"}
+                </span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
           </div>
         </section>
       )}
@@ -713,7 +719,7 @@ export default function HomePage() {
           </div>
 
           <div className="drivers-cards-grid">
-            {drivers.slice(0, 6).map((driver) => (
+            {drivers.slice(0, 8).map((driver) => (
               <article key={driver.id} className="driver-booking-card">
                 <div className="driver-photo-frame-wrap">
                   <div className="driver-photo-aspect">
@@ -860,7 +866,7 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
-          3B. WHY JOIN HP TAXI DRIVERS ("HP Taxi Drivers पर ही क्यों जुड़ें?")
+          3B. WHY JOIN HP TAXI HUB ("HP Taxi Hub पर ही क्यों जुड़ें?")
          =================================================== */}
       <section id="why-join" className="why-join-section">
         <div className="container">

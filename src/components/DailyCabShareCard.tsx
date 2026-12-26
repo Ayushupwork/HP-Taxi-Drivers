@@ -27,7 +27,7 @@ export interface DailyCabShareCardProps {
   onClose: () => void;
 }
 
-const PRODUCTION_DAILY_CABS_URL = "https://hptaxidriver.com/daily-cabs";
+const PRODUCTION_DAILY_CABS_URL = "https://hptaxihub.com/daily-cabs";
 
 function isMobileTouchDevice(): boolean {
   if (typeof navigator === "undefined") return false;
@@ -99,7 +99,7 @@ export default function DailyCabShareCard({
   const plateUpper =
     (cab.taxi_number || "HP TAXI").trim().toUpperCase() || "HP TAXI";
   const vehicleName = (cab.vehicle_name || "Commercial Taxi").trim();
-  const driverName = (cab.driver_name || "HP Taxi Driver").trim();
+  const driverName = (cab.driver_name || "Verified Driver").trim();
   const cleanPhone =
     sanitizePhone(cab.whatsapp) || sanitizePhone(cab.phone) || "";
 
@@ -177,7 +177,7 @@ export default function DailyCabShareCard({
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle Diagonal Watermark (`hptaxidriver.com`)
+    // Subtle Diagonal Watermark (`hptaxihub.com`)
     ctx.save();
     ctx.translate(W / 2, H / 2);
     ctx.rotate((-16 * Math.PI) / 180);
@@ -186,7 +186,7 @@ export default function DailyCabShareCard({
     ctx.textAlign = "center";
     for (let r = -3; r <= 3; r++) {
       for (let c = -2; c <= 2; c++) {
-        ctx.fillText("hptaxidriver.com", c * 310, r * 115);
+        ctx.fillText("hptaxihub.com", c * 310, r * 115);
       }
     }
     ctx.restore();
@@ -196,7 +196,7 @@ export default function DailyCabShareCard({
     ctx.fillStyle = "#0f172a";
     ctx.fillRect(0, 0, W, topBarH);
 
-    // Yellow Header Pill Badge (`hptaxidriver.com`)
+    // Yellow Header Pill Badge (`hptaxihub.com`)
     drawRoundedRect(ctx, 40, 17, 340, 40, 20);
     ctx.fillStyle = "#facc15";
     ctx.fill();
@@ -204,7 +204,7 @@ export default function DailyCabShareCard({
     ctx.font = "900 18px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("🚕  hptaxidriver.com • DAILY CAB", 210, 38);
+    ctx.fillText("🚕  hptaxihub.com • DAILY CAB", 210, 38);
 
     ctx.fillStyle = "#fde047";
     ctx.font = "800 18px system-ui, -apple-system, sans-serif";
@@ -382,12 +382,12 @@ export default function DailyCabShareCard({
     ctx.fillStyle = "#0f172a";
     ctx.font = "900 29px system-ui, -apple-system, sans-serif";
     ctx.fillText(
-      cleanPhone ? `📞 Call / WhatsApp: +91-${cleanPhone}` : "📞 Direct Call on hptaxidriver.com",
+      cleanPhone ? `📞 Call / WhatsApp: +91-${cleanPhone}` : "📞 Direct Call on hptaxihub.com",
       66,
       infoBoxY + 178
     );
 
-    // 6. Bottom Right: Scannable Mini QR Box (`hptaxidriver.com/daily-cabs`)
+    // 6. Bottom Right: Scannable Mini QR Box (`hptaxihub.com/daily-cabs`)
     const qrBoxX = 782;
     const qrBoxY = infoBoxY;
     const qrBoxW = 258;
@@ -423,7 +423,7 @@ export default function DailyCabShareCard({
     ctx.font = "900 16px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(
-      "Scan • hptaxidriver.com",
+      "Scan • hptaxihub.com",
       qrBoxX + qrBoxW / 2,
       qrBoxY + qrBoxH - 22
     );
@@ -444,7 +444,7 @@ export default function DailyCabShareCard({
     ctx.font = "900 20px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(
-      "Direct Driver Call  •  0% Commission  •  Book Live at hptaxidriver.com/daily-cabs",
+      "Direct Driver Call  •  0% Commission  •  Book Live at hptaxihub.com/daily-cabs",
       W / 2,
       footerY + footerH / 2 + 1
     );
@@ -468,7 +468,7 @@ export default function DailyCabShareCard({
       .slice(0, 28);
     return new File(
       [blob],
-      `hptaxidriver-cab-${safeRouteSlug || "trip"}.png`,
+      `hptaxihub-cab-${safeRouteSlug || "trip"}.png`,
       {
         type: "image/png",
         lastModified: Date.now(),
@@ -588,7 +588,7 @@ export default function DailyCabShareCard({
         <div className="dcsc-poster-preview">
           <div className="dcsc-poster-topbar">
             <span className="dcsc-poster-site-pill">
-              🚕 hptaxidriver.com • DAILY CAB
+              🚕 hptaxihub.com • DAILY CAB
             </span>
             <span className="dcsc-poster-sub">
               {isHi ? "खाली वापसी सीटें" : "EMPTY RETURN"}
@@ -660,7 +660,7 @@ export default function DailyCabShareCard({
           </div>
 
           <div className="dcsc-poster-footer">
-            Direct Call • 0% Commission • hptaxidriver.com/daily-cabs
+            Direct Call • 0% Commission • hptaxihub.com/daily-cabs
           </div>
         </div>
 

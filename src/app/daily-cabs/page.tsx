@@ -605,7 +605,7 @@ export default function DailyCabsPage() {
                     .toUpperCase();
 
                   const driverDisplayName = (
-                    cab.driver_name || "HP Taxi Driver"
+                    cab.driver_name || "Verified Driver"
                   ).trim();
                   const driverMeta = driverMetaMap[cabKey];
                   const resolvedDriverId =
@@ -620,7 +620,7 @@ export default function DailyCabsPage() {
                   const avatarFailed = Boolean(failedAvatars[cabKey]);
                   const initials = getDriverInitials(driverDisplayName);
 
-                  const waText = `Hi, I saw your Daily Cab from ${cab.from_location} to ${cab.to_location} on ${formattedDate} at ${formattedTime} on HP Taxi Drivers. Are seats available?`;
+                  const waText = `Hi, I saw your Daily Cab from ${cab.from_location} to ${cab.to_location} on ${formattedDate} at ${formattedTime} on HP Taxi Hub. Are seats available?`;
                   const waHref = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
                     waText
                   )}`;

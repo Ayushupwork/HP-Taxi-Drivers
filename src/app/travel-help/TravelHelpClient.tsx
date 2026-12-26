@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
-  Calculator,
   Car,
   CheckCircle2,
   CloudRain,
@@ -16,6 +15,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Snowflake,
+  Sparkles,
 } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -434,10 +434,10 @@ export default function TravelHelpClient() {
                 </span>
                 <ArrowRight size={16} />
               </Link>
-              <Link href="/fare-calculator" className="th-btn-outline">
-                <Calculator size={16} />
+              <Link href="/daily-cabs" className="th-btn-outline">
+                <Sparkles size={16} />
                 <span>
-                  {isHi ? "अनुमानित किराया देखें" : "Check Fare Estimator"}
+                  {isHi ? "डेली कैब्स देखें" : "View Daily Cabs"}
                 </span>
               </Link>
             </div>

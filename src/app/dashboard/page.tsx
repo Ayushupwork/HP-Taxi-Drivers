@@ -503,7 +503,7 @@ export default function DriverDashboardPage() {
           {
             driver_id: activeDriver.id,
             user_id: session.user.id,
-            driver_name: (activeDriver.full_name || "HP Taxi Driver").trim(),
+            driver_name: (activeDriver.full_name || "Verified Driver").trim(),
             taxi_number: (activeDriver.taxi_number || "")
               .trim()
               .toUpperCase(),
@@ -1418,10 +1418,10 @@ export default function DriverDashboardPage() {
         <div className="dash-sidebar-brand">
           <Link href="/" className="dash-brand-link" title="Back to Homepage">
             <div className="dash-brand-logo">
-              <img src="/images/logo.webp" alt="HP Taxi Drivers" />
+              <img src="/images/logo.webp" alt="HP Taxi Hub" />
             </div>
             <div className="dash-brand-text">
-              <strong>HP Taxi Drivers</strong>
+              <strong>HP Taxi Hub</strong>
               <span>{isHi ? "मुख्य वेबसाइट ↗" : "Back to Website ↗"}</span>
             </div>
           </Link>
@@ -1619,7 +1619,7 @@ export default function DriverDashboardPage() {
               </h1>
               <p>
                 {isHi
-                  ? `नमस्ते, ${userDisplayName} — hptaxidriver.com ड्राइवर पोर्टल`
+                  ? `नमस्ते, ${userDisplayName} — hptaxihub.com ड्राइवर पोर्टल`
                   : `Hi, ${userDisplayName} — Manage your Himachal taxi listing`}
               </p>
             </div>
@@ -1752,7 +1752,7 @@ export default function DriverDashboardPage() {
                           <strong>
                             {isHi
                               ? "बधाई हो! आपकी टैक्सी प्रोफ़ाइल सत्यापित और लाइव है"
-                              : "Verified Live on hptaxidriver.com!"}
+                              : "Verified Live on hptaxihub.com!"}
                           </strong>
                           <p>
                             {isHi
@@ -1826,8 +1826,8 @@ export default function DriverDashboardPage() {
                         </h2>
                         <p>
                           {isHi
-                            ? "अपना आधिकारिक hptaxidriver.com विज़िटिंग कार्ड सीधे WhatsApp पर शेयर करें या प्रोफ़ाइल लिंक कॉपी करें।"
-                            : "Share your official hptaxidriver.com digital visiting card on WhatsApp or copy your direct profile link."}
+                            ? "अपना आधिकारिक hptaxihub.com विज़िटिंग कार्ड सीधे WhatsApp पर शेयर करें या प्रोफ़ाइल लिंक कॉपी करें।"
+                            : "Share your official hptaxihub.com digital visiting card on WhatsApp or copy your direct profile link."}
                         </p>
                       </div>
                     </div>

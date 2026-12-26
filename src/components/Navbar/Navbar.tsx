@@ -60,7 +60,7 @@ export default function Navbar() {
         <div className="navbar-inner">
           <Link href="/" className="navbar-logo" onClick={() => setOpen(false)}>
             <div className="navbar-logo-frame">
-              <img src="/images/logo.webp" alt="HP Taxi Drivers" />
+              <img src="/images/logo.webp" alt="HP Taxi Hub" />
             </div>
             <div className="navbar-brand-group">
               <span className="navbar-brand">{t.nav.brandName}</span>
@@ -72,8 +72,9 @@ export default function Navbar() {
             <Link href="/">{t.nav.home}</Link>
             <Link href="/drivers">{t.nav.drivers}</Link>
             <Link href="/daily-cabs">{t.nav.dailyCabs}</Link>
-            <Link href="/blog">{t.nav.blog}</Link>
             <Link href="/about">{t.nav.about}</Link>
+            <Link href="/blog">{t.nav.blog}</Link>
+            <Link href="/travel-help">{t.nav.travelHelp}</Link>
             <Link href="/contact">{t.nav.contact}</Link>
           </nav>
 
@@ -148,11 +149,14 @@ export default function Navbar() {
             <Link href="/daily-cabs" onClick={() => setOpen(false)}>
               {t.nav.dailyCabs}
             </Link>
+            <Link href="/about" onClick={() => setOpen(false)}>
+              {t.nav.about}
+            </Link>
             <Link href="/blog" onClick={() => setOpen(false)}>
               {t.nav.blog}
             </Link>
-            <Link href="/about" onClick={() => setOpen(false)}>
-              {t.nav.about}
+            <Link href="/travel-help" onClick={() => setOpen(false)}>
+              {t.nav.travelHelp}
             </Link>
             <Link href="/contact" onClick={() => setOpen(false)}>
               {t.nav.contact}

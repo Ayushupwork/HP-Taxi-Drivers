@@ -28,7 +28,7 @@ export interface DigitalDriverCardProps {
   inModal?: boolean;
 }
 
-const PRODUCTION_SITE_ORIGIN = "https://hptaxidriver.com";
+const PRODUCTION_SITE_ORIGIN = "https://hptaxihub.com";
 const QR_TOOLTIP_STORAGE_KEY = "hp_taxi_qr_tooltip_seen_v1";
 const WATERMARK_ROWS = 7;
 const WATERMARK_COLS = 5;
@@ -246,7 +246,7 @@ export default function DigitalDriverCard({
   const profilePath = `/drivers/${encodeURIComponent(driverIdStr)}`;
   const profileUrl = `${publicOrigin}${profilePath}`;
 
-  const driverName = (driver.full_name || "HP Taxi Driver").trim();
+  const driverName = (driver.full_name || "Verified Driver").trim();
   const plateUpper = (driver.taxi_number || "HP TAXI").trim().toUpperCase();
   const vehicleName = (driver.vehicle_name || "Commercial Taxi").trim();
   const capacityText = (driver.capacity || "4 Seater").trim();
@@ -288,7 +288,7 @@ export default function DigitalDriverCard({
 
   const initials = getInitials(driverName);
 
-  // Short, clean, polite WhatsApp text with production hptaxidriver.com URL
+  // Short, clean, polite WhatsApp text with production hptaxihub.com URL
   const shortShareText = `नमस्ते! मैं ${driverName} (${plateUpper}, ${vehicleName})। मेरी प्रोफ़ाइल देखें: ${profileUrl}`;
   const whatsappWebHref = `https://wa.me/?text=${encodeURIComponent(
     shortShareText
@@ -324,7 +324,7 @@ export default function DigitalDriverCard({
 
   /**
    * Renders a SINGLE crisp 2x Retina White Visiting Card PNG File (excluding action buttons
-   * and excluding the temporary QR arrow tooltip) with all `hptaxidriver.com` branding & watermarks.
+   * and excluding the temporary QR arrow tooltip) with all `hptaxihub.com` branding & watermarks.
    */
   const buildWhiteVisitingCardPngFile = async (): Promise<File | null> => {
     if (typeof document === "undefined") return null;
@@ -354,7 +354,7 @@ export default function DigitalDriverCard({
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Subtle Diagonal Repeating Watermark (`hptaxidriver.com`, opacity 0.045)
+    // 2. Subtle Diagonal Repeating Watermark (`hptaxihub.com`, opacity 0.045)
     ctx.save();
     ctx.translate(W / 2, H / 2);
     ctx.rotate((-20 * Math.PI) / 180);
@@ -364,12 +364,12 @@ export default function DigitalDriverCard({
     ctx.textBaseline = "middle";
     for (let ry = -450; ry <= 450; ry += 104) {
       for (let rx = -760; rx <= 760; rx += 305) {
-        ctx.fillText("hptaxidriver.com", rx + (ry % 208 === 0 ? 85 : 0), ry);
+        ctx.fillText("hptaxihub.com", rx + (ry % 208 === 0 ? 85 : 0), ry);
       }
     }
     ctx.restore();
 
-    // 3. Top Warm Golden Header Bar (`HP Taxi Drivers • Verified Taxi • hptaxidriver.com`)
+    // 3. Top Warm Golden Header Bar (`HP Taxi Hub • Verified Taxi • hptaxihub.com`)
     const topBarH = 62;
     const topGrad = ctx.createLinearGradient(0, 0, W, 0);
     topGrad.addColorStop(0, "#fef9c3");
@@ -390,7 +390,7 @@ export default function DigitalDriverCard({
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText(
-      "HP Taxi Drivers  •  Verified Taxi  •  hptaxidriver.com",
+      "HP Taxi Hub  •  Verified Taxi  •  hptaxihub.com",
       48,
       topBarH / 2 + 1
     );
@@ -576,12 +576,12 @@ export default function DigitalDriverCard({
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
-    // Above QR: `hptaxidriver.com`
+    // Above QR: `hptaxihub.com`
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#0f172a";
     ctx.font = "900 20px system-ui, -apple-system, sans-serif";
-    ctx.fillText("hptaxidriver.com", qrBoxX + qrBoxW / 2, qrBoxY + 28);
+    ctx.fillText("hptaxihub.com", qrBoxX + qrBoxW / 2, qrBoxY + 28);
 
     const qrFrameSize = 258;
     const qrFrameX = qrBoxX + (qrBoxW - qrFrameSize) / 2;
@@ -612,11 +612,11 @@ export default function DigitalDriverCard({
       }
     }
 
-    // Below QR: `Verified QR • hptaxidriver.com`
+    // Below QR: `Verified QR • hptaxihub.com`
     ctx.fillStyle = "#854d0e";
     ctx.font = "800 16.5px system-ui, -apple-system, sans-serif";
     ctx.fillText(
-      "Verified QR • hptaxidriver.com",
+      "Verified QR • hptaxihub.com",
       qrBoxX + qrBoxW / 2,
       qrBoxY + qrBoxH - 25
     );
@@ -639,7 +639,7 @@ export default function DigitalDriverCard({
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText(
-      "Direct Call  •  0% Commission  •  Powered by hptaxidriver.com",
+      "Direct Call  •  0% Commission  •  Powered by hptaxihub.com",
       48,
       footerY + footerH / 2 + 1
     );
@@ -659,7 +659,7 @@ export default function DigitalDriverCard({
 
     const safeSlug =
       plateUpper.replace(/[^A-Z0-9]/g, "") || `driver-${driverIdStr}`;
-    return new File([blob], `hptaxidriver-${safeSlug}.png`, {
+    return new File([blob], `hptaxihub-${safeSlug}.png`, {
       type: "image/png",
       lastModified: Date.now(),
     });
@@ -779,12 +779,12 @@ export default function DigitalDriverCard({
         {/* Left Vertical Yellow Accent Edge */}
         <span className="ddc-left-accent-stripe" aria-hidden="true" />
 
-        {/* Subtle Diagonal Repeating Watermark (`hptaxidriver.com`) */}
+        {/* Subtle Diagonal Repeating Watermark (`hptaxihub.com`) */}
         <div className="ddc-watermark-layer" aria-hidden="true">
           {Array.from({ length: WATERMARK_ROWS }).map((_, rIdx) => (
             <div key={rIdx} className="ddc-watermark-row">
               {Array.from({ length: WATERMARK_COLS }).map((__, cIdx) => (
-                <span key={cIdx}>hptaxidriver.com</span>
+                <span key={cIdx}>hptaxihub.com</span>
               ))}
             </div>
           ))}
@@ -794,8 +794,8 @@ export default function DigitalDriverCard({
         <div className="ddc-brand-topbar">
           <ShieldCheck size={14} className="ddc-brand-shield" />
           <span>
-            HP Taxi Drivers • Verified Taxi •{" "}
-            <strong>hptaxidriver.com</strong>
+            HP Taxi Hub • Verified Taxi •{" "}
+            <strong>hptaxihub.com</strong>
           </span>
           {isFoundingLaunchDriver(
             driver.created_at,
@@ -900,7 +900,7 @@ export default function DigitalDriverCard({
               if (showQrHint) dismissQrHint();
             }}
           >
-            <span className="ddc-qr-domain-top">hptaxidriver.com</span>
+            <span className="ddc-qr-domain-top">hptaxihub.com</span>
 
             <div className="ddc-qr-white-frame">
               <svg
@@ -920,7 +920,7 @@ export default function DigitalDriverCard({
             </div>
 
             <span className="ddc-qr-verified-bottom">
-              Verified QR • hptaxidriver.com
+              Verified QR • hptaxihub.com
             </span>
           </div>
         </div>
@@ -929,7 +929,7 @@ export default function DigitalDriverCard({
         <div className="ddc-card-footer">
           <span>
             Direct Call • 0% Commission • Powered by{" "}
-            <strong>hptaxidriver.com</strong>
+            <strong>hptaxihub.com</strong>
           </span>
         </div>
       </article>
