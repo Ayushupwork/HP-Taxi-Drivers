@@ -1,0 +1,437 @@
+"use client";
+
+import { useState, useMemo, useRef } from "react";
+import Link from "next/link";
+import {
+  BookOpen,
+  MapPin,
+  Clock,
+  Search,
+  ArrowLeft,
+  ArrowRight,
+  ShieldCheck,
+  Car,
+  CheckCircle2,
+  Sparkles,
+} from "lucide-react";
+import Navbar from "@/components/Navbar/Navbar";
+import Footer from "@/components/Footer/Footer";
+import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
+import PageBanner from "@/components/PageBanner/PageBanner";
+import {
+  CITY_TAXI_GUIDES,
+  type TaxiGuideCategory,
+} from "@/data/taxiGuides";
+import { useLanguage } from "@/context/LanguageContext";
+import "./Blog.css";
+
+type FilterTab = "all" | TaxiGuideCategory;
+
+const GUIDES_PER_PAGE = 24;
+
+export default function BlogIndexClient() {
+  const { lang } = useLanguage();
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<FilterTab>("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const directoryTopRef = useRef<HTMLDivElement | null>(null);
+
+  const categoryCounts = useMemo(() => {
+    let city = 0;
+    let temple = 0;
+    let tourist = 0;
+    for (const g of CITY_TAXI_GUIDES) {
+      if (g.category === "city") city += 1;
+      else if (g.category === "temple") temple += 1;
+      else if (g.category === "tourist") tourist += 1;
+    }
+    return {
+      all: CITY_TAXI_GUIDES.length,
+      city,
+      temple,
+      tourist,
+    };
+  }, []);
+
+  const filterTabs: {
+    key: FilterTab;
+    labelEn: string;
+    labelHi: string;
+    count: number;
+  }[] = [
+    {
+      key: "all",
+      labelEn: "All",
+      labelHi: "सभी गाइड",
+      count: categoryCounts.all,
+    },
+    {
+      key: "city",
+      labelEn: "Cities & Towns",
+      labelHi: "शहर व कस्बे",
+      count: categoryCounts.city,
+    },
+    {
+      key: "temple",
+      labelEn: "Temples & Shakti Peeths",
+      labelHi: "मंदिर व शक्तिपीठ",
+      count: categoryCounts.temple,
+    },
+    {
+      key: "tourist",
+      labelEn: "Tourist Spots",
+      labelHi: "पर्यटन स्थल",
+      count: categoryCounts.tourist,
+    },
+  ];
+
+  const filteredGuides = useMemo(() => {
+    const trimmed = query.trim().toLowerCase();
+    return CITY_TAXI_GUIDES.filter((g) => {
+      if (activeCategory !== "all" && g.category !== activeCategory) {
+        return false;
+      }
+      if (!trimmed) return true;
+      return (
+        g.city.en.toLowerCase().includes(trimmed) ||
+        g.city.hi.includes(trimmed) ||
+        (g.cardTitle?.en.toLowerCase().includes(trimmed) ?? false) ||
+        (g.cardTitle?.hi.includes(trimmed) ?? false) ||
+        g.searchCity.toLowerCase().includes(trimmed) ||
+        g.district.en.toLowerCase().includes(trimmed) ||
+        g.district.hi.includes(trimmed) ||
+        g.regionTag.en.toLowerCase().includes(trimmed) ||
+        g.regionTag.hi.includes(trimmed) ||
+        g.cardSummary.en.toLowerCase().includes(trimmed) ||
+        g.cardSummary.hi.includes(trimmed)
+      );
+    });
+  }, [query, activeCategory]);
+
+  const totalFiltered = filteredGuides.length;
+  const totalPages = Math.max(1, Math.ceil(totalFiltered / GUIDES_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * GUIDES_PER_PAGE;
+  const endIndex = Math.min(startIndex + GUIDES_PER_PAGE, totalFiltered);
+  const paginatedGuides = filteredGuides.slice(startIndex, endIndex);
+
+  const handleQueryChange = (nextValue: string) => {
+    setQuery(nextValue);
+    setCurrentPage(1);
+  };
+
+  const handleCategoryChange = (nextCategory: FilterTab) => {
+    setActiveCategory(nextCategory);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    if (nextPage < 1 || nextPage > totalPages || nextPage === safePage) return;
+    setCurrentPage(nextPage);
+    if (directoryTopRef.current) {
+      const yOffset = -96;
+      const y =
+        directoryTopRef.current.getBoundingClientRect().top +
+        window.scrollY +
+        yOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div className="blog-page-wrap">
+      <ScrollTaxi />
+      <Navbar />
+
+      <PageBanner
+        badge={
+          lang === "hi"
+            ? "हिमाचल प्रदेश टैक्सी एवं यात्रा गाइड"
+            : "Himachal Pradesh Taxi & Travel Guides"
+        }
+        badgeIcon={<BookOpen size={14} />}
+        title={
+          lang === "hi"
+            ? "हिमाचल टैक्सी ब्लॉग, मंदिर व शहर गाइड"
+            : "Himachal Taxi Blog, Temple & City Guides"
+        }
+        subtitle={
+          lang === "hi"
+            ? `शिमला, मनाली, शक्तिपीठ मंदिरों, पर्यटन स्थलों और सभी प्रमुख तहसीलों सहित कुल ${CITY_TAXI_GUIDES.length} गाइड — सत्यापित पीली नंबर प्लेट लोकल टैक्सी सीधे कॉल या व्हाट्सएप पर बुक करें।`
+            : `Explore ${CITY_TAXI_GUIDES.length} local guides across Himachal Pradesh's cities, tehsils, Shakti Peeth temples, valleys, and taxi hubs — book verified yellow-plate cabs directly with 0% commission.`
+        }
+      />
+
+      <main className="blog-hub-main">
+        <div className="container" ref={directoryTopRef}>
+          <div className="blog-hub-toolbar">
+            <div className="blog-hub-toolbar-top">
+              <div className="blog-search-box">
+                <Search size={18} className="blog-search-icon" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => handleQueryChange(e.target.value)}
+                  placeholder={
+                    lang === "hi"
+                      ? "शहर, तहसील, मंदिर या घाटी खोजें (जैसे: रोहड़ू, ज्वाला जी, जिभी...)"
+                      : "Search town, tehsil, temple, or valley (e.g., Rohru, Jibhi, Jwala Ji...)"
+                  }
+                  className="blog-search-input"
+                  aria-label={
+                    lang === "hi" ? "टैक्सी गाइड खोजें" : "Search taxi guides"
+                  }
+                />
+              </div>
+
+              <div className="blog-trust-pills">
+                <span className="blog-trust-pill">
+                  <MapPin size={14} />
+                  <span>
+                    {lang === "hi"
+                      ? `${CITY_TAXI_GUIDES.length} हिमाचल गाइड`
+                      : `${CITY_TAXI_GUIDES.length} Himachal Guides`}
+                  </span>
+                </span>
+                <span className="blog-trust-pill">
+                  <ShieldCheck size={14} />
+                  <span>
+                    {lang === "hi"
+                      ? "पीली प्लेट सत्यापित ड्राइवर"
+                      : "Verified Yellow-Plate Cabs"}
+                  </span>
+                </span>
+                <span className="blog-trust-pill">
+                  <CheckCircle2 size={14} />
+                  <span>{lang === "hi" ? "0% कमीशन" : "0% Commission"}</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="blog-toolbar-bottom-row">
+              <div
+                className="blog-category-tabs"
+                role="tablist"
+                aria-label={
+                  lang === "hi" ? "गाइड श्रेणियाँ" : "Guide Categories"
+                }
+              >
+                {filterTabs.map((tab) => {
+                  const isActive = activeCategory === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => handleCategoryChange(tab.key)}
+                      className={`blog-category-pill ${isActive ? "active" : ""}`}
+                    >
+                      <span>{lang === "hi" ? tab.labelHi : tab.labelEn}</span>
+                      <span className="blog-cat-count">{tab.count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {totalFiltered > 0 && (
+                <p className="blog-showing-counter">
+                  {lang === "hi"
+                    ? `कुल ${totalFiltered} गाइड में से ${startIndex + 1}–${endIndex} दिखाए जा रहे हैं`
+                    : `Showing ${startIndex + 1}–${endIndex} of ${totalFiltered} guides`}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {totalFiltered === 0 ? (
+            <div className="blog-empty-state">
+              <h3>
+                {lang === "hi"
+                  ? "कोई टैक्सी गाइड नहीं मिली"
+                  : "No Matching Taxi Guide Found"}
+              </h3>
+              <p>
+                {lang === "hi"
+                  ? "कृपया किसी अन्य हिमाचल शहर, तहसील, मंदिर या पर्यटन स्थल का नाम लिखें।"
+                  : `Try searching another Himachal town, temple, or valley, or reset filters to view all ${CITY_TAXI_GUIDES.length} guides.`}
+              </p>
+              <button
+                type="button"
+                className="blog-reset-btn"
+                onClick={() => {
+                  setQuery("");
+                  setActiveCategory("all");
+                  setCurrentPage(1);
+                }}
+              >
+                {lang === "hi"
+                  ? `सभी ${CITY_TAXI_GUIDES.length} गाइड दिखाएं`
+                  : `Show All ${CITY_TAXI_GUIDES.length} Guides`}
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="blog-guides-grid">
+                {paginatedGuides.map((guide) => {
+                  const driversUrl = `/drivers?search=${encodeURIComponent(
+                    guide.searchCity
+                  )}`;
+                  const cardTitle =
+                    guide.cardTitle?.[lang] ??
+                    (lang === "hi"
+                      ? `${guide.city.hi} में टैक्सी सेवा`
+                      : `Taxi in ${guide.city.en}`);
+                  const driverBtnText =
+                    guide.driverBtnLabel?.[lang] ??
+                    (lang === "hi"
+                      ? `${guide.city.hi} ड्राइवर`
+                      : `${guide.city.en} Drivers`);
+
+                  return (
+                    <article key={guide.slug} className="blog-guide-card">
+                      <div className="blog-card-top-meta">
+                        <span className="blog-district-tag">
+                          <MapPin size={12} />
+                          <span>{guide.district[lang]}</span>
+                        </span>
+                        <span className="blog-read-time">
+                          <Clock size={12} />
+                          <span>{guide.readTime[lang]}</span>
+                        </span>
+                      </div>
+
+                      <h2 className="blog-card-title">
+                        <Link href={`/blog/${guide.slug}`}>{cardTitle}</Link>
+                      </h2>
+
+                      <p className="blog-card-region">{guide.regionTag[lang]}</p>
+                      <p className="blog-card-summary">
+                        {guide.cardSummary[lang]}
+                      </p>
+
+                      <ul className="blog-card-routes-preview">
+                        {guide.popularRoutes[lang].slice(0, 2).map((route) => (
+                          <li key={route}>
+                            <CheckCircle2 size={14} />
+                            <span>{route}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="blog-card-actions">
+                        <Link
+                          href={`/blog/${guide.slug}`}
+                          className="blog-btn-read"
+                        >
+                          <span>
+                            {lang === "hi" ? "पूरी गाइड पढ़ें" : "Read Guide"}
+                          </span>
+                          <ArrowRight size={14} />
+                        </Link>
+                        <Link href={driversUrl} className="blog-btn-drivers">
+                          <Car size={14} />
+                          <span>{driverBtnText}</span>
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {totalPages > 1 && (
+                <nav
+                  className="blog-pagination-wrap"
+                  aria-label={
+                    lang === "hi" ? "ब्लॉग पेज नेविगेशन" : "Blog Pagination"
+                  }
+                >
+                  <p className="blog-pagination-summary">
+                    {lang === "hi"
+                      ? `कुल ${totalFiltered} गाइड में से ${startIndex + 1}–${endIndex} दिखाए जा रहे हैं (पेज ${safePage} / ${totalPages})`
+                      : `Showing ${startIndex + 1}–${endIndex} of ${totalFiltered} guides (Page ${safePage} of ${totalPages})`}
+                  </p>
+
+                  <div className="blog-pagination-controls">
+                    <button
+                      type="button"
+                      className="blog-page-nav-btn"
+                      onClick={() => handlePageChange(safePage - 1)}
+                      disabled={safePage <= 1}
+                    >
+                      <ArrowLeft size={15} />
+                      <span>{lang === "hi" ? "पिछला" : "Previous"}</span>
+                    </button>
+
+                    <div className="blog-page-numbers">
+                      {Array.from({ length: totalPages }, (_, idx) => {
+                        const pageNum = idx + 1;
+                        const isActive = pageNum === safePage;
+                        return (
+                          <button
+                            key={pageNum}
+                            type="button"
+                            onClick={() => handlePageChange(pageNum)}
+                            aria-current={isActive ? "page" : undefined}
+                            className={`blog-page-num-btn ${
+                              isActive ? "active" : ""
+                            }`}
+                          >
+                            {pageNum}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      className="blog-page-nav-btn"
+                      onClick={() => handlePageChange(safePage + 1)}
+                      disabled={safePage >= totalPages}
+                    >
+                      <span>{lang === "hi" ? "अगला" : "Next"}</span>
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
+                </nav>
+              )}
+            </>
+          )}
+
+          <div className="blog-daily-cabs-strip">
+            <div className="blog-daily-cabs-copy">
+              <span className="blog-daily-cabs-badge">
+                <Sparkles size={13} />
+                <span>
+                  {lang === "hi"
+                    ? "वापसी खाली सीटें • डेली कैब्स"
+                    : "Empty Return Seats • Daily Cabs"}
+                </span>
+              </span>
+              <h3>
+                {lang === "hi"
+                  ? "दिल्ली, चंडीगढ़, मनाली या शिमला से वापसी की टैक्सी खोज रहे हैं?"
+                  : "Looking for a One-Way or Returning Cab Across Himachal?"}
+              </h3>
+              <p>
+                {lang === "hi"
+                  ? "जब हिमाचल की कोई टैक्सी सवारी छोड़कर वापस अपने शहर लौट रही होती है, तो ड्राइवर डेली कैब्स में खाली सीटें लिस्ट करते हैं — सीधे कॉल करके आराम से सफ़र करें।"
+                  : "Check live Daily Cabs listings posted by verified Himachal drivers returning empty from Delhi, Chandigarh, Manali, Shimla, and Dharamshala."}
+              </p>
+            </div>
+
+            <Link href="/daily-cabs" className="blog-daily-cabs-cta">
+              <Car size={17} />
+              <span>
+                {lang === "hi" ? "लाइव डेली कैब्स देखें" : "Explore Daily Cabs"}
+              </span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

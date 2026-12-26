@@ -52,6 +52,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog">
+                  <span>{t.footer.blog}</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq">
+                  <span>{t.footer.faq}</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+              </li>
+              <li>
                 <Link href="/about">
                   <span>{t.nav.about}</span>
                   <ArrowUpRight size={14} />

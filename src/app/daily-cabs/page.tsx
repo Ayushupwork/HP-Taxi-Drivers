@@ -81,6 +81,45 @@ function getDriverInitials(name?: string | null): string {
   return `${first}${last}`.toUpperCase();
 }
 
+function MiniRouteTaxiSvg() {
+  return (
+    <svg
+      width="28"
+      height="14"
+      viewBox="0 0 56 26"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="dc-mini-taxi-svg"
+      aria-hidden="true"
+    >
+      {/* Roof Taxi Lamp */}
+      <rect x="21" y="1.5" width="10" height="3.8" rx="1.4" fill="#0F172A" />
+      <rect x="23" y="2.5" width="6" height="1.8" rx="0.6" fill="#FACC15" />
+      {/* Car Body */}
+      <path
+        d="M5 17.5L8.5 10.5C10.2 7.2 13.2 5.2 18.2 5.2H34C39.2 5.2 42.6 7.4 45.5 11L51 13.2C53 14 54 15.4 54 17.5V20.2C54 21.1 53.2 21.8 52.2 21.8H5.5C4.5 21.8 3.8 21.1 3.8 20.1V18.8C3.8 18 4.3 17.6 5 17.5Z"
+        fill="#FACC15"
+        stroke="#0F172A"
+        strokeWidth="1.6"
+      />
+      {/* Windows */}
+      <path d="M12.5 11.5L15.8 7.6H25.5V12H11.8L12.5 11.5Z" fill="#0F172A" />
+      <path
+        d="M28 7.6H34.8C37.8 7.6 40.3 9 42.5 11.5L43 12H28V7.6Z"
+        fill="#0F172A"
+      />
+      {/* Headlight & Taillight */}
+      <rect x="50.8" y="15" width="2.8" height="2.4" rx="0.8" fill="#FFFFFF" />
+      <rect x="4" y="14.8" width="2" height="2.8" rx="0.7" fill="#EF4444" />
+      {/* Wheels */}
+      <circle cx="14.5" cy="21.5" r="4.1" fill="#0F172A" />
+      <circle cx="14.5" cy="21.5" r="1.8" fill="#F8FAFC" />
+      <circle cx="42.5" cy="21.5" r="4.1" fill="#0F172A" />
+      <circle cx="42.5" cy="21.5" r="1.8" fill="#F8FAFC" />
+    </svg>
+  );
+}
+
 const DAILY_CABS_INFO_SEEN_KEY = "daily_cabs_info_seen";
 
 export default function DailyCabsPage() {
@@ -575,19 +614,59 @@ export default function DailyCabsPage() {
                     <article key={cabKey} className="dc-cab-card">
                       <div className="dc-cab-card-accent" />
 
-                      {/* Top Route & Seat Availability Header */}
-                      <div className="dc-cab-top">
-                        <div className="dc-route-badge">
-                          <span className="dc-route-city">
-                            {cab.from_location}
+                      {/* 1. Animated Route Visualizer Header (Origin → Moving Taxi → Destination) */}
+                      <div
+                        className="dc-route-visualizer"
+                        aria-label={`${cab.from_location} → ${cab.to_location}`}
+                      >
+                        <div className="dc-route-cities-row">
+                          <div className="dc-route-endpoint is-origin">
+                            <span className="dc-route-endpoint-lbl">
+                              {isHi ? "प्रस्थान" : "FROM"}
+                            </span>
+                            <strong
+                              className="dc-route-city"
+                              title={cab.from_location}
+                            >
+                              {cab.from_location}
+                            </strong>
+                          </div>
+
+                          <span className="dc-route-mid-arrow" aria-hidden="true">
+                            <ArrowRight size={15} />
                           </span>
-                          <ArrowRight size={16} className="dc-route-arrow" />
-                          <span className="dc-route-city">
-                            {cab.to_location}
-                          </span>
+
+                          <div className="dc-route-endpoint is-dest">
+                            <span className="dc-route-endpoint-lbl">
+                              {isHi ? "गंतव्य" : "TO"}
+                            </span>
+                            <strong
+                              className="dc-route-city"
+                              title={cab.to_location}
+                            >
+                              {cab.to_location}
+                            </strong>
+                          </div>
                         </div>
 
+                        <div className="dc-route-road-stage" aria-hidden="true">
+                          <span className="dc-road-origin-dot" />
+                          <div className="dc-road-asphalt-track">
+                            <div className="dc-road-lane-dashes" />
+                            <div className="dc-road-taxi-mover">
+                              <MiniRouteTaxiSvg />
+                            </div>
+                          </div>
+                          <span className="dc-road-dest-pin">
+                            <MapPin size={14} />
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* 2. Permanent Fixed Row: Seats Empty Badge */}
+                      <div className="dc-seats-fixed-row">
                         <span className="dc-seats-empty-pill">
+                          <span className="dc-seats-live-dot" aria-hidden="true" />
                           <Users size={13} />
                           <span>
                             {emptySeats}{" "}
@@ -598,7 +677,7 @@ export default function DailyCabsPage() {
                         </span>
                       </div>
 
-                      {/* Date & Departure Time Row */}
+                      {/* 3. Single-Line Date & Departure Time Strip */}
                       <div className="dc-datetime-bar">
                         <span className="dc-datetime-item">
                           <Calendar size={14} />
@@ -611,7 +690,7 @@ export default function DailyCabsPage() {
                         </span>
                       </div>
 
-                      {/* Yellow Plate, Vehicle & Driver Info */}
+                      {/* 4. Uniform Vehicle & Driver Info Box */}
                       <div className="dc-vehicle-info-box">
                         <div className="dc-plate-vehicle-row">
                           <span
@@ -621,7 +700,11 @@ export default function DailyCabsPage() {
                             <span className="dc-plate-ind">IND</span>
                             <strong>{plateUpper}</strong>
                           </span>
-                          <strong className="dc-vehicle-model">
+
+                          <strong
+                            className="dc-vehicle-model"
+                            title={cab.vehicle_name || "Commercial Taxi"}
+                          >
                             <Car size={14} />
                             <span>{cab.vehicle_name || "Commercial Taxi"}</span>
                           </strong>
@@ -653,8 +736,11 @@ export default function DailyCabsPage() {
                               )}
                             </span>
 
-                            <span className="dc-driver-name">
-                              <span>
+                            <span
+                              className="dc-driver-name"
+                              title={driverDisplayName}
+                            >
+                              <span className="dc-driver-name-text">
                                 {d.driverLabel}:{" "}
                                 <strong>{driverDisplayName}</strong>
                               </span>
@@ -667,13 +753,13 @@ export default function DailyCabsPage() {
                         </div>
                       </div>
 
-                      {/* Direct Negotiation Note (No Price Online) */}
+                      {/* 5. Direct Negotiation Note (No Price Online) */}
                       <p className="dc-direct-note">
                         <Info size={14} />
                         <span>{d.directNegotiationNote}</span>
                       </p>
 
-                      {/* Direct Call, WhatsApp & Driver Profile Action Buttons */}
+                      {/* 6. Pinned Bottom Action Buttons */}
                       <div className="dc-card-actions">
                         {cleanPhone ? (
                           <a

@@ -914,6 +914,11 @@
 }
 
 /* Rounded Inset Top Photo Header with Locked Aspect Ratio */
+.driver-mobile-header,
+.driver-mobile-loc-bar {
+  display: none;
+}
+
 .driver-photo-frame-wrap {
   padding: 12px 12px 0;
   flex-shrink: 0;
@@ -2127,6 +2132,234 @@
   }
 }
 
+@media (max-width: 640px) {
+  .drivers-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .driver-booking-card {
+    padding: 14px;
+    border-radius: 15px;
+    gap: 12px;
+  }
+
+  /* Hide desktop large top photo & duplicate name block on mobile */
+  .driver-photo-frame-wrap,
+  .driver-name-block {
+    display: none;
+  }
+
+  /* 1. Mobile Top Header Row: 84px Circular Photo + Full-Width Name & Badges */
+  .driver-mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .driver-mobile-avatar {
+    width: 84px;
+    height: 84px;
+    min-width: 84px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #facc15;
+    background-color: #fef9c3;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.16);
+  }
+
+  .driver-mobile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .driver-mobile-identity {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .driver-mobile-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    margin: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .driver-mobile-verified {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background-color: #ecfdf5;
+    border: 1px solid #86efac;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .driver-mobile-avail {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .driver-mobile-avail .avail-live-pulse {
+    width: 6.5px;
+    height: 6.5px;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.24);
+    flex-shrink: 0;
+  }
+
+  /* 2. Highlighted Location Strip Directly Above Vehicle Row */
+  .driver-booking-body {
+    padding: 0;
+    gap: 9px;
+  }
+
+  .driver-mobile-loc-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #fef9c3;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  .driver-mobile-loc-bar svg {
+    color: #ca8a04;
+    flex-shrink: 0;
+  }
+
+  .driver-mobile-loc-bar span {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* 3. Vehicle / Capacity / Experience Row (No 10 Ye... Truncation) */
+  .driver-specs-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 10px;
+    margin-bottom: 0;
+    border-radius: 10px;
+    background-color: #fffdf5;
+    border: 1px solid #e2e8f0;
+  }
+
+  .driver-spec-line {
+    height: auto;
+    justify-content: flex-start;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .driver-spec-line + .driver-spec-line {
+    border-top: none;
+    border-left: 1px solid #e2e8f0;
+    padding-left: 7px;
+  }
+
+  .driver-spec-key > span {
+    display: none;
+  }
+
+  .driver-spec-key svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .driver-spec-value {
+    font-size: 13.2px;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .driver-spec-line:nth-child(2) .driver-spec-value,
+  .driver-spec-line:nth-child(3) .driver-spec-value {
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  /* 3. Clean Easy-to-Tap Action Buttons (14px) */
+  .driver-booking-footer {
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  .driver-primary-actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .btn-driver-call,
+  .btn-driver-whatsapp {
+    height: 41px;
+    padding: 0 12px;
+    font-size: 14px;
+    border-radius: 10px;
+    gap: 6px;
+  }
+
+  .btn-driver-call svg,
+  .btn-driver-whatsapp svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .btn-driver-details {
+    height: 37px;
+    padding: 0 12px;
+    font-size: 14px;
+    border-radius: 10px;
+    gap: 6px;
+  }
+
+  .btn-driver-details svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
 /* =========================================================
    MOBILE-FIRST ULTRA-COMPACT OVERHAUL (<= 500px)
    ========================================================= */
@@ -2527,138 +2760,14 @@
     height: 13px;
   }
 
-  /* 3. TOP TAXI DRIVERS SECTION & DRIVER CARDS */
+  /* 3. TOP TAXI DRIVERS SECTION (cards inherit compact <= 640px layout) */
   .drivers-section {
     padding: 26px 0 0;
   }
 
   .drivers-cards-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .driver-booking-card {
-    border-radius: 15px;
-  }
-
-  .driver-photo-frame-wrap {
-    padding: 9px 9px 0;
-  }
-
-  .driver-photo-aspect {
-    height: 242px;
-    border-radius: 11px;
-  }
-
-  .driver-floating-verified {
-    top: 8px;
-    left: 8px;
-    font-size: 10.5px;
-    padding: 4px 9px;
-    line-height: 1;
-    gap: 4px;
-  }
-
-  .driver-floating-verified svg {
-    width: 11px;
-    height: 11px;
-  }
-
-  .driver-floating-avail {
-    bottom: 8px;
-    left: 8px;
-    font-size: 10.5px;
-    padding: 4px 9px;
-    line-height: 1;
-    gap: 4px;
-  }
-
-  .avail-live-pulse {
-    width: 6px;
-    height: 6px;
-  }
-
-  .driver-booking-body {
-    padding: 12px 12px 13px;
-  }
-
-  .driver-name-block {
-    margin-bottom: 11px;
-  }
-
-  .driver-booking-name {
-    font-size: 14px;
-    margin-bottom: 4px;
-  }
-
-  .driver-booking-city {
-    font-size: 11.5px;
-    gap: 4px;
-  }
-
-  .driver-booking-city svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  .driver-specs-list {
-    padding: 2px 10px;
-    margin-bottom: 12px;
-    border-radius: 10px;
-  }
-
-  .driver-spec-line {
-    height: 30px;
-    gap: 8px;
-  }
-
-  .driver-spec-key {
-    font-size: 11.5px;
-    gap: 5px;
-  }
-
-  .driver-spec-key svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  .driver-spec-value {
-    font-size: 11.5px;
-  }
-
-  .driver-booking-footer {
-    gap: 8px;
-  }
-
-  .driver-primary-actions {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  .btn-driver-call,
-  .btn-driver-whatsapp {
-    font-size: 11.5px;
-    padding: 8.5px 8px;
-    border-radius: 9px;
-    gap: 5px;
-  }
-
-  .btn-driver-call svg,
-  .btn-driver-whatsapp svg {
-    width: 13px;
-    height: 13px;
-  }
-
-  .btn-driver-details {
-    font-size: 11.5px;
-    padding: 7.5px 10px;
-    border-radius: 9px;
-    gap: 5px;
-  }
-
-  .btn-driver-details svg {
-    width: 13px;
-    height: 13px;
+    gap: 12px;
   }
 
   .drivers-bottom-cta-wrap {

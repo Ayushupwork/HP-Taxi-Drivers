@@ -76,8 +76,8 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 28px;
-  font-size: 0.96rem;
+  gap: 22px;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -325,10 +325,10 @@
   border-bottom: 1.5px solid #cbd5e1 !important;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1260px) {
   .navbar-links {
-    gap: 18px;
-    font-size: 0.93rem;
+    gap: 15px;
+    font-size: 0.91rem;
   }
 }
 

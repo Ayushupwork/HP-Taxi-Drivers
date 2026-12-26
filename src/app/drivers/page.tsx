@@ -40,7 +40,8 @@ function DriversListContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { lang, t } = useLanguage();
-  const initialQuery = searchParams.get("q") || "";
+  const initialQuery =
+    searchParams.get("q") || searchParams.get("search") || "";
   const initialDistrict = searchParams.get("district") || "";
   const initialRegister = searchParams.get("register") === "true";
 
@@ -76,7 +77,8 @@ function DriversListContent() {
   }, []);
 
   useEffect(() => {
-    const qParam = searchParams.get("q") || "";
+    const qParam =
+      searchParams.get("q") || searchParams.get("search") || "";
     const distParam = searchParams.get("district") || "";
     setSearch(qParam);
     if (distParam) {
@@ -128,7 +130,11 @@ function DriversListContent() {
     setSearch("");
     setSelectedDistrict("");
     setShowSuggestions(false);
-    if (searchParams.get("q") || searchParams.get("district")) {
+    if (
+      searchParams.get("q") ||
+      searchParams.get("search") ||
+      searchParams.get("district")
+    ) {
       router.replace("/drivers", { scroll: false });
     }
   };
@@ -399,6 +405,31 @@ function DriversListContent() {
                     </div>
                   </div>
 
+                  {/* Mobile-Only (<= 640px) Compact Header: 84px Circular Photo + Full-Width Name & Badges */}
+                  <div className="drivers-mobile-header">
+                    <div className="drivers-mobile-avatar">
+                      <img src={driver.photo} alt={driver.name[lang]} />
+                    </div>
+
+                    <div className="drivers-mobile-identity">
+                      <h2 className="drivers-mobile-name">
+                        {driver.name[lang]}
+                      </h2>
+
+                      {driver.verified && (
+                        <span className="drivers-mobile-verified">
+                          <ShieldCheck size={13} />
+                          <span>{t.topDrivers.verifiedBadge}</span>
+                        </span>
+                      )}
+
+                      <span className="drivers-mobile-avail">
+                        <span className="drivers-avail-pulse" />
+                        <span>{driver.availabilityText[lang]}</span>
+                      </span>
+                    </div>
+                  </div>
+
                   {/* Card Body: Name + Standardized [Village / Town / Tehsil], [District] + 3 Single-Line Rows */}
                   <div className="drivers-booking-body">
                     <div className="drivers-name-block">
@@ -407,6 +438,15 @@ function DriversListContent() {
                         <MapPin size={14} />
                         <span>{formattedLocation}</span>
                       </p>
+                    </div>
+
+                    {/* Mobile-Only (<= 640px) Highlighted Location Bar Directly Above Vehicle Row */}
+                    <div
+                      className="drivers-mobile-loc-bar"
+                      title={formattedLocation}
+                    >
+                      <MapPin size={15} />
+                      <span>{formattedLocation}</span>
                     </div>
 
                     {/* 3 Sleek Full-Width Single-Line Horizontal Rows */}

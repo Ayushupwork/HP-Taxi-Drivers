@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import FaqSection from "@/components/FaqSection";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
 import {
@@ -620,6 +621,29 @@ export default function HomePage() {
                   </div>
                 </div>
 
+                {/* Mobile-Only (<= 640px) Compact Header: 84px Circular Photo + Full-Width Name & Badges */}
+                <div className="driver-mobile-header">
+                  <div className="driver-mobile-avatar">
+                    <img src={driver.photo} alt={driver.name[lang]} />
+                  </div>
+
+                  <div className="driver-mobile-identity">
+                    <h3 className="driver-mobile-name">{driver.name[lang]}</h3>
+
+                    {driver.verified && (
+                      <span className="driver-mobile-verified">
+                        <ShieldCheck size={13} />
+                        <span>{t.topDrivers.verifiedBadge}</span>
+                      </span>
+                    )}
+
+                    <span className="driver-mobile-avail">
+                      <span className="avail-live-pulse" />
+                      <span>{driver.availabilityText[lang]}</span>
+                    </span>
+                  </div>
+                </div>
+
                 <div className="driver-booking-body">
                   <div className="driver-name-block">
                     <h3 className="driver-booking-name">{driver.name[lang]}</h3>
@@ -629,6 +653,14 @@ export default function HomePage() {
                         {driver.location[lang]}, {driver.district[lang]}
                       </span>
                     </p>
+                  </div>
+
+                  {/* Mobile-Only (<= 640px) Highlighted Location Bar Directly Above Vehicle Row */}
+                  <div className="driver-mobile-loc-bar">
+                    <MapPin size={15} />
+                    <span>
+                      {driver.location[lang]}, {driver.district[lang]}
+                    </span>
                   </div>
 
                   <div className="driver-specs-list">
@@ -1020,6 +1052,8 @@ export default function HomePage() {
 
         <SectionRoadTaxi reverse onYellow />
       </section>
+
+      <FaqSection compact />
 
       <Footer />
     </div>

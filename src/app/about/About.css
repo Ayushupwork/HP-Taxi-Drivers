@@ -589,6 +589,38 @@
     padding: 32px 0 0;
   }
 
+  .founder-profile-left {
+    width: 100%;
+  }
+
+  .founder-photo-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .founder-photo-container {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .founder-photo-container img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: unset;
+    display: block;
+    object-fit: contain;
+  }
+
+  .founder-exp-floating-pill {
+    bottom: 10px;
+    left: 10px;
+  }
+
   .founder-content-card {
     padding: 20px 16px;
     gap: 12px;
@@ -762,9 +794,12 @@
   }
 
   .founder-photo-card {
-    max-width: 240px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
     padding: 8px;
     border-radius: 15px;
+    box-sizing: border-box;
   }
 
   .founder-photo-showcase {

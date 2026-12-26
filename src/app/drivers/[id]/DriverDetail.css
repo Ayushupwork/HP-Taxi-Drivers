@@ -1086,6 +1086,29 @@
   }
 }
 
+@media (max-width: 640px) {
+  .driver-profile-photo-wrap {
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .driver-profile-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .driver-profile-avail-badge {
+    bottom: 10px;
+    left: 10px;
+    right: auto;
+  }
+}
+
 /* =========================================================
    MOBILE-FIRST COMPACT & READABLE LAYOUT (<= 500px)
    ========================================================= */
@@ -1111,17 +1134,19 @@
 
   .driver-profile-photo-wrap {
     width: 100%;
-    max-width: 224px;
-    height: 252px;
+    max-width: 100%;
+    height: 300px;
     border-radius: 16px;
     border-width: 2.5px;
     outline-width: 3px;
-    margin: 0 auto;
+    margin: 0;
+    box-sizing: border-box;
   }
 
   .driver-profile-avail-badge {
-    bottom: 9px;
-    left: 9px;
+    bottom: 10px;
+    left: 10px;
+    right: auto;
     font-size: 11px;
     padding: 4.5px 10px;
     gap: 5px;

@@ -72,6 +72,7 @@ export default function Navbar() {
             <Link href="/">{t.nav.home}</Link>
             <Link href="/drivers">{t.nav.drivers}</Link>
             <Link href="/daily-cabs">{t.nav.dailyCabs}</Link>
+            <Link href="/blog">{t.nav.blog}</Link>
             <Link href="/about">{t.nav.about}</Link>
             <Link href="/contact">{t.nav.contact}</Link>
           </nav>
@@ -146,6 +147,9 @@ export default function Navbar() {
             </Link>
             <Link href="/daily-cabs" onClick={() => setOpen(false)}>
               {t.nav.dailyCabs}
+            </Link>
+            <Link href="/blog" onClick={() => setOpen(false)}>
+              {t.nav.blog}
             </Link>
             <Link href="/about" onClick={() => setOpen(false)}>
               {t.nav.about}
