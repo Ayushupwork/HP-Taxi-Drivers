@@ -121,7 +121,14 @@ export default function AboutPage() {
                   <div className="founder-photo-showcase">
                     <div className="founder-photo-accent-frame" />
                     <div className="founder-photo-container">
-                      <img src="/images/founder.webp" alt={a.founderPhotoAlt} />
+                      <img
+                        src="/images/founder.webp"
+                        alt={a.founderPhotoAlt}
+                        width={895}
+                        height={1120}
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <span className="founder-exp-floating-pill">
                         {a.founderExpBadge}
                       </span>

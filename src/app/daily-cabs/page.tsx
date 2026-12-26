@@ -734,7 +734,11 @@ export default function DailyCabsPage() {
                               {avatarUrl && !avatarFailed ? (
                                 <img
                                   src={avatarUrl}
-                                  alt={driverDisplayName}
+                                  alt={`${driverDisplayName} — ${cab.vehicle_name || "Taxi"} in ${cab.from_location}`}
+                                  width={32}
+                                  height={32}
+                                  loading="lazy"
+                                  decoding="async"
                                   onError={() =>
                                     setFailedAvatars((prev) => ({
                                       ...prev,

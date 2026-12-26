@@ -3454,3 +3454,64 @@
     font-size: 13.5px;
   }
 }
+
+/* Slim Contextual Internal Links Strip (Blog & Travel Help) */
+.home-resources-strip {
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 18px 0;
+}
+
+.home-resources-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-resource-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 10px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.home-resource-pill svg:first-child {
+  color: #ca8a04;
+  flex-shrink: 0;
+}
+
+.home-resource-pill:hover {
+  background-color: #fef9c3;
+  border-color: #eab308;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 500px) {
+  .home-resources-strip {
+    padding: 14px 0;
+  }
+
+  .home-resources-inner {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .home-resource-pill {
+    width: 100%;
+    font-size: 12px;
+    padding: 9px 14px;
+  }
+}

@@ -84,6 +84,11 @@ const globalJsonLd = {
       logo: `${SITE_URL}/images/logo.webp`,
       email: "founder@hptaxihub.com",
       telephone: "+91-8219743301",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "Himachal Pradesh",
+        addressCountry: "IN",
+      },
       areaServed: {
         "@type": "State",
         name: "Himachal Pradesh",

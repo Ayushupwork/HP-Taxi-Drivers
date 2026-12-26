@@ -723,7 +723,14 @@ export default function HomePage() {
               <article key={driver.id} className="driver-booking-card">
                 <div className="driver-photo-frame-wrap">
                   <div className="driver-photo-aspect">
-                    <img src={driver.photo} alt={driver.name[lang]} />
+                    <img
+                      src={driver.photo}
+                      alt={`${driver.name[lang]} — ${driver.vehicle[lang]} taxi in ${driver.district[lang]}`}
+                      width={294}
+                      height={170}
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <div className="driver-photo-scrim" />
 
                     {driver.verified && (
@@ -743,7 +750,14 @@ export default function HomePage() {
                 {/* Mobile-Only (<= 640px) Compact Header: 84px Circular Photo + Full-Width Name & Badges */}
                 <div className="driver-mobile-header">
                   <div className="driver-mobile-avatar">
-                    <img src={driver.photo} alt={driver.name[lang]} />
+                    <img
+                      src={driver.photo}
+                      alt={`${driver.name[lang]} — ${driver.vehicle[lang]} taxi in ${driver.district[lang]}`}
+                      width={84}
+                      height={84}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
 
                   <div className="driver-mobile-identity">
@@ -943,7 +957,14 @@ export default function HomePage() {
               <div className="founder-portrait-wrapper">
                 <div className="founder-portrait-glow" />
                 <div className="founder-portrait-box">
-                  <img src="/images/founder.webp" alt={t.founder.photoAlt} />
+                  <img
+                    src="/images/founder.webp"
+                    alt={t.founder.photoAlt}
+                    width={895}
+                    height={1120}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="founder-portrait-plate">
                     <strong>{t.founder.photoCaptionName}</strong>
                     <span>{t.founder.photoCaptionRole}</span>
@@ -1172,6 +1193,30 @@ export default function HomePage() {
         </div>
 
         <SectionRoadTaxi reverse onYellow />
+      </section>
+
+      {/* Slim Contextual Internal Links Strip for SEO Discovery */}
+      <section className="home-resources-strip" aria-label={lang === "hi" ? "यात्रा गाइड एवं आपातकालीन हेल्पलाइन" : "Travel guides and highway helplines"}>
+        <div className="container home-resources-inner">
+          <Link href="/blog" className="home-resource-pill">
+            <Navigation size={15} />
+            <span>
+              {lang === "hi"
+                ? "हिमाचल की 77 टैक्सी रूट गाइड पढ़ें"
+                : "Explore 77 HP Taxi Route Guides"}
+            </span>
+            <ArrowRight size={14} />
+          </Link>
+          <Link href="/travel-help" className="home-resource-pill">
+            <ShieldCheck size={15} />
+            <span>
+              {lang === "hi"
+                ? "हाईवे हेल्पलाइन (112 / 108 / 1077)"
+                : "Highway Helplines (112 / 108 / 1077)"}
+            </span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
       </section>
 
       <Footer />

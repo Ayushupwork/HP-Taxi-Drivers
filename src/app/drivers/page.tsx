@@ -229,7 +229,7 @@ function DriversListContent() {
             <h1 className="drivers-title">{t.driversPage.title}</h1>
             <p className="drivers-subtitle">{t.driversPage.subtitle}</p>
           </div>
-          <Link href="/register" className="drivers-register-toggle">
+          <Link href="/signup" className="drivers-register-toggle">
             <UserPlus size={17} />
             <span>{t.driversPage.registerToggleBtn}</span>
           </Link>
@@ -503,7 +503,14 @@ function DriversListContent() {
                   {/* Card Header: Rounded Inset Photo + Verified & Live Availability Only (No Stars) */}
                   <div className="drivers-photo-frame-wrap">
                     <div className="drivers-photo-aspect">
-                      <img src={driver.photo} alt={driver.name[lang]} />
+                      <img
+                        src={driver.photo}
+                        alt={`${driver.name[lang]} — ${driver.vehicle[lang]} taxi in ${driver.district[lang]}`}
+                        width={294}
+                        height={170}
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <div className="drivers-photo-scrim" />
 
                       {driver.verified && (
@@ -532,7 +539,14 @@ function DriversListContent() {
                   {/* Mobile-Only (<= 640px) Compact Header: 84px Circular Photo + Full-Width Name & Badges */}
                   <div className="drivers-mobile-header">
                     <div className="drivers-mobile-avatar">
-                      <img src={driver.photo} alt={driver.name[lang]} />
+                      <img
+                        src={driver.photo}
+                        alt={`${driver.name[lang]} — ${driver.vehicle[lang]} taxi in ${driver.district[lang]}`}
+                        width={84}
+                        height={84}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
 
                     <div className="drivers-mobile-identity">

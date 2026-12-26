@@ -21,7 +21,14 @@ export default function Footer() {
               <div className="footer-brand-row">
                 <Link href="/" className="footer-logo">
                   <div className="footer-logo-frame">
-                    <img src="/images/logo.webp" alt="HP Taxi Hub" />
+                    <img
+                      src="/images/logo.webp"
+                      alt="HP Taxi Hub"
+                      width={56}
+                      height={42}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <span className="footer-title">{t.footer.brandName}</span>
                 </Link>

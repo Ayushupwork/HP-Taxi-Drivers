@@ -13,6 +13,40 @@ export function generateStaticParams() {
   }));
 }
 
+function buildConciseGuideTitle(rawTitle: string): string {
+  const lead = rawTitle.split("|")[0].trim();
+  if (lead.length + " — Verified Local Drivers".length <= 54) {
+    return `${lead} — Verified Local Drivers`;
+  }
+  if (lead.length + " — Local Cabs".length <= 54) {
+    return `${lead} — Local Cabs`;
+  }
+  if (lead.length <= 55) {
+    return lead;
+  }
+  const cut = lead.slice(0, 52);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${lastSpace > 20 ? cut.slice(0, lastSpace) : cut}…`;
+}
+
+function buildConciseGuideDescription(rawDesc: string): string {
+  const cleaned = rawDesc.replace(/\s+/g, " ").trim();
+  if (cleaned.length <= 155) {
+    return cleaned;
+  }
+  const slice = cleaned.slice(0, 154);
+  const lastPeriod = slice.lastIndexOf(".");
+  if (lastPeriod >= 120) {
+    return slice.slice(0, lastPeriod + 1);
+  }
+  const lastSpace = slice.lastIndexOf(" ");
+  const trimmed = (lastSpace > 110 ? slice.slice(0, lastSpace) : slice).replace(
+    /[,;:\-–—]+$/,
+    ""
+  );
+  return `${trimmed}.`;
+}
+
 export async function generateMetadata({
   params,
 }: RouteProps): Promise<Metadata> {
@@ -26,17 +60,19 @@ export async function generateMetadata({
   }
 
   const canonicalUrl = `https://hptaxihub.com/blog/${guide.slug}`;
+  const conciseTitle = buildConciseGuideTitle(guide.seoTitle);
+  const conciseDesc = buildConciseGuideDescription(guide.seoDescription);
 
   return {
-    title: guide.seoTitle,
-    description: guide.seoDescription,
+    title: conciseTitle,
+    description: conciseDesc,
     keywords: guide.seoKeywords,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${guide.seoTitle} | HP Taxi Hub`,
-      description: guide.seoDescription,
+      title: `${conciseTitle} | HP Taxi Hub`,
+      description: conciseDesc,
       url: canonicalUrl,
       siteName: "HP Taxi Hub",
       type: "article",
@@ -44,8 +80,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${guide.seoTitle} | HP Taxi Hub`,
-      description: guide.seoDescription,
+      title: `${conciseTitle} | HP Taxi Hub`,
+      description: conciseDesc,
     },
   };
 }
@@ -80,6 +116,9 @@ export default async function CityTaxiGuidePage({ params }: RouteProps) {
         "@type": "Article",
         headline: guide.seoTitle,
         description: guide.seoDescription,
+        image: "https://hptaxihub.com/opengraph-image",
+        datePublished: "2026-01-15",
+        dateModified: "2026-12-26",
         author: {
           "@type": "Organization",
           name: "HP Taxi Hub",

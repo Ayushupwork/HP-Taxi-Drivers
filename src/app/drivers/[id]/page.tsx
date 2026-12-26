@@ -105,7 +105,19 @@ export default async function DriverDetailPage({ params }: RouteProps) {
         name: `${initialDriver.name.en} — ${initialDriver.vehicle.en} (${initialDriver.vehicleNumber || "HP Taxi"})`,
         url: `${SITE_ORIGIN}/drivers/${encodeURIComponent(id)}`,
         description: `Verified yellow-plate Himachal Pradesh taxi operator based in ${initialDriver.location.en}, ${initialDriver.district.en}. Direct call & WhatsApp booking with 0% commission.`,
+        image:
+          initialDriver.photo?.startsWith("http")
+            ? initialDriver.photo
+            : initialDriver.taxiPhotos?.front?.startsWith("http")
+            ? initialDriver.taxiPhotos.front
+            : `${SITE_ORIGIN}/opengraph-image`,
         telephone: initialDriver.phone ? `+91${initialDriver.phone.replace(/\D/g, "").slice(-10)}` : undefined,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: initialDriver.location.en,
+          addressRegion: "Himachal Pradesh",
+          addressCountry: "IN",
+        },
         areaServed: {
           "@type": "AdministrativeArea",
           name: `${initialDriver.district.en}, Himachal Pradesh`,

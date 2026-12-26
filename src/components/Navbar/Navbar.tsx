@@ -60,7 +60,13 @@ export default function Navbar() {
         <div className="navbar-inner">
           <Link href="/" className="navbar-logo" onClick={() => setOpen(false)}>
             <div className="navbar-logo-frame">
-              <img src="/images/logo.webp" alt="HP Taxi Hub" />
+              <img
+                src="/images/logo.webp"
+                alt="HP Taxi Hub"
+                width={56}
+                height={42}
+                decoding="async"
+              />
             </div>
             <div className="navbar-brand-group">
               <span className="navbar-brand">{t.nav.brandName}</span>

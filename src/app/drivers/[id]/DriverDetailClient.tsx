@@ -235,7 +235,10 @@ export default function DriverDetailClient({
             <div className="driver-profile-photo-wrap">
               <img
                 src={profilePhotoSrc}
-                alt={driver.name[lang]}
+                alt={`${driver.name[lang]} — ${driver.vehicle[lang]} taxi in ${driver.district[lang]}`}
+                width={270}
+                height={310}
+                decoding="async"
                 onError={() => setProfileImgFailed(true)}
               />
               <span className="driver-profile-avail-badge">
@@ -487,7 +490,11 @@ export default function DriverDetailClient({
                       <div className="driver-gallery-img-box">
                         <img
                           src={photo.url}
-                          alt={`${driver.vehicle[lang]} — ${photo.label}`}
+                          alt={`${driver.name[lang]} — ${driver.vehicle[lang]} taxi in ${driver.district[lang]} (${photo.label})`}
+                          width={400}
+                          height={300}
+                          loading="lazy"
+                          decoding="async"
                           onError={() =>
                             setBrokenGalleryKeys((prev) => ({
                               ...prev,
