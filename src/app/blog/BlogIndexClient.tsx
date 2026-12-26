@@ -20,14 +20,128 @@ import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import PageBanner from "@/components/PageBanner/PageBanner";
 import {
   CITY_TAXI_GUIDES,
+  type CityTaxiGuide,
   type TaxiGuideCategory,
 } from "@/data/taxiGuides";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Blog.css";
 
-type FilterTab = "all" | TaxiGuideCategory;
+type FilterTab = "all" | "districts" | TaxiGuideCategory;
 
 const GUIDES_PER_PAGE = 24;
+
+/**
+ * The 12 official Himachal Pradesh district / district-HQ taxi guides.
+ */
+const OFFICIAL_DISTRICT_SLUGS = new Set<string>([
+  "taxi-in-shimla",
+  "taxi-in-mandi",
+  "taxi-in-kangra",
+  "taxi-in-kullu",
+  "taxi-in-hamirpur",
+  "taxi-in-solan",
+  "taxi-in-chamba",
+  "taxi-in-bilaspur",
+  "taxi-in-una",
+  "taxi-in-nahan",
+  "taxi-in-reckong-peo",
+  "taxi-in-keylong-lahaul",
+]);
+
+/**
+ * Extracts a crisp, short station/place name for the 82px animated highway banner
+ * (stripping "Taxi in / Taxi to", parenthetical qualifiers, and district suffixes).
+ */
+function getShortBannerPlaceName(
+  guide: CityTaxiGuide,
+  lang: "en" | "hi"
+): string {
+  let raw = guide.city[lang].trim();
+
+  if (lang === "en") {
+    raw = raw
+      .replace(/^taxi\s+(?:in|to|at|for)\s+/i, "")
+      .replace(/\s*\([^)]*\)/g, "")
+      .trim();
+
+    if (raw.includes(",")) {
+      raw = raw.split(",")[0].trim();
+    }
+    if (raw.includes(" / ")) {
+      raw = raw.split(" / ")[0].trim();
+    }
+    if (raw === "Kasol & Parvati Valley") return "Kasol";
+    if (raw === "Sissu & Lahaul Valley") return "Sissu";
+    if (raw === "Banjar & Tirthan Valley") return "Banjar • Tirthan";
+    if (raw === "Spiti Valley & Kaza") return "Spiti • Kaza";
+    if (raw === "Atal Tunnel & Rohtang Pass") return "Atal Tunnel";
+    if (raw === "The Ridge & Mall Road") return "Mall Road Shimla";
+    raw = raw
+      .replace(/\s+Mata\s+Temple$/i, "")
+      .replace(/\s+Shiv\s+Temple$/i, "")
+      .replace(/\s+Temple$/i, "")
+      .trim();
+    return raw;
+  }
+
+  // Hindi clean short name
+  raw = raw
+    .replace(/के लिए टैक्सी|में टैक्सी सेवा|में टैक्सी|टैक्सी सेवा/g, "")
+    .replace(/\s*\([^)]*\)/g, "")
+    .trim();
+
+  if (raw.includes(",")) {
+    raw = raw.split(",")[0].trim();
+  }
+  if (raw === "कसोल एवं पार्वती घाटी") return "कसोल";
+  if (raw === "सिस्सू एवं लाहौल घाटी") return "सिस्सू";
+  if (raw === "बंजार एवं तीर्थन घाटी") return "बंजार • तीर्थन";
+  if (raw === "स्पीति घाटी एवं काज़ा") return "स्पीति • काज़ा";
+  if (raw === "अटल टनल एवं रोहतांग पास") return "अटल टनल";
+  if (raw === "द रिज एवं मॉल रोड") return "शिमला मॉल रोड";
+  return raw;
+}
+
+function MiniTaxiSvg({ variant = "yellow" }: { variant?: "yellow" | "white" }) {
+  const bodyFill = variant === "yellow" ? "#facc15" : "#f8fafc";
+  const roofFill = variant === "yellow" ? "#fde047" : "#facc15";
+  return (
+    <svg
+      width="26"
+      height="12"
+      viewBox="0 0 52 24"
+      fill="none"
+      aria-hidden="true"
+      className="blog-mini-car-svg"
+    >
+      {/* Headlight glow */}
+      <path d="M46 13L52 10.5V17.5L46 15.5V13Z" fill="#fef08a" opacity="0.7" />
+      {/* Taxi roof sign */}
+      <rect x="20" y="2" width="9" height="3.2" rx="1.2" fill={roofFill} />
+      {/* Car body */}
+      <path
+        d="M5 15.5L9 9.5C10.8 7 13.5 5.5 18 5.5H31C35.5 5.5 39 7.2 41.8 10.5L46.5 12.2C48 12.8 49 14 49 15.8V18C49 18.8 48.3 19.5 47.4 19.5H5.5C4.6 19.5 4 18.8 4 18V16.6C4 16 4.4 15.7 5 15.5Z"
+        fill={bodyFill}
+        stroke="#0f172a"
+        strokeWidth="1.2"
+      />
+      {/* Windows */}
+      <path d="M12.5 10.5L15.5 7.2H24V11H12L12.5 10.5Z" fill="#0f172a" />
+      <path
+        d="M26 7.2H31.5C34.2 7.2 36.6 8.3 38.6 10.5L39 11H26V7.2Z"
+        fill="#0f172a"
+      />
+      {/* Tail & head lamps */}
+      <rect x="46.5" y="13.5" width="2.2" height="2.2" rx="0.8" fill="#ffffff" />
+      <rect x="4" y="13.5" width="1.8" height="2.5" rx="0.7" fill="#ef4444" />
+      {/* Wheels */}
+      <circle cx="13.5" cy="19.5" r="3.6" fill="#0f172a" />
+      <circle cx="13.5" cy="19.5" r="1.6" fill="#cbd5e1" />
+      <circle cx="38.5" cy="19.5" r="3.6" fill="#0f172a" />
+      <circle cx="38.5" cy="19.5" r="1.6" fill="#cbd5e1" />
+    </svg>
+  );
+}
 
 export default function BlogIndexClient() {
   const { lang } = useLanguage();
@@ -37,20 +151,82 @@ export default function BlogIndexClient() {
   const directoryTopRef = useRef<HTMLDivElement | null>(null);
 
   const categoryCounts = useMemo(() => {
+    let districts = 0;
     let city = 0;
     let temple = 0;
     let tourist = 0;
     for (const g of CITY_TAXI_GUIDES) {
+      if (OFFICIAL_DISTRICT_SLUGS.has(g.slug)) districts += 1;
       if (g.category === "city") city += 1;
       else if (g.category === "temple") temple += 1;
       else if (g.category === "tourist") tourist += 1;
     }
     return {
       all: CITY_TAXI_GUIDES.length,
+      districts,
       city,
       temple,
       tourist,
     };
+  }, []);
+
+  /**
+   * Precomputed full-text index covering EVERY visible text field on a card
+   * (in both English and Hindi) + keywords, category labels, read time, and slug.
+   */
+  const searchCorpusBySlug = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const g of CITY_TAXI_GUIDES) {
+      const shortEn = getShortBannerPlaceName(g, "en");
+      const shortHi = getShortBannerPlaceName(g, "hi");
+      const cardTitleEn = g.cardTitle?.en ?? `Taxi in ${g.city.en}`;
+      const cardTitleHi = g.cardTitle?.hi ?? `${g.city.hi} में टैक्सी सेवा`;
+      const btnEn = g.driverBtnLabel?.en ?? `${g.city.en} Drivers`;
+      const btnHi = g.driverBtnLabel?.hi ?? `${g.city.hi} ड्राइवर`;
+      const catAliases =
+        g.category === "temple"
+          ? "temple temples shakti peeths pilgrimage मंदिर शक्तिपीठ"
+          : g.category === "tourist"
+          ? "tourist spots sightseeing hill station पर्यटन स्थल"
+          : "city cities towns tehsils शहर कस्बे";
+      const districtAlias = OFFICIAL_DISTRICT_SLUGS.has(g.slug)
+        ? "all himachal districts official district hq सभी हिमाचल ज़िले"
+        : "";
+
+      const fullBlob = [
+        g.slug,
+        g.slug.replace(/-/g, " "),
+        shortEn,
+        shortHi,
+        g.city.en,
+        g.city.hi,
+        g.searchCity,
+        g.district.en,
+        g.district.hi,
+        g.readTime.en,
+        g.readTime.hi,
+        cardTitleEn,
+        cardTitleHi,
+        btnEn,
+        btnHi,
+        g.regionTag.en,
+        g.regionTag.hi,
+        g.cardSummary.en,
+        g.cardSummary.hi,
+        g.heroTitle.en,
+        g.heroTitle.hi,
+        ...g.popularRoutes.en,
+        ...g.popularRoutes.hi,
+        ...g.seoKeywords,
+        catAliases,
+        districtAlias,
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      map.set(g.slug, fullBlob);
+    }
+    return map;
   }, []);
 
   const filterTabs: {
@@ -64,6 +240,12 @@ export default function BlogIndexClient() {
       labelEn: "All",
       labelHi: "सभी गाइड",
       count: categoryCounts.all,
+    },
+    {
+      key: "districts",
+      labelEn: "All Himachal Districts",
+      labelHi: "सभी हिमाचल ज़िले",
+      count: categoryCounts.districts,
     },
     {
       key: "city",
@@ -87,26 +269,20 @@ export default function BlogIndexClient() {
 
   const filteredGuides = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
+    const tokens = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+
     return CITY_TAXI_GUIDES.filter((g) => {
-      if (activeCategory !== "all" && g.category !== activeCategory) {
+      if (activeCategory === "districts") {
+        if (!OFFICIAL_DISTRICT_SLUGS.has(g.slug)) return false;
+      } else if (activeCategory !== "all" && g.category !== activeCategory) {
         return false;
       }
-      if (!trimmed) return true;
-      return (
-        g.city.en.toLowerCase().includes(trimmed) ||
-        g.city.hi.includes(trimmed) ||
-        (g.cardTitle?.en.toLowerCase().includes(trimmed) ?? false) ||
-        (g.cardTitle?.hi.includes(trimmed) ?? false) ||
-        g.searchCity.toLowerCase().includes(trimmed) ||
-        g.district.en.toLowerCase().includes(trimmed) ||
-        g.district.hi.includes(trimmed) ||
-        g.regionTag.en.toLowerCase().includes(trimmed) ||
-        g.regionTag.hi.includes(trimmed) ||
-        g.cardSummary.en.toLowerCase().includes(trimmed) ||
-        g.cardSummary.hi.includes(trimmed)
-      );
+
+      if (tokens.length === 0) return true;
+      const haystack = searchCorpusBySlug.get(g.slug) || "";
+      return tokens.every((tok) => haystack.includes(tok));
     });
-  }, [query, activeCategory]);
+  }, [query, activeCategory, searchCorpusBySlug]);
 
   const totalFiltered = filteredGuides.length;
   const totalPages = Math.max(1, Math.ceil(totalFiltered / GUIDES_PER_PAGE));
@@ -174,8 +350,8 @@ export default function BlogIndexClient() {
                   onChange={(e) => handleQueryChange(e.target.value)}
                   placeholder={
                     lang === "hi"
-                      ? "शहर, तहसील, मंदिर या घाटी खोजें (जैसे: रोहड़ू, ज्वाला जी, जिभी...)"
-                      : "Search town, tehsil, temple, or valley (e.g., Rohru, Jibhi, Jwala Ji...)"
+                      ? "शहर, ज़िला, रूट या कुछ भी खोजें (जैसे: शिमला, ज्वाला जी, एयरपोर्ट...)"
+                      : "Search place, district, route, or keyword (e.g., Shimla, Airport, 3 min...)"
                   }
                   className="blog-search-input"
                   aria-label={
@@ -253,8 +429,8 @@ export default function BlogIndexClient() {
               </h3>
               <p>
                 {lang === "hi"
-                  ? "कृपया किसी अन्य हिमाचल शहर, तहसील, मंदिर या पर्यटन स्थल का नाम लिखें।"
-                  : `Try searching another Himachal town, temple, or valley, or reset filters to view all ${CITY_TAXI_GUIDES.length} guides.`}
+                  ? "कृपया किसी अन्य हिमाचल शहर, ज़िले, मंदिर या रूट का नाम लिखें।"
+                  : `Try searching another Himachal town, district, route, or temple, or reset filters to view all ${CITY_TAXI_GUIDES.length} guides.`}
               </p>
               <button
                 type="button"
@@ -277,6 +453,7 @@ export default function BlogIndexClient() {
                   const driversUrl = `/drivers?search=${encodeURIComponent(
                     guide.searchCity
                   )}`;
+                  const shortPlaceName = getShortBannerPlaceName(guide, lang);
                   const cardTitle =
                     guide.cardTitle?.[lang] ??
                     (lang === "hi"
@@ -290,6 +467,59 @@ export default function BlogIndexClient() {
 
                   return (
                     <article key={guide.slug} className="blog-guide-card">
+                      {/* Animated Multi-Lane NH Mini Highway Banner */}
+                      <Link
+                        href={`/blog/${guide.slug}`}
+                        className="blog-mini-road-banner"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                      >
+                        <span className="blog-mini-nh-tag">HP • NH</span>
+                        <span className="blog-mini-place-name">
+                          {shortPlaceName}
+                        </span>
+
+                        {/* Subtle Mountain Ridge Backdrop */}
+                        <svg
+                          className="blog-mini-mtn-svg"
+                          viewBox="0 0 360 44"
+                          preserveAspectRatio="none"
+                        >
+                          <path
+                            d="M0,44 L42,18 L86,35 L142,8 L196,33 L254,12 L312,32 L360,16 L360,44 Z"
+                            fill="rgba(255, 255, 255, 0.05)"
+                          />
+                        </svg>
+
+                        {/* 2-Lane Asphalt Highway Strip With 5 Staggered Cars */}
+                        <div className="blog-mini-highway">
+                          <div className="blog-mini-lane-divider" />
+
+                          {/* Lane 1: Left -> Right (3 staggered cars) */}
+                          <div className="blog-mini-car-runner car-ltr-1">
+                            <MiniTaxiSvg variant="yellow" />
+                          </div>
+                          <div className="blog-mini-car-runner car-ltr-2">
+                            <MiniTaxiSvg variant="white" />
+                          </div>
+                          <div className="blog-mini-car-runner car-ltr-3">
+                            <MiniTaxiSvg variant="yellow" />
+                          </div>
+
+                          {/* Lane 2: Right -> Left (2 staggered cars) */}
+                          <div className="blog-mini-car-runner car-rtl-1">
+                            <div className="blog-mini-car-flip">
+                              <MiniTaxiSvg variant="yellow" />
+                            </div>
+                          </div>
+                          <div className="blog-mini-car-runner car-rtl-2">
+                            <div className="blog-mini-car-flip">
+                              <MiniTaxiSvg variant="white" />
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+
                       <div className="blog-card-top-meta">
                         <span className="blog-district-tag">
                           <MapPin size={12} />

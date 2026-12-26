@@ -191,6 +191,184 @@
   box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.16);
 }
 
+/* Animated Mini NH Highway Banner on Top of Every Blog Card */
+.blog-mini-road-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: 82px;
+  padding: 13px 14px 0;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b1222 0%, #152036 55%, #1e293b 100%);
+  border: 1px solid #1e293b;
+  box-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.18);
+  text-decoration: none;
+  user-select: none;
+}
+
+.blog-mini-nh-tag {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  z-index: 3;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #0f172a;
+  background: #facc15;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1.1;
+}
+
+.blog-mini-place-name {
+  position: relative;
+  z-index: 3;
+  max-width: 82%;
+  text-align: center;
+  font-size: 1.14rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blog-guide-card:hover .blog-mini-place-name {
+  color: #fde047;
+}
+
+.blog-mini-mtn-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 27px;
+  width: 100%;
+  height: 34px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.blog-mini-highway {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  background: #0f172a;
+  border-top: 1.5px solid rgba(250, 204, 21, 0.55);
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.blog-mini-lane-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55) 0px,
+    rgba(255, 255, 255, 0.55) 12px,
+    transparent 12px,
+    transparent 24px
+  );
+}
+
+.blog-mini-car-runner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.blog-mini-car-svg {
+  display: block;
+}
+
+.blog-mini-car-flip {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Lane 1: Left -> Right (top lane) */
+.blog-mini-car-runner.car-ltr-1 {
+  top: 1px;
+  animation: blogMiniDriveLtr 6.2s linear infinite;
+  animation-delay: -0.7s;
+}
+
+.blog-mini-car-runner.car-ltr-2 {
+  top: 1px;
+  animation: blogMiniDriveLtr 7.6s linear infinite;
+  animation-delay: -3.5s;
+}
+
+.blog-mini-car-runner.car-ltr-3 {
+  top: 1px;
+  animation: blogMiniDriveLtr 6.9s linear infinite;
+  animation-delay: -5.4s;
+}
+
+/* Lane 2: Right -> Left (bottom lane) */
+.blog-mini-car-runner.car-rtl-1 {
+  bottom: 1px;
+  animation: blogMiniDriveRtl 6.5s linear infinite;
+  animation-delay: -1.6s;
+}
+
+.blog-mini-car-runner.car-rtl-2 {
+  bottom: 1px;
+  animation: blogMiniDriveRtl 8.1s linear infinite;
+  animation-delay: -4.9s;
+}
+
+@keyframes blogMiniDriveLtr {
+  0% {
+    transform: translate3d(-14%, 0, 0);
+  }
+  100% {
+    transform: translate3d(110%, 0, 0);
+  }
+}
+
+@keyframes blogMiniDriveRtl {
+  0% {
+    transform: translate3d(110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-14%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-mini-car-runner {
+    animation: none !important;
+  }
+  .blog-mini-car-runner.car-ltr-1 {
+    transform: translate3d(18%, 0, 0);
+  }
+  .blog-mini-car-runner.car-rtl-1 {
+    transform: translate3d(66%, 0, 0);
+  }
+  .blog-mini-car-runner.car-ltr-2,
+  .blog-mini-car-runner.car-ltr-3,
+  .blog-mini-car-runner.car-rtl-2 {
+    display: none;
+  }
+}
+
 .blog-card-top-meta {
   display: flex;
   align-items: center;
@@ -285,24 +463,27 @@
 
 .blog-card-actions {
   margin-top: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
 .blog-btn-read,
 .blog-btn-drivers {
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 6px;
+  gap: 7px;
   min-height: 42px;
-  padding: 9px 12px;
+  padding: 10px 14px;
   border-radius: 11px;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 800;
   line-height: 1.1;
+  white-space: nowrap;
   transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -1116,6 +1297,34 @@
     border-radius: 14px;
   }
 
+  .blog-mini-road-banner {
+    height: 74px;
+    padding: 11px 10px 0;
+    margin-bottom: 11px;
+    border-radius: 9px;
+  }
+
+  .blog-mini-nh-tag {
+    top: 6px;
+    left: 7px;
+    font-size: 8.5px;
+    padding: 2px 5px;
+  }
+
+  .blog-mini-place-name {
+    font-size: 15.5px;
+    max-width: 78%;
+  }
+
+  .blog-mini-highway {
+    height: 25px;
+  }
+
+  .blog-mini-mtn-svg {
+    bottom: 24px;
+    height: 28px;
+  }
+
   .blog-district-tag {
     font-size: 10.5px;
     padding: 4px 8px;
@@ -1152,15 +1361,17 @@
   }
 
   .blog-card-actions {
-    gap: 8px;
+    gap: 7px;
   }
 
   .blog-btn-read,
   .blog-btn-drivers {
-    min-height: 36px;
-    font-size: 11.5px;
-    padding: 7px 9px;
+    width: 100%;
+    min-height: 38px;
+    font-size: 12.5px;
+    padding: 8px 12px;
     border-radius: 9px;
+    white-space: nowrap;
   }
 
   .blog-daily-cabs-strip {
