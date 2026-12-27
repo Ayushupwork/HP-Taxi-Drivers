@@ -15,6 +15,11 @@ function isEditableTarget(target: EventTarget | null): boolean {
   );
 }
 
+function blockEvent(e: Event): void {
+  e.preventDefault();
+  e.stopPropagation();
+}
+
 /**
  * Production-only client-side anti-inspect, anti-copy & anti-drag guard.
  * Renders nothing (zero DOM/SSR impact on Googlebot & SEO crawlers) and
@@ -28,67 +33,94 @@ export default function SecurityGuard() {
 
     const preventOutsideEditable = (e: Event) => {
       if (isEditableTarget(e.target)) return;
-      e.preventDefault();
+      blockEvent(e);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      const key = e.key.toLowerCase();
+      const key = (e.key || "").toLowerCase();
+      const code = e.code || "";
       const ctrlOrMeta = e.ctrlKey || e.metaKey;
       const inEditable = isEditableTarget(e.target);
 
+      const isKey = (letter: string, keyCode: string) =>
+        key === letter || code === keyCode;
+
       // F12
-      if (e.key === "F12") {
-        e.preventDefault();
+      if (key === "f12" || code === "F12") {
+        blockEvent(e);
         return;
       }
 
-      // Ctrl+Shift+I / J / C (Windows/Linux) or Cmd+Option+I / J / C (macOS)
+      // Ctrl/Cmd + Shift + I / J / C / K / M (DevTools, Inspect, Console, Device Toolbar)
       if (
-        ((e.ctrlKey && e.shiftKey) || (e.metaKey && e.altKey)) &&
-        (key === "i" || key === "j" || key === "c")
+        ctrlOrMeta &&
+        e.shiftKey &&
+        (isKey("i", "KeyI") ||
+          isKey("j", "KeyJ") ||
+          isKey("c", "KeyC") ||
+          isKey("k", "KeyK") ||
+          isKey("m", "KeyM"))
       ) {
-        e.preventDefault();
+        blockEvent(e);
         return;
       }
 
-      // Ctrl/Cmd + U (View Source), S (Save), P (Print)
+      // Ctrl/Cmd + Option/Alt + I / J / C / U (macOS / Safari DevTools & View Source)
+      if (
+        ctrlOrMeta &&
+        e.altKey &&
+        (isKey("i", "KeyI") ||
+          isKey("j", "KeyJ") ||
+          isKey("c", "KeyC") ||
+          isKey("u", "KeyU"))
+      ) {
+        blockEvent(e);
+        return;
+      }
+
+      // Ctrl/Cmd + U (View Source) & Ctrl/Cmd + S (Save Page)
       if (
         ctrlOrMeta &&
         !e.shiftKey &&
         !e.altKey &&
-        (key === "u" || key === "s" || key === "p")
+        (isKey("u", "KeyU") || isKey("s", "KeyS"))
       ) {
-        e.preventDefault();
+        blockEvent(e);
         return;
       }
 
-      // Ctrl/Cmd + C (Copy), X (Cut), A (Select All) outside editable fields
+      // Ctrl/Cmd + C / X / A / P outside editable fields
       if (
         !inEditable &&
         ctrlOrMeta &&
         !e.shiftKey &&
         !e.altKey &&
-        (key === "c" || key === "x" || key === "a")
+        (isKey("c", "KeyC") ||
+          isKey("x", "KeyX") ||
+          isKey("a", "KeyA") ||
+          isKey("p", "KeyP"))
       ) {
-        e.preventDefault();
+        blockEvent(e);
       }
     };
 
-    document.addEventListener("contextmenu", preventOutsideEditable);
-    document.addEventListener("copy", preventOutsideEditable);
-    document.addEventListener("cut", preventOutsideEditable);
-    document.addEventListener("selectstart", preventOutsideEditable);
-    document.addEventListener("dragstart", preventOutsideEditable);
-    document.addEventListener("keydown", handleKeyDown);
+    const captureOpts: AddEventListenerOptions = { capture: true };
+
+    document.addEventListener("contextmenu", preventOutsideEditable, captureOpts);
+    document.addEventListener("copy", preventOutsideEditable, captureOpts);
+    document.addEventListener("cut", preventOutsideEditable, captureOpts);
+    document.addEventListener("selectstart", preventOutsideEditable, captureOpts);
+    document.addEventListener("dragstart", preventOutsideEditable, captureOpts);
+    window.addEventListener("keydown", handleKeyDown, captureOpts);
 
     return () => {
       document.body.classList.remove("security-protected");
-      document.removeEventListener("contextmenu", preventOutsideEditable);
-      document.removeEventListener("copy", preventOutsideEditable);
-      document.removeEventListener("cut", preventOutsideEditable);
-      document.removeEventListener("selectstart", preventOutsideEditable);
-      document.removeEventListener("dragstart", preventOutsideEditable);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("contextmenu", preventOutsideEditable, captureOpts);
+      document.removeEventListener("copy", preventOutsideEditable, captureOpts);
+      document.removeEventListener("cut", preventOutsideEditable, captureOpts);
+      document.removeEventListener("selectstart", preventOutsideEditable, captureOpts);
+      document.removeEventListener("dragstart", preventOutsideEditable, captureOpts);
+      window.removeEventListener("keydown", handleKeyDown, captureOpts);
     };
   }, []);
 
