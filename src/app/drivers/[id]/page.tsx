@@ -17,9 +17,9 @@ export async function generateMetadata({
     const driver = await fetchVerifiedDriverById(id);
     if (!driver) {
       return {
-        title: "Verified HP Taxi Driver Profile",
+        title: "Verified Himachal Taxi Profile",
         description:
-          "Connect directly with verified yellow-plate local taxi drivers across Himachal Pradesh with 0% commission on hptaxihub.com.",
+          "Connect directly with verified yellow-plate local taxi operators across Himachal Pradesh with 0% commission on hptaxihub.com.",
       };
     }
 
@@ -33,8 +33,14 @@ export async function generateMetadata({
         : `${cleanTown}, ${districtName}`;
     const vehicleText = `${driver.vehicle.en} (${driver.seats} Seater)`;
 
-    const title = `${driverName} (${plate}) — Taxi in ${placeText} | ${vehicleText}`;
-    const description = `Book ${driverName}'s verified yellow-plate HP Taxi (${plate} • ${vehicleText}) in ${placeText}, Himachal Pradesh. Direct Phone Call & WhatsApp — 0% Commission on hptaxihub.com.`;
+    const rawTitle = `${driverName} (${plate}) — ${districtName} Taxi`;
+    const title =
+      rawTitle.length <= 45
+        ? rawTitle
+        : `${driverName} — ${districtName} Yellow-Plate Taxi`.slice(0, 45).trim();
+    const rawDesc = `Book ${driverName}'s verified yellow-plate Himachal taxi (${plate}, ${vehicleText}) in ${placeText}. Direct Call & WhatsApp — 0% commission on hptaxihub.com.`;
+    const description =
+      rawDesc.length <= 160 ? rawDesc : `${rawDesc.slice(0, 157).trim()}...`;
     const canonicalUrl = `${SITE_ORIGIN}/drivers/${encodeURIComponent(id)}`;
 
     const rawImage =
@@ -42,7 +48,7 @@ export async function generateMetadata({
         ? driver.photo
         : driver.taxiPhotos?.front?.startsWith("http")
         ? driver.taxiPhotos.front
-        : `${SITE_ORIGIN}/images/logo.webp`;
+        : `${SITE_ORIGIN}/opengraph-image`;
 
     return {
       title,
@@ -82,9 +88,9 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: "Verified HP Taxi Driver",
+      title: "Verified Himachal Taxi Operator",
       description:
-        "Direct phone & WhatsApp contacts of verified yellow-plate taxi drivers across Himachal Pradesh — 0% commission.",
+        "Direct phone & WhatsApp contacts of verified yellow-plate taxi operators across Himachal Pradesh — 0% commission.",
     };
   }
 }
@@ -98,51 +104,81 @@ export default async function DriverDetailPage({ params }: RouteProps) {
     initialDriver = null;
   }
 
-  const taxiServiceJsonLd = initialDriver
+  const canonicalUrl = `${SITE_ORIGIN}/drivers/${encodeURIComponent(id)}`;
+  const driverJsonLdGraph = initialDriver
     ? {
         "@context": "https://schema.org",
-        "@type": "TaxiService",
-        name: `${initialDriver.name.en} — ${initialDriver.vehicle.en} (${initialDriver.vehicleNumber || "HP Taxi"})`,
-        url: `${SITE_ORIGIN}/drivers/${encodeURIComponent(id)}`,
-        description: `Verified yellow-plate Himachal Pradesh taxi operator based in ${initialDriver.location.en}, ${initialDriver.district.en}. Direct call & WhatsApp booking with 0% commission.`,
-        image:
-          initialDriver.photo?.startsWith("http")
-            ? initialDriver.photo
-            : initialDriver.taxiPhotos?.front?.startsWith("http")
-            ? initialDriver.taxiPhotos.front
-            : `${SITE_ORIGIN}/opengraph-image`,
-        telephone: initialDriver.phone ? `+91${initialDriver.phone.replace(/\D/g, "").slice(-10)}` : undefined,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: initialDriver.location.en,
-          addressRegion: "Himachal Pradesh",
-          addressCountry: "IN",
-        },
-        areaServed: {
-          "@type": "AdministrativeArea",
-          name: `${initialDriver.district.en}, Himachal Pradesh`,
-        },
-        provider: {
-          "@type": "Person",
-          name: initialDriver.name.en,
-          image: initialDriver.photo?.startsWith("http")
-            ? initialDriver.photo
-            : undefined,
-        },
-        availableChannel: {
-          "@type": "ServiceChannel",
-          serviceUrl: `${SITE_ORIGIN}/drivers/${encodeURIComponent(id)}`,
-        },
+        "@graph": [
+          {
+            "@type": "TaxiService",
+            name: `${initialDriver.name.en} — ${initialDriver.vehicle.en} (${initialDriver.vehicleNumber || "HP Taxi"})`,
+            url: canonicalUrl,
+            description: `Verified yellow-plate Himachal Pradesh taxi operator based in ${initialDriver.location.en}, ${initialDriver.district.en}. Direct call & WhatsApp booking with 0% commission.`,
+            image:
+              initialDriver.photo?.startsWith("http")
+                ? initialDriver.photo
+                : initialDriver.taxiPhotos?.front?.startsWith("http")
+                ? initialDriver.taxiPhotos.front
+                : `${SITE_ORIGIN}/opengraph-image`,
+            telephone: initialDriver.phone
+              ? `+91${initialDriver.phone.replace(/\D/g, "").slice(-10)}`
+              : undefined,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: initialDriver.location.en,
+              addressRegion: "Himachal Pradesh",
+              addressCountry: "IN",
+            },
+            areaServed: {
+              "@type": "AdministrativeArea",
+              name: `${initialDriver.district.en}, Himachal Pradesh`,
+            },
+            provider: {
+              "@type": "Person",
+              name: initialDriver.name.en,
+              image: initialDriver.photo?.startsWith("http")
+                ? initialDriver.photo
+                : undefined,
+            },
+            availableChannel: {
+              "@type": "ServiceChannel",
+              serviceUrl: canonicalUrl,
+            },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: SITE_ORIGIN,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Verified Taxi Directory",
+                item: `${SITE_ORIGIN}/drivers`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: initialDriver.name.en,
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ],
       }
     : null;
 
   return (
     <>
-      {taxiServiceJsonLd && (
+      {driverJsonLdGraph && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(taxiServiceJsonLd),
+            __html: JSON.stringify(driverJsonLdGraph),
           }}
         />
       )}

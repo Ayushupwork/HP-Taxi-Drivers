@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
+const SITE_URL = "https://hptaxihub.com";
+
 export const metadata: Metadata = {
-  title: "About HP Taxi Hub — Direct 0% Commission Himachal Taxi Network",
+  title: "About Himachal's 0% Commission Cab Directory",
   description:
-    "Learn why Ayush Thakur built HP Taxi Hub (hptaxihub.com): connecting every Himachal Pradesh village, town, and traveler directly with verified local yellow-plate taxi drivers with zero middlemen.",
+    "Discover how HP Taxi Hub connects passengers across all 12 Himachal Pradesh districts directly with verified local yellow-plate cab owners at 0% commission.",
   keywords: [
     "HP Taxi Hub",
     "About HP Taxi Hub",
@@ -12,23 +14,41 @@ export const metadata: Metadata = {
     "Ayush Thakur HP Taxi Hub",
   ],
   alternates: {
-    canonical: "https://hptaxihub.com/about",
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
-    title: "About HP Taxi Hub — Himachal's Direct Taxi Directory",
+    title: "About Himachal's 0% Commission Cab Directory | HP Taxi Hub",
     description:
-      "Built in Himachal Pradesh to connect passengers directly with trusted local yellow-plate taxi drivers across all 12 districts.",
-    url: "https://hptaxihub.com/about",
+      "Built in Himachal Pradesh to connect passengers directly with trusted local yellow-plate taxi owners across all 12 districts.",
+    url: `${SITE_URL}/about`,
     siteName: "HP Taxi Hub",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: `${SITE_URL}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "About HP Taxi Hub — Himachal Pradesh Yellow-Plate Taxi Directory",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About HP Taxi Hub — Himachal's Direct Taxi Directory",
+    title: "About Himachal's 0% Commission Cab Directory | HP Taxi Hub",
     description:
-      "Direct phone & WhatsApp contacts of verified Himachal Pradesh taxi owners with 0% commission.",
+      "Direct phone & WhatsApp contacts of verified Himachal Pradesh yellow-plate taxi owners with 0% commission.",
+    images: [`${SITE_URL}/opengraph-image`],
   },
+};
+
+const aboutBreadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
+  ],
 };
 
 export default function AboutLayout({
@@ -36,5 +56,13 @@ export default function AboutLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutBreadcrumbJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

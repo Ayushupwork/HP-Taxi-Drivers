@@ -1,35 +1,72 @@
 import type { Metadata } from "next";
 
+const SITE_URL = "https://hptaxihub.com";
+
 export const metadata: Metadata = {
-  title: "HP Taxi Numbers — Verified Himachal Taxi Drivers by District",
+  title: "Verified Himachal Taxi Directory by District",
   description:
-    "Browse verified HP Taxi numbers across all 12 districts of Himachal Pradesh — Shimla, Manali, Mandi, Dharamshala, Sarkaghat, Kullu, Kangra, Hamirpur, Bilaspur, Una, Solan & Chamba. Direct call & WhatsApp, 0% commission.",
+    "Search verified yellow-plate Himachal Pradesh taxi numbers across all 12 districts — Shimla, Manali, Mandi, Dharamshala & more. Direct call, 0% commission.",
   keywords: [
     "HP Taxi Number",
-    "Verified Himachal Taxi Drivers",
+    "Verified Himachal Taxi Directory",
     "Himachal Pradesh Taxi Service",
     "HP Taxi Booking",
     "Yellow Plate Taxi Himachal",
     "Shimla Manali Dharamshala Mandi Taxi",
   ],
   alternates: {
-    canonical: "https://hptaxihub.com/drivers",
+    canonical: `${SITE_URL}/drivers`,
   },
   openGraph: {
-    title: "HP Taxi Numbers — Verified Himachal Taxi Drivers by District",
+    title: "Verified Himachal Taxi Directory by District | HP Taxi Hub",
     description:
-      "Search verified yellow-plate HP Taxi drivers by district, town, or vehicle type. Direct Call & WhatsApp with 0% commission.",
-    url: "https://hptaxihub.com/drivers",
+      "Search verified yellow-plate Himachal Pradesh taxi operators by district, town, or vehicle type. Direct Call & WhatsApp with 0% commission.",
+    url: `${SITE_URL}/drivers`,
     siteName: "HP Taxi Hub",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: `${SITE_URL}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Verified Himachal Pradesh Yellow-Plate Taxi Directory — HP Taxi Hub",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HP Taxi Numbers — Verified Himachal Taxi Drivers",
+    title: "Verified Himachal Taxi Directory by District | HP Taxi Hub",
     description:
-      "Direct phone & WhatsApp contacts of verified yellow-plate taxi drivers across all 12 districts of Himachal Pradesh.",
+      "Direct phone & WhatsApp contacts of verified yellow-plate taxi operators across all 12 districts of Himachal Pradesh.",
+    images: [`${SITE_URL}/opengraph-image`],
   },
+};
+
+const driversJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Verified Taxi Directory",
+          item: `${SITE_URL}/drivers`,
+        },
+      ],
+    },
+    {
+      "@type": "Service",
+      name: "Himachal Pradesh Verified Yellow-Plate Taxi Directory",
+      serviceType: "Taxi Directory & Direct Cab Booking",
+      url: `${SITE_URL}/drivers`,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: { "@type": "State", name: "Himachal Pradesh" },
+    },
+  ],
 };
 
 export default function DriversLayout({
@@ -37,5 +74,13 @@ export default function DriversLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(driversJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

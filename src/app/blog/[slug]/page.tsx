@@ -15,16 +15,13 @@ export function generateStaticParams() {
 
 function buildConciseGuideTitle(rawTitle: string): string {
   const lead = rawTitle.split("|")[0].trim();
-  if (lead.length + " — Verified Local Drivers".length <= 54) {
-    return `${lead} — Verified Local Drivers`;
-  }
-  if (lead.length + " — Local Cabs".length <= 54) {
+  if (lead.length + " — Local Cabs".length <= 45) {
     return `${lead} — Local Cabs`;
   }
-  if (lead.length <= 55) {
+  if (lead.length <= 45) {
     return lead;
   }
-  const cut = lead.slice(0, 52);
+  const cut = lead.slice(0, 44);
   const lastSpace = cut.lastIndexOf(" ");
   return `${lastSpace > 20 ? cut.slice(0, lastSpace) : cut}…`;
 }
@@ -77,11 +74,20 @@ export async function generateMetadata({
       siteName: "HP Taxi Hub",
       type: "article",
       locale: "en_IN",
+      images: [
+        {
+          url: "https://hptaxihub.com/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${conciseTitle} — HP Taxi Hub`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${conciseTitle} | HP Taxi Hub`,
       description: conciseDesc,
+      images: ["https://hptaxihub.com/opengraph-image"],
     },
   };
 }
@@ -118,7 +124,7 @@ export default async function CityTaxiGuidePage({ params }: RouteProps) {
         description: guide.seoDescription,
         image: "https://hptaxihub.com/opengraph-image",
         datePublished: "2026-01-15",
-        dateModified: "2026-12-26",
+        dateModified: "2026-12-27",
         author: {
           "@type": "Organization",
           name: "HP Taxi Hub",

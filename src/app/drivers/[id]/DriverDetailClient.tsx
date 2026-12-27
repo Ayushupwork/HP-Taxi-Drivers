@@ -742,6 +742,9 @@ export default function DriverDetailClient({
               <img
                 src={activeLightboxPhoto.url}
                 alt={`${driver.vehicle[lang]} — ${activeLightboxPhoto.label}`}
+                width={800}
+                height={600}
+                decoding="async"
               />
             </div>
           </div>
