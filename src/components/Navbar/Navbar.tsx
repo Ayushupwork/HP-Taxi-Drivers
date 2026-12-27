@@ -63,8 +63,8 @@ export default function Navbar() {
               <img
                 src="/images/logo.webp"
                 alt="HP Taxi Hub"
-                width={56}
-                height={42}
+                width={83}
+                height={74}
                 decoding="async"
               />
             </div>

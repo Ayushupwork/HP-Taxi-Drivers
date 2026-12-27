@@ -24,8 +24,12 @@
 .navbar-logo {
   display: flex;
   align-items: center;
+  height: 100%;
   gap: 12px;
   flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
   transition: transform 0.2s ease;
 }
 
@@ -34,24 +38,32 @@
 }
 
 .navbar-logo-frame {
-  width: 56px;
-  height: 50px;
-  border-radius: 12px;
-  background: var(--bg-yellow-tint);
-  border: 1.5px solid var(--cta-yellow);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
+  height: 100%;
   flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(234, 179, 8, 0.22);
+  box-sizing: border-box;
+  padding-block: 5px;
+  padding-inline: 0;
+  margin: 0;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .navbar-logo-frame img {
-  width: 100%;
   height: 100%;
+  max-height: 100%;
+  width: auto;
   object-fit: contain;
   display: block;
+  margin: 0;
+  margin-top: 11px;
+  padding: 0;
+  border: none;
 }
 
 .navbar-brand-group {
@@ -421,11 +433,6 @@
     height: 64px;
   }
 
-  .navbar-logo-frame {
-    width: 42px;
-    height: 38px;
-  }
-
   .lang-switcher {
     padding: 3px;
     gap: 3px;
@@ -464,14 +471,6 @@
     flex-shrink: 1;
     min-width: 0;
     gap: 7px;
-  }
-
-  .navbar-logo-frame {
-    width: 34px;
-    height: 31px;
-    border-radius: 8px;
-    padding: 3px;
-    flex-shrink: 0;
   }
 
   .navbar-brand {

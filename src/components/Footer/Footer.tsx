@@ -24,8 +24,8 @@ export default function Footer() {
                     <img
                       src="/images/logo.webp"
                       alt="HP Taxi Hub"
-                      width={56}
-                      height={42}
+                      width={59}
+                      height={52}
                       loading="lazy"
                       decoding="async"
                     />
