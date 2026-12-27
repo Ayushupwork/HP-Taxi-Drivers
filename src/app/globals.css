@@ -340,3 +340,26 @@ html[data-lang="hi"] .driver-not-found-card {
     text-align: center;
   }
 }
+
+/* Production-only anti-select & anti-drag protection (applied by SecurityGuard) */
+body.security-protected {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+body.security-protected input,
+body.security-protected textarea,
+body.security-protected select,
+body.security-protected [contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+body.security-protected img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
