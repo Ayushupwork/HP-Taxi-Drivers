@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Hind } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import FloatingMyCard from "@/components/FloatingMyCard";
+import SecurityGuard from "@/components/SecurityGuard";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -164,6 +165,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
         <LanguageProvider>
+          <SecurityGuard />
           {children}
           <FloatingMyCard />
         </LanguageProvider>

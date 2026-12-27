@@ -1,18 +1,30 @@
 import type { EmailNotificationPayload } from "@/app/api/send-email/route";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
 /**
  * Fire-and-forget client helper for `/api/send-email`.
- * Never throws or blocks UI transitions when Resend is unconfigured.
+ * Automatically attaches the caller's Supabase Bearer token when available
+ * and never throws or blocks UI transitions when Resend is unconfigured.
  */
 export async function triggerNotificationEmail(
   payload: EmailNotificationPayload
 ): Promise<void> {
   try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+
+    if (isSupabaseConfigured) {
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+    }
+
     await fetch("/api/send-email", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify(payload),
     });
   } catch {
