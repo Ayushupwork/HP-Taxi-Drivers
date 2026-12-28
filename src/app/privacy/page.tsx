@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ShieldCheck, Mail, PhoneCall } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
@@ -8,7 +10,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import "./Privacy.css";
 
 export default function PrivacyPage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const isHi = lang === "hi";
 
   return (
     <div className="page-wrapper">
@@ -33,6 +36,35 @@ export default function PrivacyPage() {
                 </section>
               ))}
             </div>
+
+            <aside className="privacy-rights-box">
+              <div className="privacy-rights-head">
+                <ShieldCheck size={18} />
+                <h3>
+                  {isHi
+                    ? "डेटा अपडेट या हटाने के लिए संपर्क करें"
+                    : "Request Data Correction or Permanent Deletion"}
+                </h3>
+              </div>
+              <p>
+                {isHi
+                  ? "यदि आप अपनी टैक्सी लिस्टिंग, फ़ोटो या पूछताछ विवरण को अपडेट या स्थायी रूप से हटाना चाहते हैं, तो नीचे दिए माध्यमों से संपर्क करें:"
+                  : "To update or permanently delete your driver listing, uploaded photos, or inquiry details, contact us anytime:"}
+              </p>
+              <div className="privacy-rights-links">
+                <Link href="/contact" className="privacy-rights-btn">
+                  {isHi ? "संपर्क फ़ॉर्म खोलें" : "Open Contact Page"}
+                </Link>
+                <a href="mailto:ayushupwork09@gmail.com">
+                  <Mail size={14} />
+                  <span>ayushupwork09@gmail.com</span>
+                </a>
+                <a href="tel:+918219743301">
+                  <PhoneCall size={14} />
+                  <span>+91-8219743301</span>
+                </a>
+              </div>
+            </aside>
           </div>
         </div>
       </main>

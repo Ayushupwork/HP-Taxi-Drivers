@@ -3,6 +3,7 @@ import { Outfit, Hind } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import FloatingMyCard from "@/components/FloatingMyCard";
 import SecurityGuard from "@/components/SecurityGuard";
+import WelcomeLanguageModal from "@/components/WelcomeLanguageModal/WelcomeLanguageModal";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -115,7 +116,6 @@ const globalJsonLd = {
       image: `${SITE_URL}/opengraph-image`,
       telephone: "+91-8219743301",
       email: "founder@hptaxihub.com",
-      priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
         addressRegion: "Himachal Pradesh",
@@ -166,6 +166,7 @@ export default function RootLayout({
         />
         <LanguageProvider>
           <SecurityGuard />
+          <WelcomeLanguageModal />
           {children}
           <FloatingMyCard />
         </LanguageProvider>

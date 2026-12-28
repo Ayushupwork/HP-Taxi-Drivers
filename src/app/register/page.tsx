@@ -31,6 +31,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import PageBanner from "@/components/PageBanner/PageBanner";
+import TermsDeclinedModal from "@/components/TermsDeclinedModal/TermsDeclinedModal";
 import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
 import {
   HIMACHAL_DISTRICTS,
@@ -171,6 +172,8 @@ export default function RegisterDriverPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [termsAccepted, setTermsAccepted] = useState<boolean | null>(null);
+  const [showDeclinedModal, setShowDeclinedModal] = useState(false);
   const [submittedPayload, setSubmittedPayload] =
     useState<DriverRegistrationPayload | null>(null);
 
@@ -493,6 +496,14 @@ export default function RegisterDriverPage() {
     e.preventDefault();
     if (isSubmitting) return;
     setSubmitError(null);
+
+    if (termsAccepted !== true) {
+      const termsEl = document.querySelector(
+        '[data-field="termsAccepted"]'
+      ) as HTMLElement | null;
+      termsEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
 
     if (!form.acceptedDeclaration) {
       setErrors((prev) => ({
@@ -962,8 +973,8 @@ export default function RegisterDriverPage() {
                     <UserPlus size={16} />
                     <span>
                       {isHi
-                        ? "नया ड्राइवर अकाउंट बनाएं (फ्री)"
-                        : "Create Free Driver Account"}
+                        ? "नया ड्राइवर अकाउंट बनाएं (लॉन्च ऑफ़र)"
+                        : "Create Driver Account (Launch Offer)"}
                     </span>
                   </Link>
                   <Link
@@ -1886,6 +1897,111 @@ export default function RegisterDriverPage() {
                           </span>
                         )}
                       </div>
+
+                      {/* Mandatory Bilingual Terms & Conditions + Privacy Policy Agreement */}
+                      <div
+                        className={`register-terms-box ${
+                          termsAccepted === true
+                            ? "is-agreed"
+                            : termsAccepted === false
+                            ? "is-declined"
+                            : ""
+                        }`}
+                        data-field="termsAccepted"
+                      >
+                        <div className="register-terms-copy">
+                          <p className="register-terms-en">
+                            Before creating your account, please read our{" "}
+                            <Link
+                              href="/terms"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Terms &amp; Conditions
+                            </Link>{" "}
+                            and{" "}
+                            <Link
+                              href="/privacy"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Privacy Policy
+                            </Link>
+                            . Do you agree to them?
+                          </p>
+                          <p className="register-terms-hi">
+                            अकाउंट बनाने से पहले कृपया हमारी{" "}
+                            <Link
+                              href="/terms"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              टर्म एंड कंडीशंस (Terms &amp; Conditions)
+                            </Link>{" "}
+                            और{" "}
+                            <Link
+                              href="/privacy"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              प्राइवेसी पॉलिसी (Privacy Policy)
+                            </Link>{" "}
+                            पढ़ लें। क्या आप इनसे सहमत हैं?
+                          </p>
+                        </div>
+
+                        <div
+                          className="register-terms-actions"
+                          role="group"
+                          aria-label="Terms and Conditions and Privacy Policy Agreement"
+                        >
+                          <button
+                            type="button"
+                            aria-pressed={termsAccepted === true}
+                            onClick={() => setTermsAccepted(true)}
+                            className={`register-terms-btn is-yes ${
+                              termsAccepted === true ? "is-selected" : ""
+                            }`}
+                          >
+                            <CheckCircle2 size={16} />
+                            <span>Yes / हाँ, मैं सहमत हूँ</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            aria-pressed={termsAccepted === false}
+                            onClick={() => {
+                              setTermsAccepted(false);
+                              setShowDeclinedModal(true);
+                            }}
+                            className={`register-terms-btn is-no ${
+                              termsAccepted === false ? "is-selected" : ""
+                            }`}
+                          >
+                            <AlertTriangle size={16} />
+                            <span>No / नहीं, मैं सहमत नहीं हूँ</span>
+                          </button>
+                        </div>
+
+                        {termsAccepted === false && (
+                          <div
+                            className="register-terms-declined-msg"
+                            role="alert"
+                          >
+                            <AlertTriangle size={16} />
+                            <div>
+                              <p>
+                                You must agree to the Terms &amp; Conditions and
+                                Privacy Policy to create your driver account.
+                              </p>
+                              <p>
+                                अकाउंट बनाने के लिए टर्म एंड कंडीशंस और प्राइवेसी
+                                पॉलिसी से सहमत होना ज़रूरी है।
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </section>
 
@@ -1916,7 +2032,16 @@ export default function RegisterDriverPage() {
                   {/* Footer Submit Action Bar */}
                   <div className="register-submit-footer">
                     <div className="register-submit-footer-info">
-                      {!form.acceptedDeclaration && !isSubmitting ? (
+                      {termsAccepted !== true ? (
+                        <p className="register-submit-locked-hint">
+                          <AlertTriangle size={15} />
+                          <span>
+                            {isHi
+                              ? "सबमिट बटन देखने के लिए ऊपर टर्म एंड कंडीशंस पर 'हाँ, मैं सहमत हूँ' चुनें।"
+                              : "Select 'Yes' on the Terms & Conditions agreement above to submit your profile."}
+                          </span>
+                        </p>
+                      ) : !form.acceptedDeclaration && !isSubmitting ? (
                         <p className="register-submit-locked-hint">
                           <AlertTriangle size={15} />
                           <span>{r.declarationRequiredHint}</span>
@@ -1926,31 +2051,33 @@ export default function RegisterDriverPage() {
                           <CheckCircle2 size={15} />
                           <span>
                             {isHi
-                              ? "सबमिट करने के लिए तैयार • 100% निःशुल्क लिस्टिंग"
-                              : "Ready to submit • 100% Free Directory Listing"}
+                              ? "सबमिट करने के लिए तैयार • सीमित समय का लॉन्च ऑफ़र"
+                              : "Ready to submit • Free Introductory Launch Offer"}
                           </span>
                         </p>
                       )}
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={!form.acceptedDeclaration || isSubmitting}
-                      aria-disabled={!form.acceptedDeclaration || isSubmitting}
-                      className="register-submit-btn"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 size={19} className="register-spin-icon" />
-                          <span>{r.submittingBtn}</span>
-                        </>
-                      ) : (
-                        <>
-                          <UserPlus size={19} />
-                          <span>{r.submitBtn}</span>
-                        </>
-                      )}
-                    </button>
+                    {termsAccepted === true && (
+                      <button
+                        type="submit"
+                        disabled={!form.acceptedDeclaration || isSubmitting}
+                        aria-disabled={!form.acceptedDeclaration || isSubmitting}
+                        className="register-submit-btn"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 size={19} className="register-spin-icon" />
+                            <span>{r.submittingBtn}</span>
+                          </>
+                        ) : (
+                          <>
+                            <UserPlus size={19} />
+                            <span>{r.submitBtn}</span>
+                          </>
+                        )}
+                      </button>
+                    )}
                   </div>
                 </form>
               </div>
@@ -1960,6 +2087,11 @@ export default function RegisterDriverPage() {
           <SectionRoadTaxi />
         </section>
       </main>
+
+      <TermsDeclinedModal
+        isOpen={showDeclinedModal}
+        onClose={() => setShowDeclinedModal(false)}
+      />
 
       <Footer />
     </div>

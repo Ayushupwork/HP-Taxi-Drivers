@@ -84,3 +84,89 @@
     line-height: 1.54;
   }
 }
+
+
+/* Bilingual Hindi Summary Callout Box */
+.terms-hindi-summary {
+  background: var(--bg-yellow-tint);
+  border: 1.5px solid var(--border-yellow-strong);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 28px;
+}
+
+.terms-hindi-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--navy-deep);
+  margin-bottom: 12px;
+}
+
+.terms-hindi-summary-head h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--navy-deep);
+}
+
+.terms-hindi-summary-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.terms-footer-note {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1.5px solid #e2e8f0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.terms-footer-note a {
+  color: var(--navy-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.terms-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.terms-contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--bg-slate-soft);
+  border: 1px solid #cbd5e1;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 500px) {
+  .terms-hindi-summary {
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+
+  .terms-hindi-summary-head h2 {
+    font-size: 13.5px;
+  }
+
+  .terms-hindi-summary-list {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+}

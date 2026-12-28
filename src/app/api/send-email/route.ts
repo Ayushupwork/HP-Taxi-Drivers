@@ -91,7 +91,7 @@ function buildEmailContent(payload: EmailNotificationPayload): {
       html: `
         <div style="font-family: sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
           <h2 style="margin-bottom: 8px;">Welcome to HP Taxi Hub, ${safeName}!</h2>
-          <p>Your free Driver Account on <strong>hptaxihub.com</strong> is ready.</p>
+          <p>Your Driver Account on <strong>hptaxihub.com</strong> is ready under our introductory launch offer.</p>
           <p>Next step: complete your yellow-plate commercial taxi profile from your Driver Dashboard so passengers across Himachal Pradesh can call or WhatsApp you directly with <strong>0% commission</strong>.</p>
           <p style="margin-top: 18px; color: #475569; font-size: 13px;">— Ayush Thakur, Founder • HP Taxi Hub</p>
         </div>

@@ -11,15 +11,23 @@ interface FaqSectionProps {
   compact?: boolean;
   hideHeader?: boolean;
   variant?: "dark" | "light";
+  maxItems?: number;
 }
 
 export default function FaqSection({
   compact = false,
   hideHeader = false,
   variant,
+  maxItems,
 }: FaqSectionProps) {
   const { lang } = useLanguage();
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const visibleItems =
+    typeof maxItems === "number" && maxItems > 0
+      ? FAQ_ITEMS.slice(0, maxItems)
+      : FAQ_ITEMS;
+  const [openId, setOpenId] = useState<string | null>(
+    visibleItems[0]?.id ?? null
+  );
 
   const resolvedVariant = variant ?? (compact ? "dark" : "light");
   const isDark = resolvedVariant === "dark";
@@ -30,7 +38,7 @@ export default function FaqSection({
 
   const renderAccordionList = () => (
     <div className="faq-accordion-list">
-      {FAQ_ITEMS.map((item, idx) => {
+      {visibleItems.map((item, idx) => {
         const isOpen = openId === item.id;
         return (
           <div
@@ -104,8 +112,8 @@ export default function FaqSection({
 
               <p className="faq-dark-subtitle">
                 {lang === "hi"
-                  ? "यहाँ 0% बुकिंग कमीशन है — सवारी सीधे ड्राइवर से बात करती है। साथ ही शुरुआती 3 से 6 महीनों के लिए सभी हिमाचल टैक्सी ड्राइवर भाइयों के लिए रजिस्ट्रेशन 100% मुफ़्त है।"
-                  : "Connect directly with verified Himachal taxi drivers at 0% booking commission — with 100% free registration for all drivers during our first 3 to 6 months."}
+                  ? "यहाँ 0% बुकिंग कमीशन है — सवारी सीधे ड्राइवर से बात करती है। सीमित समय के लॉन्च ऑफ़र के तहत अभी सभी हिमाचल टैक्सी ड्राइवर भाइयों के लिए रजिस्ट्रेशन नि:शुल्क है।"
+                  : "Connect directly with verified Himachal taxi drivers at 0% booking commission — currently free to join under our limited-time introductory launch offer."}
               </p>
 
               <div className="faq-dark-trust-chips">
@@ -113,8 +121,8 @@ export default function FaqSection({
                   <Sparkles size={13} />
                   <span>
                     {lang === "hi"
-                      ? "शुरुआती 3–6 महीने मुफ़्त"
-                      : "First 3–6 Months Free"}
+                      ? "सीमित समय का लॉन्च ऑफ़र"
+                      : "Free Introductory Launch Offer"}
                   </span>
                 </span>
                 <span className="faq-dark-chip">
@@ -171,8 +179,8 @@ export default function FaqSection({
             </h2>
             <p className="faq-subtitle">
               {lang === "hi"
-                ? "मुफ़्त ड्राइवर रजिस्ट्रेशन, 0% कमीशन, डेली कैब्स और सीधी टैक्सी बुकिंग से जुड़े हर सवाल का साफ़ जवाब।"
-                : "Clear, honest answers about free driver registration, 0% commission, Daily Cabs, and direct local taxi booking."}
+                ? "लॉन्च ऑफ़र ड्राइवर रजिस्ट्रेशन, 0% कमीशन, डेली कैब्स और सीधी टैक्सी बुकिंग से जुड़े हर सवाल का साफ़ जवाब।"
+                : "Clear, honest answers about our introductory driver launch offer, 0% commission, Daily Cabs, and direct local taxi booking."}
             </p>
           </div>
         )}
@@ -181,8 +189,8 @@ export default function FaqSection({
           <Sparkles size={17} className="faq-free-highlight-icon" />
           <p>
             {lang === "hi"
-              ? "विशेष सूचना: शुरुआती 3 से 6 महीनों के लिए हिमाचल के सभी टैक्सी ड्राइवर भाइयों के लिए अकाउंट बनाना और गाड़ी जोड़ना 100% मुफ़्त है।"
-              : "Driver Launch Offer: Joining HP Taxi Hub is 100% free for all Himachal taxi drivers for the first 3 to 6 months — zero joining fee, zero commission."}
+              ? "सीमित समय का लॉन्च ऑफ़र: शुरुआती अवधि के लिए हिमाचल के सभी टैक्सी ड्राइवर भाइयों के लिए अकाउंट बनाना और गाड़ी जोड़ना नि:शुल्क है (0% कमीशन)।"
+              : "Free Introductory Access (Limited-Time Launch Offer): Driver registration and directory listing are currently free to join across Himachal Pradesh with 0% ride commission."}
           </p>
         </div>
 

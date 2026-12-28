@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import TermsDeclinedModal from "@/components/TermsDeclinedModal/TermsDeclinedModal";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { triggerNotificationEmail } from "@/lib/emailClient";
 import { useLanguage } from "@/context/LanguageContext";
@@ -42,6 +43,8 @@ function SignupFormContent() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmEmailSent, setConfirmEmailSent] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState<boolean | null>(null);
+  const [showDeclinedModal, setShowDeclinedModal] = useState(false);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -60,6 +63,15 @@ function SignupFormContent() {
     e.preventDefault();
     if (submitting) return;
     setErrorMsg(null);
+
+    if (termsAccepted !== true) {
+      setErrorMsg(
+        isHi
+          ? "अकाउंट बनाने के लिए टर्म एंड कंडीशंस और प्राइवेसी पॉलिसी से सहमत होना ज़रूरी है।"
+          : "You must agree to the Terms & Conditions and Privacy Policy to create your driver account."
+      );
+      return;
+    }
 
     if (!isSupabaseConfigured) {
       setErrorMsg(
@@ -115,6 +127,8 @@ function SignupFormContent() {
           data: {
             full_name: trimmedName,
             phone: cleanPhone,
+            terms_accepted: true,
+            terms_accepted_at: new Date().toISOString(),
           },
         },
       });
@@ -160,10 +174,14 @@ function SignupFormContent() {
         <div className="driver-auth-header">
           <span className="driver-auth-pill">
             <UserPlus size={13} />
-            <span>{isHi ? "100% फ्री ड्राइवर अकाउंट" : "100% Free Driver Account"}</span>
+            <span>
+              {isHi
+                ? "लॉन्च ऑफ़र — अभी रजिस्ट्रेशन नि:शुल्क"
+                : "Free Introductory Access (Launch Offer)"}
+            </span>
           </span>
           <h1 className="driver-auth-title">
-            {isHi ? "नया ड्राइवर अकाउंट बनाएं" : "Create Free Driver Account"}
+            {isHi ? "नया ड्राइवर अकाउंट बनाएं" : "Create Driver Account"}
           </h1>
           <p className="driver-auth-subtitle">
             {isHi
@@ -294,28 +312,133 @@ function SignupFormContent() {
               </span>
             </div>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="driver-auth-submit"
+            {/* Mandatory Bilingual Terms & Privacy Agreement */}
+            <div
+              className={`driver-auth-terms-box ${
+                termsAccepted === true
+                  ? "is-agreed"
+                  : termsAccepted === false
+                  ? "is-declined"
+                  : ""
+              }`}
             >
-              {submitting ? (
-                <>
-                  <Loader2 size={16} className="driver-auth-spin" />
-                  <span>{isHi ? "अकाउंट बन रहा है..." : "Creating Account..."}</span>
-                </>
-              ) : (
-                <>
-                  <UserPlus size={16} />
-                  <span>
-                    {isHi
-                      ? "फ्री ड्राइवर अकाउंट बनाएं"
-                      : "Create Free Driver Account"}
-                  </span>
-                  <ArrowRight size={15} />
-                </>
+              <div className="driver-auth-terms-copy">
+                <p>
+                  Before creating your account, please read our{" "}
+                  <Link
+                    href="/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Terms &amp; Conditions
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Privacy Policy
+                  </Link>
+                  . Do you agree to them?
+                </p>
+                <p>
+                  अकाउंट बनाने से पहले कृपया हमारी{" "}
+                  <Link
+                    href="/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    टर्म एंड कंडीशंस (Terms &amp; Conditions)
+                  </Link>{" "}
+                  और{" "}
+                  <Link
+                    href="/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    प्राइवेसी पॉलिसी (Privacy Policy)
+                  </Link>{" "}
+                  पढ़ लें। क्या आप इनसे सहमत हैं?
+                </p>
+              </div>
+
+              <div
+                className="driver-auth-terms-actions"
+                role="group"
+                aria-label="Terms and Privacy Agreement"
+              >
+                <button
+                  type="button"
+                  aria-pressed={termsAccepted === true}
+                  onClick={() => {
+                    setTermsAccepted(true);
+                    setErrorMsg(null);
+                  }}
+                  className={`driver-auth-terms-btn is-yes ${
+                    termsAccepted === true ? "is-selected" : ""
+                  }`}
+                >
+                  <CheckCircle2 size={15} />
+                  <span>Yes / हाँ, मैं सहमत हूँ</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={termsAccepted === false}
+                  onClick={() => {
+                    setTermsAccepted(false);
+                    setShowDeclinedModal(true);
+                  }}
+                  className={`driver-auth-terms-btn is-no ${
+                    termsAccepted === false ? "is-selected" : ""
+                  }`}
+                >
+                  <AlertTriangle size={15} />
+                  <span>No / नहीं, मैं सहमत नहीं हूँ</span>
+                </button>
+              </div>
+
+              {termsAccepted === false && (
+                <div className="driver-auth-terms-declined" role="alert">
+                  <AlertTriangle size={15} />
+                  <div>
+                    <p>
+                      You must agree to the Terms &amp; Conditions and Privacy
+                      Policy to create your driver account.
+                    </p>
+                    <p>
+                      अकाउंट बनाने के लिए टर्म एंड कंडीशंस और प्राइवेसी पॉलिसी से
+                      सहमत होना ज़रूरी है।
+                    </p>
+                  </div>
+                </div>
               )}
-            </button>
+            </div>
+
+            {termsAccepted === true && (
+              <button
+                type="submit"
+                disabled={submitting}
+                className="driver-auth-submit"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 size={16} className="driver-auth-spin" />
+                    <span>{isHi ? "अकाउंट बन रहा है..." : "Creating Account..."}</span>
+                  </>
+                ) : (
+                  <>
+                    <UserPlus size={16} />
+                    <span>
+                      {isHi
+                        ? "ड्राइवर अकाउंट बनाएं"
+                        : "Create Driver Account"}
+                    </span>
+                    <ArrowRight size={15} />
+                  </>
+                )}
+              </button>
+            )}
           </form>
         )}
 
@@ -335,6 +458,11 @@ function SignupFormContent() {
           </p>
         </div>
       </div>
+
+      <TermsDeclinedModal
+        isOpen={showDeclinedModal}
+        onClose={() => setShowDeclinedModal(false)}
+      />
     </main>
   );
 }

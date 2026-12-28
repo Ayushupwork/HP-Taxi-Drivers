@@ -15,7 +15,7 @@ export default function DriverCtaBanner() {
           <div className="driver-cta-banner-copy">
             <span className="driver-cta-banner-pill">
               <span aria-hidden="true">🚕</span>
-              <span>100% Free Driver Registration • 0% Commission</span>
+              <span>Free Introductory Access (Launch Offer) • 0% Commission</span>
             </span>
 
             <h2 className="driver-cta-banner-title" lang="hi">
@@ -23,8 +23,8 @@ export default function DriverCtaBanner() {
             </h2>
 
             <p className="driver-cta-banner-subtext" lang="hi">
-              अभी जुड़ें — शुरुआती ड्राइवर भाइयों के लिए रजिस्ट्रेशन बिल्कुल मुफ़्त
-              है।
+              सीमित समय का लॉन्च ऑफ़र — शुरुआती अवधि के लिए अभी रजिस्ट्रेशन
+              नि:शुल्क है।
             </p>
           </div>
 

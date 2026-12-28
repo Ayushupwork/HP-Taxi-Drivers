@@ -283,6 +283,16 @@ export function mapSupabaseDriverToUiDriver(
 
 const VERIFIED_DRIVERS_CACHE_TTL_MS = 60_000;
 
+/**
+ * Explicit public column projection for `public.drivers`.
+ * Excludes private/internal fields (`email`, `user_id`, `declaration_accepted`).
+ */
+const PUBLIC_DRIVER_COLUMNS =
+  "id, full_name, taxi_number, vehicle_name, capacity, experience_years, union_name, location, district, phone, whatsapp, profile_photo_url, front_photo_url, status, is_verified, created_at";
+
+const PUBLIC_DRIVER_COLUMNS_NO_CREATED_AT =
+  "id, full_name, taxi_number, vehicle_name, capacity, experience_years, union_name, location, district, phone, whatsapp, profile_photo_url, front_photo_url, status, is_verified";
+
 let verifiedDriversCache: {
   data: Driver[];
   timestamp: number;
@@ -320,7 +330,7 @@ export async function fetchVerifiedDrivers(
     try {
       let { data, error } = await supabase
         .from("drivers")
-        .select("*")
+        .select(PUBLIC_DRIVER_COLUMNS)
         .eq("is_verified", true)
         .order("created_at", { ascending: false });
 
@@ -328,9 +338,9 @@ export async function fetchVerifiedDrivers(
       if (error && /created_at/i.test(error.message)) {
         const retry = await supabase
           .from("drivers")
-          .select("*")
+          .select(PUBLIC_DRIVER_COLUMNS_NO_CREATED_AT)
           .eq("is_verified", true);
-        data = retry.data;
+        data = retry.data as typeof data;
         error = retry.error;
       }
 
@@ -531,7 +541,7 @@ export async function fetchVerifiedDriverById(
   try {
     const { data, error } = await supabase
       .from("drivers")
-      .select("*")
+      .select(PUBLIC_DRIVER_COLUMNS)
       .eq("id", rawId)
       .eq("is_verified", true)
       .maybeSingle();
@@ -542,7 +552,7 @@ export async function fetchVerifiedDriverById(
 
     const { data: directRow } = await supabase
       .from("drivers")
-      .select("*")
+      .select(PUBLIC_DRIVER_COLUMNS)
       .eq("id", rawId)
       .neq("status", "rejected")
       .maybeSingle();

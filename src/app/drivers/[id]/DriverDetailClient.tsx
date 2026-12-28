@@ -202,14 +202,17 @@ export default function DriverDetailClient({
   const cleanPhone = formatCleanPhone(driver.phone);
   const cleanWhatsapp = formatCleanPhone(driver.whatsapp) || cleanPhone;
   const telHref = cleanPhone ? `tel:+91${cleanPhone}` : `tel:${driver.phone}`;
-  const whatsappUrl = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
-    t.topDrivers.whatsappPrefill
-  )}`;
 
   const plateDisplay = (driver.vehicleNumber || "HP TAXI").trim().toUpperCase();
   const cleanLocationText = `${driver.location[lang]
     .trim()
     .replace(/,+$/, "")}, ${driver.district[lang]}`;
+  const profileWhatsappMsg = isHi
+    ? `नमस्ते ${driver.name.hi.trim()} जी, मुझे hptaxihub.com पर आपकी ${driver.vehicle.hi.trim()} (${plateDisplay}, ${cleanLocationText}) की प्रोफ़ाइल मिली। मुझे यात्रा के लिए टैक्सी की जानकारी चाहिए। क्या आप उपलब्ध हैं?`
+    : `Namaste ${driver.name.en.trim()} ji, I found your ${driver.vehicle.en.trim()} (${plateDisplay}) profile in ${cleanLocationText} on hptaxihub.com. I would like to inquire about booking a cab. Are you available?`;
+  const whatsappUrl = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
+    profileWhatsappMsg
+  )}`;
   const profilePhotoSrc = profileImgFailed
     ? "/images/drivers/driver-1.svg"
     : driver.photo || "/images/drivers/driver-1.svg";

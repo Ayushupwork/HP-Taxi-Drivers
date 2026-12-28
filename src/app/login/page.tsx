@@ -205,7 +205,7 @@ function LoginFormContent() {
               }
               className="driver-auth-switch-link"
             >
-              {isHi ? "फ्री अकाउंट बनाएं" : "Create Free Account"}
+              {isHi ? "नया अकाउंट बनाएं" : "Create Driver Account"}
             </Link>
           </p>
         </div>

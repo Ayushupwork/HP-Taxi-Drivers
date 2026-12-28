@@ -22,7 +22,7 @@ const translations = {
       about: "About",
       contact: "Contact Us",
       cta: "Create Account for Taxi Driver",
-      freeBadge: "FREE",
+      freeBadge: "LAUNCH OFFER",
       toggleMenuAria: "Toggle navigation menu",
     },
     hero: {
@@ -30,7 +30,7 @@ const translations = {
       titleLine1: "No Commission.",
       titleHighlight: "Direct Rides, Direct Earnings!",
       subtitle:
-        "A 100% free platform built exclusively for Himachal Pradesh taxi drivers. List your yellow-plate taxi here — tourists and local riders call or WhatsApp you directly.",
+        "Built exclusively for Himachal Pradesh taxi drivers — currently free to join under our introductory launch offer. List your yellow-plate taxi here and get direct Call & WhatsApp inquiries.",
       primaryCta: "+ Add Your Taxi (Free)",
       secondaryCta: "Find a Taxi",
       searchPlaceholder: "Enter town, village, or district (e.g., Sarkaghat, Manali...)",
@@ -227,7 +227,7 @@ const translations = {
       badge: "Himachal Driver Directory",
       title: "All Verified Himachal Taxi Drivers",
       subtitle:
-        "Browse verified local taxi operators across all 12 districts of Himachal Pradesh or create your FREE driver profile to connect directly with passengers.",
+        "Browse verified local taxi operators across all 12 districts of Himachal Pradesh or create your driver profile (currently free to join under our launch offer) to connect directly with passengers.",
       searchLabel: "Search Driver, Town, or Vehicle",
       filterPlaceholder: "Search by driver name, village, town, or vehicle...",
       districtFilterLabel: "Select District",
@@ -242,7 +242,7 @@ const translations = {
         "No drivers matched your selected district or search query. Try choosing All Districts or searching another village, town, or vehicle.",
       clearSearch: "Reset Filters",
       loading: "Loading drivers...",
-      registerCardTitle: "Create Your Taxi Driver Account (100% FREE)",
+      registerCardTitle: "Create Your Taxi Driver Account (Launch Offer)",
       registerCardDesc:
         "Join Himachal Pradesh's fastest-growing local taxi directory for free. Fill in your details below so passengers in your area can call or WhatsApp you directly.",
       nameLabel: "Full Name",
@@ -255,9 +255,9 @@ const translations = {
       districtPlaceholder: "Select your district",
       vehicleLabel: "Vehicle Model & Seats",
       vehiclePlaceholder: "e.g., Maruti Ertiga (6 Seater)",
-      submitBtn: "Submit FREE Driver Profile",
+      submitBtn: "Submit Driver Profile",
       submittedMsg:
-        "Thank you! Your free driver profile request has been recorded. Our verification team will review and list your number shortly.",
+        "Thank you! Your driver profile request has been recorded under our introductory launch offer. Our verification team will review and list your number shortly.",
     },
     driverDetail: {
       backToDrivers: "Back to All Taxi Drivers",
@@ -308,42 +308,70 @@ const translations = {
     privacyPage: {
       badge: "Legal & Trust",
       title: "Privacy Policy",
-      updated: "Effective Year: 2027 • HP Taxi Hub (hptaxihub.com)",
+      updated: "Last Updated: December 2026 • HP Taxi Hub (hptaxihub.com)",
       intro:
-        "HP Taxi Hub (hptaxihub.com) respects the privacy of both passengers and registered taxi drivers across Himachal Pradesh.",
+        "HP Taxi Hub (hptaxihub.com) respects the privacy of both passengers and independent yellow-plate taxi drivers across Himachal Pradesh. This Privacy Policy explains what information we collect, how it is displayed, and how you can manage or delete your data.",
       sections: [
         {
-          heading: "1. Information We Display",
-          body: "Driver profiles display only business-relevant contact details voluntarily submitted by taxi operators — including name, town/district, vehicle model, seating capacity, and direct contact number.",
+          heading: "1. What Data We Collect & Why",
+          body: "For taxi operators who voluntarily register a listing, we collect business-relevant profile details including full name, phone/WhatsApp number, vehicle model, seating capacity, commercial yellow-plate number, base town/district, years of experience, optional union name, and uploaded profile/vehicle photos. For passengers who submit a Contact Us or Request Cab inquiry, we collect the name, phone/WhatsApp number, optional email, and trip message you provide so we can respond or share your request with local drivers. We also process basic server/technical logs strictly for security, anti-abuse protection, and site reliability.",
         },
         {
-          heading: "2. Passenger Privacy",
-          body: "Passengers can browse and call drivers directly without creating an account or sharing personal tracking data on our website.",
+          heading: "2. Direct Public Display (Driver Consent)",
+          body: "By registering and submitting a taxi profile or Daily Cab listing on HP Taxi Hub, drivers explicitly consent to having their business contact number, WhatsApp link, vehicle details, yellow-plate number, town/district, and approved photos displayed publicly on hptaxihub.com so tourists and local passengers can call or message them directly with 0% commission.",
         },
         {
-          heading: "3. Profile Updates & Removal",
-          body: "Registered drivers can request updates or removal of their contact listing anytime by calling +91-8219743301 or emailing founder@hptaxihub.com.",
+          heading: "3. No Payment or Banking Data Stored",
+          body: "HP Taxi Hub does NOT process trip payments and does NOT collect, ask for, or store bank account numbers, UPI PINs, debit/credit card details, or trip payment receipts. All fare and advance settlements take place strictly and directly between the passenger and the driver.",
+        },
+        {
+          heading: "4. Third-Party Communication & External Platforms",
+          body: "Once a passenger taps 'Call' or 'WhatsApp', all subsequent phone calls, messages, location sharing, and negotiations happen directly between the passenger and the driver on third-party telecom networks or WhatsApp — completely outside HP Taxi Hub's servers, monitoring, or control. We are not responsible for the privacy practices or content of third-party apps.",
+        },
+        {
+          heading: "5. Data Security & No Selling of User Data",
+          body: "We protect stored records using HTTPS encryption, strict HTTP security headers, database Row Level Security (RLS) policies, and restricted Super Admin access. We NEVER sell, rent, or trade passenger or driver phone numbers or personal data to third-party advertisers, brokers, or telemarketers.",
+        },
+        {
+          heading: "6. Data Retention, Correction & Deletion Rights",
+          body: "Drivers can update their profile details anytime through their Driver Dashboard. Any driver or passenger may request correction or permanent deletion of their listing, photos, or inquiry data at any time via our Contact Us page (/contact), by emailing ayushupwork09@gmail.com, or by calling +91-8219743301.",
         },
       ],
     },
     termsPage: {
-      badge: "Platform Guidelines",
+      badge: "Platform Guidelines & Legal Disclaimer",
       title: "Terms & Conditions",
-      updated: "Effective Year: 2027 • HP Taxi Hub (hptaxihub.com)",
+      updated: "Last Updated: December 2026 • HP Taxi Hub (hptaxihub.com)",
       intro:
-        "Welcome to HP Taxi Hub (hptaxihub.com). By using our directory to find or list taxi services in Himachal Pradesh, you agree to the following terms.",
+        "Welcome to HP Taxi Hub (hptaxihub.com). Please read these Terms & Conditions carefully before browsing, contacting a driver, or listing a vehicle. By using this website, you acknowledge and agree to all terms and disclaimers below.",
       sections: [
         {
-          heading: "1. Direct Directory Platform",
-          body: "HP Taxi Hub acts strictly as an online directory connecting passengers directly with independent local taxi drivers. We do not charge commission or process fare payments.",
+          heading: "1. Platform Role — Online Intermediary & Directory Only",
+          body: "HP Taxi Hub (hptaxihub.com) operates strictly as an online information directory and connecting medium designed to bring passengers and independent commercial yellow-plate taxi drivers together in one place. We do NOT own, operate, manage, dispatch, or employ any taxis or drivers, we do not provide transport services ourselves, and we charge 0% commission on trips.",
         },
         {
-          heading: "2. Fares & Trip Agreements",
-          body: "Trip fares, pickup timings, and route details are mutually agreed upon directly between the passenger and the taxi driver prior to travel.",
+          heading: "2. No Booking Obligation & Mutual Discretion",
+          body: "HP Taxi Hub does not guarantee cab availability or trip confirmation. Whether a passenger chooses to book a taxi or not is solely the passenger's independent decision, and whether a driver accepts or refuses any passenger or trip request is solely the driver's independent decision. HP Taxi Hub has zero involvement, influence, or control over booking decisions.",
         },
         {
-          heading: "3. Driver Accuracy & Conduct",
-          body: "Drivers registering on hptaxihub.com must hold valid commercial driving credentials, maintain safe hill-ready vehicles, and provide accurate contact information.",
+          heading: "3. Direct Fare Negotiation & Payment Settlement",
+          body: "All fare rates, advance payments, tolls, state taxes, parking charges, waiting charges, and final trip payments are negotiated and settled strictly and directly between the passenger and the driver. HP Taxi Hub is not a party to any financial transaction and does not collect, hold, guarantee, or refund any trip fare.",
+        },
+        {
+          heading: "4. Zero Liability for Disputes, Incidents, or Journey Issues",
+          body: "Any dispute, argument, delay, no-show, cancellation, overcharging, route disagreement, lost or damaged luggage, vehicle breakdown, accident, personal injury, misconduct, or inconvenience occurring before, during, or after a journey is strictly a matter between the passenger and the independent driver. HP Taxi Hub, its owner, and its team bear ZERO legal, financial, or personal liability or responsibility for any such disputes, losses, or incidents.",
+        },
+        {
+          heading: "5. Verification & Independent Due Diligence Disclaimer",
+          body: "While HP Taxi Hub performs basic manual review of submitted yellow-plate photos and contact details before publishing a directory listing, we do not continuously audit or certify every vehicle or driver. Passengers and drivers are strongly advised to independently verify valid commercial permits, driving license, insurance, vehicle condition, and exact fare terms before starting any journey.",
+        },
+        {
+          heading: "6. Driver Conduct & Listing Removal Rights",
+          body: "Drivers listing on hptaxihub.com must hold valid commercial driving credentials and provide accurate contact and vehicle information. HP Taxi Hub reserves the right to suspend, reject, or permanently remove any listing without prior notice if misleading details, fake plates, or repeated complaints are reported.",
+        },
+        {
+          heading: "7. Introductory Access & Future Platform Fees",
+          body: "Driver registration and directory listing on HP Taxi Hub are currently provided free of charge as an introductory launch offer. HP Taxi Hub reserves the right to introduce, modify, or discontinue listing fees, subscription plans, or paid features in the future with prior notice. Any direct ride bookings and fares remain strictly between passengers and drivers with zero commission.",
         },
       ],
     },
@@ -391,7 +419,7 @@ const translations = {
       missionPara2:
         "hptaxihub.com brings verified local taxi operators across all 12 districts of Himachal Pradesh onto one simple, fast, bilingual directory. Passengers can search their village, town, or district and connect straight via Phone Call or WhatsApp — with zero commission and zero middlemen.",
       missionHighlight:
-        "100% Free for Passengers & Local Taxi Drivers • Direct Call & WhatsApp • Zero Commission",
+        "Free Introductory Access (Launch Offer) • Direct Call & WhatsApp • Zero Commission",
       missionCtaDrivers: "Browse Verified Drivers",
       missionCtaRegister: "Register as a Driver (FREE)",
       missionPillars: [
@@ -476,7 +504,7 @@ const translations = {
       sendAnotherBtn: "Send Another Message",
     },
     registerPage: {
-      bannerBadge: "100% Free Driver Listing • 0% Commission",
+      bannerBadge: "Free Introductory Access (Launch Offer) • 0% Commission",
       bannerTitle: "Create Taxi Driver Account (FREE)",
       bannerSubtitle:
         "Register your taxi on hptaxihub.com so passengers in your village, town, and district can call or WhatsApp you directly — with zero middlemen.",
@@ -671,7 +699,7 @@ const translations = {
       about: "हमारे बारे में",
       contact: "संपर्क करें",
       cta: "टैक्सी ड्राइवर अकाउंट बनाएं",
-      freeBadge: "फ्री",
+      freeBadge: "लॉन्च ऑफ़र",
       toggleMenuAria: "नेविगेशन मेनू खोलें या बंद करें",
     },
     hero: {
@@ -679,7 +707,7 @@ const translations = {
       titleLine1: "अब कोई कमीशन नहीं।",
       titleHighlight: "सीधी सवारी, सीधा पैसा!",
       subtitle:
-        "सिर्फ़ हिमाचल के टैक्सी ड्राइवर भाइयों के लिए बनाया गया 100% फ्री प्लेटफ़ॉर्म। अपनी पीली नंबर प्लेट गाड़ी यहाँ जोड़ें — टूरिस्ट और लोकल सवारी सीधे आपको कॉल या WhatsApp करेगी।",
+        "सिर्फ़ हिमाचल के टैक्सी ड्राइवर भाइयों के लिए बनाया गया प्लेटफ़ॉर्म — सीमित समय के लॉन्च ऑफ़र के तहत अभी रजिस्ट्रेशन नि:शुल्क है। अपनी पीली नंबर प्लेट गाड़ी यहाँ जोड़ें और सीधे सवारी के कॉल या WhatsApp पाएं।",
       primaryCta: "+ अपनी टैक्सी जोड़ें (Free)",
       secondaryCta: "टैक्सी खोजें",
       searchPlaceholder: "गाँव, शहर या ज़िले का नाम लिखें (जैसे: सरकाघाट, मनाली...)",
@@ -775,7 +803,7 @@ const translations = {
         },
         {
           num: "03.",
-          tag: "आसान व मुफ़्त",
+          tag: "आसान व लॉन्च ऑफ़र",
           title: "2 मिनट में प्रोफ़ाइल तैयार",
           desc: "बस नाम, फ़ोटो, गाड़ी की डिटेल और पीली प्लेट नंबर डालें — बस हो गया काम!",
         },
@@ -787,7 +815,7 @@ const translations = {
       para1:
         "“हिमाचल में रहते हुए मैंने करीब से देखा है कि हमारे गाँवों और छोटे कस्बों में ज़रूरत पड़ने पर समय पर भरोसेमंद टैक्सी ढूँढना कितना कठिन होता है। चाहे किसी मरीज को तुरंत अस्पताल ले जाना हो, सुबह जल्दी स्टेशन पहुँचना हो या परिवार के साथ सुरक्षित यात्रा करनी हो — लोगों के पास केवल एक-दो नंबर होते हैं और वे व्यस्त हों तो परेशानी बढ़ जाती है।”",
       para2:
-        "“मैंने यह प्लेटफ़ॉर्म इसलिए बनाया ताकि हिमाचल का कोई भी व्यक्ति कुछ ही सेकंड में अपने नज़दीकी सत्यापित टैक्सी ड्राइवर का नंबर निकाल सके — और हमारे मेहनती ड्राइवर भाई बिल्कुल मुफ़्त में अपनी गाड़ी रजिस्टर करके बिना किसी एजेंट या कमीशन के सीधे ग्राहकों से जुड़ सकें।”",
+        "“मैंने यह प्लेटफ़ॉर्म इसलिए बनाया ताकि हिमाचल का कोई भी व्यक्ति कुछ ही सेकंड में अपने नज़दीकी सत्यापित टैक्सी ड्राइवर का नंबर निकाल सके — और हमारे मेहनती ड्राइवर भाई शुरुआती लॉन्च ऑफ़र के तहत बिना किसी कमीशन के अपनी गाड़ी रजिस्टर करके सीधे ग्राहकों से जुड़ सकें।”",
       name: "आयुष ठाकुर",
       role: "संस्थापक, एचपी टैक्सी हब",
       signatureLine: "आयुष ठाकुर — संस्थापक, एचपी टैक्सी हब",
@@ -876,7 +904,7 @@ const translations = {
       badge: "हिमाचल ड्राइवर डायरेक्टरी",
       title: "हिमाचल के सभी टैक्सी ड्राइवर",
       subtitle:
-        "हिमाचल प्रदेश के सभी 12 ज़िलों के सत्यापित लोकल टैक्सी ड्राइवरों की सूची देखें या यात्रियों से सीधे जुड़ने के लिए अपना फ्री ड्राइवर अकाउंट बनाएं।",
+        "हिमाचल प्रदेश के सभी 12 ज़िलों के सत्यापित लोकल टैक्सी ड्राइवरों की सूची देखें या सीमित समय के लॉन्च ऑफ़र के तहत अभी अपना ड्राइवर अकाउंट बनाएं।",
       searchLabel: "ड्राइवर, शहर या गाड़ी खोजें",
       filterPlaceholder: "ड्राइवर नाम, गाँव, शहर या गाड़ी से खोजें...",
       districtFilterLabel: "ज़िला चुनें",
@@ -884,16 +912,16 @@ const translations = {
       clearFiltersBtn: "फ़िल्टर हटाएं",
       showingCountPrefix: "कुल",
       showingCountSuffix: "सत्यापित ड्राइवर उपलब्ध",
-      registerToggleBtn: "ड्राइवर अकाउंट बनाएं (फ्री)",
+      registerToggleBtn: "ड्राइवर अकाउंट बनाएं (लॉन्च ऑफ़र)",
       closeRegisterBtn: "फ़ॉर्म बंद करें",
       noResultsTitle: "कोई ड्राइवर नहीं मिला",
       noResults:
         "चयनित ज़िले या आपकी खोज से कोई ड्राइवर नहीं मिला। कृपया 'सभी ज़िले' चुनें या किसी अन्य गाँव, शहर या गाड़ी का नाम लिखें।",
       clearSearch: "फ़िल्टर रीसेट करें",
       loading: "ड्राइवर लोड हो रहे हैं...",
-      registerCardTitle: "अपना टैक्सी ड्राइवर अकाउंट बनाएं (100% फ्री)",
+      registerCardTitle: "अपना टैक्सी ड्राइवर अकाउंट बनाएं (लॉन्च ऑफ़र)",
       registerCardDesc:
-        "हिमाचल प्रदेश की लोकल टैक्सी डायरेक्टरी से बिल्कुल फ्री जुड़ें। नीचे अपनी जानकारी भरें ताकि आपके क्षेत्र के यात्री सीधे आपको कॉल या व्हाट्सएप कर सकें।",
+        "सीमित समय के लॉन्च ऑफ़र के तहत अभी हिमाचल प्रदेश की लोकल टैक्सी डायरेक्टरी से नि:शुल्क जुड़ें। नीचे अपनी जानकारी भरें ताकि आपके क्षेत्र के यात्री सीधे आपको कॉल या व्हाट्सएप कर सकें।",
       nameLabel: "पूरा नाम",
       namePlaceholder: "जैसे: कुलदीप ठाकुर",
       phoneLabel: "मोबाइल / व्हाट्सएप नंबर",
@@ -904,9 +932,9 @@ const translations = {
       districtPlaceholder: "अपना ज़िला चुनें",
       vehicleLabel: "गाड़ी का मॉडल व सीटें",
       vehiclePlaceholder: "जैसे: मारुति अर्टिगा (6 सीटर)",
-      submitBtn: "फ्री ड्राइवर प्रोफ़ाइल भेजें",
+      submitBtn: "ड्राइवर प्रोफ़ाइल भेजें",
       submittedMsg:
-        "धन्यवाद! आपकी फ्री ड्राइवर प्रोफ़ाइल जानकारी दर्ज कर ली गई है। सत्यापन के बाद आपका नंबर जल्द ही सूची में जोड़ दिया जाएगा।",
+        "धन्यवाद! आपकी ड्राइवर प्रोफ़ाइल जानकारी दर्ज कर ली गई है। सत्यापन के बाद आपका नंबर जल्द ही सूची में जोड़ दिया जाएगा।",
     },
     driverDetail: {
       backToDrivers: "सभी टैक्सी ड्राइवरों पर वापस जाएं",
@@ -956,43 +984,71 @@ const translations = {
     },
     privacyPage: {
       badge: "गोपनीयता एवं विश्वास",
-      title: "गोपनीयता नीति",
-      updated: "प्रभावी वर्ष: 2027 • एचपी टैक्सी हब (hptaxihub.com)",
+      title: "गोपनीयता नीति (Privacy Policy)",
+      updated: "अंतिम अपडेट: दिसंबर 2026 • एचपी टैक्सी हब (hptaxihub.com)",
       intro:
-        "एचपी टैक्सी हब (hptaxihub.com) हिमाचल प्रदेश के यात्रियों और पंजीकृत टैक्सी ड्राइवरों की गोपनीयता का पूरा सम्मान करता है।",
+        "एचपी टैक्सी हब (hptaxihub.com) हिमाचल प्रदेश के यात्रियों और स्वतंत्र पीली नंबर प्लेट टैक्सी ड्राइवरों की गोपनीयता का पूरा सम्मान करता है। यह नीति बताती है कि हम कौन सी जानकारी एकत्र करते हैं, उसे कैसे दिखाते हैं और आप अपना डेटा कैसे हटा सकते हैं।",
       sections: [
         {
-          heading: "1. प्रदर्शित की जाने वाली जानकारी",
-          body: "ड्राइवर प्रोफ़ाइल में केवल टैक्सी चालकों द्वारा स्वेच्छा से दी गई व्यावसायिक संपर्क जानकारी दिखाई जाती है — जैसे नाम, शहर/ज़िला, गाड़ी का मॉडल, सीट क्षमता और सीधा फ़ोन नंबर।",
+          heading: "1. हम कौन सा डेटा एकत्र करते हैं और क्यों",
+          body: "पंजीकरण करने वाले ड्राइवरों से हम केवल व्यावसायिक जानकारी एकत्र करते हैं — जैसे नाम, फ़ोन/व्हाट्सएप नंबर, गाड़ी का मॉडल, सीट क्षमता, पीली नंबर प्लेट, शहर/ज़िला, अनुभव और प्रोफ़ाइल/गाड़ी की फ़ोटो। संपर्क (Contact Us) या 'Request Cab' फ़ॉर्म भरने वाले यात्रियों का नाम, फ़ोन नंबर और रूट संदेश केवल सहायता व लोकल ड्राइवर से जोड़ने के लिए उपयोग किया जाता है। वेबसाइट सुरक्षा के लिए सामान्य तकनीकी लॉग भी सुरक्षित रखे जाते हैं।",
         },
         {
-          heading: "2. यात्रियों की गोपनीयता",
-          body: "यात्री बिना कोई अकाउंट बनाए या अपनी व्यक्तिगत जानकारी साझा किए सीधे ड्राइवरों के नंबर देख और कॉल कर सकते हैं।",
+          heading: "2. सार्वजनिक प्रदर्शन (ड्राइवर की सहमति)",
+          body: "एचपी टैक्सी हब पर प्रोफ़ाइल या डेली कैब लिस्टिंग सबमिट करके ड्राइवर इस बात की सहमति देते हैं कि उनका फ़ोन नंबर, व्हाट्सएप लिंक, गाड़ी का विवरण, पीली नंबर प्लेट और फ़ोटो वेबसाइट पर सार्वजनिक रूप से दिखाए जाएंगे ताकि यात्री बिना किसी कमीशन के सीधे संपर्क कर सकें।",
         },
         {
-          heading: "3. प्रोफ़ाइल अपडेट या हटाना",
-          body: "पंजीकृत ड्राइवर कभी भी अपनी जानकारी अपडेट करने या हटाने के लिए +91-8219743301 पर कॉल या founder@hptaxihub.com पर ईमेल कर सकते हैं।",
+          heading: "3. कोई भी पेमेंट या बैंक डेटा संग्रहीत नहीं",
+          body: "एचपी टैक्सी हब किसी भी प्रकार की ऑनलाइन बुकिंग पेमेंट प्रोसेस नहीं करता और न ही किसी का बैंक अकाउंट नंबर, UPI पिन, कार्ड नंबर या भुगतान रसीद सेव करता है। किराए का पूरा लेन-देन सीधे यात्री और ड्राइवर के बीच होता है।",
+        },
+        {
+          heading: "4. थर्ड-पार्टी कॉल और व्हाट्सएप संवाद",
+          body: "जैसे ही यात्री 'कॉल करें' या 'WhatsApp' बटन पर क्लिक करते हैं, आगे की पूरी बातचीत सीधे फ़ोन नेटवर्क या व्हाट्सएप पर यात्री और ड्राइवर के बीच होती है। इस बाहरी संवाद पर एचपी टैक्सी हब का कोई नियंत्रण या निगरानी नहीं होती।",
+        },
+        {
+          heading: "5. डेटा सुरक्षा और डेटा बिक्री पर पूर्ण रोक",
+          body: "हम HTTPS एन्क्रिप्शन, सुरक्षित डेटाबेस नीतियों (RLS) और सीमित एडमिन एक्सेस का उपयोग करते हैं। हम यात्रियों या ड्राइवरों का फ़ोन नंबर या डेटा कभी भी किसी विज्ञापनदाता या थर्ड-पार्टी को नहीं बेचते।",
+        },
+        {
+          heading: "6. डेटा अपडेट व स्थायी रूप से हटाने का अधिकार",
+          body: "ड्राइवर अपने डैशबोर्ड से कभी भी जानकारी अपडेट कर सकते हैं। कोई भी ड्राइवर या यात्री अपनी लिस्टिंग, फ़ोटो या डेटा को सही करवाने या स्थायी रूप से हटवाने के लिए Contact Us (/contact), ईमेल ayushupwork09@gmail.com या +91-8219743301 पर संपर्क कर सकता है।",
         },
       ],
     },
     termsPage: {
-      badge: "प्लेटफ़ॉर्म दिशानिर्देश",
-      title: "नियम एवं शर्तें",
-      updated: "प्रभावी वर्ष: 2027 • एचपी टैक्सी हब (hptaxihub.com)",
+      badge: "प्लेटफ़ॉर्म नियम एवं कानूनी सूचना",
+      title: "नियम एवं शर्तें (Terms & Conditions)",
+      updated: "अंतिम अपडेट: दिसंबर 2026 • एचपी टैक्सी हब (hptaxihub.com)",
       intro:
-        "एचपी टैक्सी हब (hptaxihub.com) पर आपका स्वागत है। हिमाचल प्रदेश में टैक्सी सेवा खोजने या सूचीबद्ध करने के लिए इस वेबसाइट का उपयोग करते समय आप निम्नलिखित शर्तों से सहमत होते हैं।",
+        "एचपी टैक्सी हब (hptaxihub.com) पर आपका स्वागत है। वेबसाइट का उपयोग करने, किसी ड्राइवर को कॉल करने या अपनी टैक्सी सूचीबद्ध करने से पहले कृपया नीचे दिए गए नियम और कानूनी शर्तें ध्यान से पढ़ें।",
       sections: [
         {
-          heading: "1. सीधी संपर्क डायरेक्टरी",
-          body: "एचपी टैक्सी हब केवल एक ऑनलाइन डायरेक्टरी है जो यात्रियों को स्वतंत्र लोकल टैक्सी ड्राइवरों से सीधे जोड़ती है। हम कोई कमीशन नहीं लेते और न ही ऑनलाइन किराया वसूलते हैं।",
+          heading: "1. प्लेटफ़ॉर्म की भूमिका — केवल ऑनलाइन डायरेक्टरी / माध्यम",
+          body: "एचपी टैक्सी हब केवल एक ऑनलाइन डायरेक्टरी और संपर्क माध्यम है जो यात्रियों और स्वतंत्र पीली नंबर प्लेट टैक्सी ड्राइवरों को एक ही जगह जोड़ता है। हम किसी भी टैक्सी के मालिक नहीं हैं, किसी ड्राइवर को नौकरी पर नहीं रखते और न ही किसी यात्रा पर कोई कमीशन लेते हैं।",
         },
         {
-          heading: "2. किराया और यात्रा की शर्तें",
-          body: "यात्रा का किराया, समय और रूट की जानकारी यात्रा शुरू होने से पहले यात्री और टैक्सी ड्राइवर के बीच आपसी सहमति से सीधे तय की जाती है।",
+          heading: "2. बुकिंग की कोई बाध्यता नहीं (आपसी निर्णय)",
+          body: "यात्री को टैक्सी बुक करनी है या नहीं, यह पूरी तरह यात्री का अपना निर्णय है। इसी प्रकार किसी यात्री को ले जाना है या नहीं, यह पूरी तरह ड्राइवर का अपना निर्णय है। इसमें एचपी टैक्सी हब का कोई हस्तक्षेप या नियंत्रण नहीं है।",
         },
         {
-          heading: "3. ड्राइवर की ज़िम्मेदारी",
-          body: "वेबसाइट पर पंजीकरण करने वाले प्रत्येक ड्राइवर के पास वैध ड्राइविंग लाइसेंस, सुरक्षित वाहन और सही संपर्क विवरण होना अनिवार्य है।",
+          heading: "3. सीधा किराया तय करना और भुगतान",
+          body: "यात्रा का किराया, एडवांस पेमेंट, टोल, पार्किंग, राज्य टैक्स और अंतिम भुगतान पूरी तरह सीधे यात्री और ड्राइवर के बीच तय व निपटाया जाता है। एचपी टैक्सी हब किसी भी वित्तीय लेन-देन का हिस्सा नहीं है और न ही कोई किराया वसूलता या रिफ़ंड करता है।",
+        },
+        {
+          heading: "4. यात्रा के दौरान किसी भी विवाद या घटना के लिए शून्य ज़िम्मेदारी",
+          body: "यात्रा से पहले, यात्रा के दौरान या बाद में ड्राइवर और यात्री के बीच यदि कोई भी विवाद, बहस, देरी, कैंसलेशन, अधिक किराया, सामान खोना, गाड़ी ख़राब होना, दुर्घटना, चोट या असुविधा होती है, तो वह पूरी तरह ड्राइवर और यात्री का आपसी मामला होगा। एचपी टैक्सी हब, इसके मालिक या टीम की इस पर कोई भी कानूनी या वित्तीय ज़िम्मेदारी नहीं होगी।",
+        },
+        {
+          heading: "5. सत्यापन और स्वयं जांच की सलाह",
+          body: "हालांकि लिस्टिंग पब्लिश करने से पहले पीली नंबर प्लेट और बुनियादी विवरण की सामान्य जांच की जाती है, फिर भी यात्रा शुरू करने से पहले यात्री और ड्राइवर को स्वयं वाहन के दस्तावेज़, परमिट, लाइसेंस और किराए की शर्तें जांच लेने की सलाह दी जाती है।",
+        },
+        {
+          heading: "6. ड्राइवर आचरण और लिस्टिंग हटाने का अधिकार",
+          body: "गलत जानकारी, नकली नंबर प्लेट या बार-बार शिकायत मिलने पर एचपी टैक्सी हब को बिना पूर्व सूचना के किसी भी लिस्टिंग को हटाने या निलंबित करने का पूरा अधिकार है।",
+        },
+        {
+          heading: "7. शुरुआती लॉन्च ऑफ़र और भविष्य के प्लेटफ़ॉर्म शुल्क",
+          body: "HP Taxi Hub पर वर्तमान में ड्राइवर रजिस्ट्रेशन और लिस्टिंग शुरुआती लॉन्च ऑफ़र के तहत नि:शुल्क प्रदान की जा रही है। भविष्य में प्लेटफॉर्म के संचालन, रखरखाव और नए फ़ीचर्स के लिए लिस्टिंग शुल्क, सब्सक्रिप्शन या पेड प्लान लागू करने, बदलने या बंद करने का अधिकार HP Taxi Hub के पास सुरक्षित है (जिसकी पूर्व सूचना दी जाएगी)।",
         },
       ],
     },
@@ -1026,7 +1082,7 @@ const translations = {
         "इस रूट या तारीख पर अभी कोई शेड्यूल्ड कैब उपलब्ध नहीं है। फ़िल्टर हटाकर देखें या सभी सत्यापित हिमाचल टैक्सी ड्राइवरों से संपर्क करें।",
       browseAllDriversBtn: "सभी टैक्सी ड्राइवर देखें",
       driverPromptText: "क्या आप टैक्सी ड्राइवर हैं और आपकी गाड़ी किसी रूट पर जा रही है?",
-      driverListCabBtn: "अपनी डेली कैब जोड़ें (फ्री)",
+      driverListCabBtn: "अपनी डेली कैब जोड़ें",
     },
     aboutPage: {
       bannerBadge: "देवभूमि का सीधा टैक्सी नेटवर्क",
@@ -1040,9 +1096,9 @@ const translations = {
       missionPara2:
         "hptaxihub.com हिमाचल प्रदेश के सभी 12 ज़िलों के सत्यापित लोकल टैक्सी चालकों को एक तेज़, सरल और द्विभाषी (हिंदी/अंग्रेज़ी) प्लेटफ़ॉर्म पर लाता है। यात्री अपने गाँव, शहर या ज़िले का नाम खोजकर सीधे कॉल या व्हाट्सएप कर सकते हैं — शून्य कमीशन और बिना किसी एजेंट के।",
       missionHighlight:
-        "यात्रियों व लोकल टैक्सी ड्राइवरों के लिए 100% निःशुल्क • सीधी कॉल व व्हाट्सएप • 0% कमीशन",
+        "सीमित समय का लॉन्च ऑफ़र — अभी रजिस्ट्रेशन नि:शुल्क • सीधी कॉल व व्हाट्सएप • 0% कमीशन",
       missionCtaDrivers: "सत्यापित ड्राइवर देखें",
-      missionCtaRegister: "ड्राइवर रजिस्टर करें (फ्री)",
+      missionCtaRegister: "ड्राइवर रजिस्टर करें (लॉन्च ऑफ़र)",
       missionPillars: [
         {
           title: "हिमाचल के सभी 12 ज़िले",
@@ -1125,7 +1181,7 @@ const translations = {
       sendAnotherBtn: "नया संदेश भेजें",
     },
     registerPage: {
-      bannerBadge: "100% निःशुल्क ड्राइवर लिस्टिंग • 0% कमीशन",
+      bannerBadge: "सीमित समय का लॉन्च ऑफ़र — अभी रजिस्ट्रेशन नि:शुल्क • 0% कमीशन",
       bannerTitle: "टैक्सी ड्राइवर अकाउंट बनाएं (फ्री)",
       bannerSubtitle:
         "hptaxihub.com पर अपनी टैक्सी निःशुल्क रजिस्टर करें ताकि आपके गाँव, शहर और ज़िले के यात्री बिना किसी एजेंट के सीधे आपको कॉल या व्हाट्सएप कर सकें।",
@@ -1317,16 +1373,38 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
+const LANG_STORAGE_KEY = "hp_taxi_lang";
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Language>("en");
+  const [lang, setLangState] = useState<Language>("en");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === "hi" || saved === "en") {
+        setLangState(saved);
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsers
+    }
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.setAttribute("data-lang", lang);
   }, [lang]);
 
+  const setLang = (nextLang: Language) => {
+    setLangState(nextLang);
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+    } catch {
+      // Ignore storage write errors
+    }
+  };
+
   const toggleLang = () => {
-    setLang((prev) => (prev === "en" ? "hi" : "en"));
+    setLang(lang === "en" ? "hi" : "en");
   };
 
   return (

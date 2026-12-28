@@ -376,3 +376,119 @@
     font-size: 12px;
   }
 }
+
+
+/* Mandatory Bilingual Terms & Privacy Agreement Box (Signup) */
+.driver-auth-terms-box {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--bg-yellow-tint);
+  border: 1.5px solid var(--border-yellow-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.driver-auth-terms-box.is-agreed {
+  background: #f0fdf4;
+  border-color: #16a34a;
+}
+
+.driver-auth-terms-box.is-declined {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+.driver-auth-terms-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.driver-auth-terms-copy p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.driver-auth-terms-copy a {
+  color: var(--navy-deep);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.driver-auth-terms-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.driver-auth-terms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.driver-auth-terms-btn:hover {
+  border-color: var(--navy-deep);
+}
+
+.driver-auth-terms-btn.is-yes.is-selected {
+  background: #16a34a;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.driver-auth-terms-btn.is-no.is-selected {
+  background: #dc2626;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.driver-auth-terms-declined {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.48;
+}
+
+.driver-auth-terms-declined svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.driver-auth-terms-declined p {
+  margin: 0;
+}
+
+.driver-auth-terms-declined p + p {
+  margin-top: 3px;
+}
+
+@media (max-width: 520px) {
+  .driver-auth-terms-actions {
+    grid-template-columns: 1fr;
+  }
+}

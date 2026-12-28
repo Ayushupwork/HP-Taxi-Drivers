@@ -620,7 +620,10 @@ export default function DailyCabsPage() {
                   const avatarFailed = Boolean(failedAvatars[cabKey]);
                   const initials = getDriverInitials(driverDisplayName);
 
-                  const waText = `Hi, I saw your Daily Cab from ${cab.from_location} to ${cab.to_location} on ${formattedDate} at ${formattedTime} on HP Taxi Hub. Are seats available?`;
+                  const vehicleLabel = (cab.vehicle_name || "Taxi").trim();
+                  const waText = isHi
+                    ? `नमस्ते ${driverDisplayName} जी, मैंने hptaxihub.com पर आपकी ${cab.from_location} से ${cab.to_location} (${formattedDate}, ${formattedTime}) की ${vehicleLabel} डेली कैब देखी। क्या सीट उपलब्ध है?`
+                    : `Namaste ${driverDisplayName} ji, I saw your ${vehicleLabel} Daily Cab from ${cab.from_location} to ${cab.to_location} on ${formattedDate} at ${formattedTime} on hptaxihub.com. Are seats available?`;
                   const waHref = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
                     waText
                   )}`;

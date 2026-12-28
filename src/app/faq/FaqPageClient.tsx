@@ -38,8 +38,8 @@ export default function FaqPageClient() {
         }
         subtitle={
           lang === "hi"
-            ? "एचपी टैक्सी हब पर मुफ़्त ड्राइवर अकाउंट, 0% कमीशन, डेली कैब्स और सत्यापित पीली प्लेट टैक्सी बुकिंग की पूरी जानकारी।"
-            : "Everything drivers and passengers need to know about HP Taxi Hub — free registration for the first 3 to 6 months, 0% commission, Daily Cabs, and yellow-plate verification."
+            ? "एचपी टैक्सी हब पर शुरुआती लॉन्च ऑफ़र, 0% कमीशन, डेली कैब्स और सत्यापित पीली प्लेट टैक्सी बुकिंग की पूरी जानकारी।"
+            : "Everything drivers and passengers need to know about HP Taxi Hub — free introductory launch offer, 0% commission, Daily Cabs, and yellow-plate verification."
         }
       />
 
@@ -101,13 +101,13 @@ export default function FaqPageClient() {
                 </span>
                 <h3>
                   {lang === "hi"
-                    ? "अपनी टैक्सी मुफ़्त रजिस्टर करें"
-                    : "Add Your Taxi for Free"}
+                    ? "लॉन्च ऑफ़र के तहत टैक्सी रजिस्टर करें"
+                    : "Register Your Taxi (Launch Offer)"}
                 </h3>
                 <p>
                   {lang === "hi"
-                    ? "शुरुआती 3 से 6 महीनों के लिए सभी ड्राइवर भाइयों के लिए रजिस्ट्रेशन 100% मुफ़्त है — केवल 2 फ़ोटो अपलोड करें।"
-                    : "100% free for the first 3 to 6 months. Upload 1 profile photo + 1 front yellow-plate photo in 2 minutes."}
+                    ? "सीमित समय के लॉन्च ऑफ़र के तहत अभी रजिस्ट्रेशन नि:शुल्क है — केवल 2 फ़ोटो अपलोड करें।"
+                    : "Currently free to join under our introductory launch offer. Upload 1 profile photo + 1 front yellow-plate photo in 2 minutes."}
                 </p>
                 <Link href="/signup" className="faq-quick-link">
                   <span>

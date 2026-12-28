@@ -238,15 +238,15 @@ export default function BlogGuideClient({
                 </h3>
                 <p>
                   {lang === "hi"
-                    ? "शुरुआती 3 से 6 महीनों के लिए अपनी पीली नंबर प्लेट टैक्सी जोड़ना 100% मुफ़्त है। 2 मिनट में प्रोफ़ाइल बनाएं और सीधी सवारी के कॉल पाएं।"
-                    : "Joining is 100% free for the first 3 to 6 months. List your yellow-plate taxi in 2 minutes and get direct passenger calls."}
+                    ? "सीमित समय के लॉन्च ऑफ़र के तहत अभी अपनी पीली नंबर प्लेट टैक्सी जोड़ना नि:शुल्क है। 2 मिनट में प्रोफ़ाइल बनाएं और सीधी सवारी के कॉल पाएं।"
+                    : "Currently free to join under our introductory launch offer. List your yellow-plate taxi in 2 minutes and get direct passenger calls."}
                 </p>
                 <Link href="/signup" className="guide-sidebar-btn-navy">
                   <UserPlus size={15} />
                   <span>
                     {lang === "hi"
-                      ? "+ अपनी टैक्सी मुफ़्त जोड़ें"
-                      : "+ Add Your Taxi (Free)"}
+                      ? "+ अपनी टैक्सी जोड़ें (लॉन्च ऑफ़र)"
+                      : "+ Add Your Taxi (Launch Offer)"}
                   </span>
                 </Link>
               </div>

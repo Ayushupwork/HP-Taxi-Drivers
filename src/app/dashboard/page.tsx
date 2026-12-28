@@ -1721,7 +1721,7 @@ export default function DriverDashboardPage() {
                   </span>
                   <h2>
                     {isHi
-                      ? "अपनी टैक्सी प्रोफ़ाइल रजिस्टर करें (100% फ्री)"
+                      ? "अपनी टैक्सी प्रोफ़ाइल रजिस्टर करें (लॉन्च ऑफ़र)"
                       : "Register Your Yellow-Plate Taxi Profile"}
                   </h2>
                   <p>

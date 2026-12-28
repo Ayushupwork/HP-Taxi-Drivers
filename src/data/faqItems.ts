@@ -22,12 +22,12 @@ export const FAQ_ITEMS: FaqItem[] = [
       hi: "ड्राइवर भाइयों के लिए",
     },
     question: {
-      en: "Is HP Taxi Hub free for taxi drivers?",
-      hi: "क्या एचपी टैक्सी हब ड्राइवर भाइयों के लिए फ्री है?",
+      en: "Is HP Taxi Hub free for taxi drivers to join?",
+      hi: "क्या एचपी टैक्सी हब पर ड्राइवर रजिस्ट्रेशन नि:शुल्क है?",
     },
     answer: {
-      en: "Yes! Right now, the platform is 100% free for the first 3 to 6 months so more Himachal Pradesh taxi drivers can join, list their verified yellow-plate vehicles, and get direct customer calls without paying any commission.",
-      hi: "हाँ, बिल्कुल! अभी शुरुआती 3 से 6 महीनों के लिए यह प्लेटफ़ॉर्म हिमाचल के सभी टैक्सी ड्राइवर भाइयों के लिए 100% मुफ़्त है, ताकि अधिक से अधिक ड्राइवर भाई बिना किसी शुल्क या कमीशन के अपनी पीली नंबर प्लेट गाड़ी जोड़ सकें और सीधे सवारी के कॉल पा सकें।",
+      en: "Yes! Driver registration and directory listing are currently free to join under our limited-time introductory launch offer so Himachal Pradesh taxi drivers can list their verified yellow-plate vehicles and receive direct passenger calls with 0% commission. Future listing fees or optional subscription plans may be introduced later with prior notice.",
+      hi: "हाँ! सीमित समय के शुरुआती लॉन्च ऑफ़र के तहत अभी हिमाचल प्रदेश के टैक्सी ड्राइवर भाइयों के लिए रजिस्ट्रेशन और लिस्टिंग नि:शुल्क है, ताकि वे 0% कमीशन पर सीधे सवारी के कॉल पा सकें। भविष्य में प्लेटफ़ॉर्म संचालन के लिए लिस्टिंग शुल्क या सब्सक्रिप्शन प्लान पूर्व सूचना के साथ लागू किए जा सकते हैं।",
     },
   },
   {
@@ -71,8 +71,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       hi: "मैं अपनी गाड़ी कैसे जोड़ूँ?",
     },
     answer: {
-      en: "Sign up for a free driver account, enter your full name, phone/WhatsApp number, location, and vehicle details, and upload just 1 profile photo plus 1 clear front photo of your yellow-plate taxi.",
-      hi: "अपना मुफ़्त ड्राइवर अकाउंट बनाएं, अपना नाम, फ़ोन व व्हाट्सएप नंबर, शहर/ज़िला और गाड़ी की जानकारी भरें, तथा केवल 1 अपनी प्रोफ़ाइल फ़ोटो और 1 पीली नंबर प्लेट दिखती हुई गाड़ी की सामने की साफ़ फ़ोटो अपलोड करें।",
+      en: "Sign up for a driver account during our free introductory launch offer, enter your full name, phone/WhatsApp number, location, and vehicle details, and upload just 1 profile photo plus 1 clear front photo of your yellow-plate taxi.",
+      hi: "सीमित समय के लॉन्च ऑफ़र के तहत अपना ड्राइवर अकाउंट बनाएं, अपना नाम, फ़ोन व व्हाट्सएप नंबर, शहर/ज़िला और गाड़ी की जानकारी भरें, तथा केवल 1 अपनी प्रोफ़ाइल फ़ोटो और 1 पीली नंबर प्लेट दिखती हुई गाड़ी की सामने की साफ़ फ़ोटो अपलोड करें।",
     },
   },
   {

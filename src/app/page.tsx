@@ -918,8 +918,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <FaqSection compact variant="dark" />
-
       {/* ===================================================
           4. MESSAGE FROM THE FOUNDER (2-COLUMN EXECUTIVE SPLIT)
          =================================================== */}
@@ -1218,6 +1216,9 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* Homepage FAQ Accordion Section (Right Above Bottom Driver CTA & Footer) */}
+      <FaqSection compact variant="dark" maxItems={6} />
 
       <Footer />
     </div>
