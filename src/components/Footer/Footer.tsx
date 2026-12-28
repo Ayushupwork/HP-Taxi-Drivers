@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ShieldCheck, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import DriverCtaBanner from "@/components/DriverCtaBanner";
+import InstallAppButton from "@/components/InstallAppButton/InstallAppButton";
 import "./Footer.css";
 
 export default function Footer() {
@@ -38,6 +39,7 @@ export default function Footer() {
                 </div>
               </div>
               <p className="footer-text">{t.footer.desc}</p>
+              <InstallAppButton />
             </div>
 
             {/* Two Compact Link Groups */}

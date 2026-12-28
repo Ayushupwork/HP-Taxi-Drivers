@@ -28,6 +28,7 @@ import {
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import FaqSection from "@/components/FaqSection";
+import InstallAppButton from "@/components/InstallAppButton/InstallAppButton";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
 import {
@@ -327,6 +328,7 @@ export default function HomePage() {
               <Search size={16} />
               <span>{t.hero.secondaryCta}</span>
             </button>
+            <InstallAppButton variant="hero" />
           </div>
 
           {/* Elevated Command Search Bar */}

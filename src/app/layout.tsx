@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Hind } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import FloatingMyCard from "@/components/FloatingMyCard";
 import SecurityGuard from "@/components/SecurityGuard";
 import WelcomeLanguageModal from "@/components/WelcomeLanguageModal/WelcomeLanguageModal";
+import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
+import InstallAppButton from "@/components/InstallAppButton/InstallAppButton";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -26,6 +28,10 @@ const DEFAULT_OG_IMAGE = {
   width: 1200,
   height: 630,
   alt: "HP Taxi Hub — Himachal Pradesh Yellow-Plate Taxi & Cab Directory",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f5c518",
 };
 
 export const metadata: Metadata = {
@@ -80,6 +86,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/images/logo.webp",
+    apple: "/icons/icon-192x192.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "HP Taxi Hub",
+    statusBarStyle: "black-translucent",
   },
 };
 
@@ -165,9 +177,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
         <LanguageProvider>
+          <ServiceWorkerRegistrar />
           <SecurityGuard />
           <WelcomeLanguageModal />
           {children}
+          <InstallAppButton variant="floating" />
           <FloatingMyCard />
         </LanguageProvider>
       </body>

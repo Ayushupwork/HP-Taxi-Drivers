@@ -54,7 +54,7 @@ export default function Navbar() {
   const firstName = extractFirstName(authUser);
 
   return (
-    <>
+    <div className="site-sticky-header">
       <TopBar />
       <header className="navbar">
         <div className="navbar-inner">
@@ -129,7 +129,6 @@ export default function Navbar() {
               <Link href="/signup" className="navbar-cta navbar-cta-desktop">
                 <UserPlus size={16} className="navbar-cta-icon" />
                 <span>{t.nav.cta}</span>
-                <span className="navbar-free-badge">{t.nav.freeBadge}</span>
               </Link>
             )}
 
@@ -192,7 +191,6 @@ export default function Navbar() {
                 >
                   <UserPlus size={16} className="navbar-cta-icon" />
                   <span>{t.nav.cta}</span>
-                  <span className="navbar-free-badge">{t.nav.freeBadge}</span>
                 </Link>
                 <Link
                   href="/login"
@@ -207,6 +205,6 @@ export default function Navbar() {
           </div>
         )}
       </header>
-    </>
+    </div>
   );
 }

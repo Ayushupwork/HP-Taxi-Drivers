@@ -2,25 +2,35 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "HP Taxi Hub",
+    name: "HP Taxi Hub — Himachal Yellow-Plate Taxi Directory",
     short_name: "HP Taxi Hub",
     description:
-      "Direct HP Taxi & Himachal Cab Directory — 0% commission, direct Call & WhatsApp with verified yellow-plate local drivers across all 12 districts.",
+      "Connect directly with verified Himachal Pradesh yellow-plate taxi drivers. Zero commission.",
     start_url: "/",
+    scope: "/",
     display: "standalone",
-    background_color: "#0f172a",
-    theme_color: "#facc15",
+    orientation: "portrait",
+    background_color: "#0b1220",
+    theme_color: "#f5c518",
     lang: "en-IN",
     icons: [
       {
-        src: "/icon",
-        sizes: "64x64",
+        src: "/icons/icon-192x192.png",
+        sizes: "192x192",
         type: "image/png",
+        purpose: "any",
       },
       {
-        src: "/apple-icon",
-        sizes: "180x180",
+        src: "/icons/icon-512x512.png",
+        sizes: "512x512",
         type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icons/icon-maskable-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
       },
     ],
   };

@@ -1,6 +1,12 @@
-.navbar {
+.site-sticky-header {
   position: sticky;
   top: 0;
+  z-index: 60;
+  width: 100%;
+}
+
+.navbar {
+  position: relative;
   z-index: 60;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
