@@ -65,13 +65,24 @@
   border-color: #eab308;
 }
 
-/* Visual Poster Card Preview */
+/* Visual Poster Card Preview with Top-Layer Anti-Crop Diagonal Watermark */
 .dcsc-poster-preview {
+  position: relative;
   background: linear-gradient(160deg, #ffffff 0%, #fffef7 65%, #fefce8 100%);
   border: 2px solid #eab308;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.18);
+}
+
+.dcsc-poster-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='110' viewBox='0 0 250 110'%3E%3Ctext x='125' y='58' text-anchor='middle' fill='rgba(11,18,32,0.13)' font-family='system-ui,-apple-system,sans-serif' font-size='12.5' font-weight='800' transform='rotate(-24 125 55)'%3EHP Taxi Hub %E2%80%A2 hptaxihub.com%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 235px 102px;
 }
 
 .dcsc-poster-topbar {

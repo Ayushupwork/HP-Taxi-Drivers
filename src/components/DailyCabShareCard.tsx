@@ -177,20 +177,6 @@ export default function DailyCabShareCard({
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle Diagonal Watermark (`hptaxihub.com`)
-    ctx.save();
-    ctx.translate(W / 2, H / 2);
-    ctx.rotate((-16 * Math.PI) / 180);
-    ctx.fillStyle = "rgba(15, 23, 42, 0.04)";
-    ctx.font = "800 22px system-ui, -apple-system, sans-serif";
-    ctx.textAlign = "center";
-    for (let r = -3; r <= 3; r++) {
-      for (let c = -2; c <= 2; c++) {
-        ctx.fillText("hptaxihub.com", c * 310, r * 115);
-      }
-    }
-    ctx.restore();
-
     // 2. Top Dark Navy Branding Header Strip
     const topBarH = 74;
     ctx.fillStyle = "#0f172a";
@@ -449,6 +435,22 @@ export default function DailyCabShareCard({
       footerY + footerH / 2 + 1
     );
 
+    // 8. Top Overlay Anti-Crop Diagonal Watermark (`HP Taxi Hub • hptaxihub.com`)
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate((-24 * Math.PI) / 180);
+    ctx.fillStyle = "rgba(11, 18, 32, 0.13)";
+    ctx.font = "800 24px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let r = -4; r <= 4; r++) {
+      const offsetX = r % 2 === 0 ? 0 : 210;
+      for (let c = -2; c <= 2; c++) {
+        ctx.fillText("HP Taxi Hub • hptaxihub.com", c * 420 + offsetX, r * 115);
+      }
+    }
+    ctx.restore();
+
     ctx.restore();
 
     // Crisp Outer Border
@@ -586,6 +588,7 @@ export default function DailyCabShareCard({
 
         {/* Live Visual Preview of the Daily Cab Poster */}
         <div className="dcsc-poster-preview">
+          <div className="dcsc-poster-watermark" aria-hidden="true" />
           <div className="dcsc-poster-topbar">
             <span className="dcsc-poster-site-pill">
               🚕 hptaxihub.com • DAILY CAB

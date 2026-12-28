@@ -1037,9 +1037,12 @@ export default function DriverDashboardPage() {
 
   const isVerified = Boolean(activeDriver?.is_verified);
   const isRejected = !isVerified && activeDriver?.status === "rejected";
-  const openDailyCabsCount = myDailyCabs.filter(
-    (c) => c.status === "open"
-  ).length;
+  const activeOpenDailyCabs = myDailyCabs.filter(
+    (c) =>
+      c.status === "open" &&
+      Math.max(0, (Number(c.total_seats) || 4) - (Number(c.booked_seats) || 0)) > 0
+  );
+  const openDailyCabsCount = activeOpenDailyCabs.length;
 
   const renderDailyCabsManagerSection = () => {
     if (!activeDriver) return null;
