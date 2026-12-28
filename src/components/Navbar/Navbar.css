@@ -91,42 +91,6 @@
   line-height: 1.25;
 }
 
-/* Mobile-only moving yellow taxi on a dashed road under brand text (hidden on desktop) */
-@keyframes navMobileTaxiDrive {
-  0% {
-    transform: translateX(-24px);
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(118px);
-    opacity: 0;
-  }
-}
-
-.navbar-mobile-road {
-  display: none;
-  position: relative;
-  width: 112px;
-  height: 13px;
-  margin-top: 2px;
-  border-bottom: 1.5px dashed rgba(15, 23, 42, 0.32);
-  overflow: hidden;
-}
-
-.navbar-mobile-taxi-svg {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  display: block;
-  animation: navMobileTaxiDrive 3.2s linear infinite;
-}
-
 .navbar-links {
   display: flex;
   align-items: center;
@@ -436,34 +400,44 @@
   .navbar-logo {
     flex-shrink: 1;
     min-width: 0;
-    gap: 0;
+    gap: 6px;
   }
 
   .navbar-logo-frame {
-    display: none;
+    display: flex;
+    align-items: center;
+    padding-block: 4px;
+  }
+
+  .navbar-logo-frame img {
+    height: 38px;
+    max-height: 38px;
+    width: auto;
+    margin-top: 0;
   }
 
   .navbar-brand-group {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     flex-shrink: 1;
-    justify-content: center;
   }
 
   .navbar-brand {
-    font-size: 1.12rem;
-    font-weight: 900;
-    letter-spacing: -0.02em;
+    font-size: 15px;
+    line-height: 1.1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .navbar-tagline {
-    display: none;
-  }
-
-  .navbar-mobile-road {
     display: block;
+    font-size: 9px;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .navbar-actions {
@@ -515,64 +489,69 @@
     box-sizing: border-box;
     overflow: hidden;
     flex-wrap: nowrap;
-    padding: 0 12px;
+    padding: 0 10px;
     height: 54px;
-    gap: 8px;
+    gap: 6px;
   }
 
   .navbar-logo {
     flex-shrink: 1;
     min-width: 0;
-    gap: 7px;
+    gap: 6px;
+  }
+
+  .navbar-logo-frame img {
+    height: 34px;
+    max-height: 34px;
   }
 
   .navbar-brand {
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.1;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   html[data-lang="hi"] .navbar-brand {
-    font-size: 14.5px;
+    font-size: 13.5px;
   }
 
-  .navbar-mobile-road {
-    width: 96px;
-    height: 12px;
-    margin-top: 1px;
+  .navbar-tagline {
+    display: block;
+    font-size: 8.5px;
+    line-height: 1.15;
+    white-space: nowrap;
   }
 
   .navbar-actions {
     flex-shrink: 0;
-    gap: 6px;
+    gap: 5px;
   }
 
   .lang-switcher {
-    padding: 2.5px;
-    gap: 2px;
+    padding: 2px;
+    gap: 1.5px;
     flex-shrink: 0;
   }
 
   .lang-divider {
-    font-size: 10.5px;
+    font-size: 10px;
   }
 
   .lang-btn {
-    min-height: 23px;
-    padding: 4.5px 8px;
-    font-size: 11px;
+    min-height: 22px;
+    padding: 4px 7px;
+    font-size: 10.5px;
     line-height: 1;
   }
 
   .lang-btn-hi {
-    padding-top: 5px;
-    padding-bottom: 4px;
+    padding-top: 4.5px;
+    padding-bottom: 3.5px;
   }
 
   .navbar-hamburger {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 8px;
     flex-shrink: 0;
   }
