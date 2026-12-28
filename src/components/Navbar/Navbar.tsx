@@ -71,6 +71,31 @@ export default function Navbar() {
             <div className="navbar-brand-group">
               <span className="navbar-brand">{t.nav.brandName}</span>
               <span className="navbar-tagline">{t.nav.brandTagline}</span>
+              <span className="navbar-mobile-road" aria-hidden="true">
+                <svg
+                  className="navbar-mobile-taxi-svg"
+                  viewBox="0 0 36 18"
+                  width="22"
+                  height="11"
+                  fill="none"
+                >
+                  <rect x="13" y="1" width="9" height="3.2" rx="1.2" fill="#0f172a" />
+                  <path
+                    d="M5 10.5L9 5.2C9.6 4.4 10.5 4 11.5 4H23.2C24.3 4 25.3 4.5 26 5.4L29.5 9.8H32.5C33.9 9.8 35 10.9 35 12.3V13.8C35 14.5 34.4 15 33.8 15H2.5C1.7 15 1 14.3 1 13.5V12.2C1 11.3 1.7 10.5 2.6 10.5H5Z"
+                    fill="#facc15"
+                    stroke="#0f172a"
+                    strokeWidth="1.4"
+                  />
+                  <path
+                    d="M10.2 5.7H17V9.4H7.6L10.2 5.7ZM18.8 5.7H23.2L26.2 9.4H18.8V5.7Z"
+                    fill="#1e293b"
+                  />
+                  <circle cx="9.2" cy="14.8" r="2.6" fill="#0f172a" />
+                  <circle cx="9.2" cy="14.8" r="1.1" fill="#e2e8f0" />
+                  <circle cx="26.8" cy="14.8" r="2.6" fill="#0f172a" />
+                  <circle cx="26.8" cy="14.8" r="1.1" fill="#e2e8f0" />
+                </svg>
+              </span>
             </div>
           </Link>
 

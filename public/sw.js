@@ -1,18 +1,7 @@
-const CACHE_NAME = "hp-taxi-hub-v1";
-const STATIC_ASSETS = [
-  "/icons/icon-192x192.png",
-  "/icons/icon-512x512.png",
-  "/images/logo.webp",
-];
+const CACHE_NAME = "hp-taxi-hub-v2";
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
-      .catch(() => undefined)
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener("install", () => {
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -32,13 +21,12 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-
-  // Only handle same-origin GET requests
   if (request.method !== "GET") return;
+
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache API, auth, admin, or driver dashboard routes
+  // Never intercept API, auth, admin, or driver dashboard routes
   if (
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/admin") ||
@@ -50,7 +38,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML navigations so live drivers & Daily Cabs stay fresh
+  // Fast network-first for page navigations (cache fallback only when offline)
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -61,26 +49,9 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
-    );
-    return;
-  }
-
-  // Network-first with cache fallback for same-origin icons/images
-  if (
-    url.pathname.startsWith("/icons/") ||
-    url.pathname.startsWith("/images/")
-  ) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === "basic") {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request))
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match("/"))
+        )
     );
   }
 });

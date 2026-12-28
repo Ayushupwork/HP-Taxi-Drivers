@@ -91,6 +91,42 @@
   line-height: 1.25;
 }
 
+/* Mobile-only moving yellow taxi on a dashed road under brand text (hidden on desktop) */
+@keyframes navMobileTaxiDrive {
+  0% {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(118px);
+    opacity: 0;
+  }
+}
+
+.navbar-mobile-road {
+  display: none;
+  position: relative;
+  width: 112px;
+  height: 13px;
+  margin-top: 2px;
+  border-bottom: 1.5px dashed rgba(15, 23, 42, 0.32);
+  overflow: hidden;
+}
+
+.navbar-mobile-taxi-svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  animation: navMobileTaxiDrive 3.2s linear infinite;
+}
+
 .navbar-links {
   display: flex;
   align-items: center;
@@ -400,16 +436,23 @@
   .navbar-logo {
     flex-shrink: 1;
     min-width: 0;
-    gap: 10px;
+    gap: 0;
+  }
+
+  .navbar-logo-frame {
+    display: none;
   }
 
   .navbar-brand-group {
     min-width: 0;
     flex-shrink: 1;
+    justify-content: center;
   }
 
   .navbar-brand {
-    font-size: 1rem;
+    font-size: 1.12rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -417,6 +460,10 @@
 
   .navbar-tagline {
     display: none;
+  }
+
+  .navbar-mobile-road {
+    display: block;
   }
 
   .navbar-actions {
@@ -480,14 +527,20 @@
   }
 
   .navbar-brand {
-    font-size: 13.5px;
+    font-size: 15px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   html[data-lang="hi"] .navbar-brand {
-    font-size: 13px;
+    font-size: 14.5px;
+  }
+
+  .navbar-mobile-road {
+    width: 96px;
+    height: 12px;
+    margin-top: 1px;
   }
 
   .navbar-actions {
