@@ -5,7 +5,6 @@ import FloatingMyCard from "@/components/FloatingMyCard";
 import SecurityGuard from "@/components/SecurityGuard";
 import WelcomeLanguageModal from "@/components/WelcomeLanguageModal/WelcomeLanguageModal";
 import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
-import InstallAppButton from "@/components/InstallAppButton/InstallAppButton";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -188,7 +187,6 @@ export default function RootLayout({
           <SecurityGuard />
           <WelcomeLanguageModal />
           {children}
-          <InstallAppButton variant="floating" />
           <FloatingMyCard />
         </LanguageProvider>
       </body>

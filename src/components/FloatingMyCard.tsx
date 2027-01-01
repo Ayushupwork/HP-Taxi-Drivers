@@ -55,7 +55,7 @@ export default function FloatingMyCard() {
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(GREETING_DISMISS_KEY) === "1") {
+      if (localStorage.getItem(GREETING_DISMISS_KEY) === "1") {
         setGreetingDismissed(true);
       }
     } catch {
@@ -66,7 +66,7 @@ export default function FloatingMyCard() {
   const handleDismissGreeting = () => {
     setGreetingDismissed(true);
     try {
-      sessionStorage.setItem(GREETING_DISMISS_KEY, "1");
+      localStorage.setItem(GREETING_DISMISS_KEY, "1");
     } catch {
       // Ignore
     }
@@ -255,14 +255,13 @@ export default function FloatingMyCard() {
           </Link>
         )}
 
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
+        <Link
+          href="/dashboard"
           className="fmc-trigger-btn"
           aria-label={
             isHi
-              ? `मेरा डिजिटल ड्राइवर कार्ड खोलें (${plateUpper})`
-              : `Open My Digital Driver Card (${plateUpper})`
+              ? `मेरा कार्ड / डैशबोर्ड खोलें (${plateUpper})`
+              : `Open My Card / Dashboard (${plateUpper})`
           }
         >
           <span className="fmc-desktop-avatar" aria-hidden="true">
@@ -288,9 +287,11 @@ export default function FloatingMyCard() {
 
           <span className="fmc-my-card-pill">
             <QrCode size={15} />
-            <span>{isHi ? "मेरा कार्ड" : "My Card"}</span>
+            <span>
+              {isHi ? "मेरा कार्ड / डैशबोर्ड" : "My Card / Dashboard"}
+            </span>
           </span>
-        </button>
+        </Link>
       </div>
 
       {/* Centered, Crisp Digital Driver Card Popup Modal */}
