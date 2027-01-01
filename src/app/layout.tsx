@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Hind } from "next/font/google";
+import { Outfit, Hind, Dancing_Script } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import FloatingMyCard from "@/components/FloatingMyCard";
 import SecurityGuard from "@/components/SecurityGuard";
@@ -19,6 +19,13 @@ const hind = Hind({
   subsets: ["devanagari"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind",
+  display: "swap",
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-signature",
   display: "swap",
 });
 
@@ -168,7 +175,7 @@ export default function RootLayout({
       lang="en"
       data-lang="en"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${hind.variable}`}
+      className={`${outfit.variable} ${hind.variable} ${dancingScript.variable}`}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>

@@ -1,0 +1,223 @@
+/* =========================================================
+   FLEET SHOWCASE — "VEHICLES AVAILABLE ON TAXI HUB"
+   Pure CSS Only (No Tailwind)
+   ========================================================= */
+
+.fleet-section {
+  background-color: #ffffff;
+  padding: 56px 0 64px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fleet-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.fleet-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+.fleet-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde047;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.fleet-title {
+  margin: 14px 0 10px;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.fleet-subtitle {
+  margin: 0 auto;
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.fleet-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.fleet-section.is-revealed .fleet-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fleet-section.is-revealed .fleet-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 38px -14px rgba(15, 23, 42, 0.18);
+  border-color: #facc15;
+  transition-delay: 0ms !important;
+}
+
+.fleet-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.fleet-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fleet-card:hover .fleet-img {
+  transform: scale(1.06);
+}
+
+.fleet-seat-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #facc15;
+  color: #0f172a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.32);
+}
+
+.fleet-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.fleet-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.fleet-card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.fleet-models {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.fleet-desc {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.fleet-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  width: 100%;
+  background-color: #0f172a;
+  color: #facc15;
+  font-size: 0.88rem;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 10px 14px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fleet-cta:hover {
+  background-color: #1e293b;
+}
+
+.fleet-cta-arrow {
+  transition: transform 0.22s ease;
+}
+
+.fleet-cta:hover .fleet-cta-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1024px) {
+  .fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fleet-section {
+    padding: 40px 0 48px;
+  }
+
+  .fleet-container {
+    padding: 0 16px;
+  }
+
+  .fleet-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fleet-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .fleet-img,
+  .fleet-cta-arrow {
+    transition: none;
+  }
+}

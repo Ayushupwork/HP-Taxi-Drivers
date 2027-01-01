@@ -9,9 +9,11 @@ import {
   CheckCircle2,
   Code2,
   Globe,
+  Mail,
   MapPin,
   Mountain,
   PhoneCall,
+  Quote,
   ShieldCheck,
   Sparkles,
   UserPlus,
@@ -101,6 +103,69 @@ export default function AboutPage() {
           </div>
 
           <SectionRoadTaxi />
+        </section>
+
+        {/* 2B. Full Uncut Founder's Message (Moved from Homepage) */}
+        <section id="founder-message" className="about-full-founder-section">
+          <div className="container">
+            <div className="about-full-founder-card">
+              <div className="about-full-founder-copy">
+                <div className="about-full-founder-meta">
+                  <span className="about-full-founder-pill">
+                    {t.founder.badge}
+                  </span>
+                  <Quote size={38} className="about-full-founder-quote" />
+                </div>
+
+                <h2 className="about-full-founder-heading">
+                  {t.founder.title}
+                </h2>
+
+                <p className="about-full-founder-para">{t.founder.para1}</p>
+                <p className="about-full-founder-para">{t.founder.para2}</p>
+                <p className="about-full-founder-para">{t.founder.para3}</p>
+
+                <div className="about-full-founder-sig">
+                  <span className="about-full-founder-sig-bar" />
+                  <div className="about-full-founder-sig-details">
+                    <p className="about-full-founder-sig-name">
+                      {t.founder.signatureLine}
+                    </p>
+                    <a
+                      href={`mailto:${t.founder.email}`}
+                      className="about-full-founder-sig-email"
+                    >
+                      <Mail size={14} />
+                      <span>{t.founder.email}</span>
+                    </a>
+                    <p className="about-full-founder-sig-place">
+                      {t.founder.location}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="about-full-founder-portrait">
+                <div className="about-full-founder-portrait-wrap">
+                  <div className="about-full-founder-portrait-glow" />
+                  <div className="about-full-founder-portrait-box">
+                    <img
+                      src="/images/founder.webp"
+                      alt={t.founder.photoAlt}
+                      width={895}
+                      height={1120}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="about-full-founder-plate">
+                      <strong>{t.founder.photoCaptionName}</strong>
+                      <span>{t.founder.photoCaptionRole}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* 3. Meet the Founder — Compact Height-Balanced Photo + Single Unified Card */}

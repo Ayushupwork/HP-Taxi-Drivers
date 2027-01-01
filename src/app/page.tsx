@@ -8,7 +8,6 @@ import {
   MapPin,
   PhoneCall,
   MessageCircle,
-  Mail,
   ShieldCheck,
   Car,
   Users,
@@ -29,6 +28,8 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import FaqSection from "@/components/FaqSection";
 import EmergencyRouteShowcase from "@/components/EmergencyRouteShowcase/EmergencyRouteShowcase";
+import FleetShowcase from "@/components/FleetShowcase/FleetShowcase";
+import PopularRoutesShowcase from "@/components/PopularRoutesShowcase/PopularRoutesShowcase";
 import InstallAppButton from "@/components/InstallAppButton/InstallAppButton";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
@@ -622,6 +623,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Compact Trust Strip Below Hero Road Divider */}
+      <div className="hero-trust-strip" role="region" aria-label={lang === "hi" ? "मुख्य भरोसा बिंदु" : "Key Trust Highlights"}>
+        <div className="container hero-trust-strip-inner">
+          <span className="hero-trust-item">
+            <Wallet size={15} />
+            <span>{lang === "hi" ? "0% कमीशन" : "0% Commission"}</span>
+          </span>
+          <span className="hero-trust-sep" aria-hidden="true">•</span>
+          <span className="hero-trust-item">
+            <PhoneCall size={15} />
+            <span>{lang === "hi" ? "सीधा ड्राइवर कॉल" : "Direct Driver Call"}</span>
+          </span>
+          <span className="hero-trust-sep" aria-hidden="true">•</span>
+          <span className="hero-trust-item">
+            <ShieldCheck size={15} />
+            <span>{lang === "hi" ? "सत्यापित HP गाड़ियाँ" : "Verified HP Vehicles"}</span>
+          </span>
+          <span className="hero-trust-sep" aria-hidden="true">•</span>
+          <span className="hero-trust-item">
+            <MapPin size={15} />
+            <span>{lang === "hi" ? "सभी 12 ज़िले" : "All 12 Districts"}</span>
+          </span>
+        </div>
+      </div>
+
       {/* ===================================================
           2. WHO WE ARE SECTION (2-COLUMN INTRO + PILLARS + BOTTOM ROAD TAXI)
          =================================================== */}
@@ -697,6 +723,9 @@ export default function HomePage() {
 
         <SectionRoadTaxi />
       </section>
+
+      {/* Vehicles Available on HP Taxi Hub (Fleet Showcase) */}
+      <FleetShowcase />
 
       {/* ===================================================
           2B. TODAY'S RETURNING DAILY CABS STRIP (HIDDEN IF 0 CABS)
@@ -1027,61 +1056,68 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Visual Popular Himachal Taxi Routes Section */}
+      <PopularRoutesShowcase />
+
       {/* ===================================================
-          4. MESSAGE FROM THE FOUNDER (DARK CHARCOAL SHOWCASE)
+          4. COMPACT FOUNDER'S MESSAGE TEASER (FULL-WIDTH DARK NAVY BAND)
          =================================================== */}
       <section id="founder" className="founder-section">
         <div className="container">
           <div className="founder-showcase">
             <div className="founder-message-side">
               <div className="founder-top-meta">
-                <span className="founder-pill">{t.founder.badge}</span>
-                <Quote size={40} className="founder-quote-mark" />
+                <span className="founder-pill">
+                  {lang === "hi" ? "फ़ाउंडर का संदेश" : "FOUNDER'S MESSAGE"}
+                </span>
+                <Quote size={34} className="founder-quote-mark" />
               </div>
 
-              <h2 className="founder-heading">{t.founder.title}</h2>
+              <h2 className="founder-heading">
+                {lang === "hi"
+                  ? "हिमाचल के लिए, हिमाचल से"
+                  : "Built by Himachal, for Himachal"}
+              </h2>
 
-              <p className="founder-paragraph">{t.founder.para1}</p>
-              <p className="founder-paragraph">{t.founder.para2}</p>
-              <p className="founder-paragraph">{t.founder.para3}</p>
+              <p className="founder-paragraph">
+                {lang === "hi"
+                  ? "हमने टैक्सी हब पहाड़ों की दो असली दिक्कतों को हल करने के लिए बनाया है — ताकि परिवारों को समय पर भरोसेमंद टैक्सी मिले और ड्राइवर भाई बिना किसी कमीशन के सीधा पूरा पैसा कमा सकें।"
+                  : "We built Taxi Hub to solve two real problems on our mountain roads — helping families find reliable local taxis in time, and helping hardworking drivers earn 100% directly with zero commission."}
+              </p>
 
-              <div className="founder-sig-block">
-                <span className="founder-sig-bar" />
-                <div className="founder-sig-details">
-                  <p className="founder-sig-name">{t.founder.signatureLine}</p>
-                  <a
-                    href={`mailto:${t.founder.email}`}
-                    className="founder-sig-email"
-                  >
-                    <Mail size={14} />
-                    <span>{t.founder.email}</span>
-                  </a>
-                  <p className="founder-sig-place">{t.founder.location}</p>
-                </div>
+              <div className="founder-teaser-sig-block">
+                <p className="founder-teaser-signature" aria-hidden="true">
+                  Ayush Thakur
+                </p>
+                <p className="founder-teaser-role">
+                  {lang === "hi"
+                    ? "आयुष ठाकुर — फ़ाउंडर, HP Taxi Hub"
+                    : "Ayush Thakur — Founder, HP Taxi Hub"}
+                </p>
+
+                <Link href="/about" className="founder-teaser-link">
+                  <span>
+                    {lang === "hi"
+                      ? "हमारे बारे में और जानें"
+                      : "More About Us"}
+                  </span>
+                  <ArrowRight size={16} className="founder-teaser-link-arrow" />
+                </Link>
               </div>
             </div>
 
             <div className="founder-portrait-side">
-              <div className="founder-portrait-wrapper">
-                <div className="founder-portrait-glow" />
-                <div className="founder-portrait-box">
-                  <img
-                    src="/images/founder.webp"
-                    alt={t.founder.photoAlt}
-                    width={895}
-                    height={1120}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="founder-portrait-plate">
-                    <strong>{t.founder.photoCaptionName}</strong>
-                    <span>{t.founder.photoCaptionRole}</span>
-                  </div>
-                </div>
+              <div className="founder-teaser-photo-frame">
+                <img
+                  src="/images/founder.webp"
+                  alt={t.founder.photoAlt}
+                  width={895}
+                  height={1120}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
-
-            <p className="founder-mobile-caption">{t.founder.mobileCaption}</p>
           </div>
         </div>
 

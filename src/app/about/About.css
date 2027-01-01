@@ -908,3 +908,209 @@
     height: 24px;
   }
 }
+
+/* =========================================================
+   FULL FOUNDER'S MESSAGE SECTION ON /about
+   ========================================================= */
+.about-full-founder-section {
+  background-color: #ffffff;
+  padding: 72px 0;
+}
+
+.about-full-founder-card {
+  width: 100%;
+  background-color: #0f172a;
+  background-image: radial-gradient(
+    circle at 88% 20%,
+    rgba(250, 204, 21, 0.15) 0%,
+    transparent 48%
+  );
+  border-radius: 30px;
+  padding: 48px 52px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  box-shadow: 0 26px 56px -18px rgba(15, 23, 42, 0.34);
+}
+
+.about-full-founder-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.about-full-founder-pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: #facc15;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding: 7px 16px;
+  border-radius: 999px;
+}
+
+.about-full-founder-quote {
+  color: rgba(250, 204, 21, 0.32);
+}
+
+.about-full-founder-heading {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+.about-full-founder-para {
+  font-size: 1.04rem;
+  color: #cbd5e1;
+  line-height: 1.76;
+  margin: 0 0 16px;
+}
+
+.about-full-founder-sig {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.about-full-founder-sig-bar {
+  width: 5px;
+  border-radius: 999px;
+  background-color: #facc15;
+  flex-shrink: 0;
+}
+
+.about-full-founder-sig-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-full-founder-sig-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.about-full-founder-sig-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #facc15;
+}
+
+.about-full-founder-sig-email:hover {
+  color: #fde047;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-full-founder-sig-place {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.about-full-founder-portrait {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-right: 12px;
+  padding-bottom: 12px;
+}
+
+.about-full-founder-portrait-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.about-full-founder-portrait-glow {
+  position: absolute;
+  inset: 0;
+  transform: translate(12px, 12px);
+  border-radius: 24px;
+  background-color: #facc15;
+  z-index: 1;
+}
+
+.about-full-founder-portrait-box {
+  position: relative;
+  z-index: 2;
+  background-color: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.38);
+}
+
+.about-full-founder-portrait-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.about-full-founder-plate {
+  background-color: #ffffff;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  border-top: 1px solid #f1f5f9;
+}
+
+.about-full-founder-plate strong {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.about-full-founder-plate span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .about-full-founder-section {
+    padding: 52px 0;
+  }
+
+  .about-full-founder-card {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    gap: 32px;
+    border-radius: 22px;
+  }
+
+  .about-full-founder-portrait {
+    padding-right: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-full-founder-card {
+    padding: 26px 18px;
+  }
+
+  .about-full-founder-para {
+    font-size: 0.96rem;
+  }
+}

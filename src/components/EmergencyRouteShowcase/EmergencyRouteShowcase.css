@@ -16,7 +16,7 @@
   text-align: center;
   max-width: 980px;
   margin: 0 auto;
-  padding: 76px 16px 88px;
+  padding: 96px 16px;
 }
 
 /* Top Soft Pastel Red Badge Pill */
@@ -320,7 +320,7 @@
 
 @media (max-width: 768px) {
   .ers-container {
-    padding: 58px 16px 66px;
+    padding: 64px 16px;
   }
 
   .ers-heading {
@@ -339,7 +339,7 @@
 
 @media (max-width: 640px) {
   .ers-container {
-    padding: 52px 16px 62px;
+    padding: 64px 16px;
   }
 
   .ers-badge {

@@ -1,0 +1,288 @@
+/* =========================================================
+   ALL 12 HIMACHAL DISTRICTS SHOWCASE (4x3 TALL PHOTO GRID)
+   Matches "Verified Local Driver" & "Built for Himachal"
+   Pure CSS Only (No Tailwind)
+   ========================================================= */
+
+.pr-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  padding: 78px 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Subtle Low-Opacity Scenic Himalayan Texture */
+.pr-bg-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.pr-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pr-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.pr-head {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 44px;
+}
+
+.pr-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #0f172a;
+  color: #facc15;
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.28);
+}
+
+.pr-title {
+  margin: 16px 0 10px;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.18;
+}
+
+.pr-subtitle {
+  margin: 0 auto;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* 4 Columns x 3 Rows Tall Photo Card Grid */
+.pr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 5;
+  min-height: 305px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #0f172a;
+  border: 1.5px solid rgba(250, 204, 21, 0.85);
+  box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.34);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pr-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 44px -14px rgba(15, 23, 42, 0.46);
+  border-color: #facc15;
+}
+
+.pr-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pr-card:hover .pr-bg-img {
+  transform: scale(1.06);
+}
+
+.pr-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.04) 0%,
+    rgba(15, 23, 42, 0.18) 48%,
+    rgba(11, 17, 32, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.pr-card-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pr-card-title {
+  margin: 0;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  font-style: italic;
+  font-size: clamp(1.75rem, 2.3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: 0.015em;
+  color: #fef08a;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+}
+
+.pr-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #facc15;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pr-cta-arrow {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.pr-card:hover .pr-cta-arrow {
+  transform: translateX(6px);
+}
+
+/* Bottom Centered "View All Drivers" CTA */
+.pr-bottom-cta-wrap {
+  margin-top: 42px;
+  display: flex;
+  justify-content: center;
+}
+
+.pr-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 13px 34px;
+  border-radius: 999px;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.42);
+  border: 2px solid #0f172a;
+  transition: background-color 0.22s ease, transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.pr-view-all-btn:hover {
+  background-color: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -10px rgba(15, 23, 42, 0.52);
+}
+
+.pr-view-all-arrow {
+  color: #facc15;
+  transition: transform 0.22s ease;
+}
+
+.pr-view-all-btn:hover .pr-view-all-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1024px) {
+  .pr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .pr-card {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pr-section {
+    padding: 56px 0;
+  }
+
+  .pr-bg-texture {
+    opacity: 0.05;
+  }
+
+  .pr-container {
+    padding: 0 16px;
+  }
+
+  .pr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pr-card {
+    min-height: 230px;
+    border-radius: 16px;
+  }
+
+  .pr-card-content {
+    padding: 14px 12px;
+  }
+
+  .pr-card-title {
+    font-size: 1.45rem;
+  }
+
+  .pr-card-cta {
+    font-size: 0.74rem;
+  }
+
+  .pr-bottom-cta-wrap {
+    margin-top: 30px;
+  }
+
+  .pr-view-all-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-card,
+  .pr-bg-img,
+  .pr-cta-arrow,
+  .pr-view-all-btn,
+  .pr-view-all-arrow {
+    transition: none;
+  }
+}
