@@ -73,8 +73,8 @@ function buildDailyCabAdminWhatsAppUrl(cab: SupabaseDailyCabRow): string {
   const dateStr = formatCabDate(cab.travel_date);
   const timeStr = formatCabTime(cab.travel_time);
   const msg =
-    `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — taxihub.in) से आपकी Daily Cab (${route}, ${dateStr} • ${timeStr}) के संबंध में संपर्क कर रहा हूँ।\n\n` +
-    `Hello ${name}, reaching out from HP Taxi Hub (taxihub.in) regarding your Daily Cab listing (${route} on ${dateStr} at ${timeStr}).`;
+    `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, Taxi Hub — taxihub.in) से आपकी Daily Cab (${route}, ${dateStr} • ${timeStr}) के संबंध में संपर्क कर रहा हूँ।\n\n` +
+    `Hello ${name}, reaching out from Taxi Hub (taxihub.in) regarding your Daily Cab listing (${route} on ${dateStr} at ${timeStr}).`;
   return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -107,8 +107,8 @@ function buildContactWhatsAppUrl(row: AdminContactMessageRow): string {
   const fullName =
     `${row.first_name || ""} ${row.last_name || ""}`.trim() || "there";
   const replyText =
-    `नमस्ते ${fullName} जी, मैं आयुष ठाकुर (HP Taxi Hub — taxihub.in) से आपके वेबसाइट संदेश के संबंध में संपर्क कर रहा हूँ।\n\n` +
-    `Hello ${fullName}, reaching out from HP Taxi Hub (taxihub.in) regarding your Contact Us message.`;
+    `नमस्ते ${fullName} जी, मैं आयुष ठाकुर (Taxi Hub — taxihub.in) से आपके वेबसाइट संदेश के संबंध में संपर्क कर रहा हूँ।\n\n` +
+    `Hello ${fullName}, reaching out from Taxi Hub (taxihub.in) regarding your Contact Us message.`;
   return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(replyText)}`;
 }
 
@@ -220,19 +220,19 @@ function buildOwnerWhatsAppUrl(driver: AdminDriverRow): string {
 
   if (isRejected) {
     message =
-      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
+      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
       `आपकी गाड़ी (${plate}) के रजिस्ट्रेशन में पीली कमर्शियल नंबर प्लेट फ़ोटो साफ़ दिखाई नहीं दे रही है। कृपया अपनी टैक्सी के सामने की साफ़ पीली नंबर प्लेट फ़ोटो यहाँ भेजें या वेबसाइट पर दोबारा अपलोड करें ताकि हम आपकी प्रोफ़ाइल तुरंत लाइव कर सकें।\n\n` +
-      `Hello ${name}, this is the Owner of HP Taxi Hub (taxihub.in). Please share/re-upload a clear yellow number-plate photo for vehicle ${plate} so we can approve your profile right away.`;
+      `Hello ${name}, this is the Owner of Taxi Hub (taxihub.in). Please share/re-upload a clear yellow number-plate photo for vehicle ${plate} so we can approve your profile right away.`;
   } else if (!isVerified) {
     message =
-      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
+      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
       `हमें आपकी टैक्सी (${plate}) का रजिस्ट्रेशन प्राप्त हुआ है। सत्यापन (Verification) पूरा करने के लिए यदि पीली नंबर प्लेट की साफ़ फ़ोटो आवश्यक हो तो कृपया साझा करें।\n\n` +
-      `Hello ${name}, this is the Owner of HP Taxi Hub (taxihub.in) regarding your pending driver registration for ${plate}.`;
+      `Hello ${name}, this is the Owner of Taxi Hub (taxihub.in) regarding your pending driver registration for ${plate}.`;
   } else {
     message =
-      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
+      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
       `आपकी टैक्सी प्रोफ़ाइल (${plate}) taxihub.in पर सत्यापित और लाइव है। किसी भी सहायता या अपडेट के लिए आप सीधे यहाँ संदेश भेज सकते हैं।\n\n` +
-      `Hello ${name}, this is the Owner of HP Taxi Hub (taxihub.in) reaching out regarding your verified listing (${plate}).`;
+      `Hello ${name}, this is the Owner of Taxi Hub (taxihub.in) reaching out regarding your verified listing (${plate}).`;
   }
 
   return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(message)}`;
@@ -257,7 +257,7 @@ function buildForwardCabLeadWhatsAppUrl(
       : "Direct Passenger";
 
   const text =
-    `🚕 *नई सवारी बुकिंग लीड — HP Taxi Hub (taxihub.in)*\n\n` +
+    `🚕 *नई सवारी बुकिंग लीड — Taxi Hub (taxihub.in)*\n\n` +
     `👤 *सवारी (Passenger):* ${safeName}\n` +
     (passengerPhone ? `📞 *फ़ोन / कॉल:* +91-${passengerPhone}\n` : "") +
     `${formattedDetails}\n\n` +
@@ -1969,14 +1969,14 @@ export default function SuperAdminPage() {
 
           <div className="admin-login-brand-row">
             <div className="admin-login-logo">
-              <img src="/images/logo.webp" alt="HP Taxi Hub" />
+              <img src="/images/logo.webp" alt="Taxi Hub" />
             </div>
             <div>
               <span className="admin-eyebrow-pill">
                 <Lock size={12} />
                 <span>Super Admin Portal</span>
               </span>
-              <h1 className="admin-login-title">HP Taxi Hub</h1>
+              <h1 className="admin-login-title">Taxi Hub</h1>
             </div>
           </div>
 
@@ -2104,10 +2104,10 @@ export default function SuperAdminPage() {
         <div className="admin-sidebar-brand">
           <Link href="/" className="admin-sidebar-logo-link" title="Open Live Website">
             <div className="admin-sidebar-logo">
-              <img src="/images/logo.webp" alt="HP Taxi Hub" />
+              <img src="/images/logo.webp" alt="Taxi Hub" />
             </div>
             <div className="admin-sidebar-brand-copy">
-              <strong>HP Taxi Hub</strong>
+              <strong>Taxi Hub</strong>
               <span>taxihub.in ↗</span>
             </div>
           </Link>

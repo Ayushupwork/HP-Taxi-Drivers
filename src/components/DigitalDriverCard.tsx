@@ -369,7 +369,7 @@ export default function DigitalDriverCard({
     }
     ctx.restore();
 
-    // 3. Top Warm Golden Header Bar (`HP Taxi Hub • Verified Taxi • taxihub.in`)
+    // 3. Top Warm Golden Header Bar (`Taxi Hub • Verified Taxi • taxihub.in`)
     const topBarH = 62;
     const topGrad = ctx.createLinearGradient(0, 0, W, 0);
     topGrad.addColorStop(0, "#fef9c3");
@@ -390,7 +390,7 @@ export default function DigitalDriverCard({
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText(
-      "HP Taxi Hub  •  Verified Taxi  •  taxihub.in",
+      "Taxi Hub  •  Verified Taxi  •  taxihub.in",
       48,
       topBarH / 2 + 1
     );
@@ -794,7 +794,7 @@ export default function DigitalDriverCard({
         <div className="ddc-brand-topbar">
           <ShieldCheck size={14} className="ddc-brand-shield" />
           <span>
-            HP Taxi Hub • Verified Taxi •{" "}
+            Taxi Hub • Verified Taxi •{" "}
             <strong>taxihub.in</strong>
           </span>
           {isFoundingLaunchDriver(

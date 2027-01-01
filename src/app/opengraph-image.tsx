@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "HP Taxi Hub — Direct HP Taxi & Himachal Cab Directory (0% Commission)";
+  "Taxi Hub — Direct HP Taxi & Himachal Cab Directory (0% Commission)";
 export const size = {
   width: 1200,
   height: 630,
@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
                   letterSpacing: "-0.02em",
                 }}
               >
-                HP Taxi Hub
+                Taxi Hub
               </span>
               <span style={{ fontSize: "18px", color: "#94a3b8" }}>
                 taxihub.in

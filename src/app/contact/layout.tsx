@@ -5,9 +5,9 @@ const SITE_URL = "https://taxihub.in";
 export const metadata: Metadata = {
   title: "Contact Support & Himachal Cab Listing Help",
   description:
-    "Contact HP Taxi Hub for yellow-plate cab verification, listing updates, or Himachal Pradesh taxi support. Call +91-8219743301 or email founder@taxihub.in.",
+    "Contact Taxi Hub for yellow-plate cab verification, listing updates, or Himachal Pradesh taxi support. Call +91-8219743301 or email founder@taxihub.in.",
   keywords: [
-    "Contact HP Taxi Hub",
+    "Contact Taxi Hub",
     "HP Taxi Support",
     "Himachal Taxi Listing Help",
     "taxihub.in contact",
@@ -16,11 +16,11 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
-    title: "Contact Support & Himachal Cab Listing Help | HP Taxi Hub",
+    title: "Contact Support & Himachal Cab Listing Help | Taxi Hub",
     description:
-      "Reach HP Taxi Hub directly for verified yellow-plate taxi listing support or Himachal travel inquiries.",
+      "Reach Taxi Hub directly for verified yellow-plate taxi listing support or Himachal travel inquiries.",
     url: `${SITE_URL}/contact`,
-    siteName: "HP Taxi Hub",
+    siteName: "Taxi Hub",
     type: "website",
     locale: "en_IN",
     images: [
@@ -28,15 +28,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Contact HP Taxi Hub Support",
+        alt: "Contact Taxi Hub Support",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Support & Himachal Cab Listing Help | HP Taxi Hub",
+    title: "Contact Support & Himachal Cab Listing Help | Taxi Hub",
     description:
-      "Call +91-8219743301 or email founder@taxihub.in for HP Taxi Hub support.",
+      "Call +91-8219743301 or email founder@taxihub.in for Taxi Hub support.",
     images: [`${SITE_URL}/opengraph-image`],
   },
 };

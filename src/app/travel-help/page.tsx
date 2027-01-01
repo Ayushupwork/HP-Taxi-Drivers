@@ -13,17 +13,17 @@ export const metadata: Metadata = {
     "Himachal Highway Numbers",
     "112 108 1077 Himachal Pradesh",
     "Mandi Kullu NH Highway Status",
-    "HP Taxi Hub Travel Safety",
+    "Taxi Hub Travel Safety",
   ],
   alternates: {
     canonical: `${SITE_URL}/travel-help`,
   },
   openGraph: {
-    title: "Himachal Road Helpline & Atal Tunnel Guide | HP Taxi Hub",
+    title: "Himachal Road Helpline & Atal Tunnel Guide | Taxi Hub",
     description:
       "1-tap emergency numbers (112, 108, 1077, 1033), Atal Tunnel & Mandi–Kullu NH highway guidance, and snow/monsoon safety tips for Himachal travelers.",
     url: `${SITE_URL}/travel-help`,
-    siteName: "HP Taxi Hub",
+    siteName: "Taxi Hub",
     type: "website",
     locale: "en_IN",
     images: [
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Himachal Road Helpline & Travel Safety — HP Taxi Hub",
+        alt: "Himachal Road Helpline & Travel Safety — Taxi Hub",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Himachal Road Helpline & Atal Tunnel Guide | HP Taxi Hub",
+    title: "Himachal Road Helpline & Atal Tunnel Guide | Taxi Hub",
     description:
       "Official Himachal emergency & highway control room numbers (112, 108, 1077, 1033) plus Atal Tunnel travel safety guide.",
     images: [`${SITE_URL}/opengraph-image`],

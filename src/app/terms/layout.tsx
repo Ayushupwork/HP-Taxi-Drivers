@@ -5,9 +5,9 @@ const SITE_URL = "https://taxihub.in";
 export const metadata: Metadata = {
   title: "Terms & Conditions for Taxi Directory",
   description:
-    "Read the terms and conditions for using HP Taxi Hub (taxihub.in), Himachal Pradesh's direct 0% commission yellow-plate taxi and cab directory.",
+    "Read the terms and conditions for using Taxi Hub (taxihub.in), Himachal Pradesh's direct 0% commission yellow-plate taxi and cab directory.",
   keywords: [
-    "HP Taxi Hub Terms",
+    "Taxi Hub Terms",
     "Himachal Taxi Directory Guidelines",
     "taxihub.in terms",
   ],
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/terms`,
   },
   openGraph: {
-    title: "Terms & Conditions for Taxi Directory | HP Taxi Hub",
+    title: "Terms & Conditions for Taxi Directory | Taxi Hub",
     description:
-      "Usage guidelines for passengers and verified yellow-plate taxi operators on HP Taxi Hub.",
+      "Usage guidelines for passengers and verified yellow-plate taxi operators on Taxi Hub.",
     url: `${SITE_URL}/terms`,
-    siteName: "HP Taxi Hub",
+    siteName: "Taxi Hub",
     type: "website",
     locale: "en_IN",
     images: [
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Terms & Conditions — HP Taxi Hub",
+        alt: "Terms & Conditions — Taxi Hub",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms & Conditions for Taxi Directory | HP Taxi Hub",
+    title: "Terms & Conditions for Taxi Directory | Taxi Hub",
     description:
-      "Platform terms and guidelines for HP Taxi Hub (taxihub.in).",
+      "Platform terms and guidelines for Taxi Hub (taxihub.in).",
     images: [`${SITE_URL}/opengraph-image`],
   },
 };

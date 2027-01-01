@@ -97,7 +97,7 @@ export default function Navbar() {
             <div className="navbar-logo-frame">
               <img
                 src="/images/logo.webp"
-                alt="HP Taxi Hub"
+                alt="Taxi Hub logo – taxi and cab service in Himachal Pradesh"
                 width={83}
                 height={74}
                 decoding="async"

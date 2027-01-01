@@ -12,7 +12,7 @@ const translations = {
       phoneHref: "tel:+918219743301",
     },
     nav: {
-      brandName: "HP Taxi Hub",
+      brandName: "Taxi Hub",
       brandTagline: "Himachal's Direct Cab Directory",
       home: "Home",
       drivers: "Taxi Drivers",
@@ -53,7 +53,7 @@ const translations = {
       eyebrow: "Built for Himachal Pradesh",
       title: "Who We Are",
       leadTitle: "Connecting Every Himachal Village & Town Directly With Trusted Local Taxi Owners",
-      desc: "HP Taxi Hub (taxihub.in) connects residents, families, hospital commuters, and tourists directly with verified local taxi owners across every corner of Himachal Pradesh — eliminating booking agents and extra fees.",
+      desc: "Taxi Hub (taxihub.in) connects residents, families, hospital commuters, and tourists directly with verified local taxi owners across every corner of Himachal Pradesh — eliminating booking agents and extra fees.",
       subNote: "Built in Himachal, for the people and hardworking taxi drivers of Devbhoomi.",
       trustStats: [
         { value: "12 Districts", label: "Complete Himachal Coverage" },
@@ -108,7 +108,7 @@ const translations = {
     },
     whyJoin: {
       badge: "A Platform Built for Drivers",
-      title: "Why Join HP Taxi Hub?",
+      title: "Why Join Taxi Hub?",
       subtitle:
         "No agents, no booking commission — keep 100% of your hard-earned fare.",
       cards: [
@@ -140,16 +140,16 @@ const translations = {
       para2:
         "On the other side, I noticed a major challenge faced by our hardworking taxi drivers. Every day, hundreds of taxis are booked across Himachal and beyond, yet on the return journey, most vehicles end up coming back empty. Passengers simply don't know which taxi is already heading toward their route or returning from there. If people can easily see which cab is going where and returning when, passengers get a comfortable ride instead of waiting for a bus, and drivers earn on their return trip instead of driving back empty.",
       para3:
-        "That is why I built HP Taxi Hub (taxihub.in) — so anyone in Himachal can find a nearby taxi driver's number in seconds and easily check which taxis are traveling or returning on their route. No commission, no middlemen — just direct contact with the driver.",
+        "That is why I built Taxi Hub (taxihub.in) — so anyone in Himachal can find a nearby taxi driver's number in seconds and easily check which taxis are traveling or returning on their route. No commission, no middlemen — just direct contact with the driver.",
       name: "Ayush Thakur",
-      role: "Founder, HP Taxi Hub",
-      signatureLine: "— Ayush Thakur, Founder, HP Taxi Hub",
+      role: "Founder, Taxi Hub",
+      signatureLine: "— Ayush Thakur, Founder, Taxi Hub",
       email: "founder@taxihub.in",
       location: "Himachal Pradesh, India",
       photoCaptionName: "Ayush Thakur",
       photoCaptionRole: "Founder • taxihub.in",
-      mobileCaption: "— Ayush Thakur, Founder, HP Taxi Hub",
-      photoAlt: "Ayush Thakur - Founder of HP Taxi Hub",
+      mobileCaption: "— Ayush Thakur, Founder, Taxi Hub",
+      photoAlt: "Ayush Thakur - Founder of Taxi Hub",
     },
     howItWorks: {
       eyebrow: "Step-by-Step Guide",
@@ -206,10 +206,11 @@ const translations = {
       ariaLabel: "Scroll progress taxi indicator",
     },
     footer: {
-      brandName: "HP Taxi Hub",
+      brandName: "Taxi Hub",
       desc: "Himachal Pradesh's trusted directory for direct local taxi contacts across villages and towns. Zero middlemen, 100% direct connection.",
       quickLinksTitle: "Quick Links",
       legalInfoTitle: "Legal & Info",
+      popularTitle: "Popular Routes & Cities",
       home: "Home",
       drivers: "Taxi Drivers",
       dailyCabs: "Daily Cabs",
@@ -220,7 +221,7 @@ const translations = {
       privacy: "Privacy Policy",
       contactTitle: "Contact Us",
       location: "Himachal Pradesh, India",
-      rights: "All Rights Reserved © 2027 HP Taxi Hub",
+      rights: "All Rights Reserved © 2027 Taxi Hub",
       designedByPrefix: "Website is designed and developed by",
       authorName: "Ayush Thakur",
       mobileLabel: "Mobile",
@@ -310,9 +311,9 @@ const translations = {
     privacyPage: {
       badge: "Legal & Trust",
       title: "Privacy Policy",
-      updated: "Last Updated: December 2026 • HP Taxi Hub (taxihub.in)",
+      updated: "Last Updated: December 2026 • Taxi Hub (taxihub.in)",
       intro:
-        "HP Taxi Hub (taxihub.in) respects the privacy of both passengers and independent yellow-plate taxi drivers across Himachal Pradesh. This Privacy Policy explains what information we collect, how it is displayed, and how you can manage or delete your data.",
+        "Taxi Hub (taxihub.in) respects the privacy of both passengers and independent yellow-plate taxi drivers across Himachal Pradesh. This Privacy Policy explains what information we collect, how it is displayed, and how you can manage or delete your data.",
       sections: [
         {
           heading: "1. What Data We Collect & Why",
@@ -320,15 +321,15 @@ const translations = {
         },
         {
           heading: "2. Direct Public Display (Driver Consent)",
-          body: "By registering and submitting a taxi profile or Daily Cab listing on HP Taxi Hub, drivers explicitly consent to having their business contact number, WhatsApp link, vehicle details, yellow-plate number, town/district, and approved photos displayed publicly on taxihub.in so tourists and local passengers can call or message them directly with 0% commission.",
+          body: "By registering and submitting a taxi profile or Daily Cab listing on Taxi Hub, drivers explicitly consent to having their business contact number, WhatsApp link, vehicle details, yellow-plate number, town/district, and approved photos displayed publicly on taxihub.in so tourists and local passengers can call or message them directly with 0% commission.",
         },
         {
           heading: "3. No Payment or Banking Data Stored",
-          body: "HP Taxi Hub does NOT process trip payments and does NOT collect, ask for, or store bank account numbers, UPI PINs, debit/credit card details, or trip payment receipts. All fare and advance settlements take place strictly and directly between the passenger and the driver.",
+          body: "Taxi Hub does NOT process trip payments and does NOT collect, ask for, or store bank account numbers, UPI PINs, debit/credit card details, or trip payment receipts. All fare and advance settlements take place strictly and directly between the passenger and the driver.",
         },
         {
           heading: "4. Third-Party Communication & External Platforms",
-          body: "Once a passenger taps 'Call' or 'WhatsApp', all subsequent phone calls, messages, location sharing, and negotiations happen directly between the passenger and the driver on third-party telecom networks or WhatsApp — completely outside HP Taxi Hub's servers, monitoring, or control. We are not responsible for the privacy practices or content of third-party apps.",
+          body: "Once a passenger taps 'Call' or 'WhatsApp', all subsequent phone calls, messages, location sharing, and negotiations happen directly between the passenger and the driver on third-party telecom networks or WhatsApp — completely outside Taxi Hub's servers, monitoring, or control. We are not responsible for the privacy practices or content of third-party apps.",
         },
         {
           heading: "5. Data Security & No Selling of User Data",
@@ -343,37 +344,37 @@ const translations = {
     termsPage: {
       badge: "Platform Guidelines & Legal Disclaimer",
       title: "Terms & Conditions",
-      updated: "Last Updated: December 2026 • HP Taxi Hub (taxihub.in)",
+      updated: "Last Updated: December 2026 • Taxi Hub (taxihub.in)",
       intro:
-        "Welcome to HP Taxi Hub (taxihub.in). Please read these Terms & Conditions carefully before browsing, contacting a driver, or listing a vehicle. By using this website, you acknowledge and agree to all terms and disclaimers below.",
+        "Welcome to Taxi Hub (taxihub.in). Please read these Terms & Conditions carefully before browsing, contacting a driver, or listing a vehicle. By using this website, you acknowledge and agree to all terms and disclaimers below.",
       sections: [
         {
           heading: "1. Platform Role — Online Intermediary & Directory Only",
-          body: "HP Taxi Hub (taxihub.in) operates strictly as an online information directory and connecting medium designed to bring passengers and independent commercial yellow-plate taxi drivers together in one place. We do NOT own, operate, manage, dispatch, or employ any taxis or drivers, we do not provide transport services ourselves, and we charge 0% commission on trips.",
+          body: "Taxi Hub (taxihub.in) operates strictly as an online information directory and connecting medium designed to bring passengers and independent commercial yellow-plate taxi drivers together in one place. We do NOT own, operate, manage, dispatch, or employ any taxis or drivers, we do not provide transport services ourselves, and we charge 0% commission on trips.",
         },
         {
           heading: "2. No Booking Obligation & Mutual Discretion",
-          body: "HP Taxi Hub does not guarantee cab availability or trip confirmation. Whether a passenger chooses to book a taxi or not is solely the passenger's independent decision, and whether a driver accepts or refuses any passenger or trip request is solely the driver's independent decision. HP Taxi Hub has zero involvement, influence, or control over booking decisions.",
+          body: "Taxi Hub does not guarantee cab availability or trip confirmation. Whether a passenger chooses to book a taxi or not is solely the passenger's independent decision, and whether a driver accepts or refuses any passenger or trip request is solely the driver's independent decision. Taxi Hub has zero involvement, influence, or control over booking decisions.",
         },
         {
           heading: "3. Direct Fare Negotiation & Payment Settlement",
-          body: "All fare rates, advance payments, tolls, state taxes, parking charges, waiting charges, and final trip payments are negotiated and settled strictly and directly between the passenger and the driver. HP Taxi Hub is not a party to any financial transaction and does not collect, hold, guarantee, or refund any trip fare.",
+          body: "All fare rates, advance payments, tolls, state taxes, parking charges, waiting charges, and final trip payments are negotiated and settled strictly and directly between the passenger and the driver. Taxi Hub is not a party to any financial transaction and does not collect, hold, guarantee, or refund any trip fare.",
         },
         {
           heading: "4. Zero Liability for Disputes, Incidents, or Journey Issues",
-          body: "Any dispute, argument, delay, no-show, cancellation, overcharging, route disagreement, lost or damaged luggage, vehicle breakdown, accident, personal injury, misconduct, or inconvenience occurring before, during, or after a journey is strictly a matter between the passenger and the independent driver. HP Taxi Hub, its owner, and its team bear ZERO legal, financial, or personal liability or responsibility for any such disputes, losses, or incidents.",
+          body: "Any dispute, argument, delay, no-show, cancellation, overcharging, route disagreement, lost or damaged luggage, vehicle breakdown, accident, personal injury, misconduct, or inconvenience occurring before, during, or after a journey is strictly a matter between the passenger and the independent driver. Taxi Hub, its owner, and its team bear ZERO legal, financial, or personal liability or responsibility for any such disputes, losses, or incidents.",
         },
         {
           heading: "5. Verification & Independent Due Diligence Disclaimer",
-          body: "While HP Taxi Hub performs basic manual review of submitted yellow-plate photos and contact details before publishing a directory listing, we do not continuously audit or certify every vehicle or driver. Passengers and drivers are strongly advised to independently verify valid commercial permits, driving license, insurance, vehicle condition, and exact fare terms before starting any journey.",
+          body: "While Taxi Hub performs basic manual review of submitted yellow-plate photos and contact details before publishing a directory listing, we do not continuously audit or certify every vehicle or driver. Passengers and drivers are strongly advised to independently verify valid commercial permits, driving license, insurance, vehicle condition, and exact fare terms before starting any journey.",
         },
         {
           heading: "6. Driver Conduct & Listing Removal Rights",
-          body: "Drivers listing on taxihub.in must hold valid commercial driving credentials and provide accurate contact and vehicle information. HP Taxi Hub reserves the right to suspend, reject, or permanently remove any listing without prior notice if misleading details, fake plates, or repeated complaints are reported.",
+          body: "Drivers listing on taxihub.in must hold valid commercial driving credentials and provide accurate contact and vehicle information. Taxi Hub reserves the right to suspend, reject, or permanently remove any listing without prior notice if misleading details, fake plates, or repeated complaints are reported.",
         },
         {
           heading: "7. Introductory Access & Future Platform Fees",
-          body: "Driver registration and directory listing on HP Taxi Hub are currently provided free of charge as an introductory launch offer. HP Taxi Hub reserves the right to introduce, modify, or discontinue listing fees, subscription plans, or paid features in the future with prior notice. Any direct ride bookings and fares remain strictly between passengers and drivers with zero commission.",
+          body: "Driver registration and directory listing on Taxi Hub are currently provided free of charge as an introductory launch offer. Taxi Hub reserves the right to introduce, modify, or discontinue listing fees, subscription plans, or paid features in the future with prior notice. Any direct ride bookings and fares remain strictly between passengers and drivers with zero commission.",
         },
       ],
     },
@@ -411,7 +412,7 @@ const translations = {
     },
     aboutPage: {
       bannerBadge: "Devbhoomi's Direct Taxi Network",
-      bannerTitle: "About HP Taxi Hub",
+      bannerTitle: "About Taxi Hub",
       bannerSubtitle:
         "Built in Himachal Pradesh to connect every village, town, and traveler directly with trusted local taxi drivers — with zero middlemen.",
       missionEyebrow: "Why This Platform Was Built",
@@ -439,13 +440,13 @@ const translations = {
         },
       ],
       founderEyebrow: "Meet the Founder",
-      founderSectionTitle: "The Person Behind HP Taxi Hub",
+      founderSectionTitle: "The Person Behind Taxi Hub",
       founderName: "Ayush Thakur",
-      founderRole: "Founder & Web Developer, HP Taxi Hub (taxihub.in)",
+      founderRole: "Founder & Web Developer, Taxi Hub (taxihub.in)",
       founderExpBadge: "10+ Years Experience",
-      founderPhotoAlt: "Ayush Thakur — Founder & Web Developer, HP Taxi Hub",
+      founderPhotoAlt: "Ayush Thakur — Founder & Web Developer, Taxi Hub",
       founderBio:
-        "Ayush Thakur is a web developer from Himachal Pradesh with 10+ years of experience building modern, reliable web applications. He created HP Taxi Hub (taxihub.in) to connect passengers and local taxi drivers across Himachal Pradesh on one simple, trusted platform.",
+        "Ayush Thakur is a web developer from Himachal Pradesh with 10+ years of experience building modern, reliable web applications. He created Taxi Hub (taxihub.in) to connect passengers and local taxi drivers across Himachal Pradesh on one simple, trusted platform.",
       currentRole: {
         heading: "Current Role",
         badge: "Present",
@@ -465,7 +466,7 @@ const translations = {
         "Have a question about listing your taxi, finding a local driver, or sharing feedback? Reach out to us directly anytime.",
       detailsHeading: "Contact Information",
       detailsSubtext:
-        "Connect directly with HP Taxi Hub via phone or email.",
+        "Connect directly with Taxi Hub via phone or email.",
       phoneLabel: "Phone",
       emailLabel: "Email",
       addressLabel: "Address",
@@ -596,11 +597,11 @@ const translations = {
         "Front view showing the full taxi number plate clearly. Blurry or cropped plates won't pass verification.",
 
       verificationNote:
-        "Verification Note: The taxi and number plate photos you upload will be sent to the HP Taxi Hub (taxihub.in) team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
+        "Verification Note: The taxi and number plate photos you upload will be sent to the Taxi Hub (taxihub.in) team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
       verificationNoteParts: {
         prefix:
           "Verification Note: The taxi and number plate photos you upload will be sent to the ",
-        boldBrand: "HP Taxi Hub (taxihub.in)",
+        boldBrand: "Taxi Hub (taxihub.in)",
         suffix:
           " team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
       },
@@ -635,7 +636,7 @@ const translations = {
           "Profile photo is too small or blurry (minimum 200×200px required).",
         taxiNumber: "Please enter a valid taxi / vehicle registration number.",
         duplicateTaxiNumber:
-          "This taxi number is already registered on HP Taxi Hub. Please verify your vehicle number or contact us to update an existing profile.",
+          "This taxi number is already registered on Taxi Hub. Please verify your vehicle number or contact us to update an existing profile.",
         commercialPermit:
           "Please select Yes or No for commercial permit registration.",
         vehicleName: "Please enter your vehicle name / model.",
@@ -667,7 +668,7 @@ const translations = {
       successBadge: "Under Review • Pending Verification",
       successTitle: "Driver Profile Submitted for Review!",
       successDesc:
-        "Thank you for registering on HP Taxi Hub (taxihub.in). Your profile and photos are now under review and will automatically go live on the public directory once verified.",
+        "Thank you for registering on Taxi Hub (taxihub.in). Your profile and photos are now under review and will automatically go live on the public directory once verified.",
       summaryHeading: "Submitted Driver Summary",
       summaryName: "Driver Name",
       summaryTaxiNo: "Taxi Number",
@@ -691,7 +692,7 @@ const translations = {
       phoneHref: "tel:+918219743301",
     },
     nav: {
-      brandName: "एचपी टैक्सी हब",
+      brandName: "टैक्सी हब",
       brandTagline: "हिमाचल की सीधी टैक्सी डायरेक्टरी",
       home: "होम",
       drivers: "टैक्सी ड्राइवर्स",
@@ -732,7 +733,7 @@ const translations = {
       eyebrow: "हिमाचल प्रदेश के लिए समर्पित",
       title: "हम कौन हैं",
       leadTitle: "हिमाचल के हर गाँव और शहर को सीधे भरोसेमंद लोकल टैक्सी ड्राइवरों से जोड़ने वाला प्लेटफ़ॉर्म",
-      desc: "एचपी टैक्सी हब हिमाचल के आम नागरिकों, परिवारों, अस्पताल जाने वाले मरीजों और पर्यटकों को सभी 12 ज़िलों के सत्यापित लोकल टैक्सी मालिकों से सीधे जोड़ता है — बिना किसी बिचौलिए या अतिरिक्त शुल्क के।",
+      desc: "टैक्सी हब हिमाचल के आम नागरिकों, परिवारों, अस्पताल जाने वाले मरीजों और पर्यटकों को सभी 12 ज़िलों के सत्यापित लोकल टैक्सी मालिकों से सीधे जोड़ता है — बिना किसी बिचौलिए या अतिरिक्त शुल्क के।",
       subNote: "देवभूमि हिमाचल के यात्रियों और मेहनती टैक्सी ड्राइवर भाइयों के लिए निर्मित।",
       trustStats: [
         { value: "12 ज़िले", label: "पूरे हिमाचल में कवरेज" },
@@ -787,7 +788,7 @@ const translations = {
     },
     whyJoin: {
       badge: "ड्राइवर भाइयों का अपना प्लेटफ़ॉर्म",
-      title: "HP Taxi Hub पर ही क्यों जुड़ें?",
+      title: "Taxi Hub पर ही क्यों जुड़ें?",
       subtitle:
         "न कोई एजेंट, न कोई बुकिंग कमीशन — आपकी मेहनत की पूरी कमाई सीधी आपके पास।",
       cards: [
@@ -819,16 +820,16 @@ const translations = {
       para2:
         "दूसरी सबसे बड़ी बात मैंने हमारे टैक्सी ड्राइवर भाइयों के लिए देखी है। हिमाचल में हर रोज़ बहुत-सी टैक्सियाँ अलग-अलग शहरों और राज्यों के लिए बुक होती हैं, लेकिन वापसी के समय ज़्यादातर गाड़ियाँ खाली लौट आती हैं। आम आदमी को यह पता ही नहीं होता कि कौन-सी टैक्सी कहाँ से बुक होकर जा रही है और कब वापस आएगी। अगर यह जानकारी आसानी से मिल जाए, तो सवारी को बस के इंतज़ार से छुटकारा मिलेगा और ड्राइवर भाई को भी खाली गाड़ी नहीं लौटानी पड़ेगी।",
       para3:
-        "मैंने HP Taxi Hub (taxihub.in) इसीलिए बनाया है, ताकि हिमाचल का कोई भी व्यक्ति कुछ ही सेकंड में अपने नज़दीकी टैक्सी ड्राइवर का नंबर निकाल सके और यह भी देख सके कि कौन-सी टैक्सी कहाँ से कहाँ जा रही है या वापस आ रही है। कोई कमीशन नहीं, कोई बिचौलिया नहीं — सीधे ड्राइवर से संपर्क।",
+        "मैंने Taxi Hub (taxihub.in) इसीलिए बनाया है, ताकि हिमाचल का कोई भी व्यक्ति कुछ ही सेकंड में अपने नज़दीकी टैक्सी ड्राइवर का नंबर निकाल सके और यह भी देख सके कि कौन-सी टैक्सी कहाँ से कहाँ जा रही है या वापस आ रही है। कोई कमीशन नहीं, कोई बिचौलिया नहीं — सीधे ड्राइवर से संपर्क।",
       name: "आयुष ठाकुर",
-      role: "फ़ाउंडर, HP Taxi Hub",
-      signatureLine: "— आयुष ठाकुर, फ़ाउंडर, HP Taxi Hub",
+      role: "फ़ाउंडर, Taxi Hub",
+      signatureLine: "— आयुष ठाकुर, फ़ाउंडर, Taxi Hub",
       email: "founder@taxihub.in",
       location: "हिमाचल प्रदेश, भारत",
       photoCaptionName: "आयुष ठाकुर",
       photoCaptionRole: "फ़ाउंडर • taxihub.in",
-      mobileCaption: "— आयुष ठाकुर, फ़ाउंडर, HP Taxi Hub",
-      photoAlt: "आयुष ठाकुर - फ़ाउंडर, HP Taxi Hub",
+      mobileCaption: "— आयुष ठाकुर, फ़ाउंडर, Taxi Hub",
+      photoAlt: "आयुष ठाकुर - फ़ाउंडर, Taxi Hub",
     },
     howItWorks: {
       eyebrow: "आसान चरण-दर-चरण मार्गदर्शिका",
@@ -885,10 +886,11 @@ const translations = {
       ariaLabel: "स्क्रॉल टैक्सी प्रगति संकेतक",
     },
     footer: {
-      brandName: "एचपी टैक्सी हब",
+      brandName: "टैक्सी हब",
       desc: "हिमाचल प्रदेश के सभी गाँवों और शहरों के लिए विश्वसनीय लोकल टैक्सी ड्राइवरों की सीधी डायरेक्टरी। शून्य कमीशन, 100% सीधा संपर्क।",
       quickLinksTitle: "महत्वपूर्ण लिंक",
       legalInfoTitle: "कानूनी एवं सहायता",
+      popularTitle: "लोकप्रिय रूट और शहर",
       home: "होम",
       drivers: "टैक्सी ड्राइवर",
       dailyCabs: "डेली कैब",
@@ -899,7 +901,7 @@ const translations = {
       privacy: "गोपनीयता नीति",
       contactTitle: "संपर्क करें",
       location: "हिमाचल प्रदेश, भारत",
-      rights: "सर्वाधिकार सुरक्षित © 2027 एचपी टैक्सी हब",
+      rights: "सर्वाधिकार सुरक्षित © 2027 टैक्सी हब",
       designedByPrefix: "वेबसाइट डिज़ाइन एवं विकास:",
       authorName: "आयुष ठाकुर",
       mobileLabel: "मोबाइल",
@@ -989,9 +991,9 @@ const translations = {
     privacyPage: {
       badge: "गोपनीयता एवं विश्वास",
       title: "गोपनीयता नीति (Privacy Policy)",
-      updated: "अंतिम अपडेट: दिसंबर 2026 • एचपी टैक्सी हब (taxihub.in)",
+      updated: "अंतिम अपडेट: दिसंबर 2026 • टैक्सी हब (taxihub.in)",
       intro:
-        "एचपी टैक्सी हब (taxihub.in) हिमाचल प्रदेश के यात्रियों और स्वतंत्र पीली नंबर प्लेट टैक्सी ड्राइवरों की गोपनीयता का पूरा सम्मान करता है। यह नीति बताती है कि हम कौन सी जानकारी एकत्र करते हैं, उसे कैसे दिखाते हैं और आप अपना डेटा कैसे हटा सकते हैं।",
+        "टैक्सी हब (taxihub.in) हिमाचल प्रदेश के यात्रियों और स्वतंत्र पीली नंबर प्लेट टैक्सी ड्राइवरों की गोपनीयता का पूरा सम्मान करता है। यह नीति बताती है कि हम कौन सी जानकारी एकत्र करते हैं, उसे कैसे दिखाते हैं और आप अपना डेटा कैसे हटा सकते हैं।",
       sections: [
         {
           heading: "1. हम कौन सा डेटा एकत्र करते हैं और क्यों",
@@ -999,15 +1001,15 @@ const translations = {
         },
         {
           heading: "2. सार्वजनिक प्रदर्शन (ड्राइवर की सहमति)",
-          body: "एचपी टैक्सी हब पर प्रोफ़ाइल या डेली कैब लिस्टिंग सबमिट करके ड्राइवर इस बात की सहमति देते हैं कि उनका फ़ोन नंबर, व्हाट्सएप लिंक, गाड़ी का विवरण, पीली नंबर प्लेट और फ़ोटो वेबसाइट पर सार्वजनिक रूप से दिखाए जाएंगे ताकि यात्री बिना किसी कमीशन के सीधे संपर्क कर सकें।",
+          body: "टैक्सी हब पर प्रोफ़ाइल या डेली कैब लिस्टिंग सबमिट करके ड्राइवर इस बात की सहमति देते हैं कि उनका फ़ोन नंबर, व्हाट्सएप लिंक, गाड़ी का विवरण, पीली नंबर प्लेट और फ़ोटो वेबसाइट पर सार्वजनिक रूप से दिखाए जाएंगे ताकि यात्री बिना किसी कमीशन के सीधे संपर्क कर सकें।",
         },
         {
           heading: "3. कोई भी पेमेंट या बैंक डेटा संग्रहीत नहीं",
-          body: "एचपी टैक्सी हब किसी भी प्रकार की ऑनलाइन बुकिंग पेमेंट प्रोसेस नहीं करता और न ही किसी का बैंक अकाउंट नंबर, UPI पिन, कार्ड नंबर या भुगतान रसीद सेव करता है। किराए का पूरा लेन-देन सीधे यात्री और ड्राइवर के बीच होता है।",
+          body: "टैक्सी हब किसी भी प्रकार की ऑनलाइन बुकिंग पेमेंट प्रोसेस नहीं करता और न ही किसी का बैंक अकाउंट नंबर, UPI पिन, कार्ड नंबर या भुगतान रसीद सेव करता है। किराए का पूरा लेन-देन सीधे यात्री और ड्राइवर के बीच होता है।",
         },
         {
           heading: "4. थर्ड-पार्टी कॉल और व्हाट्सएप संवाद",
-          body: "जैसे ही यात्री 'कॉल करें' या 'WhatsApp' बटन पर क्लिक करते हैं, आगे की पूरी बातचीत सीधे फ़ोन नेटवर्क या व्हाट्सएप पर यात्री और ड्राइवर के बीच होती है। इस बाहरी संवाद पर एचपी टैक्सी हब का कोई नियंत्रण या निगरानी नहीं होती।",
+          body: "जैसे ही यात्री 'कॉल करें' या 'WhatsApp' बटन पर क्लिक करते हैं, आगे की पूरी बातचीत सीधे फ़ोन नेटवर्क या व्हाट्सएप पर यात्री और ड्राइवर के बीच होती है। इस बाहरी संवाद पर टैक्सी हब का कोई नियंत्रण या निगरानी नहीं होती।",
         },
         {
           heading: "5. डेटा सुरक्षा और डेटा बिक्री पर पूर्ण रोक",
@@ -1022,25 +1024,25 @@ const translations = {
     termsPage: {
       badge: "प्लेटफ़ॉर्म नियम एवं कानूनी सूचना",
       title: "नियम एवं शर्तें (Terms & Conditions)",
-      updated: "अंतिम अपडेट: दिसंबर 2026 • एचपी टैक्सी हब (taxihub.in)",
+      updated: "अंतिम अपडेट: दिसंबर 2026 • टैक्सी हब (taxihub.in)",
       intro:
-        "एचपी टैक्सी हब (taxihub.in) पर आपका स्वागत है। वेबसाइट का उपयोग करने, किसी ड्राइवर को कॉल करने या अपनी टैक्सी सूचीबद्ध करने से पहले कृपया नीचे दिए गए नियम और कानूनी शर्तें ध्यान से पढ़ें।",
+        "टैक्सी हब (taxihub.in) पर आपका स्वागत है। वेबसाइट का उपयोग करने, किसी ड्राइवर को कॉल करने या अपनी टैक्सी सूचीबद्ध करने से पहले कृपया नीचे दिए गए नियम और कानूनी शर्तें ध्यान से पढ़ें।",
       sections: [
         {
           heading: "1. प्लेटफ़ॉर्म की भूमिका — केवल ऑनलाइन डायरेक्टरी / माध्यम",
-          body: "एचपी टैक्सी हब केवल एक ऑनलाइन डायरेक्टरी और संपर्क माध्यम है जो यात्रियों और स्वतंत्र पीली नंबर प्लेट टैक्सी ड्राइवरों को एक ही जगह जोड़ता है। हम किसी भी टैक्सी के मालिक नहीं हैं, किसी ड्राइवर को नौकरी पर नहीं रखते और न ही किसी यात्रा पर कोई कमीशन लेते हैं।",
+          body: "टैक्सी हब केवल एक ऑनलाइन डायरेक्टरी और संपर्क माध्यम है जो यात्रियों और स्वतंत्र पीली नंबर प्लेट टैक्सी ड्राइवरों को एक ही जगह जोड़ता है। हम किसी भी टैक्सी के मालिक नहीं हैं, किसी ड्राइवर को नौकरी पर नहीं रखते और न ही किसी यात्रा पर कोई कमीशन लेते हैं।",
         },
         {
           heading: "2. बुकिंग की कोई बाध्यता नहीं (आपसी निर्णय)",
-          body: "यात्री को टैक्सी बुक करनी है या नहीं, यह पूरी तरह यात्री का अपना निर्णय है। इसी प्रकार किसी यात्री को ले जाना है या नहीं, यह पूरी तरह ड्राइवर का अपना निर्णय है। इसमें एचपी टैक्सी हब का कोई हस्तक्षेप या नियंत्रण नहीं है।",
+          body: "यात्री को टैक्सी बुक करनी है या नहीं, यह पूरी तरह यात्री का अपना निर्णय है। इसी प्रकार किसी यात्री को ले जाना है या नहीं, यह पूरी तरह ड्राइवर का अपना निर्णय है। इसमें टैक्सी हब का कोई हस्तक्षेप या नियंत्रण नहीं है।",
         },
         {
           heading: "3. सीधा किराया तय करना और भुगतान",
-          body: "यात्रा का किराया, एडवांस पेमेंट, टोल, पार्किंग, राज्य टैक्स और अंतिम भुगतान पूरी तरह सीधे यात्री और ड्राइवर के बीच तय व निपटाया जाता है। एचपी टैक्सी हब किसी भी वित्तीय लेन-देन का हिस्सा नहीं है और न ही कोई किराया वसूलता या रिफ़ंड करता है।",
+          body: "यात्रा का किराया, एडवांस पेमेंट, टोल, पार्किंग, राज्य टैक्स और अंतिम भुगतान पूरी तरह सीधे यात्री और ड्राइवर के बीच तय व निपटाया जाता है। टैक्सी हब किसी भी वित्तीय लेन-देन का हिस्सा नहीं है और न ही कोई किराया वसूलता या रिफ़ंड करता है।",
         },
         {
           heading: "4. यात्रा के दौरान किसी भी विवाद या घटना के लिए शून्य ज़िम्मेदारी",
-          body: "यात्रा से पहले, यात्रा के दौरान या बाद में ड्राइवर और यात्री के बीच यदि कोई भी विवाद, बहस, देरी, कैंसलेशन, अधिक किराया, सामान खोना, गाड़ी ख़राब होना, दुर्घटना, चोट या असुविधा होती है, तो वह पूरी तरह ड्राइवर और यात्री का आपसी मामला होगा। एचपी टैक्सी हब, इसके मालिक या टीम की इस पर कोई भी कानूनी या वित्तीय ज़िम्मेदारी नहीं होगी।",
+          body: "यात्रा से पहले, यात्रा के दौरान या बाद में ड्राइवर और यात्री के बीच यदि कोई भी विवाद, बहस, देरी, कैंसलेशन, अधिक किराया, सामान खोना, गाड़ी ख़राब होना, दुर्घटना, चोट या असुविधा होती है, तो वह पूरी तरह ड्राइवर और यात्री का आपसी मामला होगा। टैक्सी हब, इसके मालिक या टीम की इस पर कोई भी कानूनी या वित्तीय ज़िम्मेदारी नहीं होगी।",
         },
         {
           heading: "5. सत्यापन और स्वयं जांच की सलाह",
@@ -1048,11 +1050,11 @@ const translations = {
         },
         {
           heading: "6. ड्राइवर आचरण और लिस्टिंग हटाने का अधिकार",
-          body: "गलत जानकारी, नकली नंबर प्लेट या बार-बार शिकायत मिलने पर एचपी टैक्सी हब को बिना पूर्व सूचना के किसी भी लिस्टिंग को हटाने या निलंबित करने का पूरा अधिकार है।",
+          body: "गलत जानकारी, नकली नंबर प्लेट या बार-बार शिकायत मिलने पर टैक्सी हब को बिना पूर्व सूचना के किसी भी लिस्टिंग को हटाने या निलंबित करने का पूरा अधिकार है।",
         },
         {
           heading: "7. शुरुआती लॉन्च ऑफ़र और भविष्य के प्लेटफ़ॉर्म शुल्क",
-          body: "HP Taxi Hub पर वर्तमान में ड्राइवर रजिस्ट्रेशन और लिस्टिंग शुरुआती लॉन्च ऑफ़र के तहत नि:शुल्क प्रदान की जा रही है। भविष्य में प्लेटफॉर्म के संचालन, रखरखाव और नए फ़ीचर्स के लिए लिस्टिंग शुल्क, सब्सक्रिप्शन या पेड प्लान लागू करने, बदलने या बंद करने का अधिकार HP Taxi Hub के पास सुरक्षित है (जिसकी पूर्व सूचना दी जाएगी)।",
+          body: "Taxi Hub पर वर्तमान में ड्राइवर रजिस्ट्रेशन और लिस्टिंग शुरुआती लॉन्च ऑफ़र के तहत नि:शुल्क प्रदान की जा रही है। भविष्य में प्लेटफॉर्म के संचालन, रखरखाव और नए फ़ीचर्स के लिए लिस्टिंग शुल्क, सब्सक्रिप्शन या पेड प्लान लागू करने, बदलने या बंद करने का अधिकार Taxi Hub के पास सुरक्षित है (जिसकी पूर्व सूचना दी जाएगी)।",
         },
       ],
     },
@@ -1090,7 +1092,7 @@ const translations = {
     },
     aboutPage: {
       bannerBadge: "देवभूमि का सीधा टैक्सी नेटवर्क",
-      bannerTitle: "एचपी टैक्सी हब के बारे में",
+      bannerTitle: "टैक्सी हब के बारे में",
       bannerSubtitle:
         "हिमाचल प्रदेश के हर गाँव, शहर और यात्री को बिना किसी बिचौलिए के सीधे विश्वसनीय लोकल टैक्सी ड्राइवरों से जोड़ने की पहल।",
       missionEyebrow: "यह प्लेटफ़ॉर्म क्यों बनाया गया",
@@ -1118,13 +1120,13 @@ const translations = {
         },
       ],
       founderEyebrow: "संस्थापक परिचय",
-      founderSectionTitle: "एचपी टैक्सी हब के संस्थापक",
+      founderSectionTitle: "टैक्सी हब के संस्थापक",
       founderName: "आयुष ठाकुर",
-      founderRole: "फाउंडर और वेब डेवलपर, एचपी टैक्सी हब (taxihub.in)",
+      founderRole: "फाउंडर और वेब डेवलपर, टैक्सी हब (taxihub.in)",
       founderExpBadge: "10+ वर्षों का अनुभव",
-      founderPhotoAlt: "आयुष ठाकुर — फाउंडर और वेब डेवलपर, एचपी टैक्सी हब",
+      founderPhotoAlt: "आयुष ठाकुर — फाउंडर और वेब डेवलपर, टैक्सी हब",
       founderBio:
-        "आयुष ठाकुर हिमाचल प्रदेश के एक अनुभवी वेब डेवलपर हैं, जिन्हें आधुनिक और भरोसेमंद वेब एप्लिकेशन बनाने का 10+ वर्षों का अनुभव है। उन्होंने हिमाचल के यात्रियों और लोकल टैक्सी ड्राइवरों को एक ही सरल और विश्वसनीय प्लेटफ़ॉर्म पर जोड़ने के लिए एचपी टैक्सी हब (taxihub.in) बनाया है।",
+        "आयुष ठाकुर हिमाचल प्रदेश के एक अनुभवी वेब डेवलपर हैं, जिन्हें आधुनिक और भरोसेमंद वेब एप्लिकेशन बनाने का 10+ वर्षों का अनुभव है। उन्होंने हिमाचल के यात्रियों और लोकल टैक्सी ड्राइवरों को एक ही सरल और विश्वसनीय प्लेटफ़ॉर्म पर जोड़ने के लिए टैक्सी हब (taxihub.in) बनाया है।",
       currentRole: {
         heading: "वर्तमान भूमिका",
         badge: "वर्तमान",
@@ -1144,7 +1146,7 @@ const translations = {
         "अपनी टैक्सी रजिस्टर करने, लोकल ड्राइवर खोजने या किसी भी सुझाव व जानकारी के लिए हमसे सीधे संपर्क करें।",
       detailsHeading: "संपर्क विवरण",
       detailsSubtext:
-        "फ़ोन या ईमेल के माध्यम से एचपी टैक्सी हब से सीधे जुड़ें।",
+        "फ़ोन या ईमेल के माध्यम से टैक्सी हब से सीधे जुड़ें।",
       phoneLabel: "फ़ोन",
       emailLabel: "ईमेल",
       addressLabel: "पता",
@@ -1275,11 +1277,11 @@ const translations = {
         "टैक्सी के सामने की फ़ोटो जिसमें पूरी नंबर प्लेट बिल्कुल साफ़ दिखाई दे। धुंधली या कटी हुई नंबर प्लेट सत्यापन में पास नहीं होगी।",
 
       verificationNote:
-        "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब एचपी टैक्सी हब (taxihub.in) टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
+        "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब टैक्सी हब (taxihub.in) टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
       verificationNoteParts: {
         prefix:
           "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब ",
-        boldBrand: "एचपी टैक्सी हब (taxihub.in)",
+        boldBrand: "टैक्सी हब (taxihub.in)",
         suffix:
           " टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
       },
@@ -1315,7 +1317,7 @@ const translations = {
           "प्रोफ़ाइल फ़ोटो बहुत छोटी या धुंधली है (न्यूनतम 200×200px आवश्यक)।",
         taxiNumber: "कृपया सही टैक्सी / गाड़ी रजिस्ट्रेशन नंबर दर्ज करें।",
         duplicateTaxiNumber:
-          "यह टैक्सी नंबर पहले से ही एचपी टैक्सी हब पर रजिस्टर्ड है। कृपया अपना गाड़ी नंबर जाँचें या मौजूदा प्रोफ़ाइल अपडेट करने हेतु हमसे संपर्क करें।",
+          "यह टैक्सी नंबर पहले से ही टैक्सी हब पर रजिस्टर्ड है। कृपया अपना गाड़ी नंबर जाँचें या मौजूदा प्रोफ़ाइल अपडेट करने हेतु हमसे संपर्क करें।",
         commercialPermit:
           "कृपया कमर्शियल परमिट के लिए 'हाँ' या 'नहीं' चुनें।",
         vehicleName: "कृपया अपनी गाड़ी का नाम / मॉडल दर्ज करें।",
@@ -1347,7 +1349,7 @@ const translations = {
       successBadge: "समीक्षाधीन • सत्यापन प्रक्रियाधीन",
       successTitle: "ड्राइवर प्रोफ़ाइल समीक्षा हेतु सबमिट हो गई!",
       successDesc:
-        "एचपी टैक्सी हब (taxihub.in) पर रजिस्टर करने के लिए धन्यवाद। आपकी प्रोफ़ाइल और फ़ोटो अभी समीक्षा में हैं और सत्यापन पूरा होते ही वेबसाइट पर लाइव हो जाएंगी।",
+        "टैक्सी हब (taxihub.in) पर रजिस्टर करने के लिए धन्यवाद। आपकी प्रोफ़ाइल और फ़ोटो अभी समीक्षा में हैं और सत्यापन पूरा होते ही वेबसाइट पर लाइव हो जाएंगी।",
       summaryHeading: "सबमिट किया गया ड्राइवर विवरण",
       summaryName: "ड्राइवर का नाम",
       summaryTaxiNo: "टैक्सी नंबर",

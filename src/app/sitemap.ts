@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CITY_TAXI_GUIDES } from "@/data/taxiGuides";
 import { TAXI_ROUTE_GUIDES } from "@/data/routeGuides";
+import { SEO_LANDING_PAGES } from "@/data/seoLandingPages";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
 const SITE_URL = "https://taxihub.in";
@@ -80,6 +81,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
+  const seoLandingRoutes: MetadataRoute.Sitemap = SEO_LANDING_PAGES.map((p) => ({
+    url: `${SITE_URL}/${p.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
   const blogGuideRoutes: MetadataRoute.Sitemap = CITY_TAXI_GUIDES.map(
     (guide) => ({
       url: `${SITE_URL}/blog/${guide.slug}`,
@@ -122,5 +130,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return [...staticRoutes, ...routeGuideRoutes, ...blogGuideRoutes, ...driverRoutes];
+  return [...staticRoutes, ...seoLandingRoutes, ...routeGuideRoutes, ...blogGuideRoutes, ...driverRoutes];
 }

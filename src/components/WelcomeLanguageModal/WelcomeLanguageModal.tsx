@@ -61,7 +61,7 @@ export default function WelcomeLanguageModal() {
         <div className="wlm-logo-wrap">
           <img
             src="/images/logo.webp"
-            alt="HP Taxi Hub"
+            alt="Taxi Hub"
             width={84}
             height={74}
             decoding="async"
@@ -76,7 +76,7 @@ export default function WelcomeLanguageModal() {
         <div className="wlm-copy">
           <div className="wlm-lang-section is-hi" lang="hi">
             <h2 id="wlm-heading-hi" className="wlm-heading-hi">
-              HP Taxi Hub में आपका स्वागत है
+              Taxi Hub में आपका स्वागत है
             </h2>
             <p className="wlm-sub-hi">
               आप इस वेबसाइट को हिंदी में पढ़ना चाहते हैं या इंग्लिश में?
@@ -86,7 +86,7 @@ export default function WelcomeLanguageModal() {
           <div className="wlm-divider" aria-hidden="true" />
 
           <div className="wlm-lang-section is-en" lang="en">
-            <p className="wlm-heading-en">Welcome to HP Taxi Hub</p>
+            <p className="wlm-heading-en">Welcome to Taxi Hub</p>
             <p className="wlm-sub-en">
               Would you like to view this website in Hindi or English?
             </p>

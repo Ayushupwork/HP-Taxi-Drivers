@@ -31,3 +31,19 @@ export async function triggerNotificationEmail(
     // Non-blocking notification stub
   }
 }
+
+/**
+ * Fire-and-forget welcome email via `/api/emails/welcome`.
+ * Never throws and never blocks signup.
+ */
+export function sendWelcomeEmail(to: string, name?: string): void {
+  try {
+    void fetch("/api/emails/welcome", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ to, name }),
+    }).catch(() => {});
+  } catch {
+    // ignore
+  }
+}

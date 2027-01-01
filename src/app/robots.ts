@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/admin/", "/dashboard", "/dashboard/", "/api/"],
+        disallow: ["/admin", "/admin/", "/dashboard", "/dashboard/", "/api/", "/auth/"],
       },
     ],
     sitemap: "https://taxihub.in/sitemap.xml",

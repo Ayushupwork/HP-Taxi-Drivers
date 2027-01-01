@@ -5,9 +5,9 @@ const SITE_URL = "https://taxihub.in";
 export const metadata: Metadata = {
   title: "Privacy Policy — Himachal Taxi Directory",
   description:
-    "Read the HP Taxi Hub (taxihub.in) privacy policy covering voluntarily listed Himachal Pradesh yellow-plate cab contacts and passenger privacy.",
+    "Read the Taxi Hub (taxihub.in) privacy policy covering voluntarily listed Himachal Pradesh yellow-plate cab contacts and passenger privacy.",
   keywords: [
-    "HP Taxi Hub Privacy Policy",
+    "Taxi Hub Privacy Policy",
     "taxihub.in privacy",
     "Himachal Taxi Directory privacy",
   ],
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/privacy`,
   },
   openGraph: {
-    title: "Privacy Policy — Himachal Taxi Directory | HP Taxi Hub",
+    title: "Privacy Policy — Himachal Taxi Directory | Taxi Hub",
     description:
-      "How HP Taxi Hub protects passenger privacy and displays verified yellow-plate operator contact information.",
+      "How Taxi Hub protects passenger privacy and displays verified yellow-plate operator contact information.",
     url: `${SITE_URL}/privacy`,
-    siteName: "HP Taxi Hub",
+    siteName: "Taxi Hub",
     type: "website",
     locale: "en_IN",
     images: [
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Privacy Policy — HP Taxi Hub",
+        alt: "Privacy Policy — Taxi Hub",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Policy — Himachal Taxi Directory | HP Taxi Hub",
+    title: "Privacy Policy — Himachal Taxi Directory | Taxi Hub",
     description:
-      "Privacy policy for passengers and yellow-plate taxi operators on HP Taxi Hub (taxihub.in).",
+      "Privacy policy for passengers and yellow-plate taxi operators on Taxi Hub (taxihub.in).",
     images: [`${SITE_URL}/opengraph-image`],
   },
 };

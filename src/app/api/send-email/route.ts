@@ -87,13 +87,13 @@ function buildEmailContent(payload: EmailNotificationPayload): {
     const safeName = escapeHtml(rawName);
     return {
       to: recipient,
-      subject: "Welcome to HP Taxi Hub (taxihub.in)",
+      subject: "Welcome to Taxi Hub (taxihub.in)",
       html: `
         <div style="font-family: sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
-          <h2 style="margin-bottom: 8px;">Welcome to HP Taxi Hub, ${safeName}!</h2>
+          <h2 style="margin-bottom: 8px;">Welcome to Taxi Hub, ${safeName}!</h2>
           <p>Your Driver Account on <strong>taxihub.in</strong> is ready under our introductory launch offer.</p>
           <p>Next step: complete your yellow-plate commercial taxi profile from your Driver Dashboard so passengers across Himachal Pradesh can call or WhatsApp you directly with <strong>0% commission</strong>.</p>
-          <p style="margin-top: 18px; color: #475569; font-size: 13px;">— Ayush Thakur, Founder • HP Taxi Hub</p>
+          <p style="margin-top: 18px; color: #475569; font-size: 13px;">— Ayush Thakur, Founder • Taxi Hub</p>
         </div>
       `,
     };
@@ -109,7 +109,7 @@ function buildEmailContent(payload: EmailNotificationPayload): {
     const safeEmail = escapeHtml((payload.driverEmail || "N/A").trim().slice(0, 254));
     return {
       to: SUPER_ADMIN_ALERT_EMAIL,
-      subject: `[HP Taxi Hub Admin] New Driver Application: ${rawName} (${rawPlate})`,
+      subject: `[Taxi Hub Admin] New Driver Application: ${rawName} (${rawPlate})`,
       html: `
         <div style="font-family: sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
           <h2 style="margin-bottom: 8px;">New Driver Registration Submitted</h2>
@@ -225,7 +225,7 @@ export async function POST(request: Request) {
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
     const fromAddress =
       process.env.RESEND_FROM_EMAIL?.trim() ||
-      "HP Taxi Hub <noreply@taxihub.in>";
+      "Taxi Hub <noreply@taxihub.in>";
 
     // Safe no-op stub when RESEND_API_KEY is not configured yet
     if (!resendApiKey) {

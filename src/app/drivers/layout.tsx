@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/drivers`,
   },
   openGraph: {
-    title: "Verified Himachal Taxi Directory by District | HP Taxi Hub",
+    title: "Verified Himachal Taxi Directory by District | Taxi Hub",
     description:
       "Search verified yellow-plate Himachal Pradesh taxi operators by district, town, or vehicle type. Direct Call & WhatsApp with 0% commission.",
     url: `${SITE_URL}/drivers`,
-    siteName: "HP Taxi Hub",
+    siteName: "Taxi Hub",
     type: "website",
     locale: "en_IN",
     images: [
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Verified Himachal Pradesh Yellow-Plate Taxi Directory — HP Taxi Hub",
+        alt: "Verified Himachal Pradesh Yellow-Plate Taxi Directory — Taxi Hub",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Verified Himachal Taxi Directory by District | HP Taxi Hub",
+    title: "Verified Himachal Taxi Directory by District | Taxi Hub",
     description:
       "Direct phone & WhatsApp contacts of verified yellow-plate taxi operators across all 12 districts of Himachal Pradesh.",
     images: [`${SITE_URL}/opengraph-image`],

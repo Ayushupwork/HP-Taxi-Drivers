@@ -68,7 +68,7 @@ function buildRouteGuide(seed: RouteSeed): TaxiRouteGuide {
       `${seed.from} to ${seed.to} one way cab`,
       `${seed.from} ${seed.to} return taxi`,
       "Himachal yellow plate taxi",
-      "HP Taxi Hub",
+      "Taxi Hub",
       seed.hindiTitle,
     ],
   };

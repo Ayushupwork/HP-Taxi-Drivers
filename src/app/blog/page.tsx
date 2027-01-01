@@ -19,11 +19,11 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/blog`,
   },
   openGraph: {
-    title: "Himachal Taxi Travel Guides & Cab Routes | HP Taxi Hub",
+    title: "Himachal Taxi Travel Guides & Cab Routes | Taxi Hub",
     description:
       "Direct phone & WhatsApp taxi guides across all 12 Himachal Pradesh districts. 100% verified yellow-plate local operators, 0% commission.",
     url: `${SITE_URL}/blog`,
-    siteName: "HP Taxi Hub",
+    siteName: "Taxi Hub",
     type: "website",
     locale: "en_IN",
     images: [
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Himachal Pradesh Taxi Travel Guides & Cab Routes — HP Taxi Hub",
+        alt: "Himachal Pradesh Taxi Travel Guides & Cab Routes — Taxi Hub",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Himachal Taxi Travel Guides & Cab Routes | HP Taxi Hub",
+    title: "Himachal Taxi Travel Guides & Cab Routes | Taxi Hub",
     description:
       "Explore local yellow-plate taxi booking guides for all major towns, temples & valleys in Himachal Pradesh.",
     images: [`${SITE_URL}/opengraph-image`],

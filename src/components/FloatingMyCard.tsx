@@ -268,7 +268,7 @@ export default function FloatingMyCard() {
             {photoUrl && !thumbFailed ? (
               <img
                 src={photoUrl}
-                alt={`${driverName} — HP Taxi Hub verified operator`}
+                alt={`${driverName} — Taxi Hub verified operator`}
                 width={36}
                 height={36}
                 loading="lazy"

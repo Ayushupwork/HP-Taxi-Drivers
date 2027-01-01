@@ -1427,10 +1427,10 @@ export default function DriverDashboardPage() {
         <div className="dash-sidebar-brand">
           <Link href="/" className="dash-brand-link" title="Back to Homepage">
             <div className="dash-brand-logo">
-              <img src="/images/logo.webp" alt="HP Taxi Hub" />
+              <img src="/images/logo.webp" alt="Taxi Hub" />
             </div>
             <div className="dash-brand-text">
-              <strong>HP Taxi Hub</strong>
+              <strong>Taxi Hub</strong>
               <span>{isHi ? "मुख्य वेबसाइट ↗" : "Back to Website ↗"}</span>
             </div>
           </Link>

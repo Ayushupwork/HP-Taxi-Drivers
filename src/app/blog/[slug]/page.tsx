@@ -68,10 +68,10 @@ export async function generateMetadata({
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${conciseTitle} | HP Taxi Hub`,
+      title: `${conciseTitle} | Taxi Hub`,
       description: conciseDesc,
       url: canonicalUrl,
-      siteName: "HP Taxi Hub",
+      siteName: "Taxi Hub",
       type: "article",
       locale: "en_IN",
       images: [
@@ -79,13 +79,13 @@ export async function generateMetadata({
           url: "https://taxihub.in/opengraph-image",
           width: 1200,
           height: 630,
-          alt: `${conciseTitle} — HP Taxi Hub`,
+          alt: `${conciseTitle} — Taxi Hub`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${conciseTitle} | HP Taxi Hub`,
+      title: `${conciseTitle} | Taxi Hub`,
       description: conciseDesc,
       images: ["https://taxihub.in/opengraph-image"],
     },
@@ -127,12 +127,12 @@ export default async function CityTaxiGuidePage({ params }: RouteProps) {
         dateModified: "2026-12-27",
         author: {
           "@type": "Organization",
-          name: "HP Taxi Hub",
+          name: "Taxi Hub",
           url: "https://taxihub.in",
         },
         publisher: {
           "@type": "Organization",
-          name: "HP Taxi Hub",
+          name: "Taxi Hub",
           url: "https://taxihub.in",
           logo: {
             "@type": "ImageObject",

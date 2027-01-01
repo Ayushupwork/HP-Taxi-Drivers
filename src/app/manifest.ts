@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "HP Taxi Hub — Himachal Yellow-Plate Taxi Directory",
-    short_name: "HP Taxi Hub",
+    name: "Taxi Hub — Himachal Yellow-Plate Taxi Directory",
+    short_name: "Taxi Hub",
     description:
       "Connect directly with verified Himachal Pradesh yellow-plate taxi drivers. Zero commission.",
     start_url: "/",

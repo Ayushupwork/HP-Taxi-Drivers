@@ -289,3 +289,8 @@
     line-height: 1.45;
   }
 }
+
+.footer-popular { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.footer-popular-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.footer-popular-list a { color: inherit; opacity: 0.85; text-decoration: none; font-size: 0.9rem; }
+.footer-popular-list a:hover { opacity: 1; text-decoration: underline; }

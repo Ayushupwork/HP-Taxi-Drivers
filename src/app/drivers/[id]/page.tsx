@@ -60,16 +60,16 @@ export async function generateMetadata({
         `${districtName} HP Taxi Number`,
         plate,
         "Yellow Plate Taxi Himachal",
-        "HP Taxi Hub",
+        "Taxi Hub",
       ],
       alternates: {
         canonical: canonicalUrl,
       },
       openGraph: {
-        title: `${title} | HP Taxi Hub`,
+        title: `${title} | Taxi Hub`,
         description,
         url: canonicalUrl,
-        siteName: "HP Taxi Hub",
+        siteName: "Taxi Hub",
         type: "profile",
         locale: "en_IN",
         images: [
@@ -81,7 +81,7 @@ export async function generateMetadata({
       },
       twitter: {
         card: "summary_large_image",
-        title: `${title} | HP Taxi Hub`,
+        title: `${title} | Taxi Hub`,
         description,
         images: [rawImage],
       },

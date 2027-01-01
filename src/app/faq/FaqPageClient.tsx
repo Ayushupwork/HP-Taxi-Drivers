@@ -39,7 +39,7 @@ export default function FaqPageClient() {
         subtitle={
           lang === "hi"
             ? "एचपी टैक्सी हब पर शुरुआती लॉन्च ऑफ़र, 0% कमीशन, डेली कैब्स और सत्यापित पीली प्लेट टैक्सी बुकिंग की पूरी जानकारी।"
-            : "Everything drivers and passengers need to know about HP Taxi Hub — free introductory launch offer, 0% commission, Daily Cabs, and yellow-plate verification."
+            : "Everything drivers and passengers need to know about Taxi Hub — free introductory launch offer, 0% commission, Daily Cabs, and yellow-plate verification."
         }
       />
 

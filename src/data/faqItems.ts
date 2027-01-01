@@ -22,7 +22,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       hi: "ड्राइवर भाइयों के लिए",
     },
     question: {
-      en: "Is HP Taxi Hub free for taxi drivers to join?",
+      en: "Is Taxi Hub free for taxi drivers to join?",
       hi: "क्या एचपी टैक्सी हब पर ड्राइवर रजिस्ट्रेशन नि:शुल्क है?",
     },
     answer: {

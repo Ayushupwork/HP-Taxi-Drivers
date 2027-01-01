@@ -20,7 +20,7 @@ import Footer from "@/components/Footer/Footer";
 import ConvertToCabBanner from "@/components/ConvertToCabBanner/ConvertToCabBanner";
 import TermsDeclinedModal from "@/components/TermsDeclinedModal/TermsDeclinedModal";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
-import { triggerNotificationEmail } from "@/lib/emailClient";
+import { sendWelcomeEmail } from "@/lib/emailClient";
 import { useLanguage } from "@/context/LanguageContext";
 import "../login/Auth.css";
 
@@ -140,12 +140,8 @@ function SignupFormContent() {
         return;
       }
 
-      // Fire welcome email stub (safe no-op if RESEND_API_KEY is not set)
-      void triggerNotificationEmail({
-        type: "welcome",
-        to: trimmedEmail,
-        driverName: trimmedName,
-      });
+      // Best-effort welcome email (never blocks signup)
+      sendWelcomeEmail(trimmedEmail, trimmedName);
 
       if (data.session) {
         const destination =

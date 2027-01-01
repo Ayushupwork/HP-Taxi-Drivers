@@ -5,6 +5,7 @@ import { ShieldCheck, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import DriverCtaBanner from "@/components/DriverCtaBanner";
 import InstallAppButton from "@/components/InstallAppButton/InstallAppButton";
+import { SEO_LANDING_PAGES } from "@/data/seoLandingPages";
 import "./Footer.css";
 
 export default function Footer() {
@@ -24,7 +25,7 @@ export default function Footer() {
                   <div className="footer-logo-frame">
                     <img
                       src="/images/logo.webp"
-                      alt="HP Taxi Hub"
+                      alt="Taxi Hub logo – taxi and cab service in Himachal Pradesh"
                       width={59}
                       height={52}
                       loading="lazy"
@@ -101,6 +102,19 @@ export default function Footer() {
               </div>
             </div>
           </div>
+
+          <nav className="footer-popular" aria-labelledby="footer-popular-h">
+            <h4 id="footer-popular-h" className="footer-heading">
+              {t.footer.popularTitle}
+            </h4>
+            <ul className="footer-popular-list">
+              {SEO_LANDING_PAGES.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`}>{p.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="footer-bottom">
             <p className="footer-rights">{t.footer.rights}</p>

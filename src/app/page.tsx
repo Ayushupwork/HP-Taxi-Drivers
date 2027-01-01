@@ -308,6 +308,7 @@ export default function HomePage() {
     <div className="page-wrapper">
       <Navbar />
       <ScrollTaxi />
+      <main>
 
       {/* ===================================================
           1. HERO BANNER — WARM YELLOW THEME & DHAULADHAR HIGHWAY
@@ -599,8 +600,7 @@ export default function HomePage() {
           {/* Right-Side Himachal Tourist Taxi SUV */}
           <img
             src="/images/hero-hp-taxi.webp"
-            alt=""
-            aria-hidden="true"
+            alt="Himachal Pradesh taxi SUV on a hill road – Taxi Hub cab service"
             width={960}
             height={634}
             decoding="async"
@@ -736,7 +736,7 @@ export default function HomePage() {
         <SectionRoadTaxi />
       </section>
 
-      {/* Vehicles Available on HP Taxi Hub (Fleet Showcase) */}
+      {/* Vehicles Available on Taxi Hub (Fleet Showcase) */}
       <FleetShowcase />
 
       {/* Himachal's Top Drivers Spotlight (Pyar Chand / Raju) */}
@@ -933,7 +933,7 @@ export default function HomePage() {
       <HomeDailyCabsSection cabs={liveDailyCabs} drivers={drivers} />
 
       {/* ===================================================
-          3B. WHY JOIN HP TAXI HUB ("HP Taxi Hub पर ही क्यों जुड़ें?")
+          3B. WHY JOIN HP TAXI HUB ("Taxi Hub पर ही क्यों जुड़ें?")
          =================================================== */}
       <section id="why-join" className="why-join-section">
         <div className="container">
@@ -1029,8 +1029,8 @@ export default function HomePage() {
                 </p>
                 <p className="founder-teaser-role">
                   {lang === "hi"
-                    ? "आयुष ठाकुर — फ़ाउंडर, HP Taxi Hub"
-                    : "Ayush Thakur — Founder, HP Taxi Hub"}
+                    ? "आयुष ठाकुर — फ़ाउंडर, Taxi Hub"
+                    : "Ayush Thakur — Founder, Taxi Hub"}
                 </p>
 
                 <Link href="/about" className="founder-teaser-link">
@@ -1068,6 +1068,7 @@ export default function HomePage() {
       {/* Homepage FAQ Accordion Section (Right Above Bottom Driver CTA & Footer) */}
       <FaqSection compact variant="dark" maxItems={6} />
 
+      </main>
       <Footer />
     </div>
   );

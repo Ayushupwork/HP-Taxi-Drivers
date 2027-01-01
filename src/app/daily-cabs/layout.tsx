@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/daily-cabs`,
   },
   openGraph: {
-    title: "Chandigarh–Himachal Return Cabs & Daily Seats | HP Taxi Hub",
+    title: "Chandigarh–Himachal Return Cabs & Daily Seats | Taxi Hub",
     description:
       "Save on one-way hill travel with live Chandigarh–Himachal empty-return taxis listed directly by verified yellow-plate operators — 0% commission.",
     url: `${SITE_URL}/daily-cabs`,
-    siteName: "HP Taxi Hub",
+    siteName: "Taxi Hub",
     type: "website",
     locale: "en_IN",
     images: [
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Chandigarh–Himachal Empty-Return Daily Cabs — HP Taxi Hub",
+        alt: "Chandigarh–Himachal Empty-Return Daily Cabs — Taxi Hub",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chandigarh–Himachal Return Cabs & Daily Seats | HP Taxi Hub",
+    title: "Chandigarh–Himachal Return Cabs & Daily Seats | Taxi Hub",
     description:
       "Check live empty-return taxi seats across Himachal Pradesh, Chandigarh & Delhi with direct operator calling.",
     images: [`${SITE_URL}/opengraph-image`],

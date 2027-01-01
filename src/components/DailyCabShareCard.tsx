@@ -435,7 +435,7 @@ export default function DailyCabShareCard({
       footerY + footerH / 2 + 1
     );
 
-    // 8. Top Overlay Anti-Crop Diagonal Watermark (`HP Taxi Hub • taxihub.in`)
+    // 8. Top Overlay Anti-Crop Diagonal Watermark (`Taxi Hub • taxihub.in`)
     ctx.save();
     ctx.translate(W / 2, H / 2);
     ctx.rotate((-24 * Math.PI) / 180);
@@ -446,7 +446,7 @@ export default function DailyCabShareCard({
     for (let r = -4; r <= 4; r++) {
       const offsetX = r % 2 === 0 ? 0 : 210;
       for (let c = -2; c <= 2; c++) {
-        ctx.fillText("HP Taxi Hub • taxihub.in", c * 420 + offsetX, r * 115);
+        ctx.fillText("Taxi Hub • taxihub.in", c * 420 + offsetX, r * 115);
       }
     }
     ctx.restore();

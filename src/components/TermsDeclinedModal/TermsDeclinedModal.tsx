@@ -88,7 +88,7 @@ export default function TermsDeclinedModal({
 
           <div className="tdm-lang-block is-en">
             <p>
-              Thank you for taking the time to visit HP Taxi Hub. We respect
+              Thank you for taking the time to visit Taxi Hub. We respect
               your perspective and decision. Since you do not agree with our
               Terms &amp; Conditions and Privacy Policy, we are unable to permit
               account creation on this platform at this time. If you have

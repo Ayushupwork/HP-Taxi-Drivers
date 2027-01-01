@@ -120,7 +120,7 @@ export default function InstallAppButton({
           onClick={handleInstallClick}
           className="iab-topbar-btn"
           aria-label={
-            isHi ? "HP Taxi Hub ऐप डाउनलोड करें" : "Download HP Taxi Hub App"
+            isHi ? "Taxi Hub ऐप डाउनलोड करें" : "Download Taxi Hub App"
           }
         >
           <span className="iab-topbar-taxi" aria-hidden="true">
@@ -139,7 +139,7 @@ export default function InstallAppButton({
           onClick={handleInstallClick}
           className="iab-floating-btn"
           aria-label={
-            isHi ? "HP Taxi Hub ऐप डाउनलोड करें" : "Download HP Taxi Hub App"
+            isHi ? "Taxi Hub ऐप डाउनलोड करें" : "Download Taxi Hub App"
           }
         >
           <span className="iab-floating-taxi" aria-hidden="true">
@@ -160,7 +160,7 @@ export default function InstallAppButton({
         onClick={handleInstallClick}
         className={`iab-trigger-btn ${isHero ? "iab-hero-btn" : ""}`}
         aria-label={
-          isHi ? "HP Taxi Hub ऐप डाउनलोड करें" : "Download HP Taxi Hub App"
+          isHi ? "Taxi Hub ऐप डाउनलोड करें" : "Download Taxi Hub App"
         }
       >
         <Download size={isHero ? 16 : 15} />
@@ -207,13 +207,13 @@ export default function InstallAppButton({
               </span>
               <h2 id="iab-modal-title" className="iab-title">
                 {isHi
-                  ? "HP Taxi Hub ऐप अपने फ़ोन में जोड़ें"
-                  : "Install HP Taxi Hub on Your Phone"}
+                  ? "Taxi Hub ऐप अपने फ़ोन में जोड़ें"
+                  : "Install Taxi Hub on Your Phone"}
               </h2>
               <p className="iab-subtitle">
                 {isHi
                   ? "बिना Play Store के सीधे होम स्क्रीन से 1-टैप में खोलें"
-                  : "Open HP Taxi Hub in 1 tap right from your home screen — no Play Store needed"}
+                  : "Open Taxi Hub in 1 tap right from your home screen — no Play Store needed"}
               </p>
             </div>
 

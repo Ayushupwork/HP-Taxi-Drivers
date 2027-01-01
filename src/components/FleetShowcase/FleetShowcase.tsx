@@ -139,7 +139,7 @@ export default function FleetShowcase() {
           </span>
           <h2 className="fleet-title">
             {lang === "hi"
-              ? "HP Taxi Hub पर उपलब्ध गाड़ियाँ"
+              ? "Taxi Hub पर उपलब्ध गाड़ियाँ"
               : "Vehicles Available on Taxi Hub"}
           </h2>
           <p className="fleet-subtitle">

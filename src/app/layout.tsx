@@ -33,7 +33,7 @@ const DEFAULT_OG_IMAGE = {
   url: `${SITE_URL}/opengraph-image`,
   width: 1200,
   height: 630,
-  alt: "HP Taxi Hub — Himachal Pradesh Yellow-Plate Taxi & Cab Directory",
+  alt: "Taxi Hub — Himachal Pradesh Yellow-Plate Taxi & Cab Directory",
 };
 
 export const viewport: Viewport = {
@@ -43,39 +43,32 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "HP Taxi Hub — Himachal Yellow-Plate Taxi & Cab Directory",
-    template: "%s | HP Taxi Hub",
+    default: "Taxi Hub — Taxi & Cab Service in Himachal Pradesh",
+    template: "%s | Taxi Hub",
   },
   description:
     "Book verified yellow-plate Himachal Pradesh taxis & Chandigarh–Himachal empty-return cabs directly via Call or WhatsApp. 0% commission across 12 districts.",
   keywords: [
-    "HP Taxi",
-    "HP Taxi Hub",
-    "Himachal Pradesh Taxi Service",
-    "Yellow Plate Cab Directory Himachal",
-    "Chandigarh to Himachal Return Cab",
-    "HP Taxi Number",
-    "HP Taxi Booking",
-    "Shimla Manali Dharamshala Mandi Taxi",
-    "Empty Return Daily Cabs Himachal",
-    "taxihub.in",
+    "taxi", "cab", "taxi service", "taxi near me", "Taxi Hub", "Himachal taxi service",
+    "Shimla taxi", "Mandi taxi", "Bilaspur taxi", "Manali cab", "one way taxi Himachal",
+    "Shimla to Chandigarh taxi", "taxihub.in",
   ],
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "HP Taxi Hub — Himachal Yellow-Plate Taxi & Cab Directory",
+    title: "Taxi Hub — Himachal Yellow-Plate Taxi & Cab Directory",
     description:
       "Connect directly with verified yellow-plate Himachal Pradesh taxi operators and Chandigarh–Himachal empty-return cabs — 0% commission.",
     url: SITE_URL,
-    siteName: "HP Taxi Hub",
+    siteName: "Taxi Hub",
     type: "website",
     locale: "en_IN",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HP Taxi Hub — Himachal Yellow-Plate Taxi & Cab Directory",
+    title: "Taxi Hub — Himachal Yellow-Plate Taxi & Cab Directory",
     description:
       "Direct Call & WhatsApp with verified Himachal Pradesh yellow-plate cabs & Chandigarh–Himachal empty-return taxis — 0% commission.",
     images: [`${SITE_URL}/opengraph-image`],
@@ -96,7 +89,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "HP Taxi Hub",
+    title: "Taxi Hub",
     statusBarStyle: "black-translucent",
   },
 };
@@ -107,7 +100,7 @@ const globalJsonLd = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "HP Taxi Hub",
+      name: "Taxi Hub",
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
@@ -129,7 +122,7 @@ const globalJsonLd = {
     {
       "@type": ["LocalBusiness", "AutoRental"],
       "@id": `${SITE_URL}/#localbusiness`,
-      name: "HP Taxi Hub — Himachal Pradesh Yellow-Plate Taxi Directory",
+      name: "Taxi Hub — Himachal Pradesh Yellow-Plate Taxi Directory",
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image`,
       telephone: "+91-8219743301",
@@ -148,10 +141,24 @@ const globalJsonLd = {
       },
     },
     {
+      "@type": "TaxiService",
+      "@id": `${SITE_URL}/#taxiservice`,
+      name: "Taxi Hub",
+      url: SITE_URL,
+      image: `${SITE_URL}/opengraph-image`,
+      telephone: "+91-8219743301",
+      description:
+        "Taxi and cab service directory connecting passengers directly with verified local drivers across Himachal Pradesh, Chandigarh and India.",
+      areaServed: ["Himachal Pradesh", "Chandigarh", "India"],
+      serviceType: "Taxi and cab service",
+      provider: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      name: "HP Taxi Hub",
+      name: "Taxi Hub",
       url: SITE_URL,
+      areaServed: ["Himachal Pradesh", "Chandigarh", "India"],
       publisher: {
         "@id": `${SITE_URL}/#organization`,
       },
