@@ -124,12 +124,16 @@
   font-size: 0.88rem;
   font-weight: 600;
   color: #e2e8f0;
-  transition: color 0.18s ease, transform 0.18s ease;
+  transition:
+    color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .footer-list a svg {
   opacity: 0.55;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
 }
 
 .footer-list a:hover {
@@ -148,9 +152,9 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 43px;
   font-size: 0.82rem;
   color: #94a3b8;
 }
@@ -162,6 +166,10 @@
 .footer-rights {
   font-weight: 700;
   color: #f8fafc;
+}
+
+.footer-credit {
+  margin-left: 6px;
 }
 
 .footer-credit strong {
@@ -187,6 +195,10 @@
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+  }
+
+  .footer-credit {
+    margin-left: 0;
   }
 }
 

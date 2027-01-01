@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
-import { Menu, X, UserPlus, Languages, User, LogIn } from "lucide-react";
+import { Menu, X, UserPlus, Languages, User, LogIn, Car } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import TopBar from "@/components/TopBar/TopBar";
@@ -22,17 +22,49 @@ function extractFirstName(user: SupabaseUser | null): string {
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [authUser, setAuthUser] = useState<SupabaseUser | null>(null);
+  const [hasCabProfile, setHasCabProfile] = useState<boolean | null>(null);
   const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     let mounted = true;
 
+    const checkCabProfile = async (user: SupabaseUser | null) => {
+      if (!user) {
+        if (mounted) setHasCabProfile(null);
+        return;
+      }
+      try {
+        let { data, error } = await supabase
+          .from("drivers")
+          .select("id")
+          .eq("user_id", user.id)
+          .limit(1);
+
+        if (error && /user_id/i.test(error.message) && user.email) {
+          const retry = await supabase
+            .from("drivers")
+            .select("id")
+            .eq("email", user.email)
+            .limit(1);
+          data = retry.data;
+        }
+
+        if (mounted) {
+          setHasCabProfile(Array.isArray(data) && data.length > 0);
+        }
+      } catch {
+        if (mounted) setHasCabProfile(null);
+      }
+    };
+
     supabase.auth
       .getSession()
       .then(({ data }) => {
         if (mounted) {
-          setAuthUser(data.session?.user ?? null);
+          const user = data.session?.user ?? null;
+          setAuthUser(user);
+          void checkCabProfile(user);
         }
       })
       .catch(() => undefined);
@@ -41,7 +73,9 @@ export default function Navbar() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (mounted) {
-        setAuthUser(nextSession?.user ?? null);
+        const user = nextSession?.user ?? null;
+        setAuthUser(user);
+        void checkCabProfile(user);
       }
     });
 
@@ -52,6 +86,7 @@ export default function Navbar() {
   }, []);
 
   const firstName = extractFirstName(authUser);
+  const showConvertToCab = Boolean(authUser && hasCabProfile === false);
 
   return (
     <div className="site-sticky-header">
@@ -113,18 +148,36 @@ export default function Navbar() {
             </div>
 
             {authUser ? (
-              <Link
-                href="/dashboard"
-                className="navbar-cta navbar-user-greeting navbar-cta-desktop"
-                title={lang === "hi" ? "ड्राइवर डैशबोर्ड खोलें" : "Open Driver Dashboard"}
-              >
-                <span className="navbar-user-avatar-dot">
-                  <User size={13} />
-                </span>
-                <span>
-                  {lang === "hi" ? `नमस्ते, ${firstName}` : `Hi, ${firstName}`}
-                </span>
-              </Link>
+              <div className="navbar-auth-group navbar-cta-desktop">
+                {showConvertToCab && (
+                  <Link
+                    href="/register"
+                    className="navbar-convert-pill"
+                    title={
+                      lang === "hi"
+                        ? "अपनी टैक्सी को कैब में बदलें"
+                        : "Convert your account to a Taxi / Cab profile"
+                    }
+                  >
+                    <Car size={14} />
+                    <span>
+                      {lang === "hi" ? "कैब में बदलें" : "Convert to Cab"}
+                    </span>
+                  </Link>
+                )}
+                <Link
+                  href="/dashboard"
+                  className="navbar-cta navbar-user-greeting"
+                  title={lang === "hi" ? "ड्राइवर डैशबोर्ड खोलें" : "Open Driver Dashboard"}
+                >
+                  <span className="navbar-user-avatar-dot">
+                    <User size={13} />
+                  </span>
+                  <span>
+                    {lang === "hi" ? `नमस्ते, ${firstName}` : `Hi, ${firstName}`}
+                  </span>
+                </Link>
+              </div>
             ) : (
               <Link href="/signup" className="navbar-cta navbar-cta-desktop">
                 <UserPlus size={16} className="navbar-cta-icon" />
@@ -168,20 +221,36 @@ export default function Navbar() {
             </Link>
 
             {authUser ? (
-              <Link
-                href="/dashboard"
-                onClick={() => setOpen(false)}
-                className="navbar-cta navbar-user-greeting navbar-cta-mobile"
-              >
-                <span className="navbar-user-avatar-dot">
-                  <User size={13} />
-                </span>
-                <span>
-                  {lang === "hi"
-                    ? `नमस्ते, ${firstName} • ड्राइवर डैशबोर्ड`
-                    : `Hi, ${firstName} • Driver Dashboard`}
-                </span>
-              </Link>
+              <div className="navbar-mobile-auth-btns">
+                {showConvertToCab && (
+                  <Link
+                    href="/register"
+                    onClick={() => setOpen(false)}
+                    className="navbar-convert-pill navbar-convert-mobile"
+                  >
+                    <Car size={15} />
+                    <span>
+                      {lang === "hi"
+                        ? "कैब में बदलें (टैक्सी जोड़ें)"
+                        : "Convert to Cab"}
+                    </span>
+                  </Link>
+                )}
+                <Link
+                  href="/dashboard"
+                  onClick={() => setOpen(false)}
+                  className="navbar-cta navbar-user-greeting navbar-cta-mobile"
+                >
+                  <span className="navbar-user-avatar-dot">
+                    <User size={13} />
+                  </span>
+                  <span>
+                    {lang === "hi"
+                      ? `नमस्ते, ${firstName} • ड्राइवर डैशबोर्ड`
+                      : `Hi, ${firstName} • Driver Dashboard`}
+                  </span>
+                </Link>
+              </div>
             ) : (
               <div className="navbar-mobile-auth-btns">
                 <Link

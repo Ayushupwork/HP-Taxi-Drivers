@@ -66,6 +66,7 @@ import {
 import LocationAutocomplete from "@/components/LocationAutocomplete/LocationAutocomplete";
 import DigitalDriverCard from "@/components/DigitalDriverCard";
 import DailyCabShareCard from "@/components/DailyCabShareCard";
+import ConvertToCabBanner from "@/components/ConvertToCabBanner/ConvertToCabBanner";
 import { compressImage } from "@/lib/compressImage";
 import { useLanguage } from "@/context/LanguageContext";
 import "./Dashboard.css";
@@ -221,10 +222,15 @@ export default function DriverDashboardPage() {
     front_photo_url: null,
   });
 
-  // Read initial ?tab= query parameter (e.g. from /forgot-password or /daily-cabs redirect)
+  const [isFreshSignup, setIsFreshSignup] = useState(false);
+
+  // Read initial ?tab= & ?welcome= query parameters
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
+    if (params.get("welcome") === "1") {
+      setIsFreshSignup(true);
+    }
     const tabParam = params.get("tab");
     if (
       tabParam === "edit" ||
@@ -1669,6 +1675,11 @@ export default function DriverDashboardPage() {
         </header>
 
         <main className="dash-body">
+          {/* Immediate Convert-to-Cab Prompt for Logged-In Non-Cab Accounts */}
+          {!loadingProfile && myDrivers.length === 0 && (
+            <ConvertToCabBanner forceShow={isFreshSignup} />
+          )}
+
           {profileError && (
             <div className="dash-alert is-error" role="alert">
               <AlertTriangle size={17} />

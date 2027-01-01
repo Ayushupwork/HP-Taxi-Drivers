@@ -1,0 +1,582 @@
+/* =========================================================
+   HIMACHAL'S TOP DRIVERS SPOTLIGHT (PYAR CHAND / RAJU)
+   Pure CSS Only (No Tailwind)
+   ========================================================= */
+
+.tds-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b1120 0%, #0f172a 55%, #111827 100%);
+  padding: 78px 0;
+  border-top: 2px solid #facc15;
+  border-bottom: none;
+}
+
+.tds-mountain-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 280px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tds-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Centered Section Header */
+.tds-head {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 42px;
+}
+
+.tds-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: rgba(250, 204, 21, 0.14);
+  color: #facc15;
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+}
+
+.tds-title {
+  margin: 16px 0 10px;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.18;
+}
+
+.tds-subtitle {
+  margin: 0 auto;
+  font-size: 1.02rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+/* Outer Prestigious Dark Slate Spotlight Card */
+.tds-card {
+  background: rgba(30, 41, 59, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 24px;
+  padding: 36px 40px;
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(250, 204, 21, 0.08),
+    0 0 42px -16px rgba(250, 204, 21, 0.22);
+}
+
+.tds-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 38px;
+  align-items: center;
+}
+
+/* =========================================================
+   LEFT COLUMN — PROFILE, CREDENTIALS & BIO
+   ========================================================= */
+.tds-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.tds-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.tds-avatar-frame {
+  width: 104px;
+  height: 104px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid #facc15;
+  background-color: #0f172a;
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
+}
+
+.tds-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  transform: scale(1.1);
+  transform-origin: 50% 35%;
+  display: block;
+}
+
+.tds-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tds-name {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.tds-alias {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.tds-verified-pill {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  background-color: rgba(22, 163, 74, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #86efac;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+/* Golden Honor Badge */
+.tds-honor-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(250, 204, 21, 0.16) 0%,
+    rgba(245, 158, 11, 0.1) 100%
+  );
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  border-radius: 12px;
+  padding: 10px 15px;
+  color: #fef08a;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.tds-honor-icon {
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+/* 3 Mini Stats Row */
+.tds-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tds-stat-tile {
+  background-color: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 11px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tds-stat-tile strong {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #facc15;
+  line-height: 1.2;
+}
+
+.tds-stat-tile span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.tds-bio {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #cbd5e1;
+  line-height: 1.66;
+}
+
+/* 4 Checkmark Highlights (2x2 Grid) */
+.tds-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.tds-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.tds-check-icon {
+  color: #facc15;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Vehicle & Yellow Plate Bar */
+.tds-vehicle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+
+.tds-vehicle-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.tds-vehicle-icon {
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+.tds-yellow-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #facc15;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.tds-plate-ind {
+  font-size: 0.62rem;
+  font-weight: 900;
+  color: #1d4ed8;
+}
+
+/* Action Buttons Row */
+.tds-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.tds-btn-call,
+.tds-btn-whatsapp,
+.tds-btn-profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tds-btn-call {
+  background-color: #facc15;
+  color: #0f172a;
+  box-shadow: 0 10px 22px -8px rgba(250, 204, 21, 0.5);
+}
+
+.tds-btn-call:hover {
+  background-color: #fde047;
+  transform: translateY(-2px);
+}
+
+.tds-btn-whatsapp {
+  background-color: #16a34a;
+  color: #ffffff;
+  border: 1px solid #15803d;
+}
+
+.tds-btn-whatsapp:hover {
+  background-color: #15803d;
+  transform: translateY(-2px);
+}
+
+.tds-btn-profile {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #facc15;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+}
+
+.tds-btn-profile:hover {
+  background-color: rgba(250, 204, 21, 0.14);
+  border-color: #facc15;
+  transform: translateY(-2px);
+}
+
+.tds-btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.tds-btn-call:hover .tds-btn-arrow,
+.tds-btn-profile:hover .tds-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* =========================================================
+   RIGHT COLUMN — AUTO-SLIDING GALLERY & THUMBNAILS
+   ========================================================= */
+.tds-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tds-gallery-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background-color: #0b1120;
+  box-shadow: 0 20px 42px -12px rgba(0, 0, 0, 0.6);
+}
+
+.tds-gallery-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  pointer-events: none;
+}
+
+.tds-gallery-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tds-gallery-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 17, 32, 0) 50%,
+    rgba(11, 17, 32, 0.84) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tds-gallery-caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  background-color: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.tds-gallery-caption svg {
+  color: #facc15;
+  flex-shrink: 0;
+}
+
+/* Clickable Thumbnail Strip (3 Car/Trip Images) */
+.tds-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tds-thumb-btn {
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 130px;
+  background-color: #0b1120;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tds-thumb-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.tds-thumb-btn.is-active {
+  opacity: 1;
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.24);
+}
+
+.tds-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Compact Trust Bar */
+.tds-trust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.26);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #fef08a;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tds-star-icon {
+  color: #facc15;
+  fill: #facc15;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1024px) {
+  .tds-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .tds-card {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tds-section {
+    padding: 56px 0;
+  }
+
+  .tds-container {
+    padding: 0 16px;
+  }
+
+  .tds-card {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+
+  .tds-avatar-frame {
+    width: 82px;
+    height: 82px;
+    border-radius: 14px;
+  }
+
+  .tds-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .tds-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tds-btn-call,
+  .tds-btn-whatsapp,
+  .tds-btn-profile {
+    width: 100%;
+  }
+
+  .tds-gallery-stage {
+    min-height: 260px;
+  }
+
+  .tds-thumbs {
+    gap: 8px;
+  }
+
+  .tds-thumb-btn {
+    height: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tds-gallery-img,
+  .tds-thumb-btn,
+  .tds-btn-call,
+  .tds-btn-whatsapp,
+  .tds-btn-profile,
+  .tds-btn-arrow {
+    transition: none;
+  }
+}

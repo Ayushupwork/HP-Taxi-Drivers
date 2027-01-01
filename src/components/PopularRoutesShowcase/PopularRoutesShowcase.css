@@ -232,9 +232,9 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .pr-section {
-    padding: 56px 0;
+    padding: 52px 0;
   }
 
   .pr-bg-texture {
@@ -242,7 +242,7 @@
   }
 
   .pr-container {
-    padding: 0 16px;
+    padding-inline: 16px;
   }
 
   .pr-grid {
@@ -251,24 +251,35 @@
   }
 
   .pr-card {
-    min-height: 230px;
-    border-radius: 16px;
+    aspect-ratio: auto;
+    min-height: 158px;
+    height: 158px;
+    border-radius: 14px;
   }
 
   .pr-card-content {
-    padding: 14px 12px;
+    padding: 10px 12px;
+    gap: 4px;
   }
 
   .pr-card-title {
-    font-size: 1.45rem;
+    font-size: 1.08rem;
+    line-height: 1.2;
   }
 
   .pr-card-cta {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    gap: 4px;
+  }
+
+  .pr-cta-arrow {
+    width: 12px;
+    height: 12px;
   }
 
   .pr-bottom-cta-wrap {
-    margin-top: 30px;
+    margin-top: 26px;
   }
 
   .pr-view-all-btn {

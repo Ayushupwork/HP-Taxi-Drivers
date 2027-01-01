@@ -13,6 +13,8 @@ import {
   Users,
   Award,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Quote,
   Sparkles,
   CheckCircle2,
@@ -29,6 +31,8 @@ import Footer from "@/components/Footer/Footer";
 import FaqSection from "@/components/FaqSection";
 import EmergencyRouteShowcase from "@/components/EmergencyRouteShowcase/EmergencyRouteShowcase";
 import FleetShowcase from "@/components/FleetShowcase/FleetShowcase";
+import TopDriverSpotlight from "@/components/TopDriverSpotlight/TopDriverSpotlight";
+import HomeDailyCabsSection from "@/components/HomeDailyCabsSection/HomeDailyCabsSection";
 import PopularRoutesShowcase from "@/components/PopularRoutesShowcase/PopularRoutesShowcase";
 import InstallAppButton from "@/components/InstallAppButton/InstallAppButton";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
@@ -132,6 +136,14 @@ export default function HomePage() {
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const driversSectionRef = useRef<HTMLElement | null>(null);
+  const whyJoinSliderRef = useRef<HTMLDivElement | null>(null);
+
+  const slideWhyJoin = (dir: -1 | 1) => {
+    const el = whyJoinSliderRef.current;
+    if (!el) return;
+    const step = Math.round(el.clientWidth * 0.87);
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
 
   useEffect(() => {
     let active = true;
@@ -727,110 +739,8 @@ export default function HomePage() {
       {/* Vehicles Available on HP Taxi Hub (Fleet Showcase) */}
       <FleetShowcase />
 
-      {/* ===================================================
-          2B. TODAY'S RETURNING DAILY CABS STRIP (HIDDEN IF 0 CABS)
-         =================================================== */}
-      {liveDailyCabs.length > 0 && (
-        <section
-          className="home-daily-cabs-strip"
-          aria-label={
-            lang === "hi"
-              ? "आज की उपलब्ध डेली कैब्स"
-              : "Today's Returning Daily Cabs"
-          }
-        >
-          <div className="container">
-            <div className="home-dc-header">
-              <div className="home-dc-title-group">
-                <span className="home-dc-live-pill">
-                  <span className="home-dc-live-dot" />
-                  <span>
-                    {lang === "hi"
-                      ? "लाइव खाली वापसी सीटें • 0% कमीशन"
-                      : "Live Empty Return Seats • 0% Commission"}
-                  </span>
-                </span>
-                <h2>
-                  {lang === "hi"
-                    ? "आज और आने वाले दिनों की डेली कैब्स"
-                    : "Today's Returning Daily Cabs"}
-                </h2>
-              </div>
-            </div>
-
-            <div className="home-dc-cards-row">
-              {liveDailyCabs.slice(0, 8).map((cab) => {
-                const total = Math.max(1, Number(cab.total_seats) || 4);
-                const booked = Math.max(0, Number(cab.booked_seats) || 0);
-                const emptySeats = Math.max(1, total - booked);
-
-                return (
-                  <Link
-                    key={String(cab.id)}
-                    href="/daily-cabs"
-                    className="home-dc-mini-card"
-                  >
-                    <div className="home-dc-route-line">
-                      <strong>{cab.from_location}</strong>
-                      <ArrowRight size={15} />
-                      <strong>{cab.to_location}</strong>
-                    </div>
-
-                    <div className="home-dc-meta-row">
-                      <span className="home-dc-seats-badge">
-                        <span className="home-dc-live-dot" />
-                        <span>
-                          {lang === "hi"
-                            ? `${emptySeats} सीट खाली`
-                            : `${emptySeats} ${
-                                emptySeats === 1 ? "Seat" : "Seats"
-                              } Empty`}
-                        </span>
-                      </span>
-
-                      <span className="home-dc-date-chip">
-                        <Calendar size={12} />
-                        <span>{formatCabDate(cab.travel_date)}</span>
-                      </span>
-                      <span className="home-dc-date-chip">
-                        <Clock size={12} />
-                        <span>{formatCabTime(cab.travel_time)}</span>
-                      </span>
-                    </div>
-
-                    <div className="home-dc-vehicle-line">
-                      <span className="home-dc-plate-tag">
-                        IND {(cab.taxi_number || "HP").toUpperCase()}
-                      </span>
-                      <span className="home-dc-car-name">
-                        {cab.vehicle_name}
-                      </span>
-                      <span className="home-dc-book-arrow">
-                        {lang === "hi" ? "सीट देखें →" : "View →"}
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="home-dc-bottom-cta-wrap">
-              <Link href="/daily-cabs" className="home-dc-view-all">
-                <span>
-                  {lang === "hi"
-                    ? liveDailyCabs.length > 8
-                      ? `सभी डेली कैब्स देखें (${liveDailyCabs.length})`
-                      : "सभी डेली कैब्स देखें"
-                    : liveDailyCabs.length > 8
-                    ? `View All Daily Cabs (${liveDailyCabs.length})`
-                    : "View All Daily Cabs"}
-                </span>
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Himachal's Top Drivers Spotlight (Pyar Chand / Raju) */}
+      <TopDriverSpotlight drivers={drivers} />
 
       {/* ===================================================
           3. TOP TAXI DRIVERS SECTION (UNIFORM DIRECTORY CARDS)
@@ -1018,6 +928,11 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
+          3A. TODAY'S RETURNING DAILY CABS SECTION (HIDDEN IF 0 CABS)
+         =================================================== */}
+      <HomeDailyCabsSection cabs={liveDailyCabs} drivers={drivers} />
+
+      {/* ===================================================
           3B. WHY JOIN HP TAXI HUB ("HP Taxi Hub पर ही क्यों जुड़ें?")
          =================================================== */}
       <section id="why-join" className="why-join-section">
@@ -1031,7 +946,7 @@ export default function HomePage() {
             <p className="section-sub">{t.whyJoin.subtitle}</p>
           </div>
 
-          <div className="why-join-grid">
+          <div ref={whyJoinSliderRef} className="why-join-grid">
             {t.whyJoin.cards.map((card, idx) => {
               const IconComp = whyJoinIcons[idx] || ShieldCheck;
               return (
@@ -1052,6 +967,29 @@ export default function HomePage() {
                 </article>
               );
             })}
+          </div>
+
+          {/* Mobile-Only Slider Arrows (< 768px) */}
+          <div className="why-join-mobile-nav">
+            <button
+              type="button"
+              onClick={() => slideWhyJoin(-1)}
+              className="why-join-nav-btn"
+              aria-label={lang === "hi" ? "पिछला कार्ड" : "Previous benefit"}
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <span className="why-join-mobile-hint">
+              {lang === "hi" ? "स्वाइप करें" : "Swipe to explore"}
+            </span>
+            <button
+              type="button"
+              onClick={() => slideWhyJoin(1)}
+              className="why-join-nav-btn"
+              aria-label={lang === "hi" ? "अगला कार्ड" : "Next benefit"}
+            >
+              <ChevronRight size={18} />
+            </button>
           </div>
         </div>
       </section>
@@ -1122,221 +1060,6 @@ export default function HomePage() {
         </div>
 
         <SectionRoadTaxi />
-      </section>
-
-      {/* ===================================================
-          5. HOW IT WORKS (VERTICAL ONE-BY-ONE STORYTELLING ROWS)
-         =================================================== */}
-      <section id="how-it-works" className="how-section">
-        <div className="container">
-          <div className="section-head-center">
-            <span className="eyebrow-tag">
-              <Navigation size={14} />
-              <span>{t.howItWorks.eyebrow}</span>
-            </span>
-            <h2 className="section-h2">{t.howItWorks.title}</h2>
-            <p className="section-sub">{t.howItWorks.desc}</p>
-          </div>
-
-          <div className="how-rows-stack">
-            {t.howItWorks.steps.map((step, idx) => {
-              const isFlipped = idx === 1;
-              const isVisible = visibleRows[idx];
-
-              return (
-                <div key={step.num} className="how-row-block">
-                  <div
-                    ref={(el) => {
-                      rowRefs.current[idx] = el;
-                    }}
-                    className={`how-story-row ${
-                      isFlipped ? "is-flipped" : ""
-                    } ${isVisible ? "is-revealed" : ""}`}
-                  >
-                    {/* VISUAL SIDE */}
-                    <div className="how-visual-col">
-                      <div className="how-visual-card">
-                        <div className="how-visual-window-dots">
-                          <span />
-                          <span />
-                          <span />
-                        </div>
-
-                        {idx === 0 && (
-                          <div className="how-scene-search">
-                            <p className="scene-label">
-                              {t.howItWorks.visual1Label}
-                            </p>
-                            <div className="scene-search-input-mock">
-                              <Search size={18} className="scene-search-icon" />
-                              <span className="scene-typed-city">
-                                {t.howItWorks.visual1Input}
-                              </span>
-                              <span className="scene-caret" />
-                            </div>
-                            <div className="scene-district-radar">
-                              <div className="scene-radar-pin active">
-                                <MapPin size={15} />
-                                <span>{t.howItWorks.visual1Tag1}</span>
-                              </div>
-                              <div className="scene-radar-pin">
-                                <MapPin size={15} />
-                                <span>{t.howItWorks.visual1Tag2}</span>
-                              </div>
-                              <div className="scene-radar-pin">
-                                <MapPin size={15} />
-                                <span>{t.howItWorks.visual1Tag3}</span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {idx === 1 && (
-                          <div className="how-scene-choose">
-                            <p className="scene-label">
-                              {t.howItWorks.visual2Header}
-                            </p>
-
-                            <div className="scene-driver-option selected">
-                              <div className="scene-driver-avatar">
-                                <Car size={18} />
-                              </div>
-                              <div className="scene-driver-text">
-                                <strong>{t.howItWorks.visual2Driver2}</strong>
-                                <span>{t.howItWorks.visual2Car2}</span>
-                              </div>
-                              <div className="scene-driver-right">
-                                <span className="scene-match-tag">
-                                  {t.howItWorks.visual2Selected}
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="scene-driver-option secondary">
-                              <div className="scene-driver-avatar muted">
-                                <Car size={17} />
-                              </div>
-                              <div className="scene-driver-text">
-                                <strong>{t.howItWorks.visual2Driver1}</strong>
-                                <span>{t.howItWorks.visual2Car1}</span>
-                              </div>
-                              <div className="scene-driver-right">
-                                <span className="scene-match-tag">
-                                  {t.topDrivers.verifiedBadge}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {idx === 2 && (
-                          <div className="how-scene-travel">
-                            <div className="scene-call-banner">
-                              <div className="scene-call-icon-ring">
-                                <PhoneCall size={17} />
-                              </div>
-                              <div>
-                                <strong>{t.howItWorks.visual3Status}</strong>
-                                <span>{t.howItWorks.visual3ZeroFee}</span>
-                              </div>
-                            </div>
-
-                            <div className="scene-highway-box">
-                              <div className="scene-highway-endpoints">
-                                <span>
-                                  <MapPin size={13} />{" "}
-                                  {t.howItWorks.visual3From}
-                                </span>
-                                <span>
-                                  <MapPin size={13} /> {t.howItWorks.visual3To}
-                                </span>
-                              </div>
-                              <div className="scene-highway-road">
-                                <div className="scene-highway-stripes" />
-                                <div className="scene-highway-taxi">
-                                  <Car size={18} />
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* TEXT STORYTELLING SIDE */}
-                    <div className="how-content-col">
-                      <div className="how-step-badge-row">
-                        <span className="how-step-pill">
-                          {t.howItWorks.stepPrefix} {step.num}
-                        </span>
-                        <span className="how-step-ghost-num">{step.num}</span>
-                      </div>
-
-                      <h3 className="how-step-title">{step.title}</h3>
-                      <p className="how-step-desc">{step.desc}</p>
-
-                      <ul className="how-step-points">
-                        {step.points.map((pt) => (
-                          <li key={pt}>
-                            <CheckCircle2 size={18} />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {idx === 2 && (
-                        <div className="how-final-cta-wrap">
-                          <Link href="/drivers" className="navy-pill-cta">
-                            <span>{t.howItWorks.ctaBtn}</span>
-                            <ArrowRight size={17} />
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {idx < 2 && (
-                    <div
-                      className={`how-dotted-connector ${
-                        isVisible ? "is-drawn" : ""
-                      }`}
-                      aria-hidden="true"
-                    >
-                      <svg
-                        viewBox="0 0 600 90"
-                        fill="none"
-                        className="how-connector-svg"
-                      >
-                        {idx === 0 ? (
-                          <path
-                            d="M 150 6 C 150 52, 450 38, 450 84"
-                            stroke="#0f172a"
-                            strokeWidth="2.5"
-                            strokeDasharray="8 8"
-                            strokeLinecap="round"
-                          />
-                        ) : (
-                          <path
-                            d="M 450 6 C 450 52, 150 38, 150 84"
-                            stroke="#0f172a"
-                            strokeWidth="2.5"
-                            strokeDasharray="8 8"
-                            strokeLinecap="round"
-                          />
-                        )}
-                      </svg>
-                      <span className="how-connector-node">
-                        <Car size={15} />
-                      </span>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <SectionRoadTaxi onYellow />
       </section>
 
       {/* Spacious White Emergency & HP Taxi Route Showcase Banner */}

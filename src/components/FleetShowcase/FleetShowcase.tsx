@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Car, Users } from "lucide-react";
+import { ArrowRight, Car, ChevronLeft, ChevronRight, Users } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import "./FleetShowcase.css";
 
@@ -87,7 +87,15 @@ const FLEET_ITEMS: FleetItem[] = [
 export default function FleetShowcase() {
   const { lang } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
+  const sliderRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
+
+  const slideFleet = (dir: -1 | 1) => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const step = Math.round(el.clientWidth * 0.86);
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -141,7 +149,7 @@ export default function FleetShowcase() {
           </p>
         </div>
 
-        <div className="fleet-grid">
+        <div ref={sliderRef} className="fleet-grid">
           {FLEET_ITEMS.map((item, idx) => (
             <article
               key={item.id}
@@ -184,6 +192,29 @@ export default function FleetShowcase() {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Mobile-Only Slider Navigation Arrows (< 768px) */}
+        <div className="fleet-mobile-nav">
+          <button
+            type="button"
+            onClick={() => slideFleet(-1)}
+            className="fleet-nav-btn"
+            aria-label={lang === "hi" ? "पिछली गाड़ी" : "Previous vehicle"}
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <span className="fleet-mobile-hint">
+            {lang === "hi" ? "स्वाइप करें" : "Swipe to explore"}
+          </span>
+          <button
+            type="button"
+            onClick={() => slideFleet(1)}
+            className="fleet-nav-btn"
+            aria-label={lang === "hi" ? "अगली गाड़ी" : "Next vehicle"}
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
       </div>
     </section>

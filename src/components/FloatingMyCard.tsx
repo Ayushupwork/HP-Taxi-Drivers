@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
-import { QrCode, X } from "lucide-react";
+import { ArrowRight, Car, QrCode, X } from "lucide-react";
 import {
   supabase,
   isSupabaseConfigured,
@@ -25,6 +26,21 @@ function getInitials(name?: string | null): string {
   return `${first}${last}`.toUpperCase();
 }
 
+const GREETING_DISMISS_KEY = "hp_taxi_cab_greeting_dismissed";
+
+function extractFirstName(
+  driverFullName?: string | null,
+  metaFullName?: unknown,
+  isHi?: boolean
+): string {
+  const raw =
+    (driverFullName || "").trim() ||
+    (typeof metaFullName === "string" ? metaFullName.trim() : "");
+  if (!raw) return isHi ? "जी" : "Driver";
+  const first = raw.split(/\s+/).filter(Boolean)[0] || "";
+  return first || (isHi ? "जी" : "Driver");
+}
+
 export default function FloatingMyCard() {
   const pathname = usePathname();
   const { lang } = useLanguage();
@@ -35,6 +51,26 @@ export default function FloatingMyCard() {
   const [selectedIdx, setSelectedIdx] = useState<number>(0);
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [thumbFailed, setThumbFailed] = useState<boolean>(false);
+  const [greetingDismissed, setGreetingDismissed] = useState<boolean>(false);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(GREETING_DISMISS_KEY) === "1") {
+        setGreetingDismissed(true);
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
+
+  const handleDismissGreeting = () => {
+    setGreetingDismissed(true);
+    try {
+      sessionStorage.setItem(GREETING_DISMISS_KEY, "1");
+    } catch {
+      // Ignore
+    }
+  };
 
   const loadDriverProfileForUser = useCallback(
     async (activeSession: Session | null) => {
@@ -146,6 +182,11 @@ export default function FloatingMyCard() {
   }
 
   const driverName = (activeDriver.full_name || "Driver").trim();
+  const firstName = extractFirstName(
+    activeDriver.full_name,
+    session.user.user_metadata?.full_name,
+    isHi
+  );
   const plateUpper = (activeDriver.taxi_number || "HP TAXI")
     .trim()
     .toUpperCase();
@@ -158,43 +199,99 @@ export default function FloatingMyCard() {
 
   return (
     <>
-      {/* Fixed Bottom-Right Floating Trigger */}
-      <button
-        type="button"
-        onClick={() => setModalOpen(true)}
-        className="fmc-trigger-btn"
-        aria-label={
-          isHi
-            ? `मेरा डिजिटल ड्राइवर कार्ड खोलें (${plateUpper})`
-            : `Open My Digital Driver Card (${plateUpper})`
-        }
-      >
-        <span className="fmc-desktop-avatar" aria-hidden="true">
-          {photoUrl && !thumbFailed ? (
-            <img
-              src={photoUrl}
-              alt={`${driverName} — HP Taxi Hub verified operator`}
-              width={36}
-              height={36}
-              loading="lazy"
-              decoding="async"
-              onError={() => setThumbFailed(true)}
-            />
-          ) : (
-            <span>{initials}</span>
-          )}
-        </span>
+      {/* Fixed Bottom-Right Floating Stack (Greeting/Cab CTA + My Card Pill) */}
+      <div className="fmc-floating-stack">
+        {!greetingDismissed ? (
+          <div
+            className="fmc-cab-popover"
+            role="dialog"
+            aria-label={
+              isHi
+                ? "अपनी गाड़ी को कैब में जोड़ें"
+                : "Add Your Vehicle as a Cab"
+            }
+          >
+            <button
+              type="button"
+              onClick={handleDismissGreeting}
+              className="fmc-cab-popover-close"
+              aria-label={isHi ? "बंद करें" : "Close"}
+              title={isHi ? "बंद करें" : "Close"}
+            >
+              <X size={14} />
+            </button>
 
-        <span className="fmc-desktop-meta">
-          <strong className="fmc-desktop-name">{driverName}</strong>
-          <span className="fmc-desktop-plate">{plateUpper}</span>
-        </span>
+            <p className="fmc-cab-popover-text">
+              {isHi
+                ? `नमस्ते ${firstName}, क्या आज आप कहीं अपनी गाड़ी लेकर गए हैं? अगर आपको वापसी में सवारियाँ चाहिए, तो अपनी गाड़ी को कैब में डाल सकते हैं — इससे सवारी मिलने के अच्छे चांस रहते हैं।`
+                : `Hi ${firstName}, heading out with your vehicle today? If you need return passengers, list your vehicle as a cab to increase your chances of getting riders.`}
+            </p>
 
-        <span className="fmc-my-card-pill">
-          <QrCode size={15} />
-          <span>{isHi ? "मेरा कार्ड" : "My Card"}</span>
-        </span>
-      </button>
+            <Link
+              href="/dashboard?tab=daily_cabs"
+              className="fmc-cab-popover-cta"
+            >
+              <Car size={15} />
+              <span>
+                {isHi
+                  ? "अपनी गाड़ी को कैब में जोड़ें"
+                  : "Add Your Vehicle as a Cab"}
+              </span>
+              <ArrowRight size={14} className="fmc-cab-cta-arrow" />
+            </Link>
+          </div>
+        ) : (
+          <Link
+            href="/dashboard?tab=daily_cabs"
+            className="fmc-cab-compact-btn"
+          >
+            <Car size={15} />
+            <span>
+              {isHi
+                ? "अपनी गाड़ी को कैब में जोड़ें"
+                : "Add Your Vehicle as a Cab"}
+            </span>
+            <ArrowRight size={14} className="fmc-cab-cta-arrow" />
+          </Link>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setModalOpen(true)}
+          className="fmc-trigger-btn"
+          aria-label={
+            isHi
+              ? `मेरा डिजिटल ड्राइवर कार्ड खोलें (${plateUpper})`
+              : `Open My Digital Driver Card (${plateUpper})`
+          }
+        >
+          <span className="fmc-desktop-avatar" aria-hidden="true">
+            {photoUrl && !thumbFailed ? (
+              <img
+                src={photoUrl}
+                alt={`${driverName} — HP Taxi Hub verified operator`}
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
+                onError={() => setThumbFailed(true)}
+              />
+            ) : (
+              <span>{initials}</span>
+            )}
+          </span>
+
+          <span className="fmc-desktop-meta">
+            <strong className="fmc-desktop-name">{driverName}</strong>
+            <span className="fmc-desktop-plate">{plateUpper}</span>
+          </span>
+
+          <span className="fmc-my-card-pill">
+            <QrCode size={15} />
+            <span>{isHi ? "मेरा कार्ड" : "My Card"}</span>
+          </span>
+        </button>
+      </div>
 
       {/* Centered, Crisp Digital Driver Card Popup Modal */}
       {modalOpen && (

@@ -18,14 +18,138 @@
   }
 }
 
+@keyframes fmcPopoverFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* =========================================================
-   FLOATING BOTTOM-RIGHT "MY CARD" TRIGGER (DESKTOP > 768px)
+   FLOATING BOTTOM-RIGHT STACK (GREETING POPOVER + MY CARD)
    ========================================================= */
-.fmc-trigger-btn {
+.fmc-floating-stack {
   position: fixed;
   right: 22px;
   bottom: 20px;
   z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+}
+
+.fmc-cab-popover {
+  position: relative;
+  width: 318px;
+  max-width: 100%;
+  background: linear-gradient(155deg, #0f172a 0%, #172136 100%);
+  border: 1.5px solid #facc15;
+  border-radius: 18px;
+  padding: 15px 34px 14px 16px;
+  color: #f8fafc;
+  box-shadow: 0 20px 44px -10px rgba(2, 6, 23, 0.72),
+    0 0 0 3px rgba(250, 204, 21, 0.16);
+  animation: fmcPopoverFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fmc-cab-popover-close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fmc-cab-popover-close:hover {
+  background: #facc15;
+  color: #0f172a;
+  border-color: #facc15;
+}
+
+.fmc-cab-popover-text {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  line-height: 1.52;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.fmc-cab-popover-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  background-color: #facc15;
+  color: #0f172a;
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 8px 18px -6px rgba(250, 204, 21, 0.45);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fmc-cab-popover-cta:hover {
+  background-color: #fde047;
+  transform: translateY(-1px);
+}
+
+.fmc-cab-compact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: #0f172a;
+  border: 1.5px solid #0f172a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  max-width: 100%;
+  box-shadow: 0 12px 26px -8px rgba(2, 6, 23, 0.55),
+    0 0 0 2px rgba(250, 204, 21, 0.25);
+  animation: fmcPopoverFadeUp 0.22s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fmc-cab-compact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -8px rgba(2, 6, 23, 0.65),
+    0 0 0 3px rgba(250, 204, 21, 0.35);
+}
+
+.fmc-cab-cta-arrow {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.fmc-cab-popover-cta:hover .fmc-cab-cta-arrow,
+.fmc-cab-compact-btn:hover .fmc-cab-cta-arrow {
+  transform: translateX(3px);
+}
+
+.fmc-trigger-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -239,7 +363,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fmc-backdrop,
-  .fmc-modal-dialog {
+  .fmc-modal-dialog,
+  .fmc-cab-popover,
+  .fmc-cab-compact-btn {
     animation: none;
   }
 }
@@ -248,14 +374,28 @@
    MOBILE (<= 768px & <= 500px) — COMPACT PILL & CENTERED MODAL
    ========================================================= */
 @media (max-width: 768px) {
+  .fmc-floating-stack {
+    right: 14px;
+    bottom: 16px;
+    max-width: calc(100vw - 28px);
+    gap: 8px;
+  }
+
+  .fmc-cab-popover {
+    width: min(300px, calc(100vw - 28px));
+    padding: 13px 32px 13px 14px;
+  }
+
+  .fmc-cab-popover-text {
+    font-size: 0.8rem;
+  }
+
   .fmc-desktop-avatar,
   .fmc-desktop-meta {
     display: none;
   }
 
   .fmc-trigger-btn {
-    right: 14px;
-    bottom: 16px;
     padding: 3px;
     background: #0f172a;
     border: 2px solid #0f172a;
@@ -269,9 +409,15 @@
 }
 
 @media (max-width: 500px) {
-  .fmc-trigger-btn {
+  .fmc-floating-stack {
     right: 12px;
     bottom: 14px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .fmc-cab-compact-btn {
+    font-size: 0.77rem;
+    padding: 8px 13px;
   }
 
   .fmc-my-card-pill {

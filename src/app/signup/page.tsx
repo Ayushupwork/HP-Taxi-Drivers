@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import ConvertToCabBanner from "@/components/ConvertToCabBanner/ConvertToCabBanner";
 import TermsDeclinedModal from "@/components/TermsDeclinedModal/TermsDeclinedModal";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { triggerNotificationEmail } from "@/lib/emailClient";
@@ -147,7 +148,9 @@ function SignupFormContent() {
       });
 
       if (data.session) {
-        router.replace(nextPath);
+        const destination =
+          nextPath === "/dashboard" ? "/dashboard?welcome=1" : nextPath;
+        router.replace(destination);
         return;
       }
 
@@ -207,6 +210,8 @@ function SignupFormContent() {
                   : `Account created! Please check ${email.trim()} to confirm your email address, then sign in below.`}
               </span>
             </div>
+
+            <ConvertToCabBanner forceShow compact />
 
             <Link
               href={

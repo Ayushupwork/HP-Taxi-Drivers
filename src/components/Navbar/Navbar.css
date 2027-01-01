@@ -289,6 +289,43 @@
   padding: 12px 18px;
 }
 
+.navbar-auth-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-convert-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background-color: #facc15;
+  color: #0f172a;
+  border: 1.5px solid #0f172a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px -6px rgba(202, 138, 4, 0.45);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-convert-pill:hover {
+  background-color: #fde047;
+  transform: translateY(-1px);
+}
+
+.navbar-convert-mobile {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 16px;
+  font-size: 0.9rem;
+  border-radius: 12px;
+}
+
 .navbar-user-greeting {
   background-color: #0f172a;
   color: #facc15;

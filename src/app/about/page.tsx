@@ -23,6 +23,7 @@ import Footer from "@/components/Footer/Footer";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import PageBanner from "@/components/PageBanner/PageBanner";
 import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
+import HowItWorks from "@/components/HowItWorks/HowItWorks";
 import { useLanguage } from "@/context/LanguageContext";
 import "./About.css";
 
@@ -168,7 +169,10 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 3. Meet the Founder — Compact Height-Balanced Photo + Single Unified Card */}
+        {/* 3. How It Works — Warm Cream/Yellow Contrast Directly Below Founder Message */}
+        <HowItWorks />
+
+        {/* 4. Meet the Founder — Dark Navy Contrast Below How It Works */}
         <section className="about-founder-section">
           <div className="about-founder-container">
             <div className="about-founder-header">
@@ -280,7 +284,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <SectionRoadTaxi reverse onYellow />
+          <SectionRoadTaxi reverse />
         </section>
       </main>
 

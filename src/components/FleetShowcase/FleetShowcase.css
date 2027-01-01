@@ -187,6 +187,10 @@
   transform: translateX(4px);
 }
 
+.fleet-mobile-nav {
+  display: none;
+}
+
 @media (max-width: 1024px) {
   .fleet-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -194,7 +198,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .fleet-section {
     padding: 40px 0 48px;
   }
@@ -204,8 +208,54 @@
   }
 
   .fleet-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .fleet-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fleet-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  .fleet-mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .fleet-nav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1.5px solid #0f172a;
+    background-color: #ffffff;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.2);
+  }
+
+  .fleet-nav-btn:active {
+    background-color: #facc15;
+  }
+
+  .fleet-mobile-hint {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748b;
   }
 }
 
