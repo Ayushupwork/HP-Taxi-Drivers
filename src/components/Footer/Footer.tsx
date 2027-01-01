@@ -35,7 +35,7 @@ export default function Footer() {
                 </Link>
                 <div className="footer-trust-pill">
                   <ShieldCheck size={14} />
-                  <span>hptaxihub.com</span>
+                  <span>taxihub.in</span>
                 </div>
               </div>
               <p className="footer-text">{t.footer.desc}</p>

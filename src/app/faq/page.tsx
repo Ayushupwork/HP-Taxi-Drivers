@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FAQ_ITEMS } from "@/data/faqItems";
 import FaqPageClient from "./FaqPageClient";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export const metadata: Metadata = {
   title: "Himachal Taxi & Return Cab Booking FAQs",

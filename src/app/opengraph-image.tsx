@@ -76,7 +76,7 @@ export default function OpenGraphImage() {
                 HP Taxi Hub
               </span>
               <span style={{ fontSize: "18px", color: "#94a3b8" }}>
-                hptaxihub.com
+                taxihub.in
               </span>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function OpenGraphImage() {
               fontWeight: 900,
             }}
           >
-            hptaxihub.com
+            taxihub.in
           </div>
         </div>
       </div>

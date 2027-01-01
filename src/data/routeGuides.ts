@@ -46,7 +46,7 @@ function buildRouteGuide(seed: RouteSeed): TaxiRouteGuide {
     },
     {
       q: `Can I find an empty-return one-way cab on the ${seed.from} to ${seed.to} route?`,
-      a: `Yes! Many verified Himachal taxi operators return empty after dropping passengers. Check the live Daily Cabs section on this page or on hptaxihub.com/daily-cabs to contact returning drivers directly.`,
+      a: `Yes! Many verified Himachal taxi operators return empty after dropping passengers. Check the live Daily Cabs section on this page or on taxihub.in/daily-cabs to contact returning drivers directly.`,
     },
   ];
 
@@ -314,7 +314,7 @@ const ROUTE_SEEDS: RouteSeed[] = [
     highlights: [
       "Fast 4-lane Kiratpur–Nerchowk–Sundernagar–Mandi express corridor",
       "Direct drop to IIT Mandi, Nerchowk Medical College, Sundernagar & Mandi town",
-      "Daily return cabs frequently available on hptaxihub.com/daily-cabs",
+      "Daily return cabs frequently available on taxihub.in/daily-cabs",
     ],
     relatedDistricts: ["Mandi", "Bilaspur"],
   },

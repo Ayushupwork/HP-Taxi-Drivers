@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions for Taxi Directory",
   description:
-    "Read the terms and conditions for using HP Taxi Hub (hptaxihub.com), Himachal Pradesh's direct 0% commission yellow-plate taxi and cab directory.",
+    "Read the terms and conditions for using HP Taxi Hub (taxihub.in), Himachal Pradesh's direct 0% commission yellow-plate taxi and cab directory.",
   keywords: [
     "HP Taxi Hub Terms",
     "Himachal Taxi Directory Guidelines",
-    "hptaxihub.com terms",
+    "taxihub.in terms",
   ],
   alternates: {
     canonical: `${SITE_URL}/terms`,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Terms & Conditions for Taxi Directory | HP Taxi Hub",
     description:
-      "Platform terms and guidelines for HP Taxi Hub (hptaxihub.com).",
+      "Platform terms and guidelines for HP Taxi Hub (taxihub.in).",
     images: [`${SITE_URL}/opengraph-image`],
   },
 };

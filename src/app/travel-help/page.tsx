@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import TravelHelpClient from "./TravelHelpClient";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export const metadata: Metadata = {
   title: "Himachal Road Helpline & Atal Tunnel Guide",

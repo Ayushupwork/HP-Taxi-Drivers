@@ -70,8 +70,8 @@ export default function RouteGuideClient({
   const buildDriverWaHref = (driver: Driver) => {
     const cleanPhone = driver.whatsapp || driver.phone;
     const msg = isHi
-      ? `नमस्ते ${driver.name.hi} जी, मुझे hptaxihub.com पर ${route.from} से ${route.to} के लिए आपकी ${driver.vehicle.hi} टैक्सी की जानकारी चाहिए। क्या आप उपलब्ध हैं?`
-      : `Namaste ${driver.name.en} ji, I found your contact on hptaxihub.com for ${route.from} to ${route.to}. Is your ${driver.vehicle.en} available?`;
+      ? `नमस्ते ${driver.name.hi} जी, मुझे taxihub.in पर ${route.from} से ${route.to} के लिए आपकी ${driver.vehicle.hi} टैक्सी की जानकारी चाहिए। क्या आप उपलब्ध हैं?`
+      : `Namaste ${driver.name.en} ji, I found your contact on taxihub.in for ${route.from} to ${route.to}. Is your ${driver.vehicle.en} available?`;
     return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msg)}`;
   };
 
@@ -228,8 +228,8 @@ export default function RouteGuideClient({
                   const cabDate = formatCabDate(cab.travel_date);
                   const cabTime = formatCabTime(cab.travel_time);
                   const cabWaMsg = isHi
-                    ? `नमस्ते ${cab.driver_name} जी, मैंने hptaxihub.com पर आपकी ${cab.from_location} से ${cab.to_location} (${cabDate}, ${cabTime}) की डेली कैब देखी। क्या सीट उपलब्ध है?`
-                    : `Namaste ${cab.driver_name} ji, I saw your ${cab.from_location} to ${cab.to_location} Daily Cab (${cabDate} at ${cabTime}) on hptaxihub.com. Are seats available?`;
+                    ? `नमस्ते ${cab.driver_name} जी, मैंने taxihub.in पर आपकी ${cab.from_location} से ${cab.to_location} (${cabDate}, ${cabTime}) की डेली कैब देखी। क्या सीट उपलब्ध है?`
+                    : `Namaste ${cab.driver_name} ji, I saw your ${cab.from_location} to ${cab.to_location} Daily Cab (${cabDate} at ${cabTime}) on taxihub.in. Are seats available?`;
 
                   return (
                     <article key={String(cab.id)} className="rg-cab-card">

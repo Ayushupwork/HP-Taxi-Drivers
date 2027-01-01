@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export const metadata: Metadata = {
   title: "About Himachal's 0% Commission Cab Directory",

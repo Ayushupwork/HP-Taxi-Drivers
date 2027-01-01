@@ -208,8 +208,8 @@ export default function DriverDetailClient({
     .trim()
     .replace(/,+$/, "")}, ${driver.district[lang]}`;
   const profileWhatsappMsg = isHi
-    ? `नमस्ते ${driver.name.hi.trim()} जी, मुझे hptaxihub.com पर आपकी ${driver.vehicle.hi.trim()} (${plateDisplay}, ${cleanLocationText}) की प्रोफ़ाइल मिली। मुझे यात्रा के लिए टैक्सी की जानकारी चाहिए। क्या आप उपलब्ध हैं?`
-    : `Namaste ${driver.name.en.trim()} ji, I found your ${driver.vehicle.en.trim()} (${plateDisplay}) profile in ${cleanLocationText} on hptaxihub.com. I would like to inquire about booking a cab. Are you available?`;
+    ? `नमस्ते ${driver.name.hi.trim()} जी, मुझे taxihub.in पर आपकी ${driver.vehicle.hi.trim()} (${plateDisplay}, ${cleanLocationText}) की प्रोफ़ाइल मिली। मुझे यात्रा के लिए टैक्सी की जानकारी चाहिए। क्या आप उपलब्ध हैं?`
+    : `Namaste ${driver.name.en.trim()} ji, I found your ${driver.vehicle.en.trim()} (${plateDisplay}) profile in ${cleanLocationText} on taxihub.in. I would like to inquire about booking a cab. Are you available?`;
   const whatsappUrl = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
     profileWhatsappMsg
   )}`;
@@ -398,8 +398,8 @@ export default function DriverDetailClient({
                     const booked = Math.max(0, Number(cab.booked_seats) || 0);
                     const emptySeats = Math.max(1, total - booked);
                     const cabWaMsg = isHi
-                      ? `नमस्ते ${driver.name.hi}, मैंने hptaxihub.com पर आपकी ${cab.from_location} से ${cab.to_location} (${formatCabDate(cab.travel_date)}, ${formatCabTime(cab.travel_time)}) की डेली कैब देखी। क्या सीट उपलब्ध है?`
-                      : `Hello ${driver.name.en}, I saw your ${cab.from_location} to ${cab.to_location} Daily Cab (${formatCabDate(cab.travel_date)} at ${formatCabTime(cab.travel_time)}) on hptaxihub.com. Are seats available?`;
+                      ? `नमस्ते ${driver.name.hi}, मैंने taxihub.in पर आपकी ${cab.from_location} से ${cab.to_location} (${formatCabDate(cab.travel_date)}, ${formatCabTime(cab.travel_time)}) की डेली कैब देखी। क्या सीट उपलब्ध है?`
+                      : `Hello ${driver.name.en}, I saw your ${cab.from_location} to ${cab.to_location} Daily Cab (${formatCabDate(cab.travel_date)} at ${formatCabTime(cab.travel_time)}) on taxihub.in. Are seats available?`;
                     const cabWaHref = `https://wa.me/91${cleanWhatsapp}?text=${encodeURIComponent(
                       cabWaMsg
                     )}`;

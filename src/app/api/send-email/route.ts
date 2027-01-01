@@ -21,8 +21,8 @@ function isAllowedOrigin(request: Request): boolean {
     const parsed = new URL(origin);
     if (host && parsed.host === host) return true;
     return (
-      parsed.hostname === "hptaxihub.com" ||
-      parsed.hostname === "www.hptaxihub.com" ||
+      parsed.hostname === "taxihub.in" ||
+      parsed.hostname === "www.taxihub.in" ||
       (process.env.NODE_ENV !== "production" &&
         (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1"))
     );
@@ -87,11 +87,11 @@ function buildEmailContent(payload: EmailNotificationPayload): {
     const safeName = escapeHtml(rawName);
     return {
       to: recipient,
-      subject: "Welcome to HP Taxi Hub (hptaxihub.com)",
+      subject: "Welcome to HP Taxi Hub (taxihub.in)",
       html: `
         <div style="font-family: sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
           <h2 style="margin-bottom: 8px;">Welcome to HP Taxi Hub, ${safeName}!</h2>
-          <p>Your Driver Account on <strong>hptaxihub.com</strong> is ready under our introductory launch offer.</p>
+          <p>Your Driver Account on <strong>taxihub.in</strong> is ready under our introductory launch offer.</p>
           <p>Next step: complete your yellow-plate commercial taxi profile from your Driver Dashboard so passengers across Himachal Pradesh can call or WhatsApp you directly with <strong>0% commission</strong>.</p>
           <p style="margin-top: 18px; color: #475569; font-size: 13px;">— Ayush Thakur, Founder • HP Taxi Hub</p>
         </div>
@@ -120,7 +120,7 @@ function buildEmailContent(payload: EmailNotificationPayload): {
             <li><strong>Phone:</strong> +91-${safePhone}</li>
             <li><strong>Email:</strong> ${safeEmail}</li>
           </ul>
-          <p>Open <strong>hptaxihub.com/admin</strong> to inspect the uploaded profile &amp; car front photos and approve or reject this listing.</p>
+          <p>Open <strong>taxihub.in/admin</strong> to inspect the uploaded profile &amp; car front photos and approve or reject this listing.</p>
         </div>
       `,
     };
@@ -137,11 +137,11 @@ function buildEmailContent(payload: EmailNotificationPayload): {
     if (payload.status === "verified") {
       return {
         to: recipient,
-        subject: `Approved! Your Taxi (${rawPlate}) is Live on hptaxihub.com`,
+        subject: `Approved! Your Taxi (${rawPlate}) is Live on taxihub.in`,
         html: `
           <div style="font-family: sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
             <h2 style="color: #15803d; margin-bottom: 8px;">Your Taxi Profile is Now LIVE!</h2>
-            <p>Namaste ${safeName} ji, your commercial yellow-plate taxi (<strong>${safePlate}</strong>) has been verified and published on <strong>hptaxihub.com</strong>.</p>
+            <p>Namaste ${safeName} ji, your commercial yellow-plate taxi (<strong>${safePlate}</strong>) has been verified and published on <strong>taxihub.in</strong>.</p>
             <p>Passengers can now call and WhatsApp you directly with 0% commission. You can update your photos or phone number anytime in your Driver Dashboard.</p>
           </div>
         `,
@@ -155,7 +155,7 @@ function buildEmailContent(payload: EmailNotificationPayload): {
         html: `
           <div style="font-family: sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
             <h2 style="color: #b91c1c; margin-bottom: 8px;">Clear Yellow-Plate Photo Required</h2>
-            <p>Namaste ${safeName} ji, we reviewed your taxi application (<strong>${safePlate}</strong>) on <strong>hptaxihub.com</strong>, but the yellow commercial number plate was not clearly visible in the uploaded photos.</p>
+            <p>Namaste ${safeName} ji, we reviewed your taxi application (<strong>${safePlate}</strong>) on <strong>taxihub.in</strong>, but the yellow commercial number plate was not clearly visible in the uploaded photos.</p>
             <p>Please sign in to your Driver Dashboard and re-upload clear front and back yellow-plate photos so we can approve your listing right away.</p>
           </div>
         `,
@@ -168,7 +168,7 @@ function buildEmailContent(payload: EmailNotificationPayload): {
       html: `
         <div style="font-family: sans-serif; color: #0f172a; line-height: 1.6; max-width: 560px;">
           <h2>Application Under Pending Review</h2>
-          <p>Namaste ${safeName} ji, your taxi profile (<strong>${safePlate}</strong>) is currently queued for verification on <strong>hptaxihub.com</strong>.</p>
+          <p>Namaste ${safeName} ji, your taxi profile (<strong>${safePlate}</strong>) is currently queued for verification on <strong>taxihub.in</strong>.</p>
         </div>
       `,
     };
@@ -225,7 +225,7 @@ export async function POST(request: Request) {
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
     const fromAddress =
       process.env.RESEND_FROM_EMAIL?.trim() ||
-      "HP Taxi Hub <noreply@hptaxihub.com>";
+      "HP Taxi Hub <noreply@taxihub.in>";
 
     // Safe no-op stub when RESEND_API_KEY is not configured yet
     if (!resendApiKey) {

@@ -1622,7 +1622,7 @@ export default function DriverDashboardPage() {
               </h1>
               <p>
                 {isHi
-                  ? `नमस्ते, ${userDisplayName} — hptaxihub.com ड्राइवर पोर्टल`
+                  ? `नमस्ते, ${userDisplayName} — taxihub.in ड्राइवर पोर्टल`
                   : `Hi, ${userDisplayName} — Manage your Himachal taxi listing`}
               </p>
             </div>
@@ -1755,7 +1755,7 @@ export default function DriverDashboardPage() {
                           <strong>
                             {isHi
                               ? "बधाई हो! आपकी टैक्सी प्रोफ़ाइल सत्यापित और लाइव है"
-                              : "Verified Live on hptaxihub.com!"}
+                              : "Verified Live on taxihub.in!"}
                           </strong>
                           <p>
                             {isHi
@@ -1829,8 +1829,8 @@ export default function DriverDashboardPage() {
                         </h2>
                         <p>
                           {isHi
-                            ? "अपना आधिकारिक hptaxihub.com विज़िटिंग कार्ड सीधे WhatsApp पर शेयर करें या प्रोफ़ाइल लिंक कॉपी करें।"
-                            : "Share your official hptaxihub.com digital visiting card on WhatsApp or copy your direct profile link."}
+                            ? "अपना आधिकारिक taxihub.in विज़िटिंग कार्ड सीधे WhatsApp पर शेयर करें या प्रोफ़ाइल लिंक कॉपी करें।"
+                            : "Share your official taxihub.in digital visiting card on WhatsApp or copy your direct profile link."}
                         </p>
                       </div>
                     </div>

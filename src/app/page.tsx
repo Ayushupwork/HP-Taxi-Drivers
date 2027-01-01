@@ -28,6 +28,7 @@ import {
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import FaqSection from "@/components/FaqSection";
+import EmergencyRouteShowcase from "@/components/EmergencyRouteShowcase/EmergencyRouteShowcase";
 import InstallAppButton from "@/components/InstallAppButton/InstallAppButton";
 import ScrollTaxi from "@/components/ScrollTaxi/ScrollTaxi";
 import SectionRoadTaxi from "@/components/SectionRoadTaxi/SectionRoadTaxi";
@@ -302,6 +303,92 @@ export default function HomePage() {
         {/* Warm Himalayan Sun Halo */}
         <div className="hero-sun-orb" aria-hidden="true" />
 
+        {/* Rich Golden-Amber Layered Himalayan Peaks & Deodar Pine Backdrop */}
+        <div className="hero-himalaya-backdrop" aria-hidden="true">
+          <svg
+            className="hero-himalaya-svg"
+            viewBox="0 0 1440 540"
+            preserveAspectRatio="xMidYMax slice"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="himPeakFar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#D97706" stopOpacity="0.62" />
+                <stop offset="75%" stopColor="#B45309" stopOpacity="0.34" />
+                <stop offset="100%" stopColor="#B45309" stopOpacity="0.06" />
+              </linearGradient>
+              <linearGradient id="himPeakMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#B45309" stopOpacity="0.78" />
+                <stop offset="78%" stopColor="#92400E" stopOpacity="0.46" />
+                <stop offset="100%" stopColor="#92400E" stopOpacity="0.1" />
+              </linearGradient>
+              <linearGradient id="himPeakNear" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#92400E" stopOpacity="0.88" />
+                <stop offset="85%" stopColor="#78350F" stopOpacity="0.58" />
+                <stop offset="100%" stopColor="#78350F" stopOpacity="0.16" />
+              </linearGradient>
+              <linearGradient id="himPineSlope" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#78350F" stopOpacity="0.96" />
+                <stop offset="82%" stopColor="#92400E" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#92400E" stopOpacity="0.18" />
+              </linearGradient>
+              <g id="deodar-tree">
+                <path
+                  d="M0,-74 L-8,-54 L-3,-55 L-13,-34 L-6,-36 L-18,-15 L-9,-17 L-22,7 L-12,5 L-26,29 L-4,28 L-4,44 L4,44 L4,28 L26,29 L12,5 L22,7 L9,-17 L18,-15 L6,-36 L13,-34 L3,-55 L8,-54 Z"
+                  fill="url(#himPineSlope)"
+                />
+              </g>
+            </defs>
+
+            {/* Layer 1: Distant Grand Himalayan Peaks */}
+            <path
+              d="M0,335 L85,175 L175,245 L295,88 L420,218 L555,142 L685,245 L825,155 L955,232 L1095,78 L1225,208 L1340,122 L1440,215 L1440,540 L0,540 Z"
+              fill="url(#himPeakFar)"
+            />
+
+            {/* Crisp Golden-White Snow Cap Accents on High Peaks */}
+            <path
+              d="M85,175 L58,215 L73,210 L85,222 L98,209 L112,216 Z M295,88 L256,136 L278,130 L295,146 L313,128 L334,138 Z M555,142 L526,178 L543,174 L555,186 L569,172 L584,179 Z M1095,78 L1054,128 L1077,122 L1095,138 L1115,120 L1136,130 Z M1340,122 L1310,160 L1327,155 L1340,167 L1355,154 L1370,161 Z"
+              fill="#FEF9C3"
+              fillOpacity="0.65"
+            />
+
+            {/* Layer 2: Mid-Ground Layered Golden-Amber Ridges */}
+            <path
+              d="M0,390 L130,255 L260,318 L405,210 L565,335 L720,282 L885,330 L1035,220 L1190,295 L1335,212 L1440,288 L1440,540 L0,540 Z"
+              fill="url(#himPeakMid)"
+            />
+
+            {/* Layer 3: Lower Pine-Covered Side Foothills */}
+            <path
+              d="M0,415 C120,368 230,382 350,432 C460,478 580,492 720,492 C860,492 985,475 1095,430 C1215,380 1325,365 1440,410 L1440,540 L0,540 Z"
+              fill="url(#himPeakNear)"
+            />
+
+            {/* Left Slope Deodar (Himalayan Cedar/Pine) Forest */}
+            <use href="#deodar-tree" transform="translate(22, 362) scale(1.42)" />
+            <use href="#deodar-tree" transform="translate(64, 378) scale(1.18)" />
+            <use href="#deodar-tree" transform="translate(104, 354) scale(1.5)" />
+            <use href="#deodar-tree" transform="translate(148, 382) scale(1.14)" />
+            <use href="#deodar-tree" transform="translate(188, 396) scale(1.02)" />
+            <use href="#deodar-tree" transform="translate(228, 408) scale(0.9)" />
+            <use href="#deodar-tree" transform="translate(268, 422) scale(0.78)" />
+            <use href="#deodar-tree" transform="translate(308, 434) scale(0.66)" />
+            <use href="#deodar-tree" transform="translate(346, 444) scale(0.56)" />
+
+            {/* Right Slope Deodar (Himalayan Cedar/Pine) Forest */}
+            <use href="#deodar-tree" transform="translate(1098, 442) scale(0.58)" />
+            <use href="#deodar-tree" transform="translate(1136, 430) scale(0.7)" />
+            <use href="#deodar-tree" transform="translate(1176, 418) scale(0.84)" />
+            <use href="#deodar-tree" transform="translate(1218, 404) scale(0.98)" />
+            <use href="#deodar-tree" transform="translate(1260, 388) scale(1.16)" />
+            <use href="#deodar-tree" transform="translate(1302, 368) scale(1.36)" />
+            <use href="#deodar-tree" transform="translate(1346, 380) scale(1.2)" />
+            <use href="#deodar-tree" transform="translate(1388, 356) scale(1.48)" />
+            <use href="#deodar-tree" transform="translate(1426, 372) scale(1.26)" />
+          </svg>
+        </div>
+
         <div className="container hero-inner">
           <div className="hero-pill-badge">
             <span className="hero-live-dot" />
@@ -496,6 +583,17 @@ export default function HomePage() {
             />
           </svg>
 
+          {/* Right-Side Himachal Tourist Taxi SUV */}
+          <img
+            src="/images/hero-hp-taxi.webp"
+            alt=""
+            aria-hidden="true"
+            width={960}
+            height={634}
+            decoding="async"
+            className="hero-side-taxi"
+          />
+
           {/* Winding Mountain Highway Base + Driving Yellow Taxi */}
           <div className="hero-mountain-highway">
             <div className="hero-highway-shoulder-top" />
@@ -528,7 +626,16 @@ export default function HomePage() {
           2. WHO WE ARE SECTION (2-COLUMN INTRO + PILLARS + BOTTOM ROAD TAXI)
          =================================================== */}
       <section id="about" className="about-section">
-        <div className="container">
+        <img
+          src="/images/who-are-bg.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="about-bg-illustration"
+        />
+        <div className="about-bg-gradient" aria-hidden="true" />
+        <div className="container about-content-layer">
           <div className="about-split-top">
             <div className="about-intro-left">
               <span className="eyebrow-tag">
@@ -921,7 +1028,7 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
-          4. MESSAGE FROM THE FOUNDER (2-COLUMN EXECUTIVE SPLIT)
+          4. MESSAGE FROM THE FOUNDER (DARK CHARCOAL SHOWCASE)
          =================================================== */}
       <section id="founder" className="founder-section">
         <div className="container">
@@ -936,6 +1043,7 @@ export default function HomePage() {
 
               <p className="founder-paragraph">{t.founder.para1}</p>
               <p className="founder-paragraph">{t.founder.para2}</p>
+              <p className="founder-paragraph">{t.founder.para3}</p>
 
               <div className="founder-sig-block">
                 <span className="founder-sig-bar" />
@@ -1192,32 +1300,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        <SectionRoadTaxi reverse onYellow />
+        <SectionRoadTaxi onYellow />
       </section>
 
-      {/* Slim Contextual Internal Links Strip for SEO Discovery */}
-      <section className="home-resources-strip" aria-label={lang === "hi" ? "यात्रा गाइड एवं आपातकालीन हेल्पलाइन" : "Travel guides and highway helplines"}>
-        <div className="container home-resources-inner">
-          <Link href="/blog" className="home-resource-pill">
-            <Navigation size={15} />
-            <span>
-              {lang === "hi"
-                ? "हिमाचल की 77 टैक्सी रूट गाइड पढ़ें"
-                : "Explore 77 HP Taxi Route Guides"}
-            </span>
-            <ArrowRight size={14} />
-          </Link>
-          <Link href="/travel-help" className="home-resource-pill">
-            <ShieldCheck size={15} />
-            <span>
-              {lang === "hi"
-                ? "हाईवे हेल्पलाइन (112 / 108 / 1077)"
-                : "Highway Helplines (112 / 108 / 1077)"}
-            </span>
-            <ArrowRight size={14} />
-          </Link>
-        </div>
-      </section>
+      {/* Spacious White Emergency & HP Taxi Route Showcase Banner */}
+      <EmergencyRouteShowcase />
 
       {/* Homepage FAQ Accordion Section (Right Above Bottom Driver CTA & Footer) */}
       <FaqSection compact variant="dark" maxItems={6} />

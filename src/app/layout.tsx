@@ -22,7 +22,7 @@ const hind = Hind({
   display: "swap",
 });
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 const DEFAULT_OG_IMAGE = {
   url: `${SITE_URL}/opengraph-image`,
   width: 1200,
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "HP Taxi Booking",
     "Shimla Manali Dharamshala Mandi Taxi",
     "Empty Return Daily Cabs Himachal",
-    "hptaxihub.com",
+    "taxihub.in",
   ],
   alternates: {
     canonical: SITE_URL,
@@ -107,7 +107,7 @@ const globalJsonLd = {
         "@type": "ImageObject",
         url: `${SITE_URL}/images/logo.webp`,
       },
-      email: "founder@hptaxihub.com",
+      email: "founder@taxihub.in",
       telephone: "+91-8219743301",
       address: {
         "@type": "PostalAddress",
@@ -127,7 +127,7 @@ const globalJsonLd = {
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image`,
       telephone: "+91-8219743301",
-      email: "founder@hptaxihub.com",
+      email: "founder@taxihub.in",
       address: {
         "@type": "PostalAddress",
         addressRegion: "Himachal Pradesh",

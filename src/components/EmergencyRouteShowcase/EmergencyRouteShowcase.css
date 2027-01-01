@@ -1,0 +1,386 @@
+.ers-section {
+  width: 100%;
+  margin-top: 0;
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================================================
+   SPACIOUS WHITE SHOWCASE CONTAINER
+   ========================================================= */
+.ers-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 76px 16px 88px;
+}
+
+/* Top Soft Pastel Red Badge Pill */
+.ers-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background-color: #fef2f2;
+  border: 1px solid #fee2e2;
+  color: #dc2626;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  line-height: 1.2;
+}
+
+.ers-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.24);
+  animation: ersDotPulse 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.ers-heading {
+  margin: 18px 0 10px;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  max-width: 780px;
+}
+
+.ers-subtitle {
+  margin: 0 auto;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.55;
+  max-width: 672px;
+}
+
+/* Center 3/4 HP Taxi SUV & Highway Scene */
+.ers-stage {
+  width: 100%;
+  max-width: 540px;
+  margin: 38px auto 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ers-scene-wrap {
+  position: relative;
+  width: 100%;
+  animation: ersTaxiFloat 2.8s ease-in-out infinite;
+}
+
+.ers-scene-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ers-tire-shadow {
+  width: 62%;
+  height: 10px;
+  margin-top: -10px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 23, 42, 0.22) 0%,
+    rgba(15, 23, 42, 0) 72%
+  );
+  animation: ersTireShadowPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle Drifting Motion Breeze Lines Behind Rear Tire */
+.ers-breeze-line {
+  position: absolute;
+  left: 14%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0),
+    rgba(148, 163, 184, 0.55),
+    rgba(148, 163, 184, 0)
+  );
+  pointer-events: none;
+  animation: ersBreezeDrift 1.9s ease-out infinite;
+}
+
+.ers-breeze-line.is-1 {
+  bottom: 34%;
+  width: 54px;
+}
+
+.ers-breeze-line.is-2 {
+  bottom: 28%;
+  left: 18%;
+  width: 40px;
+  animation-delay: 0.7s;
+}
+
+@keyframes ersDotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes ersTaxiFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ersTireShadowPulse {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(0.92);
+    opacity: 0.55;
+  }
+}
+
+@keyframes ersBreezeDrift {
+  0% {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+@keyframes ersYellowGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.4),
+      0 8px 20px -6px rgba(17, 24, 39, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.62),
+      0 10px 24px -6px rgba(17, 24, 39, 0.45);
+  }
+}
+
+@keyframes ersRedGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4),
+      0 8px 20px -6px rgba(17, 24, 39, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.68),
+      0 10px 24px -6px rgba(17, 24, 39, 0.45);
+  }
+}
+
+@keyframes ersSosRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+/* Bottom Call-To-Action Buttons */
+.ers-cta-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 28px auto 0;
+  width: 100%;
+}
+
+.ers-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background-color: #111827;
+  color: #ffffff;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid #1e293b;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ers-btn-routes {
+  border-color: rgba(250, 204, 21, 0.5);
+  animation: ersYellowGlow 2.8s ease-in-out infinite;
+}
+
+.ers-btn-routes:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(250, 204, 21, 0.85);
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.68),
+    0 12px 26px -6px rgba(17, 24, 39, 0.5);
+}
+
+.ers-btn-helpline {
+  border-color: rgba(239, 68, 68, 0.55);
+  animation: ersRedGlow 2.2s ease-in-out infinite;
+}
+
+.ers-btn-helpline:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(239, 68, 68, 0.9);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.72),
+    0 12px 26px -6px rgba(17, 24, 39, 0.5);
+}
+
+.ers-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ers-icon-yellow {
+  color: #facc15;
+}
+
+.ers-icon-red {
+  color: #ef4444;
+}
+
+.ers-sos-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ers-sos-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid #ef4444;
+  animation: ersSosRipple 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.ers-btn-arrow {
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.ers-btn:hover .ers-btn-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .ers-container {
+    padding: 58px 16px 66px;
+  }
+
+  .ers-heading {
+    font-size: 1.7rem;
+  }
+
+  .ers-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .ers-stage {
+    max-width: 460px;
+    margin: 30px auto 26px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ers-container {
+    padding: 52px 16px 62px;
+  }
+
+  .ers-badge {
+    font-size: 0.7rem;
+    padding: 5px 12px;
+  }
+
+  .ers-heading {
+    font-size: 1.42rem;
+  }
+
+  .ers-subtitle {
+    font-size: 0.86rem;
+  }
+
+  .ers-stage {
+    max-width: 340px;
+    margin: 26px auto 22px;
+  }
+
+  .ers-cta-row {
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .ers-btn {
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ers-badge-dot,
+  .ers-scene-wrap,
+  .ers-tire-shadow,
+  .ers-breeze-line,
+  .ers-btn-routes,
+  .ers-btn-helpline,
+  .ers-sos-ring {
+    animation: none;
+  }
+}

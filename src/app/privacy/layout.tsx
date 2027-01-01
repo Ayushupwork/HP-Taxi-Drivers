@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Himachal Taxi Directory",
   description:
-    "Read the HP Taxi Hub (hptaxihub.com) privacy policy covering voluntarily listed Himachal Pradesh yellow-plate cab contacts and passenger privacy.",
+    "Read the HP Taxi Hub (taxihub.in) privacy policy covering voluntarily listed Himachal Pradesh yellow-plate cab contacts and passenger privacy.",
   keywords: [
     "HP Taxi Hub Privacy Policy",
-    "hptaxihub.com privacy",
+    "taxihub.in privacy",
     "Himachal Taxi Directory privacy",
   ],
   alternates: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Privacy Policy — Himachal Taxi Directory | HP Taxi Hub",
     description:
-      "Privacy policy for passengers and yellow-plate taxi operators on HP Taxi Hub (hptaxihub.com).",
+      "Privacy policy for passengers and yellow-plate taxi operators on HP Taxi Hub (taxihub.in).",
     images: [`${SITE_URL}/opengraph-image`],
   },
 };

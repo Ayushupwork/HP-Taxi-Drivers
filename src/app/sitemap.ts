@@ -3,7 +3,7 @@ import { CITY_TAXI_GUIDES } from "@/data/taxiGuides";
 import { TAXI_ROUTE_GUIDES } from "@/data/routeGuides";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

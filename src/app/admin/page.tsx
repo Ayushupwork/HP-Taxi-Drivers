@@ -73,8 +73,8 @@ function buildDailyCabAdminWhatsAppUrl(cab: SupabaseDailyCabRow): string {
   const dateStr = formatCabDate(cab.travel_date);
   const timeStr = formatCabTime(cab.travel_time);
   const msg =
-    `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — hptaxihub.com) से आपकी Daily Cab (${route}, ${dateStr} • ${timeStr}) के संबंध में संपर्क कर रहा हूँ।\n\n` +
-    `Hello ${name}, reaching out from HP Taxi Hub (hptaxihub.com) regarding your Daily Cab listing (${route} on ${dateStr} at ${timeStr}).`;
+    `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — taxihub.in) से आपकी Daily Cab (${route}, ${dateStr} • ${timeStr}) के संबंध में संपर्क कर रहा हूँ।\n\n` +
+    `Hello ${name}, reaching out from HP Taxi Hub (taxihub.in) regarding your Daily Cab listing (${route} on ${dateStr} at ${timeStr}).`;
   return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -107,8 +107,8 @@ function buildContactWhatsAppUrl(row: AdminContactMessageRow): string {
   const fullName =
     `${row.first_name || ""} ${row.last_name || ""}`.trim() || "there";
   const replyText =
-    `नमस्ते ${fullName} जी, मैं आयुष ठाकुर (HP Taxi Hub — hptaxihub.com) से आपके वेबसाइट संदेश के संबंध में संपर्क कर रहा हूँ।\n\n` +
-    `Hello ${fullName}, reaching out from HP Taxi Hub (hptaxihub.com) regarding your Contact Us message.`;
+    `नमस्ते ${fullName} जी, मैं आयुष ठाकुर (HP Taxi Hub — taxihub.in) से आपके वेबसाइट संदेश के संबंध में संपर्क कर रहा हूँ।\n\n` +
+    `Hello ${fullName}, reaching out from HP Taxi Hub (taxihub.in) regarding your Contact Us message.`;
   return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(replyText)}`;
 }
 
@@ -220,19 +220,19 @@ function buildOwnerWhatsAppUrl(driver: AdminDriverRow): string {
 
   if (isRejected) {
     message =
-      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — hptaxihub.com) बोल रहा हूँ।\n\n` +
+      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
       `आपकी गाड़ी (${plate}) के रजिस्ट्रेशन में पीली कमर्शियल नंबर प्लेट फ़ोटो साफ़ दिखाई नहीं दे रही है। कृपया अपनी टैक्सी के सामने की साफ़ पीली नंबर प्लेट फ़ोटो यहाँ भेजें या वेबसाइट पर दोबारा अपलोड करें ताकि हम आपकी प्रोफ़ाइल तुरंत लाइव कर सकें।\n\n` +
-      `Hello ${name}, this is the Owner of HP Taxi Hub (hptaxihub.com). Please share/re-upload a clear yellow number-plate photo for vehicle ${plate} so we can approve your profile right away.`;
+      `Hello ${name}, this is the Owner of HP Taxi Hub (taxihub.in). Please share/re-upload a clear yellow number-plate photo for vehicle ${plate} so we can approve your profile right away.`;
   } else if (!isVerified) {
     message =
-      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — hptaxihub.com) बोल रहा हूँ।\n\n` +
+      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
       `हमें आपकी टैक्सी (${plate}) का रजिस्ट्रेशन प्राप्त हुआ है। सत्यापन (Verification) पूरा करने के लिए यदि पीली नंबर प्लेट की साफ़ फ़ोटो आवश्यक हो तो कृपया साझा करें।\n\n` +
-      `Hello ${name}, this is the Owner of HP Taxi Hub (hptaxihub.com) regarding your pending driver registration for ${plate}.`;
+      `Hello ${name}, this is the Owner of HP Taxi Hub (taxihub.in) regarding your pending driver registration for ${plate}.`;
   } else {
     message =
-      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — hptaxihub.com) बोल रहा हूँ।\n\n` +
-      `आपकी टैक्सी प्रोफ़ाइल (${plate}) hptaxihub.com पर सत्यापित और लाइव है। किसी भी सहायता या अपडेट के लिए आप सीधे यहाँ संदेश भेज सकते हैं।\n\n` +
-      `Hello ${name}, this is the Owner of HP Taxi Hub (hptaxihub.com) reaching out regarding your verified listing (${plate}).`;
+      `नमस्ते ${name} जी, मैं आयुष ठाकुर (Owner, HP Taxi Hub — taxihub.in) बोल रहा हूँ।\n\n` +
+      `आपकी टैक्सी प्रोफ़ाइल (${plate}) taxihub.in पर सत्यापित और लाइव है। किसी भी सहायता या अपडेट के लिए आप सीधे यहाँ संदेश भेज सकते हैं।\n\n` +
+      `Hello ${name}, this is the Owner of HP Taxi Hub (taxihub.in) reaching out regarding your verified listing (${plate}).`;
   }
 
   return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(message)}`;
@@ -257,12 +257,12 @@ function buildForwardCabLeadWhatsAppUrl(
       : "Direct Passenger";
 
   const text =
-    `🚕 *नई सवारी बुकिंग लीड — HP Taxi Hub (hptaxihub.com)*\n\n` +
+    `🚕 *नई सवारी बुकिंग लीड — HP Taxi Hub (taxihub.in)*\n\n` +
     `👤 *सवारी (Passenger):* ${safeName}\n` +
     (passengerPhone ? `📞 *फ़ोन / कॉल:* +91-${passengerPhone}\n` : "") +
     `${formattedDetails}\n\n` +
     `जो सत्यापित ड्राइवर भाई इस रूट पर उपलब्ध हों, कृपया सीधे सवारी को कॉल या WhatsApp करें (0% कमीशन)।\n` +
-    `🔗 https://hptaxihub.com`;
+    `🔗 https://taxihub.in`;
 
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
@@ -718,7 +718,7 @@ export default function SuperAdminPage() {
       setActionBanner({
         kind: "success",
         text: nextVerified
-          ? `Approved! ${driver.full_name} (${driver.taxi_number}) is now LIVE on hptaxihub.com.`
+          ? `Approved! ${driver.full_name} (${driver.taxi_number}) is now LIVE on taxihub.in.`
           : nextStatus === "rejected"
           ? `Marked ${driver.full_name} (${driver.taxi_number}) as Rejected and unpublished from live directory.`
           : `Moved ${driver.full_name} (${driver.taxi_number}) back to Pending Review.`,
@@ -1531,7 +1531,7 @@ export default function SuperAdminPage() {
         "आज कितने ड्राइवरों ने अप्लाई किया — New driver registrations submitted today",
       emptyTitle: "No New Applications Today Yet",
       emptyDesc:
-        "Any driver registering today on hptaxihub.com/register will appear here immediately.",
+        "Any driver registering today on taxihub.in/register will appear here immediately.",
     },
     pending: {
       title: "Pending Applications",
@@ -1552,7 +1552,7 @@ export default function SuperAdminPage() {
     verified: {
       title: "All Verified Drivers",
       subtitle:
-        "Approved yellow-plate taxi drivers currently live on hptaxihub.com",
+        "Approved yellow-plate taxi drivers currently live on taxihub.in",
       emptyTitle: "No Verified Drivers Live Yet",
       emptyDesc:
         "Approve pending applications to publish drivers to the public directory.",
@@ -1575,7 +1575,7 @@ export default function SuperAdminPage() {
     contact: {
       title: "Contact Us Form",
       subtitle:
-        "Direct passenger & driver inquiries submitted via hptaxihub.com/contact",
+        "Direct passenger & driver inquiries submitted via taxihub.in/contact",
       emptyTitle: "No Contact Messages Yet",
       emptyDesc:
         "Messages submitted on the Contact Us page will appear here immediately.",
@@ -2067,7 +2067,7 @@ export default function SuperAdminPage() {
           <div className="admin-login-footer">
             <Link href="/" className="admin-back-site-link">
               <ArrowLeft size={14} />
-              <span>Back to hptaxihub.com</span>
+              <span>Back to taxihub.in</span>
             </Link>
           </div>
         </div>
@@ -2108,7 +2108,7 @@ export default function SuperAdminPage() {
             </div>
             <div className="admin-sidebar-brand-copy">
               <strong>HP Taxi Hub</strong>
-              <span>hptaxihub.com ↗</span>
+              <span>taxihub.in ↗</span>
             </div>
           </Link>
 

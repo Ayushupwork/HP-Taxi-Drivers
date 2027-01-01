@@ -56,7 +56,7 @@ export async function generateMetadata({
     };
   }
 
-  const canonicalUrl = `https://hptaxihub.com/blog/${guide.slug}`;
+  const canonicalUrl = `https://taxihub.in/blog/${guide.slug}`;
   const conciseTitle = buildConciseGuideTitle(guide.seoTitle);
   const conciseDesc = buildConciseGuideDescription(guide.seoDescription);
 
@@ -76,7 +76,7 @@ export async function generateMetadata({
       locale: "en_IN",
       images: [
         {
-          url: "https://hptaxihub.com/opengraph-image",
+          url: "https://taxihub.in/opengraph-image",
           width: 1200,
           height: 630,
           alt: `${conciseTitle} — HP Taxi Hub`,
@@ -87,7 +87,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${conciseTitle} | HP Taxi Hub`,
       description: conciseDesc,
-      images: ["https://hptaxihub.com/opengraph-image"],
+      images: ["https://taxihub.in/opengraph-image"],
     },
   };
 }
@@ -113,7 +113,7 @@ export default async function CityTaxiGuidePage({ params }: RouteProps) {
   );
   const relatedGuides = [...sameDistrictOrCat, ...fallbackOthers].slice(0, 4);
 
-  const canonicalUrl = `https://hptaxihub.com/blog/${guide.slug}`;
+  const canonicalUrl = `https://taxihub.in/blog/${guide.slug}`;
 
   const jsonLdGraph = {
     "@context": "https://schema.org",
@@ -122,21 +122,21 @@ export default async function CityTaxiGuidePage({ params }: RouteProps) {
         "@type": "Article",
         headline: guide.seoTitle,
         description: guide.seoDescription,
-        image: "https://hptaxihub.com/opengraph-image",
+        image: "https://taxihub.in/opengraph-image",
         datePublished: "2026-01-15",
         dateModified: "2026-12-27",
         author: {
           "@type": "Organization",
           name: "HP Taxi Hub",
-          url: "https://hptaxihub.com",
+          url: "https://taxihub.in",
         },
         publisher: {
           "@type": "Organization",
           name: "HP Taxi Hub",
-          url: "https://hptaxihub.com",
+          url: "https://taxihub.in",
           logo: {
             "@type": "ImageObject",
-            url: "https://hptaxihub.com/images/logo.webp",
+            url: "https://taxihub.in/images/logo.webp",
           },
         },
         mainEntityOfPage: canonicalUrl,
@@ -148,13 +148,13 @@ export default async function CityTaxiGuidePage({ params }: RouteProps) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://hptaxihub.com",
+            item: "https://taxihub.in",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "HP Taxi Travel Guides",
-            item: "https://hptaxihub.com/blog",
+            item: "https://taxihub.in/blog",
           },
           {
             "@type": "ListItem",

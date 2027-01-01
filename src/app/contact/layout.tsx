@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export const metadata: Metadata = {
   title: "Contact Support & Himachal Cab Listing Help",
   description:
-    "Contact HP Taxi Hub for yellow-plate cab verification, listing updates, or Himachal Pradesh taxi support. Call +91-8219743301 or email founder@hptaxihub.com.",
+    "Contact HP Taxi Hub for yellow-plate cab verification, listing updates, or Himachal Pradesh taxi support. Call +91-8219743301 or email founder@taxihub.in.",
   keywords: [
     "Contact HP Taxi Hub",
     "HP Taxi Support",
     "Himachal Taxi Listing Help",
-    "hptaxihub.com contact",
+    "taxihub.in contact",
   ],
   alternates: {
     canonical: `${SITE_URL}/contact`,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Support & Himachal Cab Listing Help | HP Taxi Hub",
     description:
-      "Call +91-8219743301 or email founder@hptaxihub.com for HP Taxi Hub support.",
+      "Call +91-8219743301 or email founder@taxihub.in for HP Taxi Hub support.",
     images: [`${SITE_URL}/opengraph-image`],
   },
 };

@@ -206,7 +206,7 @@ export default function ContactPage() {
 
                   {/* 2. Email */}
                   <a
-                    href="mailto:founder@hptaxihub.com"
+                    href="mailto:founder@taxihub.in"
                     className="contact-detail-row is-link"
                   >
                     <span className="contact-detail-icon">
@@ -217,7 +217,7 @@ export default function ContactPage() {
                         {c.emailLabel}
                       </span>
                       <strong className="contact-detail-value">
-                        founder@hptaxihub.com
+                        founder@taxihub.in
                       </strong>
                     </div>
                     <span className="contact-detail-arrow">

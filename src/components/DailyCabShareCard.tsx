@@ -27,7 +27,7 @@ export interface DailyCabShareCardProps {
   onClose: () => void;
 }
 
-const PRODUCTION_DAILY_CABS_URL = "https://hptaxihub.com/daily-cabs";
+const PRODUCTION_DAILY_CABS_URL = "https://taxihub.in/daily-cabs";
 
 function isMobileTouchDevice(): boolean {
   if (typeof navigator === "undefined") return false;
@@ -182,7 +182,7 @@ export default function DailyCabShareCard({
     ctx.fillStyle = "#0f172a";
     ctx.fillRect(0, 0, W, topBarH);
 
-    // Yellow Header Pill Badge (`hptaxihub.com`)
+    // Yellow Header Pill Badge (`taxihub.in`)
     drawRoundedRect(ctx, 40, 17, 340, 40, 20);
     ctx.fillStyle = "#facc15";
     ctx.fill();
@@ -190,7 +190,7 @@ export default function DailyCabShareCard({
     ctx.font = "900 18px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("🚕  hptaxihub.com • DAILY CAB", 210, 38);
+    ctx.fillText("🚕  taxihub.in • DAILY CAB", 210, 38);
 
     ctx.fillStyle = "#fde047";
     ctx.font = "800 18px system-ui, -apple-system, sans-serif";
@@ -368,12 +368,12 @@ export default function DailyCabShareCard({
     ctx.fillStyle = "#0f172a";
     ctx.font = "900 29px system-ui, -apple-system, sans-serif";
     ctx.fillText(
-      cleanPhone ? `📞 Call / WhatsApp: +91-${cleanPhone}` : "📞 Direct Call on hptaxihub.com",
+      cleanPhone ? `📞 Call / WhatsApp: +91-${cleanPhone}` : "📞 Direct Call on taxihub.in",
       66,
       infoBoxY + 178
     );
 
-    // 6. Bottom Right: Scannable Mini QR Box (`hptaxihub.com/daily-cabs`)
+    // 6. Bottom Right: Scannable Mini QR Box (`taxihub.in/daily-cabs`)
     const qrBoxX = 782;
     const qrBoxY = infoBoxY;
     const qrBoxW = 258;
@@ -409,7 +409,7 @@ export default function DailyCabShareCard({
     ctx.font = "900 16px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(
-      "Scan • hptaxihub.com",
+      "Scan • taxihub.in",
       qrBoxX + qrBoxW / 2,
       qrBoxY + qrBoxH - 22
     );
@@ -430,12 +430,12 @@ export default function DailyCabShareCard({
     ctx.font = "900 20px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(
-      "Direct Driver Call  •  0% Commission  •  Book Live at hptaxihub.com/daily-cabs",
+      "Direct Driver Call  •  0% Commission  •  Book Live at taxihub.in/daily-cabs",
       W / 2,
       footerY + footerH / 2 + 1
     );
 
-    // 8. Top Overlay Anti-Crop Diagonal Watermark (`HP Taxi Hub • hptaxihub.com`)
+    // 8. Top Overlay Anti-Crop Diagonal Watermark (`HP Taxi Hub • taxihub.in`)
     ctx.save();
     ctx.translate(W / 2, H / 2);
     ctx.rotate((-24 * Math.PI) / 180);
@@ -446,7 +446,7 @@ export default function DailyCabShareCard({
     for (let r = -4; r <= 4; r++) {
       const offsetX = r % 2 === 0 ? 0 : 210;
       for (let c = -2; c <= 2; c++) {
-        ctx.fillText("HP Taxi Hub • hptaxihub.com", c * 420 + offsetX, r * 115);
+        ctx.fillText("HP Taxi Hub • taxihub.in", c * 420 + offsetX, r * 115);
       }
     }
     ctx.restore();
@@ -591,7 +591,7 @@ export default function DailyCabShareCard({
           <div className="dcsc-poster-watermark" aria-hidden="true" />
           <div className="dcsc-poster-topbar">
             <span className="dcsc-poster-site-pill">
-              🚕 hptaxihub.com • DAILY CAB
+              🚕 taxihub.in • DAILY CAB
             </span>
             <span className="dcsc-poster-sub">
               {isHi ? "खाली वापसी सीटें" : "EMPTY RETURN"}
@@ -663,7 +663,7 @@ export default function DailyCabShareCard({
           </div>
 
           <div className="dcsc-poster-footer">
-            Direct Call • 0% Commission • hptaxihub.com/daily-cabs
+            Direct Call • 0% Commission • taxihub.in/daily-cabs
           </div>
         </div>
 

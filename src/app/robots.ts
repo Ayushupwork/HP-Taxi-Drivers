@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/admin/", "/dashboard", "/dashboard/", "/api/"],
       },
     ],
-    sitemap: "https://hptaxihub.com/sitemap.xml",
+    sitemap: "https://taxihub.in/sitemap.xml",
   };
 }

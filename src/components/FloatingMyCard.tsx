@@ -215,7 +215,7 @@ export default function FloatingMyCard() {
               <div className="fmc-modal-titles">
                 <span className="fmc-modal-eyebrow">
                   <QrCode size={12} />
-                  <span>hptaxihub.com</span>
+                  <span>taxihub.in</span>
                 </span>
                 <h2>
                   {isHi

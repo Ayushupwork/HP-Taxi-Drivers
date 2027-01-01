@@ -53,7 +53,7 @@ const translations = {
       eyebrow: "Built for Himachal Pradesh",
       title: "Who We Are",
       leadTitle: "Connecting Every Himachal Village & Town Directly With Trusted Local Taxi Owners",
-      desc: "HP Taxi Hub (hptaxihub.com) connects residents, families, hospital commuters, and tourists directly with verified local taxi owners across every corner of Himachal Pradesh — eliminating booking agents and extra fees.",
+      desc: "HP Taxi Hub (taxihub.in) connects residents, families, hospital commuters, and tourists directly with verified local taxi owners across every corner of Himachal Pradesh — eliminating booking agents and extra fees.",
       subNote: "Built in Himachal, for the people and hardworking taxi drivers of Devbhoomi.",
       trustStats: [
         { value: "12 Districts", label: "Complete Himachal Coverage" },
@@ -104,7 +104,7 @@ const translations = {
       whatsappBtn: "WhatsApp",
       viewDetailsBtn: "View Details",
       whatsappPrefill:
-        "Hello, I found your taxi contact on hptaxihub.com and would like to inquire about a ride.",
+        "Hello, I found your taxi contact on taxihub.in and would like to inquire about a ride.",
     },
     whyJoin: {
       badge: "A Platform Built for Drivers",
@@ -133,20 +133,22 @@ const translations = {
       ],
     },
     founder: {
-      badge: "Message from the Founder",
-      title: "Why I Built HP Taxi Hub",
+      badge: "Founder's Message",
+      title: "Founder's Message",
       para1:
-        "“Growing up in Himachal, I saw firsthand how difficult it is for families in our villages and smaller towns to arrange a dependable taxi on short notice. Whether someone needs an urgent hospital ride, an early-morning station drop, or a safe family trip, most households only have one or two driver numbers — and when they're busy, people feel stuck.”",
+        "Living in Himachal Pradesh, I have seen firsthand how difficult it can be to find a reliable taxi on time in our villages and small towns. Whether it is taking a patient to the hospital in an emergency, leaving early in the morning for urgent work, or a student traveling to another district for an exam — proper transport is often hard to arrange. Most families only have one or two taxi numbers saved, and if those drivers are busy, they are left with very few options.",
       para2:
-        "“I created hptaxihub.com so anyone in Himachal can find a verified nearby taxi driver's phone number within seconds — and so our hardworking local driver brothers can register their vehicles for FREE and get direct customer calls without losing money to middlemen.”",
+        "On the other side, I noticed a major challenge faced by our hardworking taxi drivers. Every day, hundreds of taxis are booked across Himachal and beyond, yet on the return journey, most vehicles end up coming back empty. Passengers simply don't know which taxi is already heading toward their route or returning from there. If people can easily see which cab is going where and returning when, passengers get a comfortable ride instead of waiting for a bus, and drivers earn on their return trip instead of driving back empty.",
+      para3:
+        "That is why I built HP Taxi Hub (taxihub.in) — so anyone in Himachal can find a nearby taxi driver's number in seconds and easily check which taxis are traveling or returning on their route. No commission, no middlemen — just direct contact with the driver.",
       name: "Ayush Thakur",
-      role: "Founder, HP Taxi Hub (hptaxihub.com)",
-      signatureLine: "Ayush Thakur — Founder, HP Taxi Hub (hptaxihub.com)",
-      email: "founder@hptaxihub.com",
+      role: "Founder, HP Taxi Hub",
+      signatureLine: "— Ayush Thakur, Founder, HP Taxi Hub",
+      email: "founder@taxihub.in",
       location: "Himachal Pradesh, India",
       photoCaptionName: "Ayush Thakur",
-      photoCaptionRole: "Founder • hptaxihub.com",
-      mobileCaption: "Ayush Thakur — Founder, HP Taxi Hub",
+      photoCaptionRole: "Founder • taxihub.in",
+      mobileCaption: "— Ayush Thakur, Founder, HP Taxi Hub",
       photoAlt: "Ayush Thakur - Founder of HP Taxi Hub",
     },
     howItWorks: {
@@ -308,9 +310,9 @@ const translations = {
     privacyPage: {
       badge: "Legal & Trust",
       title: "Privacy Policy",
-      updated: "Last Updated: December 2026 • HP Taxi Hub (hptaxihub.com)",
+      updated: "Last Updated: December 2026 • HP Taxi Hub (taxihub.in)",
       intro:
-        "HP Taxi Hub (hptaxihub.com) respects the privacy of both passengers and independent yellow-plate taxi drivers across Himachal Pradesh. This Privacy Policy explains what information we collect, how it is displayed, and how you can manage or delete your data.",
+        "HP Taxi Hub (taxihub.in) respects the privacy of both passengers and independent yellow-plate taxi drivers across Himachal Pradesh. This Privacy Policy explains what information we collect, how it is displayed, and how you can manage or delete your data.",
       sections: [
         {
           heading: "1. What Data We Collect & Why",
@@ -318,7 +320,7 @@ const translations = {
         },
         {
           heading: "2. Direct Public Display (Driver Consent)",
-          body: "By registering and submitting a taxi profile or Daily Cab listing on HP Taxi Hub, drivers explicitly consent to having their business contact number, WhatsApp link, vehicle details, yellow-plate number, town/district, and approved photos displayed publicly on hptaxihub.com so tourists and local passengers can call or message them directly with 0% commission.",
+          body: "By registering and submitting a taxi profile or Daily Cab listing on HP Taxi Hub, drivers explicitly consent to having their business contact number, WhatsApp link, vehicle details, yellow-plate number, town/district, and approved photos displayed publicly on taxihub.in so tourists and local passengers can call or message them directly with 0% commission.",
         },
         {
           heading: "3. No Payment or Banking Data Stored",
@@ -341,13 +343,13 @@ const translations = {
     termsPage: {
       badge: "Platform Guidelines & Legal Disclaimer",
       title: "Terms & Conditions",
-      updated: "Last Updated: December 2026 • HP Taxi Hub (hptaxihub.com)",
+      updated: "Last Updated: December 2026 • HP Taxi Hub (taxihub.in)",
       intro:
-        "Welcome to HP Taxi Hub (hptaxihub.com). Please read these Terms & Conditions carefully before browsing, contacting a driver, or listing a vehicle. By using this website, you acknowledge and agree to all terms and disclaimers below.",
+        "Welcome to HP Taxi Hub (taxihub.in). Please read these Terms & Conditions carefully before browsing, contacting a driver, or listing a vehicle. By using this website, you acknowledge and agree to all terms and disclaimers below.",
       sections: [
         {
           heading: "1. Platform Role — Online Intermediary & Directory Only",
-          body: "HP Taxi Hub (hptaxihub.com) operates strictly as an online information directory and connecting medium designed to bring passengers and independent commercial yellow-plate taxi drivers together in one place. We do NOT own, operate, manage, dispatch, or employ any taxis or drivers, we do not provide transport services ourselves, and we charge 0% commission on trips.",
+          body: "HP Taxi Hub (taxihub.in) operates strictly as an online information directory and connecting medium designed to bring passengers and independent commercial yellow-plate taxi drivers together in one place. We do NOT own, operate, manage, dispatch, or employ any taxis or drivers, we do not provide transport services ourselves, and we charge 0% commission on trips.",
         },
         {
           heading: "2. No Booking Obligation & Mutual Discretion",
@@ -367,7 +369,7 @@ const translations = {
         },
         {
           heading: "6. Driver Conduct & Listing Removal Rights",
-          body: "Drivers listing on hptaxihub.com must hold valid commercial driving credentials and provide accurate contact and vehicle information. HP Taxi Hub reserves the right to suspend, reject, or permanently remove any listing without prior notice if misleading details, fake plates, or repeated complaints are reported.",
+          body: "Drivers listing on taxihub.in must hold valid commercial driving credentials and provide accurate contact and vehicle information. HP Taxi Hub reserves the right to suspend, reject, or permanently remove any listing without prior notice if misleading details, fake plates, or repeated complaints are reported.",
         },
         {
           heading: "7. Introductory Access & Future Platform Fees",
@@ -417,7 +419,7 @@ const translations = {
       missionPara1:
         "Across Himachal Pradesh's villages and towns, finding a reliable taxi at the right moment has always depended on word of mouth. Most families only have 1 or 2 local driver phone numbers saved — and when those drivers are already out on a long trip, people end up calling friend after friend, getting passed from one busy number to another during urgent hospital visits, station drops, or family travel.",
       missionPara2:
-        "hptaxihub.com brings verified local taxi operators across all 12 districts of Himachal Pradesh onto one simple, fast, bilingual directory. Passengers can search their village, town, or district and connect straight via Phone Call or WhatsApp — with zero commission and zero middlemen.",
+        "taxihub.in brings verified local taxi operators across all 12 districts of Himachal Pradesh onto one simple, fast, bilingual directory. Passengers can search their village, town, or district and connect straight via Phone Call or WhatsApp — with zero commission and zero middlemen.",
       missionHighlight:
         "Free Introductory Access (Launch Offer) • Direct Call & WhatsApp • Zero Commission",
       missionCtaDrivers: "Browse Verified Drivers",
@@ -439,11 +441,11 @@ const translations = {
       founderEyebrow: "Meet the Founder",
       founderSectionTitle: "The Person Behind HP Taxi Hub",
       founderName: "Ayush Thakur",
-      founderRole: "Founder & Web Developer, HP Taxi Hub (hptaxihub.com)",
+      founderRole: "Founder & Web Developer, HP Taxi Hub (taxihub.in)",
       founderExpBadge: "10+ Years Experience",
       founderPhotoAlt: "Ayush Thakur — Founder & Web Developer, HP Taxi Hub",
       founderBio:
-        "Ayush Thakur is a web developer from Himachal Pradesh with 10+ years of experience building modern, reliable web applications. He created HP Taxi Hub (hptaxihub.com) to connect passengers and local taxi drivers across Himachal Pradesh on one simple, trusted platform.",
+        "Ayush Thakur is a web developer from Himachal Pradesh with 10+ years of experience building modern, reliable web applications. He created HP Taxi Hub (taxihub.in) to connect passengers and local taxi drivers across Himachal Pradesh on one simple, trusted platform.",
       currentRole: {
         heading: "Current Role",
         badge: "Present",
@@ -507,7 +509,7 @@ const translations = {
       bannerBadge: "Free Introductory Access (Launch Offer) • 0% Commission",
       bannerTitle: "Create Taxi Driver Account (FREE)",
       bannerSubtitle:
-        "Register your taxi on hptaxihub.com so passengers in your village, town, and district can call or WhatsApp you directly — with zero middlemen.",
+        "Register your taxi on taxihub.in so passengers in your village, town, and district can call or WhatsApp you directly — with zero middlemen.",
       cardTitle: "Taxi Driver Profile Details",
       cardSubtitle:
         "Fill in accurate details below. Fields marked with * are mandatory for profile verification.",
@@ -594,11 +596,11 @@ const translations = {
         "Front view showing the full taxi number plate clearly. Blurry or cropped plates won't pass verification.",
 
       verificationNote:
-        "Verification Note: The taxi and number plate photos you upload will be sent to the HP Taxi Hub (hptaxihub.com) team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
+        "Verification Note: The taxi and number plate photos you upload will be sent to the HP Taxi Hub (taxihub.in) team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
       verificationNoteParts: {
         prefix:
           "Verification Note: The taxi and number plate photos you upload will be sent to the ",
-        boldBrand: "HP Taxi Hub (hptaxihub.com)",
+        boldBrand: "HP Taxi Hub (taxihub.in)",
         suffix:
           " team for manual verification. If anything appears invalid or unclear, our team will contact you; otherwise, your account will be approved.",
       },
@@ -665,7 +667,7 @@ const translations = {
       successBadge: "Under Review • Pending Verification",
       successTitle: "Driver Profile Submitted for Review!",
       successDesc:
-        "Thank you for registering on HP Taxi Hub (hptaxihub.com). Your profile and photos are now under review and will automatically go live on the public directory once verified.",
+        "Thank you for registering on HP Taxi Hub (taxihub.in). Your profile and photos are now under review and will automatically go live on the public directory once verified.",
       summaryHeading: "Submitted Driver Summary",
       summaryName: "Driver Name",
       summaryTaxiNo: "Taxi Number",
@@ -781,7 +783,7 @@ const translations = {
       whatsappBtn: "व्हाट्सएप",
       viewDetailsBtn: "पूरी जानकारी",
       whatsappPrefill:
-        "नमस्ते, मुझे आपका टैक्सी नंबर hptaxihub.com से मिला है। मुझे यात्रा के लिए टैक्सी की जानकारी चाहिए।",
+        "नमस्ते, मुझे आपका टैक्सी नंबर taxihub.in से मिला है। मुझे यात्रा के लिए टैक्सी की जानकारी चाहिए।",
     },
     whyJoin: {
       badge: "ड्राइवर भाइयों का अपना प्लेटफ़ॉर्म",
@@ -810,21 +812,23 @@ const translations = {
       ],
     },
     founder: {
-      badge: "संस्थापक का संदेश",
-      title: "मैंने एचपी टैक्सी हब क्यों बनाया",
+      badge: "फ़ाउंडर का संदेश",
+      title: "फ़ाउंडर का संदेश",
       para1:
-        "“हिमाचल में रहते हुए मैंने करीब से देखा है कि हमारे गाँवों और छोटे कस्बों में ज़रूरत पड़ने पर समय पर भरोसेमंद टैक्सी ढूँढना कितना कठिन होता है। चाहे किसी मरीज को तुरंत अस्पताल ले जाना हो, सुबह जल्दी स्टेशन पहुँचना हो या परिवार के साथ सुरक्षित यात्रा करनी हो — लोगों के पास केवल एक-दो नंबर होते हैं और वे व्यस्त हों तो परेशानी बढ़ जाती है।”",
+        "मैंने हिमाचल में रहते हुए बहुत करीब से देखा है कि हमारे गाँवों और छोटे कस्बों में ज़रूरत के समय एक भरोसेमंद टैक्सी ढूँढना कितना मुश्किल होता है। चाहे किसी मरीज़ को तुरंत अस्पताल ले जाना हो, किसी काम से सुबह जल्दी निकलना हो, या किसी बच्चे का दूसरे ज़िले में पेपर/एग्ज़ाम हो — ऐसी जगहों पर पहुँचने के लिए कई बार सही साधन नहीं मिल पाते। आम तौर पर लोगों के पास सिर्फ़ एक-दो टैक्सी ड्राइवरों के ही नंबर होते हैं, और अगर वे व्यस्त हों तो ज़्यादा विकल्प नहीं बचते।",
       para2:
-        "“मैंने यह प्लेटफ़ॉर्म इसलिए बनाया ताकि हिमाचल का कोई भी व्यक्ति कुछ ही सेकंड में अपने नज़दीकी सत्यापित टैक्सी ड्राइवर का नंबर निकाल सके — और हमारे मेहनती ड्राइवर भाई शुरुआती लॉन्च ऑफ़र के तहत बिना किसी कमीशन के अपनी गाड़ी रजिस्टर करके सीधे ग्राहकों से जुड़ सकें।”",
+        "दूसरी सबसे बड़ी बात मैंने हमारे टैक्सी ड्राइवर भाइयों के लिए देखी है। हिमाचल में हर रोज़ बहुत-सी टैक्सियाँ अलग-अलग शहरों और राज्यों के लिए बुक होती हैं, लेकिन वापसी के समय ज़्यादातर गाड़ियाँ खाली लौट आती हैं। आम आदमी को यह पता ही नहीं होता कि कौन-सी टैक्सी कहाँ से बुक होकर जा रही है और कब वापस आएगी। अगर यह जानकारी आसानी से मिल जाए, तो सवारी को बस के इंतज़ार से छुटकारा मिलेगा और ड्राइवर भाई को भी खाली गाड़ी नहीं लौटानी पड़ेगी।",
+      para3:
+        "मैंने HP Taxi Hub (taxihub.in) इसीलिए बनाया है, ताकि हिमाचल का कोई भी व्यक्ति कुछ ही सेकंड में अपने नज़दीकी टैक्सी ड्राइवर का नंबर निकाल सके और यह भी देख सके कि कौन-सी टैक्सी कहाँ से कहाँ जा रही है या वापस आ रही है। कोई कमीशन नहीं, कोई बिचौलिया नहीं — सीधे ड्राइवर से संपर्क।",
       name: "आयुष ठाकुर",
-      role: "संस्थापक, एचपी टैक्सी हब",
-      signatureLine: "आयुष ठाकुर — संस्थापक, एचपी टैक्सी हब",
-      email: "founder@hptaxihub.com",
+      role: "फ़ाउंडर, HP Taxi Hub",
+      signatureLine: "— आयुष ठाकुर, फ़ाउंडर, HP Taxi Hub",
+      email: "founder@taxihub.in",
       location: "हिमाचल प्रदेश, भारत",
       photoCaptionName: "आयुष ठाकुर",
-      photoCaptionRole: "संस्थापक • एचपी टैक्सी हब",
-      mobileCaption: "आयुष ठाकुर — संस्थापक, एचपी टैक्सी हब",
-      photoAlt: "आयुष ठाकुर - संस्थापक, एचपी टैक्सी हब",
+      photoCaptionRole: "फ़ाउंडर • taxihub.in",
+      mobileCaption: "— आयुष ठाकुर, फ़ाउंडर, HP Taxi Hub",
+      photoAlt: "आयुष ठाकुर - फ़ाउंडर, HP Taxi Hub",
     },
     howItWorks: {
       eyebrow: "आसान चरण-दर-चरण मार्गदर्शिका",
@@ -985,9 +989,9 @@ const translations = {
     privacyPage: {
       badge: "गोपनीयता एवं विश्वास",
       title: "गोपनीयता नीति (Privacy Policy)",
-      updated: "अंतिम अपडेट: दिसंबर 2026 • एचपी टैक्सी हब (hptaxihub.com)",
+      updated: "अंतिम अपडेट: दिसंबर 2026 • एचपी टैक्सी हब (taxihub.in)",
       intro:
-        "एचपी टैक्सी हब (hptaxihub.com) हिमाचल प्रदेश के यात्रियों और स्वतंत्र पीली नंबर प्लेट टैक्सी ड्राइवरों की गोपनीयता का पूरा सम्मान करता है। यह नीति बताती है कि हम कौन सी जानकारी एकत्र करते हैं, उसे कैसे दिखाते हैं और आप अपना डेटा कैसे हटा सकते हैं।",
+        "एचपी टैक्सी हब (taxihub.in) हिमाचल प्रदेश के यात्रियों और स्वतंत्र पीली नंबर प्लेट टैक्सी ड्राइवरों की गोपनीयता का पूरा सम्मान करता है। यह नीति बताती है कि हम कौन सी जानकारी एकत्र करते हैं, उसे कैसे दिखाते हैं और आप अपना डेटा कैसे हटा सकते हैं।",
       sections: [
         {
           heading: "1. हम कौन सा डेटा एकत्र करते हैं और क्यों",
@@ -1018,9 +1022,9 @@ const translations = {
     termsPage: {
       badge: "प्लेटफ़ॉर्म नियम एवं कानूनी सूचना",
       title: "नियम एवं शर्तें (Terms & Conditions)",
-      updated: "अंतिम अपडेट: दिसंबर 2026 • एचपी टैक्सी हब (hptaxihub.com)",
+      updated: "अंतिम अपडेट: दिसंबर 2026 • एचपी टैक्सी हब (taxihub.in)",
       intro:
-        "एचपी टैक्सी हब (hptaxihub.com) पर आपका स्वागत है। वेबसाइट का उपयोग करने, किसी ड्राइवर को कॉल करने या अपनी टैक्सी सूचीबद्ध करने से पहले कृपया नीचे दिए गए नियम और कानूनी शर्तें ध्यान से पढ़ें।",
+        "एचपी टैक्सी हब (taxihub.in) पर आपका स्वागत है। वेबसाइट का उपयोग करने, किसी ड्राइवर को कॉल करने या अपनी टैक्सी सूचीबद्ध करने से पहले कृपया नीचे दिए गए नियम और कानूनी शर्तें ध्यान से पढ़ें।",
       sections: [
         {
           heading: "1. प्लेटफ़ॉर्म की भूमिका — केवल ऑनलाइन डायरेक्टरी / माध्यम",
@@ -1094,7 +1098,7 @@ const translations = {
       missionPara1:
         "हिमाचल प्रदेश के गाँवों और छोटे शहरों में समय पर भरोसेमंद टैक्सी मिलना हमेशा से एक बड़ी चुनौती रही है। ज़्यादातर परिवारों के पास केवल 1 या 2 लोकल ड्राइवरों के नंबर होते हैं — और जब वे ड्राइवर किसी अन्य रूट पर व्यस्त होते हैं, तो अस्पताल जाने, स्टेशन पहुँचने या पारिवारिक यात्रा के समय एक दोस्त से दूसरे दोस्त के नंबर पर फ़ोन घुमाना पड़ता है।",
       missionPara2:
-        "hptaxihub.com हिमाचल प्रदेश के सभी 12 ज़िलों के सत्यापित लोकल टैक्सी चालकों को एक तेज़, सरल और द्विभाषी (हिंदी/अंग्रेज़ी) प्लेटफ़ॉर्म पर लाता है। यात्री अपने गाँव, शहर या ज़िले का नाम खोजकर सीधे कॉल या व्हाट्सएप कर सकते हैं — शून्य कमीशन और बिना किसी एजेंट के।",
+        "taxihub.in हिमाचल प्रदेश के सभी 12 ज़िलों के सत्यापित लोकल टैक्सी चालकों को एक तेज़, सरल और द्विभाषी (हिंदी/अंग्रेज़ी) प्लेटफ़ॉर्म पर लाता है। यात्री अपने गाँव, शहर या ज़िले का नाम खोजकर सीधे कॉल या व्हाट्सएप कर सकते हैं — शून्य कमीशन और बिना किसी एजेंट के।",
       missionHighlight:
         "सीमित समय का लॉन्च ऑफ़र — अभी रजिस्ट्रेशन नि:शुल्क • सीधी कॉल व व्हाट्सएप • 0% कमीशन",
       missionCtaDrivers: "सत्यापित ड्राइवर देखें",
@@ -1116,11 +1120,11 @@ const translations = {
       founderEyebrow: "संस्थापक परिचय",
       founderSectionTitle: "एचपी टैक्सी हब के संस्थापक",
       founderName: "आयुष ठाकुर",
-      founderRole: "फाउंडर और वेब डेवलपर, एचपी टैक्सी हब (hptaxihub.com)",
+      founderRole: "फाउंडर और वेब डेवलपर, एचपी टैक्सी हब (taxihub.in)",
       founderExpBadge: "10+ वर्षों का अनुभव",
       founderPhotoAlt: "आयुष ठाकुर — फाउंडर और वेब डेवलपर, एचपी टैक्सी हब",
       founderBio:
-        "आयुष ठाकुर हिमाचल प्रदेश के एक अनुभवी वेब डेवलपर हैं, जिन्हें आधुनिक और भरोसेमंद वेब एप्लिकेशन बनाने का 10+ वर्षों का अनुभव है। उन्होंने हिमाचल के यात्रियों और लोकल टैक्सी ड्राइवरों को एक ही सरल और विश्वसनीय प्लेटफ़ॉर्म पर जोड़ने के लिए एचपी टैक्सी हब (hptaxihub.com) बनाया है।",
+        "आयुष ठाकुर हिमाचल प्रदेश के एक अनुभवी वेब डेवलपर हैं, जिन्हें आधुनिक और भरोसेमंद वेब एप्लिकेशन बनाने का 10+ वर्षों का अनुभव है। उन्होंने हिमाचल के यात्रियों और लोकल टैक्सी ड्राइवरों को एक ही सरल और विश्वसनीय प्लेटफ़ॉर्म पर जोड़ने के लिए एचपी टैक्सी हब (taxihub.in) बनाया है।",
       currentRole: {
         heading: "वर्तमान भूमिका",
         badge: "वर्तमान",
@@ -1184,7 +1188,7 @@ const translations = {
       bannerBadge: "सीमित समय का लॉन्च ऑफ़र — अभी रजिस्ट्रेशन नि:शुल्क • 0% कमीशन",
       bannerTitle: "टैक्सी ड्राइवर अकाउंट बनाएं (फ्री)",
       bannerSubtitle:
-        "hptaxihub.com पर अपनी टैक्सी निःशुल्क रजिस्टर करें ताकि आपके गाँव, शहर और ज़िले के यात्री बिना किसी एजेंट के सीधे आपको कॉल या व्हाट्सएप कर सकें।",
+        "taxihub.in पर अपनी टैक्सी निःशुल्क रजिस्टर करें ताकि आपके गाँव, शहर और ज़िले के यात्री बिना किसी एजेंट के सीधे आपको कॉल या व्हाट्सएप कर सकें।",
       cardTitle: "टैक्सी ड्राइवर प्रोफ़ाइल विवरण",
       cardSubtitle:
         "कृपया नीचे सही जानकारी भरें। * चिह्नित फ़ील्ड प्रोफ़ाइल सत्यापन के लिए अनिवार्य हैं।",
@@ -1271,11 +1275,11 @@ const translations = {
         "टैक्सी के सामने की फ़ोटो जिसमें पूरी नंबर प्लेट बिल्कुल साफ़ दिखाई दे। धुंधली या कटी हुई नंबर प्लेट सत्यापन में पास नहीं होगी।",
 
       verificationNote:
-        "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब एचपी टैक्सी हब (hptaxihub.com) टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
+        "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब एचपी टैक्सी हब (taxihub.in) टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
       verificationNoteParts: {
         prefix:
           "सत्यापन सूचना: आपकी द्वारा अपलोड की गई नंबर प्लेट और टैक्सी की फ़ोटो अब ",
-        boldBrand: "एचपी टैक्सी हब (hptaxihub.com)",
+        boldBrand: "एचपी टैक्सी हब (taxihub.in)",
         suffix:
           " टीम के पास सत्यापन के लिए जाएँगी। यदि फ़ोटो में कुछ गलत या अमान्य लगता है तो टीम आपको मैसेज करेगी, अन्यथा आपका अकाउंट अप्रूव कर दिया जाएगा।",
       },
@@ -1343,7 +1347,7 @@ const translations = {
       successBadge: "समीक्षाधीन • सत्यापन प्रक्रियाधीन",
       successTitle: "ड्राइवर प्रोफ़ाइल समीक्षा हेतु सबमिट हो गई!",
       successDesc:
-        "एचपी टैक्सी हब (hptaxihub.com) पर रजिस्टर करने के लिए धन्यवाद। आपकी प्रोफ़ाइल और फ़ोटो अभी समीक्षा में हैं और सत्यापन पूरा होते ही वेबसाइट पर लाइव हो जाएंगी।",
+        "एचपी टैक्सी हब (taxihub.in) पर रजिस्टर करने के लिए धन्यवाद। आपकी प्रोफ़ाइल और फ़ोटो अभी समीक्षा में हैं और सत्यापन पूरा होते ही वेबसाइट पर लाइव हो जाएंगी।",
       summaryHeading: "सबमिट किया गया ड्राइवर विवरण",
       summaryName: "ड्राइवर का नाम",
       summaryTaxiNo: "टैक्सी नंबर",

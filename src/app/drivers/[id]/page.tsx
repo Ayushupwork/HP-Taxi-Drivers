@@ -6,7 +6,7 @@ type RouteProps = {
   params: Promise<{ id: string }>;
 };
 
-const SITE_ORIGIN = "https://hptaxihub.com";
+const SITE_ORIGIN = "https://taxihub.in";
 
 export async function generateMetadata({
   params,
@@ -19,7 +19,7 @@ export async function generateMetadata({
       return {
         title: "Verified Himachal Taxi Profile",
         description:
-          "Connect directly with verified yellow-plate local taxi operators across Himachal Pradesh with 0% commission on hptaxihub.com.",
+          "Connect directly with verified yellow-plate local taxi operators across Himachal Pradesh with 0% commission on taxihub.in.",
       };
     }
 
@@ -38,7 +38,7 @@ export async function generateMetadata({
       rawTitle.length <= 45
         ? rawTitle
         : `${driverName} — ${districtName} Yellow-Plate Taxi`.slice(0, 45).trim();
-    const rawDesc = `Book ${driverName}'s verified yellow-plate Himachal taxi (${plate}, ${vehicleText}) in ${placeText}. Direct Call & WhatsApp — 0% commission on hptaxihub.com.`;
+    const rawDesc = `Book ${driverName}'s verified yellow-plate Himachal taxi (${plate}, ${vehicleText}) in ${placeText}. Direct Call & WhatsApp — 0% commission on taxihub.in.`;
     const description =
       rawDesc.length <= 160 ? rawDesc : `${rawDesc.slice(0, 157).trim()}...`;
     const canonicalUrl = `${SITE_ORIGIN}/drivers/${encodeURIComponent(id)}`;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CITY_TAXI_GUIDES } from "@/data/taxiGuides";
 import BlogIndexClient from "./BlogIndexClient";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export const metadata: Metadata = {
   title: "Himachal Taxi Travel Guides & Cab Routes",

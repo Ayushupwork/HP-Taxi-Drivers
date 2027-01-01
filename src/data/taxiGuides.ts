@@ -104,7 +104,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "शिमला में लोकल पीली प्लेट टैक्सी ही क्यों चुनें?",
         },
         body: {
-          en: "Navigating Shimla's narrow cart roads, restricted zones near Mall Road, steep inclines in Sanjauli or Lakkar Bazaar, and winter frost near Kufri requires genuine local hill driving experience. On HP Taxi Hub (hptaxihub.com), every listed Shimla operator owns or drives a verified commercial yellow-plate vehicle and knows the quickest bypass routes during peak tourist traffic.",
+          en: "Navigating Shimla's narrow cart roads, restricted zones near Mall Road, steep inclines in Sanjauli or Lakkar Bazaar, and winter frost near Kufri requires genuine local hill driving experience. On HP Taxi Hub (taxihub.in), every listed Shimla operator owns or drives a verified commercial yellow-plate vehicle and knows the quickest bypass routes during peak tourist traffic.",
           hi: "शिमला की संकरी पहाड़ी सड़कों, संजौली व लक्कड़ बाज़ार की चढ़ाई और सर्दियों में कुफरी व नारकंडा के रास्तों पर सुरक्षित सफ़र के लिए अनुभवी लोकल ड्राइवर सबसे भरोसेमंद होते हैं। एचपी टैक्सी हब पर जुड़े सभी शिमला ड्राइवरों के पास वैध पीली कमर्शियल नंबर प्लेट गाड़ी और वर्षों का पहाड़ी अनुभव है।",
         },
       },
@@ -203,7 +203,7 @@ export const CITY_TAXI_GUIDES: CityTaxiGuide[] = [
           hi: "0% कमीशन — सीधे गाड़ी मालिक से बात करें",
         },
         body: {
-          en: "Instead of negotiating with street touts at Mall Road or paying inflated online package fees, browse verified Manali drivers on hptaxihub.com. Inspect the car's front photo and yellow plate number, then call or WhatsApp the driver directly.",
+          en: "Instead of negotiating with street touts at Mall Road or paying inflated online package fees, browse verified Manali drivers on taxihub.in. Inspect the car's front photo and yellow plate number, then call or WhatsApp the driver directly.",
           hi: "मॉल रोड पर एजेंटों के चक्कर लगाने या ऑनलाइन महंगे पैकेज लेने के बजाय सीधे गाड़ी मालिक की प्रोफ़ाइल और गाड़ी की तस्वीर देखें और एक क्लिक में कॉल या व्हाट्सएप पर बात पक्की करें।",
         },
       },

@@ -214,8 +214,8 @@ function DriversListContent({ initialDrivers }: DriversClientProps) {
     }
 
     const message = isHi
-      ? `नमस्ते ${driverName} जी, मुझे आपका नंबर hptaxihub.com से मिला। मुझे ${areaContext} से ${tripIntent}आपकी ${vehicleName} टैक्सी की जानकारी चाहिए। क्या आप उपलब्ध हैं?`
-      : `Namaste ${driverName} ji, I found your contact on hptaxihub.com. I need your ${vehicleName} cab ${tripIntent}around ${areaContext}. Are you available?`;
+      ? `नमस्ते ${driverName} जी, मुझे आपका नंबर taxihub.in से मिला। मुझे ${areaContext} से ${tripIntent}आपकी ${vehicleName} टैक्सी की जानकारी चाहिए। क्या आप उपलब्ध हैं?`
+      : `Namaste ${driverName} ji, I found your contact on taxihub.in. I need your ${vehicleName} cab ${tripIntent}around ${areaContext}. Are you available?`;
 
     return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(message)}`;
   };

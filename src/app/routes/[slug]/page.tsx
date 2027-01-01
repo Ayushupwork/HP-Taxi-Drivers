@@ -12,7 +12,7 @@ import {
 import { TOP_DRIVERS, type Driver } from "@/data/drivers";
 import RouteGuideClient from "./RouteGuideClient";
 
-const SITE_URL = "https://hptaxihub.com";
+const SITE_URL = "https://taxihub.in";
 
 export const revalidate = 300;
 
